@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Каталог відео</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  /* ====== КОЛЬОРИ (можна міняти) ====== */
+  :root {
+    --bg: #0e0f13;
+    --card: #181a21;
+    --line: #2a2d36;
+    --text: #f2f3f5;
+    --muted: #8b8f99;
+    --accent: #e23b3b;
+    --ok: #2fb87a;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0b0b0d; color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; position: relative; display: flex; flex-direction: column;
+  }
+  main { flex: 1; width: 100%; }
+  .subbar, footer, .topbar { width: 100%; }
+  #rosterGrid { margin-top: 18px; }
+  /* фон: темно-сірий з червоним світінням і легкою текстурою */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 12% -8%, rgba(226,59,59,.22), transparent 62%),
+      radial-gradient(760px 480px at 95% 4%, rgba(150,18,32,.20), transparent 60%),
+      radial-gradient(1100px 700px at 50% 115%, rgba(120,14,26,.18), transparent 65%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, transparent 2px 14px),
+      linear-gradient(180deg, #15161b 0%, #0d0d10 45%, #0a0a0c 100%);
+  }
+  body::after {
+    content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body.locked { overflow: hidden; }
+  button { font-family: inherit; }
+
+  /* ---------- Шапка ---------- */
+  /* ---------- Верхня плашка ---------- */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(10,10,12,.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .tb-in { transition: height .25s ease, padding .25s ease; max-width: 1240px; margin: 0 auto; height: 116px; padding: 0 20px; display: flex; align-items: center; gap: 26px; }
+  .tb-logo { display: flex; align-items: center; text-decoration: none; color: var(--text); flex-shrink: 0; }
+  .tb-logo img { transition: height .25s ease; height: 100px; width: auto; max-width: 420px; object-fit: contain; filter: drop-shadow(0 2px 10px rgba(226,59,59,.35)); }
+  .tb-logo span { font-size: 20px; font-weight: 900; letter-spacing: .3px; }
+  .tb-logo.has-logo span { display: none; }
+  .tb-search {
+    position: relative; display: flex; align-items: center; width: 220px; flex-shrink: 0;
+    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 999px; transition: .2s;
+  }
+  .tb-search:focus-within { border-color: var(--accent); background: rgba(255,255,255,.06); width: 280px; }
+  .tb-search input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--text); font-size: 14px; padding: 9px 4px 9px 16px; }
+  .tb-search input::-webkit-search-cancel-button { filter: invert(1) opacity(.5); }
+  .tb-search svg { color: var(--muted); margin-right: 13px; flex-shrink: 0; }
+  .tb-nav { display: flex; align-items: center; gap: 26px; }
+  .tb-nav .tab {
+    background: none; border: none; padding: 6px 0; cursor: pointer; text-decoration: none;
+    color: #9a9ca5; font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    position: relative; transition: color .15s;
+  }
+  .tb-nav .tab:hover { color: var(--text); }
+  .tb-nav .tab.active { color: var(--text); }
+  .tb-nav .tab.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 3px; border-radius: 2px;
+    background: var(--accent); box-shadow: 0 0 12px rgba(226,59,59,.8);
+  }
+  .tb-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+  .tb-link { color: #9a9ca5; text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; transition: .15s; }
+  .tb-link:hover { color: var(--text); }
+  .tb-don {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #fff;
+    font-size: 13px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
+    padding: 9px 16px; border-radius: 999px; background: linear-gradient(135deg, #e23b3b, #9b1424);
+    box-shadow: 0 4px 18px rgba(226,59,59,.35); transition: .15s;
+  }
+  .tb-don:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  /* при гортанні плашка стискається, щоб не з'їдати екран */
+  .topbar.compact .tb-in { height: 64px; }
+  .topbar.compact .tb-logo img { height: 44px; }
+  .subbar { max-width: 1240px; margin: 0 auto; padding: 16px 20px 0; }
+  .sb-row { display: flex; align-items: center; gap: 12px; }
+  .sb-row .filters { flex: 1; min-width: 0; margin-top: 0; }
+  .sb-tools { display: flex; gap: 6px; flex-shrink: 0; }
+  .sb-tools .tool { padding: 8px 12px; }
+  .toolbar { display: flex; gap: 8px; margin-top: 12px; }
+  @media (max-width: 900px) {
+    .tb-in { flex-wrap: wrap; height: auto; padding: 10px 14px; gap: 10px 14px; }
+    .tb-logo img { height: 85px; max-width: 62vw; }
+    .topbar.compact .tb-in { height: auto; }
+    .topbar.compact .tb-logo img { height: 38px; }
+    .tb-nav { order: 3; gap: 20px; }
+    .tb-search { order: 4; width: 100%; }
+    .tb-search:focus-within { width: 100%; }
+    .tb-right { gap: 10px; }
+    .tb-link span, .tb-don span { display: none; }
+    .tb-don { padding: 8px 11px; font-size: 15px; }
+    .tb-nav .tab { font-size: 13px; }
+    .subbar { padding: 12px 14px 0; }
+    .sb-row { flex-wrap: wrap; }
+    .sb-row .filters { flex-basis: 100%; }
+    .sb-tools .tool span { display: none; }
+  }
+  .search {
+    flex: 1; min-width: 0; padding: 11px 14px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    color: var(--text); font-size: 15px; outline: none;
+  }
+  .search:focus { border-color: var(--accent); }
+  .tool {
+    flex-shrink: 0; padding: 0 12px; border-radius: 10px; cursor: pointer;
+    background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    font-size: 13px; font-weight: 700; white-space: nowrap; transition: .15s;
+  }
+  .tool:hover { color: var(--text); }
+  .tool.on { color: var(--text); border-color: var(--ok); }
+  .filters { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; align-items: center; }
+  .filters::-webkit-scrollbar { display: none; }
+  .chip {
+    flex-shrink: 0; padding: 7px 14px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: .15s;
+  }
+  .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filters.small { margin-top: 8px; }
+  .filters.small .chip { padding: 5px 12px; font-size: 12px; }
+  .filters.small .chip.active { background: #fff; border-color: #fff; color: #000; }
+  .sep { flex-shrink: 0; width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
+
+  /* активний фільтр за іменем / ведучим */
+  .active-bar { display: none; margin-top: 10px; }
+  .active-bar.show { display: block; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 8px 7px 14px; border-radius: 999px;
+    background: rgba(226,59,59,.15); border: 1px solid var(--accent);
+    font-size: 13px; font-weight: 600;
+  }
+  .pill b { font-weight: 800; }
+  .pill button {
+    width: 22px; height: 22px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--accent); color: #fff; font-size: 14px; line-height: 22px;
+  }
+
+  /* ---------- Сітка ---------- */
+  main { max-width: 1240px; margin: 0 auto; padding: 8px 20px 16px; }
+  @media (max-width: 900px) { main { padding: 4px 14px 16px; } }
+
+  /* ---------- Секції головної ---------- */
+  .sec { margin-top: 34px; }
+  .sec:first-child { margin-top: 18px; }
+  .sec-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .sec-h h2 { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; letter-spacing: .3px; text-transform: uppercase; }
+  .sec-h h2::before { content: ''; width: 5px; height: 24px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 14px rgba(226,59,59,.7); }
+  .sec-h h2 small { font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: .5px; text-transform: none; }
+  .sec-more { background: none; border: none; cursor: pointer; color: var(--muted); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; transition: .15s; }
+  .sec-more:hover { color: var(--accent); }
+  .row4 { display: grid; gap: 18px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .row4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) {
+    .row4 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto;
+            scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; scrollbar-width: none; }
+    .row4::-webkit-scrollbar { display: none; }
+    .row4 > * { scroll-snap-align: start; }
+    .sec-h h2 { font-size: 18px; }
+  }
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .section-h {
+    display: flex; align-items: baseline; gap: 10px;
+    font-size: 26px; font-weight: 900; margin: 28px 0 12px;
+  }
+  .section-h:first-child { margin-top: 4px; }
+  .section-h small { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .section-h.cont { font-size: 18px; }
+  .item {
+    display: block; text-decoration: none; color: inherit; cursor: pointer;
+    transition: transform .15s;
+  }
+  .item:hover { transform: translateY(-4px); }
+  .item:hover .poster { box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 0 1px rgba(226,59,59,.55), 0 0 26px rgba(226,59,59,.25); }
+  .poster { transition: box-shadow .2s; }
+  .item:active { transform: scale(.98); }
+  .poster {
+    position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius);
+    overflow: hidden; background: var(--card);
+    box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  }
+  .poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .2s; }
+  .ph {
+    width: 100%; height: 100%; display: flex; align-items: flex-end;
+    padding: 14px; font-weight: 800; font-size: 20px; line-height: 1.15;
+  }
+  .badge {
+    position: absolute; top: 8px; left: 8px;
+    background: rgba(0,0,0,.7); padding: 3px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: .3px;
+  }
+  .new {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 6px;
+    font-size: 11px; font-weight: 900; letter-spacing: .8px;
+    box-shadow: 0 2px 10px rgba(226,59,59,.6);
+  }
+  .state {
+    position: absolute; bottom: 8px; right: 8px;
+    padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 800;
+  }
+  .state.w { background: var(--ok); color: #fff; }
+  .state.s { background: rgba(0,0,0,.75); color: #fff; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--accent); }
+  .item.watched .poster img, .item.watched .poster .ph { opacity: .4; }
+  .item.watched .title { color: var(--muted); }
+  .hover {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(0,0,0,.4); opacity: 0; transition: .15s;
+    font-weight: 700; font-size: 14px;
+  }
+  .item:hover .hover { opacity: 1; }
+  .title { margin-top: 8px; font-size: 15px; font-weight: 600; line-height: 1.25; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .empty { text-align: center; color: var(--muted); padding: 60px 0; display: none; }
+
+  /* ---------- Сторінка випуску ---------- */
+  .detail {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(0,0,0,.7); backdrop-filter: blur(6px);
+    display: none; overflow-y: auto;
+    padding: 24px 16px;
+  }
+  .detail.open { display: block; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .panel {
+    max-width: 760px; margin: 0 auto; background: var(--card);
+    border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+    animation: rise .22s ease;
+  }
+  @keyframes rise { from { transform: translateY(16px); } to { transform: none; } }
+  .panel .poster { border-radius: 0; box-shadow: none; }
+  .close {
+    position: absolute; top: 10px; right: 10px; z-index: 2;
+    width: 38px; height: 38px; border-radius: 50%; border: none; cursor: pointer;
+    background: rgba(0,0,0,.65); color: #fff; font-size: 22px; line-height: 38px;
+  }
+  .body { padding: 18px 20px 22px; }
+  .d-title { font-size: 24px; font-weight: 800; line-height: 1.2; }
+  .d-sub { color: #c9ccd3; font-size: 16px; font-weight: 600; margin-top: 4px; }
+  .d-meta { color: var(--muted); font-size: 13px; margin-top: 8px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .tag { background: var(--accent); color: #fff; padding: 2px 8px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+  .tag.ok { background: var(--ok); }
+  .info { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 16px; font-size: 14px; }
+  .info dt { color: var(--muted); }
+  .info dd { color: var(--text); font-weight: 600; }
+  .actions { display: flex; gap: 8px; margin-top: 16px; }
+  .watch {
+    flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px; background: var(--accent); color: #fff; border-radius: 12px;
+    text-decoration: none; font-weight: 800; font-size: 16px; transition: .15s;
+  }
+  .watch:hover { filter: brightness(1.1); }
+  .mark {
+    flex-shrink: 0; padding: 0 16px; border-radius: 12px; cursor: pointer;
+    background: transparent; border: 1px solid var(--line); color: var(--text);
+    font-weight: 700; font-size: 14px; transition: .15s;
+  }
+  .mark:hover { border-color: var(--ok); }
+  .mark.on { background: var(--ok); border-color: var(--ok); color: #fff; }
+  .alt {
+    display: block; text-align: center; margin-top: 8px; padding: 12px;
+    border: 1px solid var(--line); border-radius: 12px; color: var(--text);
+    text-decoration: none; font-weight: 700; font-size: 14px; transition: .15s;
+  }
+  .alt:hover { border-color: var(--accent); }
+  .d-desc { margin-top: 18px; line-height: 1.55; color: #d6d8dd; white-space: pre-line; }
+  .d-h { margin-top: 22px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  .d-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .seg { list-style: none; margin-top: 10px; border-top: 1px solid var(--line); }
+  .seg li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+  .seg li.match { font-weight: 700; }
+  .seg .t { color: var(--accent); font-variant-numeric: tabular-nums; font-weight: 700; min-width: 64px; flex-shrink: 0; }
+  .seg .n { color: var(--muted); font-weight: 700; min-width: 22px; flex-shrink: 0; }
+  .name {
+    background: none; border: none; padding: 0; cursor: pointer;
+    color: #ff8a8a; font: inherit; text-decoration: underline;
+    text-decoration-color: rgba(255,138,138,.35); text-underline-offset: 3px;
+  }
+  .name:hover { color: #fff; text-decoration-color: #fff; }
+  .nav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+  .nav a {
+    display: block; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line);
+    text-decoration: none; color: var(--text); transition: .15s; min-width: 0;
+  }
+  .nav a:hover { border-color: var(--accent); }
+  .nav a.next { text-align: right; grid-column: 2; }
+  .nav small { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+  .nav span { display: block; font-weight: 700; font-size: 14px; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* ---------- Вкладки ---------- */
+
+  .pane[hidden] { display: none; }
+
+  /* ---------- Ростер ---------- */
+  .roster { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .wcard { display: block; text-decoration: none; color: inherit; transition: transform .15s; }
+  .wcard:hover { transform: translateY(-4px); }
+  .avatar {
+    position: relative; aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden;
+    background: var(--card); box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .photo-bg { width: 100%; height: 100%; }
+  .initials {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 900; letter-spacing: 1px; color: rgba(255,255,255,.9);
+  }
+  .avatar .badge { top: auto; bottom: 8px; }
+  .wcard .title { font-size: 14px; }
+  .wcard.nodata .avatar { opacity: .75; }
+
+  /* ---------- Сторінка рестлера ---------- */
+  .w-head { position: relative; display: flex; gap: 18px; align-items: flex-end; padding: 22px 20px 0; }
+  .w-head .avatar { width: 130px; flex-shrink: 0; }
+  .w-head .initials { font-size: 40px; }
+  .w-head .close { top: 12px; right: 12px; }
+  .w-name { font-size: 28px; font-weight: 900; line-height: 1.1; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 16px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .stat small { display: block; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; }
+  .stat b { display: block; font-size: 18px; margin-top: 3px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .belts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .belt {
+    padding: 6px 10px; border-radius: 8px; font-size: 13px; font-weight: 600;
+    background: linear-gradient(135deg, rgba(226,168,59,.18), rgba(226,168,59,.06));
+    border: 1px solid rgba(226,168,59,.45);
+  }
+  .belt b { color: #f0c05a; margin-left: 4px; }
+  .belt.aw { background: rgba(138,59,226,.12); border-color: rgba(138,59,226,.5); }
+  .belt.aw b { color: #c49bff; }
+  table.rec { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  .rec th { text-align: left; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; padding: 6px 4px; }
+  .rec td { padding: 9px 4px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .rec td.y { font-weight: 800; }
+  .rec .w { color: var(--ok); font-weight: 700; }
+  .rec .l { color: #ff7a7a; font-weight: 700; }
+  .rec .sub { color: var(--muted); font-size: 12px; }
+  .wl { height: 6px; border-radius: 3px; background: #ff7a7a55; overflow: hidden; margin-top: 4px; min-width: 60px; }
+  .wl div { height: 100%; background: var(--ok); }
+  .apps { list-style: none; margin-top: 10px; }
+  .apps li { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 8px; transition: .15s; }
+  .apps li:hover { border-color: var(--accent); }
+  .apps a.ep { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px 0; text-decoration: none; color: var(--text); font-weight: 800; font-size: 14px; }
+  .apps a.ep small { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  .apps .line { display: flex; gap: 10px; padding: 6px 12px 11px; line-height: 1.5; font-size: 14px; }
+  .apps .line.match { font-weight: 700; }
+  .apps .t { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+  .muted-note { color: var(--muted); font-size: 13px; margin-top: 10px; line-height: 1.5; }
+  @media (max-width: 600px) {
+    .w-head { padding: 18px 16px 0; gap: 14px; }
+    .w-head .avatar { width: 100px; }
+    .w-name { font-size: 23px; }
+  }
+
+
+
+  /* ---------- Вибір авторів ---------- */
+  .pickb {
+    position: absolute; bottom: 8px; left: 8px; padding: 3px 8px; border-radius: 6px;
+    background: linear-gradient(135deg, #ff7a18, #e23b3b); color: #fff;
+    font-size: 11px; font-weight: 900; letter-spacing: .3px; box-shadow: 0 2px 10px rgba(255,122,24,.5);
+  }
+  .tag.pick { background: linear-gradient(135deg, #ff7a18, #e23b3b); }
+  .pick-note {
+    margin-top: 16px; padding: 12px 14px; border-radius: 12px; line-height: 1.5;
+    background: rgba(255,122,24,.1); border: 1px solid rgba(255,122,24,.45);
+  }
+  .pick-note b { color: #ffab5e; }
+
+
+  /* ---------- Без спойлерів ---------- */
+  .spoil .txt { filter: blur(6px); user-select: none; transition: filter .25s; }
+  .spoil:not(.shown) { cursor: pointer; }
+  .spoil:not(.shown) .txt * { pointer-events: none; }
+  .spoil.shown .txt { filter: none; }
+  .spoil-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px; color: var(--muted);
+    background: var(--bg); border: 1px dashed var(--line);
+  }
+  .spoil-bar .tool { padding: 6px 10px; color: var(--text); }
+  @media (max-width: 600px) { #spoilBtn span { display: none; } }
+
+
+  /* ---------- Порівняння ---------- */
+  .cmp-tool { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+  @media (max-width: 600px) { .cmp-tool span { display: none; } }
+  .cmp-btn { margin-top: 16px; }
+  .cmp-head { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 24px 20px 8px; }
+  .cmp-head .close { top: 12px; right: 12px; }
+  .cmp-col { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+  .cmp-side { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: var(--text); text-align: center; min-width: 0; }
+  .cmp-side .avatar { width: 120px; }
+  .cmp-nm { font-weight: 900; font-size: 18px; margin-top: 8px; line-height: 1.15; }
+  .cmp-side .br { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .cmp-side.empty .initials { font-size: 50px; color: var(--muted); }
+  .cmp-side.empty .cmp-nm { color: var(--muted); }
+  .vs { font-size: 30px; font-weight: 900; color: var(--accent); text-shadow: 0 0 18px rgba(226,59,59,.6); }
+  .cmp-chg { background: none; border: none; color: var(--muted); font-size: 12px; cursor: pointer; text-decoration: underline; }
+  .cmp-chg:hover { color: var(--text); }
+  .cmp-score { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .cmp-score b { font-size: 28px; font-weight: 900; color: var(--muted); min-width: 40px; text-align: center; }
+  .cmp-score b.lead { color: var(--ok); }
+  .cmp-score span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; }
+  .cmp-table { margin-top: 10px; }
+  .cmp-row { display: grid; grid-template-columns: 1fr minmax(110px, 1.2fr) 1fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .cl { text-align: center; color: var(--muted); font-size: 12px; }
+  .cl a { color: var(--muted); text-decoration: none; }
+  .cl a:hover { color: var(--text); text-decoration: underline; }
+  .cv { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cv.l { text-align: left; } .cv.r { text-align: right; }
+  .cv.win { color: var(--ok); }
+  .cv.win::after { content: ' ▲'; font-size: 10px; }
+  .cv.l.win::after { content: ''; } .cv.l.win::before { content: '▲ '; font-size: 10px; }
+  .cv .w { color: var(--ok); } .cv .l { color: #ff7a7a; }
+  .cmp-sec { margin-top: 16px; padding-bottom: 4px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); text-align: center; }
+  .cmp-pick { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; margin-top: 12px; }
+  .cmp-opt { background: none; border: 1px solid transparent; border-radius: 12px; padding: 6px; cursor: pointer; color: var(--text); font: inherit; font-size: 12px; font-weight: 700; display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; }
+  .cmp-opt:hover { border-color: var(--line); background: rgba(255,255,255,.03); }
+  .cmp-opt .avatar { width: 100%; box-shadow: none; }
+  .cmp-opt .initials { font-size: 24px; }
+  @media (max-width: 600px) {
+    .cmp-side .avatar { width: 92px; }
+    .cmp-nm { font-size: 15px; }
+    .vs { font-size: 22px; }
+    .cmp-row { font-size: 13px; grid-template-columns: 1fr minmax(90px, 1.1fr) 1fr; }
+  }
+
+
+  /* ---------- Імпорт ---------- */
+  .f-admin { opacity: .35; }
+  .f-admin:hover { opacity: 1; }
+  .imp label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 12px; }
+  .imp textarea, .imp input:not([type=checkbox]), .imp select {
+    display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 10px;
+    background: var(--bg); border: 1px solid var(--line); color: var(--text); font: 13px/1.45 ui-monospace, Consolas, monospace; outline: none;
+  }
+  .imp textarea:focus, .imp input:focus, .imp select:focus { border-color: var(--accent); }
+  .imp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .imp-chk { display: flex !important; align-items: center; gap: 8px; font-size: 14px !important; color: var(--text) !important; cursor: pointer; }
+  .imp-info { margin-top: 12px; padding: 10px 12px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
+  .imp-warn { color: #ffb35e; }
+  .imp .watch { border: none; cursor: pointer; font-family: inherit; margin-top: 12px; }
+  @media (max-width: 600px) { .imp-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Свайп ---------- */
+  .panel.in-r { animation: inR .26s cubic-bezier(.2,.8,.3,1); }
+  .panel.in-l { animation: inL .26s cubic-bezier(.2,.8,.3,1); }
+  @keyframes inR { from { transform: translateX(60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes inL { from { transform: translateX(-60px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .detail { overflow-x: hidden; }
+  .swipe-hint { display: none; text-align: center; color: var(--muted); font-size: 12px; margin-top: 10px; }
+  @media (hover: none) and (pointer: coarse) { .swipe-hint { display: block; } }
+
+  /* ---------- Брендування ---------- */
+  .brand { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+  .logo {
+    grid-column: 2; grid-row: 1; height: 96px; width: auto; max-width: 340px; object-fit: contain;
+    filter: drop-shadow(0 4px 14px rgba(0,0,0,.5));
+  }
+  .brand-txt { grid-column: 1; grid-row: 1; min-width: 0; }
+  .brand-links { grid-column: 3; grid-row: 1; justify-self: end; display: flex; gap: 6px; }
+  .blink {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line); color: var(--text);
+    text-decoration: none; font-size: 13px; font-weight: 700; transition: .15s;
+  }
+  .blink:hover { border-color: var(--accent); }
+  .blink.don { background: linear-gradient(135deg, #f5c542, #e2a83b); border-color: transparent; color: #1a1300; }
+  .blink.don:hover { filter: brightness(1.08); }
+  @media (max-width: 600px) {
+    .brand { grid-template-columns: 1fr auto; row-gap: 4px; }
+    .logo { grid-column: 1 / -1; grid-row: 1; justify-self: center; height: 72px; max-width: 80%; }
+    .brand-txt { grid-column: 1; grid-row: 2; }
+    .brand.has-logo .brand-txt h1 { display: none; }
+    .brand-links { grid-column: 2; grid-row: 2; }
+    .blink span { display: none; } .blink { padding: 8px 10px; font-size: 15px; }
+  }
+  footer { border-top: 1px solid #23252d; margin-top: 40px; padding: 24px 16px 32px; }
+  .f-in { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 13px; line-height: 1.5; }
+  .f-in img { height: 44px; width: auto; max-width: 160px; object-fit: contain; }
+  .f-in b { color: var(--text); font-size: 15px; }
+  .f-links { margin-left: auto; display: flex; gap: 14px; }
+  .f-links a { color: var(--text); text-decoration: none; font-weight: 700; }
+  .f-links a:hover { color: var(--accent); }
+  .splash {
+    position: fixed; inset: 0; z-index: 100; background: var(--bg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    transition: opacity .35s ease, visibility .35s;
+  }
+  .splash img { width: min(320px, 70vw); height: auto; object-fit: contain; animation: pop .6s ease; }
+  .splash-name { font-size: 22px; font-weight: 900; letter-spacing: .5px; animation: pop .6s ease .05s both; }
+  .splash.gone { opacity: 0; visibility: hidden; }
+  @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
+
+  /* ---------- Розширений пошук ---------- */
+  .adv { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); max-height: 46vh; overflow-y: auto; }
+  .adv[hidden] { display: none; }
+  .adv-h { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 4px 0 8px; }
+  .adv-h small { text-transform: none; letter-spacing: 0; font-weight: 600; }
+  .adv-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .adv-chips .chip { padding: 5px 10px; font-size: 12px; }
+  .adv-chips .chip small { opacity: .6; margin-left: 3px; }
+  .adv .reset { padding: 8px 12px; color: var(--text); }
+  .found { color: var(--muted); font-size: 13px; margin-left: 4px; }
+  .found b { color: var(--text); }
+  .active-bar .pill { margin: 0 4px 6px 0; }
+
+  /* ---------- Рейтинг титулу ---------- */
+  a.belt { text-decoration: none; color: inherit; transition: .15s; }
+  a.belt:hover { filter: brightness(1.35); transform: translateY(-1px); }
+  .t-head { padding: 26px 20px 4px; position: relative; }
+  .t-head .close { top: 14px; right: 14px; }
+  .t-icon { font-size: 40px; }
+  .t-name { font-size: 26px; font-weight: 900; line-height: 1.15; margin-top: 6px; padding-right: 40px; }
+  .t-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+  .rank { list-style: none; margin-top: 12px; }
+  .rank a {
+    display: grid; grid-template-columns: 34px 48px 1fr 58px; gap: 12px; align-items: center;
+    padding: 10px 12px; border-radius: 12px; text-decoration: none; color: var(--text);
+    border: 1px solid transparent; transition: .15s;
+  }
+  .rank a:hover { border-color: var(--line); background: rgba(255,255,255,.03); }
+  .rank .pos { font-size: 18px; font-weight: 900; text-align: center; color: var(--muted); }
+  .rank .avatar { width: 48px; aspect-ratio: 1; border-radius: 10px; box-shadow: none; }
+  .rank .initials { font-size: 16px; }
+  .rank .nm { font-weight: 800; font-size: 15px; }
+  .rank .br { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .rank .bar2 { height: 5px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; }
+  .rank .bar2 div { height: 100%; background: linear-gradient(90deg, #e2a83b, #f0c05a); }
+  .rank.aw .bar2 div { background: linear-gradient(90deg, #8a3be2, #c49bff); }
+  .rank .cnt { font-size: 22px; font-weight: 900; color: #f0c05a; text-align: right; }
+  .rank.aw .cnt { color: #c49bff; }
+  .rank li.top1 .pos { color: #f0c05a; } .rank li.top2 .pos { color: #c9ccd3; } .rank li.top3 .pos { color: #d28a4a; }
+  @media (max-width: 600px) {
+    .detail { padding: 0; }
+    .panel { border-radius: 0; border: none; min-height: 100%; }
+    .d-title { font-size: 21px; }
+    .actions { flex-direction: column; }
+    .mark { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="tb-in">
+    <a class="tb-logo" href="#" id="homeLink" title="На головну">
+      <img id="siteLogo" alt=""><span id="siteTitle"></span>
+    </a>
+    <label class="tb-search">
+      <input id="search" type="search" placeholder="Пошук…" autocomplete="off">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </label>
+    <nav class="tb-nav">
+      <button class="tab" data-tab="videos">Випуски</button>
+      <button class="tab" data-tab="roster">Рестлери</button>
+      <a class="tab" href="#vs-~">Порівняти</a>
+    </nav>
+    <div class="tb-right">
+      <a class="tb-link" id="chanBtn" target="_blank" rel="noopener" title="Канал">📢 <span>Канал</span></a>
+      <a class="tb-don" id="donBtn" target="_blank" rel="noopener">💛 <span>Задонатити</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="subbar">
+  <div class="pane" id="headVideos">
+    <div class="sb-row">
+      <div class="filters" id="filters"></div>
+      <div class="sb-tools">
+        <button class="tool" id="sortBtn"></button>
+        <button class="tool" id="hideBtn" title="Сховати переглянуті">✓ <span>Сховати</span></button>
+        <button class="tool" id="spoilBtn" title="Ховати таймлайн непереглянутих випусків">🙈 <span>Без спойлерів</span></button>
+      </div>
+    </div>
+    <div class="filters small" id="filters2"></div>
+    <div class="active-bar" id="activeBar"></div>
+  </div>
+  <div class="pane" id="headRoster" hidden>
+    <input id="rSearch" type="hidden">
+    <div class="sb-row">
+      <div class="filters" id="rFilters"></div>
+      <div class="sb-tools">
+        <button class="tool" id="advBtn">⚙ Фільтри</button>
+        <a class="tool cmp-tool" href="#vs-~" title="Порівняти двох рестлерів">⚔ <span>Порівняти</span></a>
+      </div>
+    </div>
+    <div class="adv" id="rAdv" hidden></div>
+    <div class="active-bar" id="rActive"></div>
+  </div>
+</div>
+
+<main>
+  <div class="pane" id="paneVideos">
+    <div id="grid"></div>
+    <div class="empty" id="empty">Нічого не знайдено 🤷</div>
+  </div>
+  <div class="pane" id="paneRoster" hidden>
+    <div id="rosterGrid"></div>
+  </div>
+</main>
+
+<footer id="footer"></footer>
+<div class="splash" id="splash"><img id="splashLogo" alt=""><div class="splash-name" id="splashName"></div></div>
+
+<div class="detail" id="detail"></div>
+
+<script>
+/* =====================================================================
+   НАЛАШТУВАННЯ — міняй тут
+   ===================================================================== */
+const SITE = {
+  name: 'WWE Looks',                                   // назва в шапці
+  subtitle: 'WWE українською · каталог випусків',      // рядок під назвою
+  logo: 'https://i.ibb.co/7JgDQ3wM/3.png',             // логотип (пряме посилання)
+  channel: 'https://t.me/CCOLooksBot',                 // кнопка «Канал»
+  donate: 'https://base.monobank.ua/wwelooks',         // кнопка «Підтримати»
+  newDays: 7,  // скільки днів випуск вважається «НОВЕ»
+};
+
+/* Як правильно писати імена, які не вийде розбити автоматично.
+   Хештег #AlexaBliss сам стане «Alexa Bliss», а тут — виключення. */
+const NAMES = {
+  JeVonEvans: "Je'Von Evans",
+  BFab: 'B-Fab',
+};
+
+/* Команди / угруповання — у них теж буде сторінка з матчами,
+   але в ростері вони окремо, у вкладці «Команди». */
+const GROUPS = ['TeamMexico', 'TeamUSA', 'TheBloodline', 'The946', 'FatalInfluence'];
+
+/* Не рестлери: генменеджери, інтерв'юери, коментатори — у ростері окремо, «Інші». */
+const STAFF = ['AdamPearce', 'JackieRedmond', 'VicJoseph'];
+
+/* =====================================================================
+   РЕСЛЕРИ — профілі (взято з Notion «actual»).
+   Ключ = хештег без # (як у таймлайні). Усі поля необов'язкові.
+   photo  — пряме посилання на фото (вертикальне, 3:4)
+   born   — дата народження (вік рахується сам)
+   height — зріст, см · weight — вага, кг
+   titles — чемпіонства: { 'Назва': кількість }
+   awards — досягнення (Royal Rumble, MITB...)
+   record — статистика: { рік: [перемоги, поразки, перемоги 1на1, поразки 1на1] }
+   ===================================================================== */
+const WRESTLERS = {
+  AlexaBliss: {
+    name: "Alexa Bliss",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/11/Alexa_Bliss_Profile.png",
+    born: "1991-09-08",
+    height: 155,
+    weight: 46,
+    from: "Columbus, Ohio, USA",
+    brand: "SmackDown",
+    debut: "2014-04-24",
+    titles: {"Women's Championship": 5, "Women's Tag Team Championship": 4, "24/7 Championship": 1},
+    awards: {"Women Money in the Bank": 1},
+    record: { 2026: [8, 9, 1, 2] },
+  },
+  Bayley: {
+    name: "Bayley",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/11/Bayley_PROFILE.png",
+    born: "1989-06-15",
+    height: 167,
+    weight: 54,
+    from: "San Jose, California, USA",
+    brand: "Raw",
+    debut: "2013-03-20",
+    titles: {"Women's Championship": 4, "Women's Tag Team Championship": 2, "NXT Women's American Championship": 1},
+    awards: {"Women Royal Rumble": 1, "Women Money in the Bank": 1},
+    record: { 2026: [4, 7, 1, 1] },
+  },
+  BeckyLynch: {
+    name: "Becky Lynch",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/06/BECKY_LYNCH_06232025sb_0131_0048_Profile--510337c520cd4879cbc807000f16ed9d.png",
+    born: "1987-01-30",
+    height: 168,
+    weight: 59,
+    from: "Dublin, Ireland",
+    brand: "Raw",
+    debut: "2014-06-26",
+    titles: {"Women's Championship": 7, "Women's Intercontinental Championship": 3, "Women's Tag Team Championship": 1, "NXT Women's Championship": 1},
+    awards: {"Women Royal Rumble": 1},
+    record: { 2026: [3, 4, 2, 2] },
+  },
+  CMPunk: {
+    name: "CM Punk",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/04/CMPunk_PROFILE.png",
+    born: "1978-10-26",
+    height: 183,
+    weight: 99,
+    from: "Chicago, Illinois, USA",
+    brand: "Raw",
+    debut: "2006-07-04",
+    titles: {"WWE Championship": 2, "World Heavyweight Championship": 5, "Intercontinental Championship": 1, "Tag Team Championship": 1, "AEW World Championship": 2, "ROH World Championship": 1, "ECW Heavyweight Championship": 1, "OVW Heavyweight Championship": 1},
+    awards: {"Money in the Bank": 2, "Triple Crown": 1},
+    record: { 2025: [9, 11, 4, 3], 2026: [4, 1, 4, 1] },
+  },
+  CarmeloHayes: {
+    name: "Carmelo Hayes",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/03/Carmelloa_Hayes_PROFILE--2c2e9e70fa9d98012fd6f4b976dfc347.png",
+    born: "1994-08-01",
+    height: 178,
+    weight: 80,
+    from: "Boston, Massachusetts, USA",
+    brand: "SmackDown",
+    debut: "2021-06-01",
+    titles: {"United States Championship": 1, "NXT Championship": 1, "NXT North American Championship": 2},
+    record: { 2025: [13, 15, 7, 9], 2026: [10, 5, 10, 3] },
+  },
+  CharlotteFlair: {
+    name: "Charlotte Flair",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/11/Charlotte_Profile.png",
+    born: "1986-04-05",
+    height: 178,
+    weight: 65,
+    from: "Charlotte, North Carolina, USA",
+    brand: "SmackDown",
+    debut: "2013-07-17",
+    titles: {"Women's Championship": 14, "Women's Tag Team Championship": 2, "NXT Women's American Championship": 2},
+    awards: {"Women Royal Rumble": 2},
+    record: { 2026: [7, 9, 0, 1] },
+  },
+  CodyRhodes: {
+    name: "Cody Rhodes",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/03/CODY_04262024gd_0100_headSawp_Profile.png",
+    born: "1985-06-30",
+    height: 185,
+    weight: 100,
+    from: "Atlanta, Georgia, USA",
+    brand: "SmackDown",
+    debut: "2007-07-16",
+    titles: {"WWE Championship": 3, "Universal Championship": 1, "Intercontinental Championship": 2, "Tag Team Championship": 7, "AEW TNT Championship": 3, "ROH World Championship": 1, "NWA Worlds Heavyweight Championship": 1, "OVW Heavyweight Championship": 1},
+    awards: {"Royal Rumble": 2, "King of the Ring": 1, "Triple Crown": 1},
+    record: { 2025: [11, 6, 7, 3], 2026: [6, 3, 4, 1] },
+  },
+  DragonLee: {
+    name: "Dragon Lee",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2023/04/DragonLee_PROFILE--1f4a6234a174e11bd6c26fda0292e73f.png",
+    born: "1995-05-15",
+    height: 171,
+    weight: 75,
+    brand: "Raw",
+    debut: "2023-04-01",
+    titles: {"Tag Team Championship": 1, "NXT North American Championship": 1},
+    record: { 2025: [11, 20, 1, 5], 2026: [7, 7, 4, 3] },
+  },
+  ElGrandeAmericano: {
+    name: "El Grande Americano",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/09/El_Grande_Profile.png",
+    born: "1990-07-08",
+    height: 190,
+    weight: 99,
+    from: "Gulf of America",
+    brand: "Raw",
+    record: { 2025: [14, 13, 11, 7], 2026: [1, 8, 1, 5] },
+  },
+  JacobFatu: {
+    name: "Jacob Fatu",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/07/Jacob_Fatu_06122024sb_0065_w_legs_Profile--80f44dc21ae16a82bd581f1cefefdce7.png",
+    height: 187,
+    weight: 129,
+    from: "Sacramento, California, USA",
+    brand: "Raw",
+    debut: "2024-06-21",
+    titles: {"United States Championship": 1, "Tag Team Championship": 1},
+    record: { 2025: [10, 14, 4, 4], 2026: [3, 4, 3, 2] },
+  },
+  JacyJayne: {
+    name: "Jacy Jayne",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/04/Jacy-Jayne_07132025ca_125_Profile.png",
+    born: "1995-06-02",
+    height: 168,
+    weight: 61,
+    from: "Jersey City, New Jersey",
+    brand: "SmackDown",
+    debut: "2020-09-23",
+    titles: {"NXT Women's Championship": 2, "TNA Knockouts World Championship": 1},
+    record: { 2025: [16, 17, 10, 5], 2026: [5, 4, 3, 2] },
+  },
+  JadeCargill: {
+    name: "Jade Cargill",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/11/jade%20cargill_11072025ak_2229_Profile.png",
+    born: "1992-06-03",
+    height: 178,
+    weight: 73,
+    from: "Vero Beach, Florida, USA",
+    brand: "SmackDown",
+    debut: "2024-01-27",
+    titles: {"Women's Championship": 1, "Women's Tag Team Championship": 2, "AEW TBS Championship": 1},
+    awards: {"Queen of the Ring": 1},
+    record: { 2025: [11, 5, 8, 3], 2026: [6, 1, 4, 1] },
+  },
+  JeVonEvans: {
+    name: "Je'Von Evans",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/02/JeVon-Evans_12022025KS_009_Profile.png",
+    born: "2004-04-29",
+    height: 195,
+    weight: 82,
+    from: "Greensboro, North Carolina, USA",
+    brand: "Raw",
+    debut: "2024-04-09",
+    record: { 2026: [9, 6, 6, 2] },
+  },
+  JeyUso: {
+    name: "Jey Uso",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/05/Jey-Uso_01292024RF_10011_Profile--02473cd8c088818b51e67ebf4a5f7949.png",
+    born: "1985-08-22",
+    height: 188,
+    weight: 109,
+    from: "San Francisco, California, USA",
+    brand: "Raw",
+    debut: "2010-05-24",
+    titles: {"World Heavyweight Championship": 1, "Intercontinental Championship": 1, "Tag Team Championship": 11},
+    awards: {"Royal Rumble": 1, "Triple Crown": 1},
+    record: { 2025: [12, 6, 23, 15], 2026: [4, 4, null, null] },
+  },
+  JimmyUso: {
+    name: "Jimmy Uso",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/03/jimmy_uso_PROFILE--197929cb5dedeeccbed95cfb9ed27f44.png",
+    born: "1985-08-22",
+    height: 188,
+    weight: 109,
+    from: "San Francisco, California, USA",
+    brand: "Raw",
+    debut: "2010-05-24",
+    titles: {"Tag Team Championship": 9},
+    record: { 2025: [13, 20, 4, 8], 2026: [3, 3, 1, 0] },
+  },
+  JohnCena: {
+    name: "John Cena",
+    photo: "",
+    born: "1977-04-23",
+    height: 185,
+    weight: 114,
+    from: "West Newbury, Massachusetts, USA",
+    brand: "Легенда",
+    debut: "2002-06-27",
+    titles: {"WWE Championship": 14, "World Heavyweight Championship": 3, "Intercontinental Championship": 1, "United States Championship": 5, "Tag Team Championship": 4, "OVW Heavyweight Championship": 1},
+    awards: {"Royal Rumble": 2, "Money in the Bank": 1, "Triple Crown": 1, "Grand Slam Champion": 1},
+    record: { 2025: [10, 7, 7, 5] },
+  },
+  KevinOwens: {
+    name: "Kevin Owens",
+    photo: "",
+    born: "1984-05-07",
+    height: 180,
+    weight: 120,
+    from: "Marieville, Quebec, Canada",
+    debut: "2015-05-18",
+    titles: {"Universal Championship": 1, "Intercontinental Championship": 2, "United States Championship": 3, "Tag Team Championship": 1, "NXT Championship": 1, "ROH World Championship": 1},
+    awards: {"Triple Crown": 1, "Grand Slam Champion": 1},
+  },
+  LAKnight: {
+    name: "LA Knight",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2022/11/LA_Knight_PROFILE--a171170c728eef7fe7f0f21629d0eb7f.png",
+    born: "1982-11-01",
+    height: 185,
+    weight: 104,
+    from: "Los Angeles, California, USA",
+    brand: "Raw",
+    debut: "2021-03-17",
+    titles: {"United States Championship": 2, "TNA World Championship": 1},
+    record: { 2026: [2, 3, null, null] },
+  },
+  LivMorgan: {
+    name: "Liv Morgan",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/01/liv_morgan_Profile.png",
+    born: "1994-06-08",
+    height: 165,
+    weight: 57,
+    from: "Elmwood Park, New Jersey, USA",
+    brand: "Raw",
+    debut: "2015-02-11",
+    titles: {"Women's Championship": 3, "Women's Tag Team Championship": 4},
+    awards: {"Women Royal Rumble": 1, "Women Money in the Bank": 1},
+    record: { 2026: [5, 4, 3, 0] },
+  },
+  Penta: {
+    name: "Penta",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/01/Penta_PROFILE--fc8cb945d793c867686a1f72d2cf6fb4.png",
+    born: "1985-02-05",
+    height: 180,
+    weight: 87,
+    from: "Ecatepec de Morelos, Mexico",
+    brand: "Raw",
+    debut: "2025-01-13",
+    titles: {"Intercontinental Championship": 1, "Lucha Underground Championship": 2, "AEW Trios Championship": 1, "AEW Tag Team Championship": 1, "TNA World Championship": 1},
+    record: { 2025: [21, 20, 16, 9], 2026: [14, 3, 10, 0] },
+  },
+  ReyFenix: {
+    name: "Rey Fenix",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/04/RayFenix_03132025ak_15714_head_Swap_profile--dfb55dcd9de5ab975a99997531147d3a.png",
+    born: "1990-12-30",
+    height: 177,
+    weight: 91,
+    from: "Ecatepec de Morelos, Mexico",
+    brand: "SmackDown",
+    titles: {"AEW International Championship": 1, "AEW Trios Championship": 1, "AEW Tag Team Championship": 1, "Lucha Underground Trios Championship": 1, "Lucha Underground Championship": 1},
+    record: { 2025: [10, 12, 3, 3], 2026: [0, 6, 0, 3] },
+  },
+  ReyMysterio: {
+    name: "Rey Mysterio",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/02/Rey_Mysterio_Profile--4fedfa691c9ac3c8938c953a1fb0a8bd.png",
+    born: "1974-12-11",
+    height: 162,
+    weight: 74,
+    from: "San Diego, California, USA",
+    brand: "Raw, Зала слави",
+    debut: "2002-07-25",
+    titles: {"WWE Championship": 1, "World Heavyweight Championship": 2, "Intercontinental Championship": 2, "United States Championship": 3, "Tag Team Championship": 5, "WCW Cruiserweight Championship": 6, "Cruiserweight Championship": 3, "Lucha Underground Trios Championship": 1},
+    awards: {"Royal Rumble": 1, "Triple Crown": 2, "Grand Slam Champion": 1},
+    record: { 2025: [9, 7, 5, 3], 2026: [3, 3, 2, 1] },
+  },
+  RomanReigns: {
+    name: "Roman Reigns",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/04/24-10-25_Square_Gallery360_Gallery360_3810_Profile--5104a0e6cf4b331f2d93d5a9b9662164.png",
+    born: "1985-05-25",
+    height: 190,
+    weight: 120,
+    from: "Pensacola, Florida, USA",
+    brand: "Raw",
+    debut: "2012-11-18",
+    titles: {"WWE Championship": 4, "Universal Championship": 2, "World Heavyweight Championship": 1, "Intercontinental Championship": 1, "United States Championship": 1, "Tag Team Championship": 1},
+    awards: {"Royal Rumble": 2, "Triple Crown": 1, "Grand Slam Champion": 1},
+    record: { 2026: [2, 0, 1, 0] },
+  },
+  RoyceKeys: {
+    name: "Royce Keys",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/04/Royce_Keys_PROFILE.png",
+    born: "1985-01-23",
+    height: 188,
+    weight: 122,
+    from: "East Palo Alto, California",
+    brand: "SmackDown",
+    debut: "2026-01-31",
+    titles: {"AEW TNT Championship": 1, "AEW Trios Championship": 1},
+    record: { 2025: [27, 9, 5, 3], 2026: [4, 5, 3, 1] },
+  },
+  SethRollins: {
+    name: "Seth Rollins",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/10/24-10-26_Square_GALLERY360_Seth_Rollins_7564_Profile.png",
+    born: "1986-05-28",
+    height: 187,
+    weight: 98,
+    from: "Davenport, Iowa, USA",
+    brand: "Raw",
+    debut: "2012-11-18",
+    titles: {"WWE Championship": 2, "Universal Championship": 2, "World Heavyweight Championship": 2, "Intercontinental Championship": 2, "United States Championship": 2, "Tag Team Championship": 6, "NXT Championship": 1, "ROH World Championship": 1},
+    awards: {"Royal Rumble": 1, "Money in the Bank": 2, "Triple Crown": 2, "Grand Slam Champion": 2},
+    record: { 2025: [13, 5, 8, 2], 2026: [2, 2, 2, 2] },
+  },
+  SoloSikoa: {
+    name: "Solo Sikoa",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/08/SOLO_10042024ej_00384_Profile.png",
+    born: "1993-03-17",
+    height: 188,
+    weight: 113,
+    from: "Sacramento, California, USA",
+    brand: "SmackDown",
+    debut: "2021-11-02",
+    titles: {"United States Championship": 1, "Tag Team Championship": 1, "NXT North American Championship": 1},
+    record: { 2025: [8, 13, 5, 4], 2026: [4, 12, 1, 3] },
+  },
+  StephanieVaquer: {
+    name: "Stephanie Vaquer",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/10/StephanieVaquer_09242024AK_1145_Profile--088352bcc50c017c1708e7d67850ccd0.png",
+    born: "1993-03-29",
+    height: 160,
+    weight: 50,
+    from: "San Antonio, Valparaiso, Chile",
+    brand: "Raw",
+    debut: "2024-10-15",
+    titles: {"Women's Championship": 1, "NXT Women's Championship": 1, "NXT Women's American Championship": 1},
+    record: { 2025: [43, 8, 27, 2], 2026: [3, 1, 2, 1] },
+  },
+  TheRock: {
+    name: "The Rock",
+    photo: "",
+    awards: {"Royal Rumble": 1},
+  },
+  ChadGable: {
+    name: "Chad Gable",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/07/CHAD_GABLE_04292024sb_0018_Profile--80cc4054eafcd6232f28f65428e5ecfb.png",
+    born: "1986-03-08",
+    height: 173,
+    weight: 92,
+    from: "Minneapolis, Minnesota, USA",
+    brand: "Raw",
+    debut: "2014-12-12",
+    titles: {"Tag Team Championship": 3, "NXT Tag Team Championship": 1},
+    record: { 2025: [3, 10, 2, 9], 2026: [4, 2, 1, 0] },
+  },
+  DominikMysterio: {
+    name: "Dominik Mysterio",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/04/Dominik_Mysterio_Profile--8c0d141d953c25bfa39c4372e36f6183.png",
+    born: "1997-04-05",
+    height: 185,
+    weight: 85,
+    from: "San Diego, California, USA",
+    brand: "Raw",
+    debut: "2020-08-23",
+    titles: {"Intercontinental Championship": 2, "Tag Team Championship": 1, "NXT North American Championship": 2},
+    record: { 2025: [18, 14, 13, 5], 2026: [1, 4, 1, 3] },
+  },
+  EthanPage: {
+    name: "Ethan Page",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/06/EthanPage_05282024br_2744_Profile--f52a0c7ad78f93fab6e658462a4ea19e.png",
+    born: "1989-09-20",
+    height: 188,
+    weight: 100,
+    from: "Hamilton, Ontario, Canada",
+    brand: "Raw",
+    debut: "2024-05-28",
+    titles: {"NXT Championship": 1, "NXT North American Championship": 1},
+    record: { 2026: [6, 7, 3, 4] },
+  },
+  JDMcDonagh: {
+    name: "JD McDonagh",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/10/JD_Profile.png",
+    born: "1990-03-15",
+    height: 178,
+    weight: 88,
+    from: "Bray, County Wicklow, Ireland",
+    brand: "Raw",
+    titles: {"Tag Team Championship": 2, "Cruiserweight Championship": 1},
+    record: { 2026: [1, 3, 1, 2] },
+  },
+  LyraValkyria: {
+    name: "Lyra Valkyria",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/11/Lyra_valkyr_PROFILE.png",
+    born: "1996-10-23",
+    height: 161,
+    from: "Dublin, Ireland",
+    brand: "Raw",
+    debut: "2020-01-20",
+    titles: {"Women's Intercontinental Championship": 1, "Women's Tag Team Championship": 1, "NXT Women's Championship": 1},
+    record: { 2026: [2, 8, 0, 1] },
+  },
+  RaquelRodriguez: {
+    name: "Raquel Rodriguez",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/08/Raquelle_Rodriguez_PROFILE.png",
+    height: 183,
+    from: "Rio Grande Valley, Texas, USA",
+    brand: "Raw",
+    titles: {"Women's Tag Team Championship": 6, "NXT Women's Championship": 1},
+    record: { 2026: [3, 9, 1, 2] },
+  },
+  RoxannePerez: {
+    name: "Roxanne Perez",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/08/Roxanne-Perez_03182025MP_0049_Profile.png",
+    born: "2001-11-05",
+    height: 155,
+    from: "Laredo, Texas, USA",
+    brand: "Raw",
+    titles: {"Women's Tag Team Championship": 1, "NXT Women's Championship": 2},
+    record: { 2026: [2, 6, null, null] },
+  },
+  SolRuca: {
+    name: "Sol Ruca",
+    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/12/Sol_Ruca_PROFILE-3.png",
+    born: "1999-08-29",
+    height: 173,
+    from: "Honolulu, Hawaii",
+    brand: "Raw",
+    debut: "2022-09-14",
+    titles: {"NXT Women's American Championship": 1},
+    record: { 2025: [22, 10, 13, 3], 2026: [5, 8, 3, 5] },
+  },
+};
+
+/* =====================================================================
+   СПИСОК ВІДЕО — щоб додати нове, скопіюй один блок { ... },
+   встав у список і заміни дані.
+
+   title       — назва
+   subtitle    — друга назва (необов'язково)
+   category    — категорія (з неї автоматично робляться фільтри)
+   date        — дата у форматі РРРР-ММ-ДД
+   poster      — ПРЯМЕ посилання на картинку 16:9 (i.ibb.co/....jpg)
+   link        — посилання на пост у Telegram
+   hosts       — ведучі через кому (необов'язково)
+   quality     — якість, напр. '1080p · 60fps' (необов'язково)
+   age         — рейтинг, напр. '16+' (необов'язково)
+   description — опис (необов'язково). Новий рядок: \n
+   pick        — «Вибір авторів» 🔥: pick: true або pick: 'чому варто глянути'
+                 (випуск з'явиться в розділі «Вибір авторів» на головній)
+   segments    — таймлайн. Можна вставляти прямо з каналу, з хештегами:
+                 '00:04:53 — Матч: #CMPunk vs. #SethRollins'
+                 Хештеги стануть клікабельними іменами.
+   ===================================================================== */
+const VIDEOS = [
+  {
+    title: "Vengeance 2005",
+    category: "PLE",
+    date: "2005-06-26",
+    poster: "https://cdn.blogofdoom.com/app/uploads/2018/01/Vengeance-2005.jpg",
+    link: "https://t.me/c/2154937311/2023",
+    pick: true,
+    hosts: "Нікіфоров, Андрєєв",
+    quality: "1080p",
+    age: "16+",
+    segments: [
+      "00:00:03 — Інтро",
+      "00:03:46 — 1️⃣ Intercontinental Title Match: #Carlito (c) vs. #SheltonBenjamin 🌍",
+      "00:20:35 — 2️⃣ #Victoria vs. #ChristyHemme",
+      "00:28:23 — #JohnCena інтерв'ю",
+      "00:31:12 — 3️⃣ #Kane vs. #Edge (w/#Lita)",
+      "00:49:57 — 4️⃣ #KurtAngle vs. #ShawnMichaels",
+      "01:24:49 — Інтерв'ю з #Batista та #TripleH",
+      "01:26:47 — #LilianGarcia та #Viscera любовний сегмент",
+      "01:33:09 — #TheGodfather з ПОвійТягом",
+      "01:41:07 — 5️⃣ WWE Heavyweight Title Triple Threat Match: #JohnCena (c) vs. #ChrisJericho vs. #Christian (w/#TysonTomko) 📢",
+      "02:06:02 — 6️⃣ World Heavyweight Title Hell In A Cell Match: #Batista (c) vs. #TripleH 📣",
+    ],
+  },
+  {
+    title: 'RAW — 07.12.2026',
+    category: 'Raw',
+    date: '2026-12-07',
+    poster: 'https://i.ibb.co/vxmTXhZK/WWE-RAW-2026.jpg',
+    link: 'https://t.me/c/2154937311/2267',
+    hosts: 'Андрєєв, Нікіфоров',
+    quality: '1080p · 60fps',
+    age: '⚠️',
+    segments: [
+      '00:00:03 — Інтро',
+      '00:01:45 — #The946 чекають #AdamPearce в його кабінеті',
+      '00:02:57 — #The946 нападають на #SethRollins — #RoyceKeys: «Тут заправляємо ми»',
+      '00:10:00 — 1️⃣ Tag Team Match: #Bayley & #StephanieVaquer vs. #RaquelRodriguez & #RoxannePerez',
+      '00:13:35 — #RoyceKeys в #AdamPearce — #The946 нападають на оператора',
+      '00:14:04 — #JackieRedmond з #ReyMysterio — #JaidaParker і #The946, #AdamPearce ставить командний матч 5 на 5',
+      '00:18:47 — #VicJoseph з #LAKnight — #DominikMysterio і #JDMcDonagh, #LAKnight кидає виклик #JDMcDonagh',
+      '00:20:34 — 2️⃣ Singles Match: #LyraValkyria vs. #SolRuca',
+      '00:24:21 — #The946 напали на #DragonLee',
+      '00:25:20 — #AdamPearce, #ChadGable і #EthanPage підписують контракт — #EthanPage зачіпає родину #ChadGable',
+      '00:35:58 — #ReyMysterio, #Penta і #JeVonEvans — #DragonLee вибув, #JeVonEvans стає в команду',
+      '00:37:59 — 3️⃣ Singles Match: #LAKnight vs. #DominikMysterio',
+      '00:43:35 — #JackieRedmond з #AdamPearce — #SethRollins отримає шанс на розплату з #The946',
+      '00:45:05 — #JackieRedmond зі #StephanieVaquer — #Bayley просить хвилинку',
+      '00:46:30 — #LivMorgan і #RoxannePerez — #BeckyLynch сіє сумніви',
+      '00:48:05 — 4️⃣ Ten Man Tag Team Match: #The946 (#BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice & #RoyceKeys) (w/#JaidaParker) vs. #ElGrandeAmericano, #Penta, #JeVonEvans, #ReyFenix & #ReyMysterio',
+    ],
+  },
+  {
+    title: 'SmackDown — Епізод 1',
+    category: 'SmackDown',
+    date: '2026-12-05',
+    poster: 'https://i.ibb.co/ymkYL2Wc/WWE-Smack-Down-2026-1.jpg',
+    link: 'https://t.me/c/2154937311/2264',
+	segments: [
+      "00:00:37 — #CodyRhodes, #CMPunk та #Penta відкривають шоу",
+      "00:16:01 — #Gunther напав на #FinnBalor",
+      "00:16:45 — #TiffanyStratton та #BlakeMonroe інтерв'ю",
+      "00:17:59 — 1️⃣ Tag Team Match: #TiffanyStratton & #BlakeMonroe vs. #ChelseaGreen & #Paige",
+      "00:22:08 — #ReyFenix та #DamianPriest сутичка",
+      "00:23:51 — #SamiZayn та #KevinOwens на мікро",
+      "00:33:54 — Інтерв'ю #CharlotteFlair та #TatumPaxley",
+      "00:35:04 — #SamiZayn та #JohnnyGargano зустрілись з #CodyRhodes та #Penta",
+      "00:36:45 — 2️⃣ WWE Women's United States Title Match: #TatumPaxley vs. #JacyJayne",
+      "00:41:50 — #NiaJax та #LashLegend повернулися",
+      "00:42:34 — #NickAldis говорить з #Gunther",
+      "00:44:14 — #FinnBalor має натяк",
+      "00:44:53 — 3️⃣ Singles Match: #ReyFenix vs. #DamianPriest",
+      "00:53:52 — 4️⃣ Tag Team Match: #CodyRhodes & #Penta vs. #SamiZayn & #JohnnyGargano",
+    ],
+  },
+  {
+    title: 'Raw is War — Епізод 0',
+    category: 'Raw',
+    date: '1998-07-01',
+    poster: 'https://i.ibb.co/MDs5hKJR/WWE-RAW-is-War-1998-4-3-ratio-13-07-1998-1.jpg',
+    link: 'https://t.me/c/2154937311/2262',
+  },
+  {
+    title: 'Survivor Series: WarGames 2026',
+    pick: true,
+    subtitle: 'Козацькі Серії: Воля та Зброя 😀',
+    category: 'PLE',
+    date: '2026-11-29',
+    poster: 'https://i.ibb.co/zHQ9Mgvd/WWE-Survivor-Series-26.jpg',
+    link: 'https://t.me/c/2154937311/2250',
+    hosts: 'Андрєєв, Нікіфоров',
+    quality: '1080p · 60fps',
+    age: '16+',
+    description: 'Оновлено до 60 fps.',
+    segments: [
+      '00:00:03 — Початок шоу',
+      '00:04:53 — 1️⃣ WarGames Ten Man Tag Team Match: #AlexaBliss, #Bayley, #CharlotteFlair, #StephanieVaquer & #TatumPaxley vs. #FatalInfluence (#FallonHenley, #JacyJayne & #LaineyReid), #JadeCargill & #Michin (w/#BFab)',
+      '00:47:20 — Атмосфера в роздягальні команд',
+      '00:48:07 — #JohnCena анонсує #KevinOwens',
+      '01:02:38 — Doctor Doom на шоу',
+      '01:06:14 — 2️⃣ Survivor Series Elimination Ten Man Tag Team Match: #TeamMexico (#DragonLee, #ElGrandeAmericano, #Penta, #ReyFenix & #ReyMysterio) vs. #TeamUSA (#CMPunk, #CodyRhodes, #JeVonEvans, #LAKnight & #SethRollins)',
+      "02:11:50 — 3️⃣ WWE Women's World Title Match: #LivMorgan (c) vs. #BeckyLynch 🈁",
+      '02:29:30 — Відео про Рока',
+      "02:35:51 — #TheRock 30 років кар'єри",
+      '03:01:35 — 4️⃣ WarGames Ten Man Tag Team Match: #TheBloodline (#JacobFatu, #JeyUso, #JimmyUso, #RomanReigns & #SoloSikoa) vs. #The946 (#BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice & #RoyceKeys) (w/#JaidaParker)',
+    ],
+  },
+];
+
+/* =====================================================================
+   Далі код — чіпати не обов'язково
+   ===================================================================== */
+const tg = window.Telegram && window.Telegram.WebApp;
+const inTelegram = !!(tg && tg.platform && tg.platform !== 'unknown');
+if (inTelegram) { tg.ready(); tg.expand(); }
+
+const $ = id => document.getElementById(id);
+/* ---------- Брендування ---------- */
+$('siteTitle').textContent = SITE.name;
+$('splashName').textContent = SITE.name;
+if (SITE.logo) {
+  $('siteLogo').src = $('splashLogo').src = SITE.logo;
+  $('splashName').hidden = true;
+  $('splashLogo').addEventListener('error', () => { $('splashName').hidden = false; });
+  $('siteLogo').onerror = () => $('siteLogo').remove();
+  $('siteLogo').onload = () => $('homeLink').classList.add('has-logo');
+  $('splashLogo').onerror = () => $('splashLogo').remove();
+  const fav = document.createElement('link'); fav.rel = 'icon'; fav.href = SITE.logo; document.head.appendChild(fav);
+} else { $('siteLogo').remove(); $('splashLogo').remove(); }
+if (SITE.channel) $('chanBtn').href = SITE.channel; else $('chanBtn').remove();
+if (SITE.donate) $('donBtn').href = SITE.donate; else $('donBtn').remove();
+$('footer').innerHTML = `
+  <div class="f-in">
+    ${SITE.logo ? `<img src="${esc(SITE.logo)}" alt="" onerror="this.remove()">` : ''}
+    <div><b>${esc(SITE.name)}</b><br><span>Переклад і озвучення · ${new Date().getFullYear()}</span></div>
+    <div class="f-links">
+      ${SITE.channel ? `<a href="${esc(SITE.channel)}" target="_blank" rel="noopener">📢 Канал</a>` : ''}
+      ${SITE.donate ? `<a href="${esc(SITE.donate)}" target="_blank" rel="noopener">💛 Підтримати проєкт</a>` : ''}
+      <a href="#import" class="f-admin" title="Для авторів">🛠</a>
+    </div>
+  </div>`;
+// у Telegram відкриваємо посилання «рідними» способами
+document.addEventListener('click', e => {
+  if (!inTelegram) return;
+  const a = e.target.closest('#chanBtn, #donBtn, footer a:not(.f-admin)'); if (!a) return;
+  e.preventDefault();
+  /^https:\/\/t\.me\//.test(a.href) ? tg.openTelegramLink(a.href) : tg.openLink(a.href);
+});
+// стискання верхньої плашки при гортанні
+(() => {
+  let on = false;
+  const upd = () => { const c = window.scrollY > 60; if (c !== on) { on = c; $('topbar').classList.toggle('compact', c); } };
+  window.addEventListener('scroll', upd, { passive: true }); upd();
+})();
+// заставка
+const hideSplash = () => $('splash').classList.add('gone');
+setTimeout(hideSplash, 700);
+window.addEventListener('load', () => setTimeout(hideSplash, 300));
+document.title = SITE.name;
+
+const grid = $('grid'), empty = $('empty'), search = $('search'), detail = $('detail');
+
+function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function fmtDate(d) { if (!d) return ''; const [y, m, day] = d.split('-'); return `${day}.${m}.${y}`; }
+function plural(n, one, few, many) {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+}
+const pEp = n => plural(n, 'випуск', 'випуски', 'випусків');
+const palettes = [['#e23b3b','#5a0f1a'],['#3b6ee2','#0f1f5a'],['#e2a83b','#5a3a0f'],['#8a3be2','#2c0f5a'],['#2fb87a','#0f4a32'],['#e23b9a','#5a0f3c']];
+const grad = s => { const [a, b] = palettes[hash(s) % palettes.length]; return `linear-gradient(160deg,${a},${b})`; };
+
+/* ---------- Рестлери та імена ---------- */
+const TAG_RE = /#([\p{L}\p{N}_]+)/gu;
+const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
+for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
+const GROUP_SET = new Set(GROUPS.map(g => g.toLowerCase()));
+const STAFF_SET = new Set(STAFF.map(g => g.toLowerCase()));
+function nameLabel(raw) {
+  const w = WRESTLERS[WKEY[raw.toLowerCase()]];
+  if (w && w.name) return w.name;
+  if (NAMES[raw]) return NAMES[raw];
+  return raw.replace(/_/g, ' ')
+    .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
+    .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
+    .replace(/(\p{L})(\p{N})/gu, '$1 $2');
+}
+const plainText = s => String(s || '').replace(TAG_RE, (_, r) => nameLabel(r));
+const hostsOf = v => (v.hosts || '').split(',').map(h => h.replace(/#/g, '').trim()).filter(Boolean);
+const IS_MATCH = /[0-9]️?⃣/;
+const TIME_RE = /^(\d{1,2}:\d{2}(?::\d{2})?)\s*[—–-]?\s*/;
+
+/* ---------- Підготовка даних ---------- */
+const yearOf = v => (v.date || '').slice(0, 4) || '—';
+const PEOPLE = {};   // lower -> { raw, apps: [{v, text, time, match}] }
+function person(raw) {
+  const low = raw.toLowerCase();
+  if (!PEOPLE[low]) PEOPLE[low] = { low, raw: WKEY[low] || raw, apps: [] };
+  return PEOPLE[low];
+}
+for (const k in WRESTLERS) person(k);
+VIDEOS.forEach(v => {
+  v._id = v.id || ((v.date || 'x') + '-' + hash(v.title).toString(36));
+  v._tags = new Set();
+  for (const s of [...(v.segments || []), v.description || '']) {
+    const seen = new Set();
+    for (const m of String(s).matchAll(TAG_RE)) {
+      const low = m[1].toLowerCase();
+      v._tags.add(low);
+      if (seen.has(low)) continue; seen.add(low);
+      const tm = String(s).match(TIME_RE);
+      person(m[1]).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', match: IS_MATCH.test(s), tags: seen });
+    }
+  }
+  v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
+    .map(plainText).join(' ').toLowerCase() + ' ' + (v.segments || []).join(' ').toLowerCase();
+});
+const byDate = (a, b) => (a.date || '').localeCompare(b.date || '');
+const PICK_CAT = '🔥 Вибір авторів';
+const cats = ['Усі', ...new Set([...VIDEOS].sort(byDate).reverse().map(v => v.category).filter(Boolean))];
+if (VIDEOS.some(v => v.pick)) cats.push(PICK_CAT);
+const allHosts = [...new Set(VIDEOS.flatMap(hostsOf))];
+
+const today = new Date(); today.setHours(0, 0, 0, 0);
+function isNew(v) {
+  if (!v.date) return false;
+  const d = new Date(v.date + 'T00:00:00');
+  return (today - d) / 86400000 <= SITE.newDays && d <= today;
+}
+function yearsSince(dateStr) {
+  const d = new Date(dateStr + 'T00:00:00');
+  let y = today.getFullYear() - d.getFullYear();
+  if (today.getMonth() < d.getMonth() || (today.getMonth() === d.getMonth() && today.getDate() < d.getDate())) y--;
+  return y;
+}
+const pYears = n => plural(n, 'рік', 'роки', 'років');
+
+/* ---------- Збережений стан ---------- */
+const KEY = 'catalog_state_v1';
+let saved = { watched: {}, started: {}, sortOld: false, hideWatched: false, noSpoilers: false };
+try { Object.assign(saved, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+
+/* Хмара Telegram: у Mini App позначки зберігаються в акаунті глядача
+   і однакові на всіх його пристроях. Поза Telegram — лише пам'ять браузера. */
+const CLOUD = (() => {
+  try { return inTelegram && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null; }
+  catch (e) { return null; }
+})();
+const CHUNK = 4000;          // одне значення в CloudStorage — до 4096 символів
+let cloudTimer = null;
+function saveCloud() {
+  if (!CLOUD) return;
+  clearTimeout(cloudTimer);
+  cloudTimer = setTimeout(() => {
+    try {
+      const str = JSON.stringify(saved);
+      const n = Math.max(1, Math.ceil(str.length / CHUNK));
+      for (let i = 0; i < n; i++) CLOUD.setItem('st_' + i, str.slice(i * CHUNK, (i + 1) * CHUNK));
+      CLOUD.setItem('st_n', String(n));
+    } catch (e) {}
+  }, 600);
+}
+function loadCloud(done) {
+  if (!CLOUD) return;
+  try {
+    CLOUD.getItem('st_n', (err, n) => {
+      n = parseInt(n, 10);
+      if (err || !n) { saveCloud(); return; }          // у хмарі ще порожньо — заливаємо локальне
+      const keys = Array.from({ length: n }, (_, i) => 'st_' + i);
+      CLOUD.getItems(keys, (err2, obj) => {
+        if (err2 || !obj) return;
+        let remote;
+        try { remote = JSON.parse(keys.map(k => obj[k] || '').join('')); } catch (e) { return; }
+        // зливаємо: позначки з обох місць, налаштування — з хмари
+        const w = Object.assign({}, saved.watched, remote.watched || {});
+        const st = Object.assign({}, saved.started, remote.started || {});
+        for (const id in w) delete st[id];
+        saved = Object.assign({}, saved, remote, { watched: w, started: st });
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+        saveCloud();
+        done && done();
+      });
+    });
+  } catch (e) {}
+}
+function persist() {
+  try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+  saveCloud();
+}
+const isWatched = v => !!saved.watched[v._id];
+const isStarted = v => !!saved.started[v._id] && !isWatched(v);
+function setWatched(v, on) {
+  if (on) { saved.watched[v._id] = Date.now(); delete saved.started[v._id]; }
+  else delete saved.watched[v._id];
+  persist();
+}
+function markStarted(v) { if (!isWatched(v)) { saved.started[v._id] = Date.now(); persist(); } }
+
+/* ---------- Вкладки ---------- */
+let tab = 'videos';
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  $('headVideos').hidden = $('paneVideos').hidden = t !== 'videos';
+  $('headRoster').hidden = $('paneRoster').hidden = t !== 'roster';
+  search.placeholder = t === 'roster' ? 'Пошук рестлера…' : 'Пошук: випуск, рестлер, матч…';
+  search.value = t === 'roster' ? $('rSearch').value : vq;
+  t === 'roster' ? renderRoster() : render();
+}
+$('homeLink').addEventListener('click', e => {
+  e.preventDefault();
+  activeCat = 'Усі'; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; search.value = '';
+  if (location.hash && location.hash !== '#') location.hash = ''; else setTab('videos');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.querySelector('.tb-nav').addEventListener('click', e => {
+  const b = e.target.closest('button.tab'); if (!b) return;
+  location.hash = b.dataset.tab === 'roster' ? '#roster' : '';
+});
+
+/* ---------- Каталог випусків ---------- */
+const ALL_YEARS = 'Усі роки';
+let activeCat = 'Усі', activeYear = ALL_YEARS, activeHost = null, activeName = null;
+let vq = '', showAll = false;      // пошук по випусках; «Усі →» на головній
+
+function baseFilter(v, ignoreYear) {
+  if (activeCat === PICK_CAT) { if (!v.pick) return false; }
+  else if (activeCat !== 'Усі' && v.category !== activeCat) return false;
+  if (!ignoreYear && activeYear !== ALL_YEARS && yearOf(v) !== activeYear) return false;
+  if (activeHost && !hostsOf(v).includes(activeHost)) return false;
+  if (activeName && !v._tags.has(activeName)) return false;
+  if (saved.hideWatched && isWatched(v)) return false;
+  return true;
+}
+function renderHeader() {
+  $('sortBtn').textContent = saved.sortOld ? '↑ Старі' : '↓ Нові';
+  $('hideBtn').classList.toggle('on', saved.hideWatched);
+  $('spoilBtn').classList.toggle('on', saved.noSpoilers);
+  $('filters').innerHTML = cats.map(c =>
+    `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+
+  const avail = new Set(VIDEOS.filter(v => baseFilter(v, true)).map(yearOf));
+  if (activeYear !== ALL_YEARS && !avail.has(activeYear)) activeYear = ALL_YEARS;
+  const years = [...avail].sort((a, b) => saved.sortOld ? a.localeCompare(b) : b.localeCompare(a));
+  let html = '';
+  if (years.length > 1) html += [ALL_YEARS, ...years].map(y =>
+    `<button class="chip ${y === activeYear ? 'active' : ''}" data-year="${esc(y)}">${esc(y)}</button>`).join('');
+  $('filters2').innerHTML = html;
+  $('filters2').style.display = html ? '' : 'none';
+
+  const pills = [];
+  if (activeName) pills.push(`<span class="pill">Випуски з: <b>${esc(nameLabel(PEOPLE[activeName].raw))}</b><button data-clear="name" aria-label="Скинути">×</button></span>`);
+  if (showAll && activeCat === 'Усі' && activeYear === ALL_YEARS && !activeName) pills.push(`<span class="pill">📺 Усі випуски<button data-clear="all" aria-label="На головну">×</button></span>`);
+  if (activeHost) pills.push(`<span class="pill">🎙 Ведучий: <b>${esc(activeHost)}</b><button data-clear="host" aria-label="Скинути">×</button></span>`);
+  $('activeBar').innerHTML = pills.join(' ');
+  $('activeBar').classList.toggle('show', pills.length > 0);
+}
+function posterHTML(v) {
+  const ph = `<div class="ph" style="background:${grad(v.title)}">${esc(v.title)}</div>`;
+  if (v.poster) return `<img src="${esc(v.poster)}" alt="" loading="lazy" data-fb="${esc(ph)}" onerror="this.outerHTML=this.dataset.fb">`;
+  return ph;
+}
+function card(v) {
+  const w = isWatched(v), s = isStarted(v);
+  return `
+    <a class="item ${w ? 'watched' : ''}" href="#v-${esc(v._id)}">
+      <div class="poster">
+        ${posterHTML(v)}
+        ${v.category ? `<div class="badge">${esc(v.category)}</div>` : ''}
+        ${isNew(v) && !w ? '<div class="new">НОВЕ</div>' : ''}
+        ${v.pick ? '<div class="pickb" title="Вибір авторів">🔥 Вибір авторів</div>' : ''}
+        ${w ? '<div class="state w">✓ Переглянуто</div>' : s ? '<div class="state s">▶ Почато</div><div class="bar"></div>' : ''}
+        <div class="hover">Детальніше</div>
+      </div>
+      <div class="title">${esc(v.title)}</div>
+      <div class="meta">${fmtDate(v.date)}</div>
+    </a>`;
+}
+function section(title, items, more, sub) {
+  if (!items.length) return '';
+  return `<section class="sec">
+    <div class="sec-h"><h2>${title}${sub ? ` <small>${sub}</small>` : ''}</h2>${more ? `<button class="sec-more" data-more="${esc(more)}">Усі →</button>` : ''}</div>
+    <div class="row4">${items.map(card).join('')}</div>
+  </section>`;
+}
+function render() {
+  renderHeader();
+  const q = vq.trim().toLowerCase();
+  const list = VIDEOS
+    .filter(v => baseFilter(v) && (!q || v._hay.includes(q)))
+    .sort((a, b) => saved.sortOld ? byDate(a, b) : byDate(b, a));
+  const home = !q && !showAll && activeCat === 'Усі' && activeYear === ALL_YEARS && !activeHost && !activeName;
+  let html = '';
+  if (home) {
+    // головна: секції по центру, як на стрімінгах
+    const newest = [...list].sort((a, b) => byDate(b, a));
+    const cont = VIDEOS.filter(isStarted).sort((a, b) => saved.started[b._id] - saved.started[a._id]);
+    html += section('Продовжити дивитися', cont.slice(0, 4), '', '');
+    html += section('🔥 Вибір авторів', newest.filter(v => v.pick).slice(0, 4), newest.filter(v => v.pick).length > 4 ? 'cat:' + PICK_CAT : '', 'маст вотч');
+    html += section('Останні випуски', newest.slice(0, 4), 'all', '');
+    for (const c of cats.filter(c => c !== 'Усі' && c !== PICK_CAT)) {
+      const items = newest.filter(v => v.category === c);
+      html += section(esc(c), items.slice(0, 4), 'cat:' + c, `${items.length} ${pEp(items.length)}`);
+    }
+  } else {
+    const groups = [];
+    for (const v of list) {
+      const y = yearOf(v);
+      if (!groups.length || groups[groups.length - 1].y !== y) groups.push({ y, items: [] });
+      groups[groups.length - 1].items.push(v);
+    }
+    html += groups.map(g => `
+      <div class="section-h">${esc(g.y)} <small>${g.items.length} ${pEp(g.items.length)}</small></div>
+      <div class="grid">${g.items.map(card).join('')}</div>`).join('');
+  }
+  grid.innerHTML = html;
+  empty.style.display = list.length ? 'none' : 'block';
+}
+grid.addEventListener('click', e => {
+  const m = e.target.closest('[data-more]'); if (!m) return;
+  const v = m.dataset.more;
+  if (v === 'all') showAll = true; else activeCat = v.slice(4);
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  activeCat = b.dataset.cat; if (activeCat === 'Усі') showAll = false; render();
+});
+$('filters2').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  if (b.dataset.year) activeYear = b.dataset.year;
+  if (b.dataset.host) activeHost = b.dataset.host;
+  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('activeBar').addEventListener('click', e => {
+  const b = e.target.closest('[data-clear]'); if (!b) return;
+  if (b.dataset.clear === 'name') activeName = null;
+  if (b.dataset.clear === 'host') activeHost = null;
+  if (b.dataset.clear === 'all') showAll = false;
+  render();
+});
+$('sortBtn').addEventListener('click', () => { saved.sortOld = !saved.sortOld; persist(); render(); });
+$('hideBtn').addEventListener('click', () => { saved.hideWatched = !saved.hideWatched; persist(); render(); });
+$('spoilBtn').addEventListener('click', () => { saved.noSpoilers = !saved.noSpoilers; persist(); render(); });
+search.addEventListener('input', () => {
+  if (tab === 'roster') { $('rSearch').value = search.value; renderRoster(); }
+  else { vq = search.value; render(); }
+});
+
+/* ---------- Ростер ---------- */
+let rCat = 'Усі', advOpen = false;
+const rTitles = new Set(), rPlaces = new Set();   // розширений пошук: усі умови разом (І)
+const placesOf = w => (w && w.from ? w.from.split(', ') : []);
+const ROSTER_CATS = ['Усі', 'Raw', 'SmackDown', 'Легенди', 'Команди', 'Інші'];
+function personCat(p) {
+  if (GROUP_SET.has(p.low)) return 'Команди';
+  if (STAFF_SET.has(p.low)) return 'Інші';
+  const w = WRESTLERS[WKEY[p.low]];
+  const b = (w && w.brand) || '';
+  if (/Raw/.test(b)) return 'Raw';
+  if (/SmackDown/.test(b)) return 'SmackDown';
+  if (/Легенда|Зала слави/.test(b)) return 'Легенди';
+  return '';
+}
+function initials(name) {
+  return name.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+}
+/* Кольори фону під фото за брендом. Кілька брендів — фон ділиться по діагоналі. */
+const BRAND_COLORS = {
+  'Raw':        ['#e23b3b', '#5a0f1a'],
+  'SmackDown':  ['#2f6be2', '#0d1f5c'],
+  'Легенда':    ['#e2b23b', '#6b4a0c'],
+  'Зала слави': ['#8a3be2', '#2c0f5a'],
+};
+const OTHER_COLORS = ['#6b7080', '#262932'];
+function brandBg(p) {
+  const w = WRESTLERS[WKEY[p.low]];
+  const cols = ((w && w.brand) || '').split(', ').map(b => BRAND_COLORS[b]).filter(Boolean);
+  if (!cols.length) return `linear-gradient(160deg,${OTHER_COLORS[0]},${OTHER_COLORS[1]})`;
+  if (cols.length === 1) return `linear-gradient(160deg,${cols[0][0]},${cols[0][1]})`;
+  const [a, b] = cols;
+  return `linear-gradient(135deg,${a[0]} 0%,${a[1]} 50%,${b[1]} 50%,${b[0]} 100%)`;
+}
+function avatarHTML(p, name) {
+  const w = WRESTLERS[WKEY[p.low]];
+  const bg = brandBg(p);
+  const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
+  if (w && w.photo) return `<div class="photo-bg" style="background:${bg}"><img src="${esc(w.photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb" ></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
+  return ini;
+}
+function countApps(p) {
+  const eps = new Set(p.apps.map(a => a.v));
+  const matches = p.apps.filter(a => a.match).length;
+  return { eps: eps.size, matches };
+}
+function holds(w, t) { return !!w && (((w.titles || {})[t] || 0) + ((w.awards || {})[t] || 0)) > 0; }
+function renderAdv() {
+  const n = rTitles.size + rPlaces.size;
+  $('advBtn').textContent = n ? `⚙ Фільтри · ${n}` : '⚙ Фільтри';
+  $('advBtn').classList.toggle('on', n > 0 || advOpen);
+  const box = $('rAdv');
+  box.hidden = !advOpen;
+  if (!advOpen) return;
+  const pc = {};
+  for (const k in WRESTLERS) for (const pl of placesOf(WRESTLERS[k])) pc[pl] = (pc[pl] || 0) + 1;
+  const places = Object.entries(pc).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
+  const titles = Object.entries(ALL_TITLES).sort((x, y) => x[1].award - y[1].award || y[1].holders - x[1].holders);
+  box.innerHTML = `
+    <div class="adv-h">🏆 Має титул <small>(можна кілька — мають бути всі)</small></div>
+    <div class="adv-chips">${titles.map(([t, m]) =>
+      `<button class="chip ${rTitles.has(t) ? 'active' : ''}" data-at="${esc(t)}">${m.award ? '⭐' : '🏆'} ${esc(t)} <small>${m.holders}</small></button>`).join('')}</div>
+    <div class="adv-h">📍 Звідки</div>
+    <div class="adv-chips">${places.map(([pl, c]) =>
+      `<button class="chip ${rPlaces.has(pl) ? 'active' : ''}" data-ap="${esc(pl)}">${esc(pl)} <small>${c}</small></button>`).join('')}</div>
+    ${n ? '<button class="tool reset" data-reset>Скинути фільтри</button>' : ''}`;
+}
+function renderRoster() {
+  $('rFilters').innerHTML = ROSTER_CATS.map(c =>
+    `<button class="chip ${c === rCat ? 'active' : ''}" data-rcat="${esc(c)}">${esc(c)}</button>`).join('');
+  renderAdv();
+  const q = $('rSearch').value.trim().toLowerCase();
+  const adv = rTitles.size + rPlaces.size > 0;
+  const list = Object.values(PEOPLE)
+    .map(p => ({ p, name: nameLabel(p.raw) }))
+    .filter(({ p, name }) => {
+      if (rCat !== 'Усі' && personCat(p) !== rCat) return false;
+      if (!adv && rCat === 'Усі' && (GROUP_SET.has(p.low) || STAFF_SET.has(p.low))) return false;
+      const w = WRESTLERS[WKEY[p.low]];
+      for (const t of rTitles) if (!holds(w, t)) return false;
+      const pls = placesOf(w);
+      for (const pl of rPlaces) if (!pls.includes(pl)) return false;
+      return !q || name.toLowerCase().includes(q) || p.low.includes(q.replace(/\s/g, ''));
+    });
+  // з одним титулом — сортуємо за кількістю, інакше за ім'ям
+  const one = rTitles.size === 1 ? [...rTitles][0] : null;
+  const cnt = w => one && w ? ((w.titles || {})[one] || (w.awards || {})[one] || 0) : 0;
+  list.sort((a, b) => cnt(WRESTLERS[WKEY[b.p.low]]) - cnt(WRESTLERS[WKEY[a.p.low]]) || a.name.localeCompare(b.name));
+
+  const pills = [
+    ...[...rTitles].map(t => `<span class="pill">${ALL_TITLES[t] && ALL_TITLES[t].award ? '⭐' : '🏆'} <b>${esc(t)}</b><button data-rt="${esc(t)}" aria-label="Прибрати">×</button></span>`),
+    ...[...rPlaces].map(pl => `<span class="pill">📍 <b>${esc(pl)}</b><button data-rp="${esc(pl)}" aria-label="Прибрати">×</button></span>`),
+  ];
+  $('rActive').innerHTML = pills.length ? pills.join(' ') + ` <span class="found">Знайдено: <b>${list.length}</b></span>` : '';
+  $('rActive').classList.toggle('show', pills.length > 0);
+  $('rosterGrid').innerHTML = list.length ? `<div class="roster">${list.map(({ p, name }) => {
+    const w = WRESTLERS[WKEY[p.low]];
+    const c = countApps(p);
+    const extra = one && w ? `${ALL_TITLES[one].award ? '⭐' : '🏆'}×${cnt(w)}` : '';
+    const meta = [extra, w && w.brand, c.matches ? `${c.matches} ${plural(c.matches, 'матч', 'матчі', 'матчів')}` : c.eps ? `${c.eps} ${pEp(c.eps)}` : 'ще немає у випусках']
+      .filter(Boolean).join(' · ');
+    return `<a class="wcard ${w ? '' : 'nodata'}" href="#w-${esc(p.raw)}">
+      <div class="avatar">${avatarHTML(p, name)}</div>
+      <div class="title">${esc(name)}</div>
+      <div class="meta">${esc(meta)}</div>
+    </a>`;
+  }).join('')}</div>` : '<div class="empty" style="display:block">Нікого не знайдено 🤷<br><small>Спробуй прибрати якийсь фільтр</small></div>';
+}
+$('rFilters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  rCat = b.dataset.rcat; renderRoster();
+});
+$('rSearch').addEventListener('input', renderRoster);
+$('advBtn').addEventListener('click', () => { advOpen = !advOpen; renderRoster(); });
+$('rAdv').addEventListener('click', e => {
+  const t = e.target.closest('[data-at]'), pl = e.target.closest('[data-ap]');
+  if (t) { rTitles.has(t.dataset.at) ? rTitles.delete(t.dataset.at) : rTitles.add(t.dataset.at); }
+  else if (pl) { rPlaces.has(pl.dataset.ap) ? rPlaces.delete(pl.dataset.ap) : rPlaces.add(pl.dataset.ap); }
+  else if (e.target.closest('[data-reset]')) { rTitles.clear(); rPlaces.clear(); }
+  else return;
+  renderRoster();
+});
+$('rActive').addEventListener('click', e => {
+  const t = e.target.closest('[data-rt]'), pl = e.target.closest('[data-rp]');
+  if (t) rTitles.delete(t.dataset.rt);
+  else if (pl) rPlaces.delete(pl.dataset.rp);
+  else return;
+  renderRoster();
+});
+
+/* ---------- Сторінка випуску ---------- */
+function withNames(text) {
+  return esc(text).replace(TAG_RE, (_, r) =>
+    `<a class="name" href="#w-${esc(WKEY[r.toLowerCase()] || r)}">${esc(nameLabel(r))}</a>`);
+}
+const spoilOn = v => saved.noSpoilers && !isWatched(v);
+function segmentsHTML(list, spoil) {
+  const hasTimes = list.some(s => TIME_RE.test(s));
+  return list.map((s, i) => {
+    const m = s.match(TIME_RE);
+    const left = m ? `<span class="t">${esc(m[1])}</span>`
+               : hasTimes ? `<span class="t"></span>` : `<span class="n">${i + 1}.</span>`;
+    const cls = [IS_MATCH.test(s) && 'match', spoil && 'spoil'].filter(Boolean).join(' ');
+    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${withNames(m ? s.slice(m[0].length) : s)}</span></li>`;
+  }).join('');
+}
+// попередній / наступний — за датою випуску, серед усіх шоу
+function neighbours(v) {
+  const all = [...VIDEOS].sort((a, b) => byDate(a, b) || a.title.localeCompare(b.title));
+  const i = all.indexOf(v);
+  return { prev: all[i - 1], next: all[i + 1] };
+}
+let current = null;
+function openVideo(v) {
+  current = v;
+  const w = isWatched(v);
+  const { prev, next } = neighbours(v);
+  const hosts = hostsOf(v);
+  detail.innerHTML = `
+    <div class="panel">
+      <div class="poster">
+        ${posterHTML(v)}
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <div class="body">
+        <div class="d-title">${esc(v.title)}</div>
+        ${v.subtitle ? `<div class="d-sub">${esc(v.subtitle)}</div>` : ''}
+        <div class="d-meta">
+          ${v.category ? `<span class="tag">${esc(v.category)}</span>` : ''}
+          ${isNew(v) ? '<span class="tag">НОВЕ</span>' : ''}
+          ${v.pick ? '<span class="tag pick">🔥 Вибір авторів</span>' : ''}
+          ${w ? '<span class="tag ok">✓ Переглянуто</span>' : ''}
+          <span>${fmtDate(v.date)}</span>
+        </div>
+        ${(hosts.length || v.quality || v.age) ? `<dl class="info">
+          ${hosts.length ? `<dt>Ведучі</dt><dd>${hosts.map(h => esc(h)).join(', ')}</dd>` : ''}
+          ${v.quality ? `<dt>Якість</dt><dd>${esc(v.quality)}</dd>` : ''}
+          ${v.age ? `<dt>Вік</dt><dd>${esc(v.age)}</dd>` : ''}
+        </dl>` : ''}
+        <div class="actions">
+          <a class="watch" href="${esc(v.link)}" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+            Дивитися в Telegram
+          </a>
+          <button class="mark ${w ? 'on' : ''}" id="markBtn">${w ? '✓ Переглянуто' : 'Позначити переглянутим'}</button>
+        </div>
+        ${(v.extraLinks || []).map(l => `<a class="alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+        ${typeof v.pick === 'string' && v.pick ? `<div class="pick-note"><b>🔥 Автори радять:</b> ${withNames(v.pick)}</div>` : ''}
+        ${v.description ? `<div class="d-desc">${withNames(v.description)}</div>` : ''}
+        ${v.segments && v.segments.length ? `
+          <div class="d-h">Що у випуску</div>
+          ${spoilOn(v)
+            ? '<div class="spoil-bar">🙈 Спойлери сховано — натисни на рядок, щоб відкрити <button class="tool" data-unspoil>Показати все</button></div>'
+            : v._tags.size ? '<div class="d-hint">Натисни на ім\'я, щоб відкрити сторінку рестлера</div>' : ''}
+          <ul class="seg">${segmentsHTML(v.segments, spoilOn(v))}</ul>` : ''}
+        ${(prev || next) ? `<div class="nav">
+          ${prev ? `<a href="#v-${esc(prev._id)}" data-nav><small>← Попередній · ${fmtDate(prev.date)}</small><span>${esc(prev.title)}</span></a>` : ''}
+          ${next ? `<a class="next" href="#v-${esc(next._id)}" data-nav><small>${fmtDate(next.date)} · Наступний →</small><span>${esc(next.title)}</span></a>` : ''}
+        </div>
+        <div class="swipe-hint">← гортай пальцем між випусками →</div>` : ''}
+      </div>
+    </div>`;
+  if (enterDir) { detail.querySelector('.panel').classList.add('in-' + enterDir); enterDir = ''; }
+  showOverlay();
+}
+
+/* ---------- Свайп між випусками (телефон) ---------- */
+let enterDir = '';            // звідки «заїжджає» новий випуск: 'l' або 'r'
+function goNeighbour(dir) {   // dir: 'next' | 'prev'
+  if (!current) return false;
+  const nb = neighbours(current)[dir];
+  if (!nb) return false;
+  enterDir = dir === 'next' ? 'r' : 'l';
+  replacing = true;
+  location.replace('#v-' + nb._id);
+  return true;
+}
+(() => {
+  let sx = 0, sy = 0, dx = 0, axis = '', panel = null;
+  detail.addEventListener('touchstart', e => {
+    if (!current || e.touches.length !== 1 || e.target.closest('input, textarea')) { axis = 'none'; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; axis = '';
+    panel = detail.querySelector('.panel');
+  }, { passive: true });
+  detail.addEventListener('touchmove', e => {
+    if (axis === 'none' || !panel) return;
+    const x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+    if (!axis) { if (Math.abs(x) < 10 && Math.abs(y) < 10) return; axis = Math.abs(x) > Math.abs(y) * 1.2 ? 'x' : 'none'; }
+    if (axis !== 'x') return;
+    e.preventDefault();
+    const nb = neighbours(current);
+    const can = x < 0 ? nb.next : nb.prev;
+    dx = can ? x : x * 0.25;                       // нема куди — пружинить
+    panel.style.transition = 'none';
+    panel.style.transform = `translateX(${dx}px) rotate(${dx / 60}deg)`;
+    panel.style.opacity = String(1 - Math.min(Math.abs(dx) / 600, .4));
+  }, { passive: false });
+  detail.addEventListener('touchend', () => {
+    if (axis !== 'x' || !panel) { axis = ''; return; }
+    const p = panel; axis = ''; panel = null;
+    const dir = dx < 0 ? 'next' : 'prev';
+    if (Math.abs(dx) > 70 && neighbours(current)[dir]) {
+      p.style.transition = 'transform .18s ease-in, opacity .18s';
+      p.style.transform = `translateX(${dx < 0 ? -110 : 110}%)`;
+      p.style.opacity = '0';
+      setTimeout(() => goNeighbour(dir), 170);
+    } else {
+      p.style.transition = 'transform .25s cubic-bezier(.2,.9,.3,1.2), opacity .25s';
+      p.style.transform = ''; p.style.opacity = '';
+    }
+  });
+})();
+
+/* ---------- Сторінка рестлера ---------- */
+function openWrestler(p) {
+  current = null;
+  const name = nameLabel(p.raw);
+  const w = WRESTLERS[WKEY[p.low]];
+  const isGroup = GROUP_SET.has(p.low);
+  const c = countApps(p);
+  const apps = [...p.apps].sort((a, b) => byDate(b.v, a.v));
+  const first = [...p.apps].sort((a, b) => byDate(a.v, b.v))[0];
+
+  let info = '';
+  if (w) {
+    const st = [];
+    if (w.born) st.push(['Вік', `${yearsSince(w.born)} ${pYears(yearsSince(w.born))}`, fmtDate(w.born)]);
+    if (w.height) st.push(['Зріст', `${w.height} см`, '']);
+    if (w.weight) st.push(['Вага', `${w.weight} кг`, '']);
+    if (w.debut) { const dy = yearsSince(w.debut); st.push(['Дебют у WWE', fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому']); }
+    info += st.length ? `<div class="stats">${st.map(([a, b, c2]) => `<div class="stat"><small>${a}</small><b>${esc(b)}</b>${c2 ? `<span>${esc(c2)}</span>` : ''}</div>`).join('')}</div>` : '';
+    if (w.from) info += `<dl class="info"><dt>Звідки</dt><dd>${placesOf(w).map(pl =>
+      `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</dd></dl>`;
+    const tl = Object.entries(w.titles || {});
+    if (tl.length) {
+      const total = tl.reduce((s, [, n]) => s + n, 0);
+      info += `<div class="d-h">Чемпіонства · ${total}</div><div class="d-hint">Натисни на титул — побачиш, у кого їх найбільше</div>
+        <div class="belts">${tl.map(([t, n]) => `<a class="belt" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">🏆 ${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
+    }
+    const aw = Object.entries(w.awards || {});
+    if (aw.length) info += `<div class="d-h">Досягнення</div>
+        <div class="belts">${aw.map(([t, n]) => `<a class="belt aw" href="#t-${encodeURIComponent(t)}" title="Рейтинг">⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
+    const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
+    if (rec.length) {
+      const cell = (wn, ls) => {
+        if (wn == null && ls == null) return '<td colspan="2" class="sub">—</td>';
+        const W = wn || 0, L = ls || 0, pct = W + L ? Math.round(W / (W + L) * 100) : 0;
+        return `<td><span class="w">${W}</span> / <span class="l">${L}</span></td>
+                <td>${pct}%<div class="wl"><div style="width:${pct}%"></div></div></td>`;
+      };
+      info += `<div class="d-h">Статистика</div>
+        <table class="rec">
+          <tr><th>Рік</th><th>Усі матчі</th><th>% перемог</th><th>1 на 1</th><th>%</th></tr>
+          ${rec.map(([y, r]) => `<tr><td class="y">${esc(y)}</td>${cell(r[0], r[1])}${cell(r[2], r[3])}</tr>`).join('')}
+        </table>
+        <div class="d-hint">Перемоги / поразки</div>`;
+    }
+  } else if (!isGroup && !STAFF_SET.has(p.low)) {
+    info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
+  }
+
+  if (w) info += `<a class="alt cmp-btn" href="#vs-${esc(WKEY[p.low])}~">⚔ Порівняти з іншим рестлером</a>`;
+  const appsHTML = apps.length ? `
+    <div class="d-h">У каталозі</div>
+    <div class="stats">
+      <div class="stat"><small>Матчів</small><b>${c.matches}</b></div>
+      <div class="stat"><small>Випусків</small><b>${c.eps}</b></div>
+      ${first ? `<div class="stat"><small>Перша поява</small><b style="font-size:14px">${esc(first.v.title)}</b><span>${fmtDate(first.v.date)}</span></div>` : ''}
+    </div>
+    <div class="d-h">Матчі та появи</div>
+    <ul class="apps">${apps.map(a => `
+      <li>
+        <a class="ep" href="#v-${esc(a.v._id)}"><span>${esc(a.v.title)}</span><small>${fmtDate(a.v.date)}</small></a>
+        <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${withNames(a.text)}</span></div>
+      </li>`).join('')}</ul>
+    <a class="alt" href="#" data-filter="${esc(p.low)}">Показати ${c.eps} ${pEp(c.eps)} в каталозі</a>`
+    : '<div class="muted-note">У каталозі поки немає випусків з цим рестлером.</div>';
+
+  detail.innerHTML = `
+    <div class="panel">
+      <div class="w-head">
+        <div class="avatar">${avatarHTML(p, name)}</div>
+        <div>
+          <div class="w-name">${esc(name)}</div>
+          <div class="d-meta">
+            ${isGroup ? '<span class="tag">Команда</span>' : ''}
+            ${STAFF_SET.has(p.low) ? '<span class="tag">Персонал</span>' : ''}
+            ${w && w.brand ? w.brand.split(', ').map(b => `<span class="tag">${esc(b)}</span>`).join('') : ''}
+          </div>
+        </div>
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <div class="body">${info}${appsHTML}</div>
+    </div>`;
+  showOverlay();
+}
+
+
+/* ---------- Рейтинг за титулом ---------- */
+const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
+for (const k in WRESTLERS) {
+  const w = WRESTLERS[k];
+  for (const t in (w.titles || {})) (ALL_TITLES[t] ||= { award: false, holders: 0 }).holders++;
+  for (const t in (w.awards || {})) (ALL_TITLES[t] ||= { award: true, holders: 0 }).holders++;
+}
+function openTitle(t) {
+  current = null;
+  const meta = ALL_TITLES[t] || { award: false };
+  const list = Object.keys(WRESTLERS)
+    .map(k => { const w = WRESTLERS[k]; return { k, w, n: (w.titles || {})[t] || (w.awards || {})[t] || 0 }; })
+    .filter(x => x.n > 0)
+    .sort((a, b) => b.n - a.n || a.w.name.localeCompare(b.w.name));
+  const max = list.length ? list[0].n : 1;
+  const total = list.reduce((s, x) => s + x.n, 0);
+  let pos = 0, prev = null;
+  const rows = list.map((x, i) => {
+    if (x.n !== prev) { pos = i + 1; prev = x.n; }
+    const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos;
+    const p = PEOPLE[x.k.toLowerCase()];
+    return `<li class="${pos <= 3 ? 'top' + pos : ''}"><a href="#w-${esc(x.k)}">
+      <span class="pos">${medal}</span>
+      <div class="avatar">${avatarHTML(p, x.w.name)}</div>
+      <div><div class="nm">${esc(x.w.name)}</div>${x.w.brand ? `<div class="br">${esc(x.w.brand)}</div>` : ''}
+        <div class="bar2"><div style="width:${Math.round(x.n / max * 100)}%"></div></div></div>
+      <span class="cnt">×${x.n}</span>
+    </a></li>`;
+  }).join('');
+  const others = Object.entries(ALL_TITLES).filter(([n]) => n !== t)
+    .sort((a, b) => a[1].award - b[1].award || b[1].holders - a[1].holders);
+  detail.innerHTML = `
+    <div class="panel">
+      <div class="t-head">
+        <div class="t-icon">${meta.award ? '⭐' : '🏆'}</div>
+        <div class="t-name">${esc(t)}</div>
+        <div class="t-sub">${list.length} ${plural(list.length, 'рестлер', 'рестлери', 'рестлерів')} у каталозі · разом ${total} ${plural(total, 'раз', 'рази', 'разів')}</div>
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <div class="body">
+        ${list.length ? `<ul class="rank ${meta.award ? 'aw' : ''}">${rows}</ul>` : '<div class="muted-note">Ні в кого в каталозі немає цього титулу.</div>'}
+        <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі (дані з Notion).</div>
+        ${others.length ? `<div class="d-h">Інші титули</div>
+          <div class="belts">${others.map(([n, m]) => `<a class="belt ${m.award ? 'aw' : ''}" href="#t-${encodeURIComponent(n)}">${m.award ? '⭐' : '🏆'} ${esc(n)}<b>${m.holders}</b></a>`).join('')}</div>` : ''}
+      </div>
+    </div>`;
+  showOverlay();
+}
+
+/* ---------- Порівняння 1 на 1 ---------- */
+function cmpPicker(a, b, side) {
+  const other = side === 'a' ? b : a;
+  return `
+    <div class="d-h">${side === 'a' ? 'Обери першого рестлера' : 'Обери, з ким порівняти'}</div>
+    <input class="search" id="cmpSearch" type="search" placeholder="Пошук рестлера…" style="width:100%;margin-top:8px">
+    <div class="cmp-pick" id="cmpPick" data-side="${side}" data-a="${esc(a)}" data-b="${esc(b)}">${cmpPickList('', other)}</div>`;
+}
+function cmpPickList(q, exclude) {
+  return Object.keys(WRESTLERS)
+    .filter(k => k !== exclude && (!q || WRESTLERS[k].name.toLowerCase().includes(q)))
+    .sort((x, y) => WRESTLERS[x].name.localeCompare(WRESTLERS[y].name))
+    .map(k => `<button class="cmp-opt" data-k="${esc(k)}">
+      <div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()], WRESTLERS[k].name)}</div><span>${esc(WRESTLERS[k].name)}</span></button>`).join('')
+    || '<div class="muted-note">Нікого не знайдено</div>';
+}
+function openCompare(a, b) {
+  current = null;
+  const A = WRESTLERS[a], B = WRESTLERS[b];
+  const side = k => {
+    const w = WRESTLERS[k];
+    if (!w) return `<div class="cmp-side empty"><div class="avatar"><div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">?</div></div><div class="cmp-nm">Не вибрано</div></div>`;
+    return `<a class="cmp-side" href="#w-${esc(k)}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()], w.name)}</div><div class="cmp-nm">${esc(w.name)}</div>${w.brand ? `<div class="br">${esc(w.brand)}</div>` : ''}</a>`;
+  };
+  let body = '';
+  if (!A || !B) {
+    body = cmpPicker(a, b, !A ? 'a' : 'b');
+  } else {
+    let sa = 0, sb = 0;
+    // row: значення зліва/справа; better: 1 — більше краще, -1 — менше краще, 0 — без переможця
+    const row = (label, va, vb, na, nb, better = 1) => {
+      let ca = '', cb = '';
+      if (better && na != null && nb != null && na !== nb) {
+        const aWins = better > 0 ? na > nb : na < nb;
+        if (aWins) { ca = 'win'; sa++; } else { cb = 'win'; sb++; }
+      }
+      return `<div class="cmp-row"><div class="cv l ${ca}">${va ?? '—'}</div><div class="cl">${label}</div><div class="cv r ${cb}">${vb ?? '—'}</div></div>`;
+    };
+    const age = w => w.born ? yearsSince(w.born) : null;
+    const deb = w => w.debut ? yearsSince(w.debut) : null;
+    const sum = o => Object.values(o || {}).reduce((s, n) => s + n, 0);
+    const pct = r => r && (r[0] || r[1]) ? Math.round((r[0] || 0) / ((r[0] || 0) + (r[1] || 0)) * 100) : null;
+    const pct1 = r => r && (r[2] || r[3]) ? Math.round((r[2] || 0) / ((r[2] || 0) + (r[3] || 0)) * 100) : null;
+    let rows = '';
+    rows += row('Вік', age(A) != null ? `${age(A)} ${pYears(age(A))}` : null, age(B) != null ? `${age(B)} ${pYears(age(B))}` : null, age(A), age(B), 0);
+    rows += row('Зріст', A.height ? A.height + ' см' : null, B.height ? B.height + ' см' : null, A.height, B.height);
+    rows += row('Вага', A.weight ? A.weight + ' кг' : null, B.weight ? B.weight + ' кг' : null, A.weight, B.weight);
+    rows += row('У WWE', deb(A) != null ? (deb(A) ? `${deb(A)} ${pYears(deb(A))}` : '< року') : null,
+                         deb(B) != null ? (deb(B) ? `${deb(B)} ${pYears(deb(B))}` : '< року') : null, deb(A), deb(B));
+    rows += row('Звідки', A.from ? esc(A.from) : null, B.from ? esc(B.from) : null, null, null, 0);
+
+    rows += `<div class="cmp-sec">🏆 Чемпіонства</div>`;
+    rows += row('<b>Усього</b>', `<b>${sum(A.titles)}</b>`, `<b>${sum(B.titles)}</b>`, sum(A.titles), sum(B.titles));
+    const tnames = [...new Set([...Object.keys(A.titles || {}), ...Object.keys(B.titles || {})])]
+      .sort((x, y) => (ALL_TITLES[y].holders - ALL_TITLES[x].holders) || x.localeCompare(y));
+    for (const t of tnames) {
+      const x = (A.titles || {})[t] || 0, y = (B.titles || {})[t] || 0;
+      rows += row(`<a href="#t-${encodeURIComponent(t)}">${esc(t)}</a>`, x ? '×' + x : '—', y ? '×' + y : '—', x, y);
+    }
+    const anames = [...new Set([...Object.keys(A.awards || {}), ...Object.keys(B.awards || {})])];
+    if (anames.length) {
+      rows += `<div class="cmp-sec">⭐ Досягнення</div>`;
+      for (const t of anames) {
+        const x = (A.awards || {})[t] || 0, y = (B.awards || {})[t] || 0;
+        rows += row(`<a href="#t-${encodeURIComponent(t)}">${esc(t)}</a>`, x ? '×' + x : '—', y ? '×' + y : '—', x, y);
+      }
+    }
+    const years = [...new Set([...Object.keys(A.record || {}), ...Object.keys(B.record || {})])].sort().reverse();
+    for (const y of years) {
+      const ra = (A.record || {})[y], rb = (B.record || {})[y];
+      const wl = r => r ? `<span class="w">${r[0] || 0}</span>/<span class="l">${r[1] || 0}</span>` : null;
+      const wl1 = r => r && (r[2] != null || r[3] != null) ? `<span class="w">${r[2] || 0}</span>/<span class="l">${r[3] || 0}</span>` : null;
+      rows += `<div class="cmp-sec">📊 Статистика ${esc(y)}</div>`;
+      rows += row('Перемоги / поразки', wl(ra), wl(rb), null, null, 0);
+      rows += row('% перемог', pct(ra) != null ? pct(ra) + '%' : null, pct(rb) != null ? pct(rb) + '%' : null, pct(ra), pct(rb));
+      rows += row('1 на 1', wl1(ra), wl1(rb), null, null, 0);
+      rows += row('% у 1 на 1', pct1(ra) != null ? pct1(ra) + '%' : null, pct1(rb) != null ? pct1(rb) + '%' : null, pct1(ra), pct1(rb));
+    }
+    const pa = PEOPLE[a.toLowerCase()], pb = PEOPLE[b.toLowerCase()];
+    const ca = countApps(pa), cb = countApps(pb);
+    rows += `<div class="cmp-sec">📺 У каталозі</div>`;
+    rows += row('Матчів', ca.matches, cb.matches, ca.matches, cb.matches);
+    rows += row('Випусків', ca.eps, cb.eps, ca.eps, cb.eps);
+
+    const shared = pa.apps.filter(x => x.tags.has(b.toLowerCase())).sort((x, y) => byDate(y.v, x.v));
+    const sharedHTML = shared.length ? `
+      <div class="d-h">Разом у випусках · ${shared.length}</div>
+      <ul class="apps">${shared.map(x => `
+        <li>
+          <a class="ep" href="#v-${esc(x.v._id)}"><span>${esc(x.v.title)}</span><small>${fmtDate(x.v.date)}</small></a>
+          <div class="line ${x.match ? 'match' : ''} ${spoilOn(x.v) ? 'spoil' : ''}">${x.time ? `<span class="t">${esc(x.time)}</span>` : ''}<span class="txt">${withNames(x.text)}</span></div>
+        </li>`).join('')}</ul>`
+      : `<div class="muted-note">У каталозі поки немає сегментів, де вони разом.</div>`;
+
+    body = `
+      <div class="cmp-score"><b class="${sa > sb ? 'lead' : ''}">${sa}</b><span>перевага за показниками</span><b class="${sb > sa ? 'lead' : ''}">${sb}</b></div>
+      <div class="cmp-table">${rows}</div>
+      ${sharedHTML}`;
+  }
+  detail.innerHTML = `
+    <div class="panel">
+      <div class="cmp-head">
+        <div class="cmp-col">${side(a)}${A ? `<button class="cmp-chg" data-chg="a">змінити</button>` : ''}</div>
+        <div class="vs">VS</div>
+        <div class="cmp-col">${side(b)}${B ? `<button class="cmp-chg" data-chg="b">змінити</button>` : ''}</div>
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <div class="body">${body}</div>
+    </div>`;
+  showOverlay();
+  const inp = $('cmpSearch');
+  if (inp) inp.addEventListener('input', () => {
+    const box = $('cmpPick');
+    box.innerHTML = cmpPickList(inp.value.trim().toLowerCase(), box.dataset.side === 'a' ? box.dataset.b : box.dataset.a);
+  });
+}
+
+/* ---------- Для авторів: випуск із поста ---------- */
+const MONTHS = { 'січ': '01', 'лют': '02', 'берез': '03', 'квіт': '04', 'трав': '05', 'черв': '06', 'лип': '07', 'серп': '08', 'верес': '09', 'жовт': '10', 'листоп': '11', 'груд': '12' };
+function parsePost(text) {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const out = { segments: [], desc: [], warn: [] };
+  if (!lines.length) return out;
+  // заголовок: «📕 : #RAW (2026.12.07) 🇺🇦» або «⛓️‍💥 : Survivor Series : War Games 2026 / Козацькі Серії…»
+  let head = lines[0].replace(/^[^\p{L}\p{N}#]*:\s*/u, '').replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '').replace(/#/g, '').trim();
+  const dm = head.match(/\((\d{4})[.\-/](\d{2})[.\-/](\d{2})\)/);
+  if (dm) { out.date = `${dm[1]}-${dm[2]}-${dm[3]}`; head = head.replace(dm[0], '').trim(); }
+  const [t, ...sub] = head.split(/\s+\/\s+/);
+  out.title = t.replace(/\s+:\s+/g, ': ').trim();
+  if (out.date) out.title += ` — ${out.date.slice(8)}.${out.date.slice(5, 7)}.${out.date.slice(0, 4)}`;
+  if (sub.length) out.subtitle = sub.join(' / ').trim();
+  const T = out.title.toLowerCase();
+  out.category = /smack/.test(T) ? 'SmackDown' : /\braw\b|raw is war/.test(T) ? 'Raw' : /\bnxt\b/.test(T) ? 'NXT' : 'PLE';
+
+  for (const l of lines.slice(1)) {
+    if (TIME_RE.test(l)) { out.segments.push(l); continue; }
+    // поле: «Назва [емодзі] [:] значення» — двокрапка не обов'язкова
+    const lm = l.match(/^([\p{L}][\p{L}\s]*)/u);
+    const label = lm ? lm[1].trim().toLowerCase() : '';
+    const val = lm ? l.slice(lm[0].length).replace(/^[\s\p{Extended_Pictographic}️‍:]+/u, '').trim() : '';
+    const isField = /^(дата|ведуч|коментатор|якість|дивит|завантаж|рейтинг)/.test(label) && val;
+    if (!isField) { out.desc.push(l); continue; }
+    if (label.startsWith('дата')) {
+      const iso = val.match(/(\d{4})[.\-/](\d{2})[.\-/](\d{2})/), eu = val.match(/(\d{2})[.\-/](\d{2})[.\-/](\d{4})/);
+      if (iso) out.date = `${iso[1]}-${iso[2]}-${iso[3]}`;
+      else if (eu) out.date = `${eu[3]}-${eu[2]}-${eu[1]}`;
+      else if (!out.date) {
+        const ym = val.match(/(\d{4})/);
+        const mo = Object.keys(MONTHS).find(k => val.toLowerCase().includes(k));
+        if (ym && mo) { out.date = `${ym[1]}-${MONTHS[mo]}-01`; out.warn.push('Точної дати в пості немає — поставив 1-ше число місяця, виправ за потреби.'); }
+      }
+    } else if (/^(ведуч|коментатор)/.test(label)) out.hosts = val.replace(/#/g, '');
+    else if (label.startsWith('якість')) out.quality = val.replace(/#/g, '').split(/\s+/).filter(Boolean).join(' · ');
+    else if (/^(дивит|завантаж)/.test(label)) { /* посилання на fex не потрібні */ }
+    else if (label.startsWith('рейтинг')) out.age = val;
+  }
+  if (!out.date) out.warn.push('Не знайшов дату — допиши її в поле date (РРРР-ММ-ДД).');
+  return out;
+}
+const js = v => JSON.stringify(v);
+function buildBlock(p, f) {
+  const L = ['  {'];
+  L.push(`    title: ${js(f.title || p.title || '')},`);
+  if (p.subtitle) L.push(`    subtitle: ${js(p.subtitle)},`);
+  L.push(`    category: ${js(f.category || p.category)},`);
+  L.push(`    date: ${js(p.date || '')},`);
+  L.push(`    poster: ${js(f.poster || '')},`);
+  L.push(`    link: ${js(f.link || '')},`);
+  if (f.pick) L.push(`    pick: true,`);
+  if (p.hosts) L.push(`    hosts: ${js(p.hosts)},`);
+  if (p.quality) L.push(`    quality: ${js(p.quality)},`);
+  if (p.age) L.push(`    age: ${js(p.age)},`);
+  if (p.desc.length) L.push(`    description: ${js(p.desc.join('\n'))},`);
+  if (p.segments.length) { L.push(`    segments: [`); p.segments.forEach(s => L.push(`      ${js(s)},`)); L.push(`    ],`); }
+  L.push('  },');
+  return L.join('\n');
+}
+function openImport() {
+  current = null;
+  detail.innerHTML = `
+    <div class="panel">
+      <div class="t-head">
+        <div class="t-icon">🛠</div>
+        <div class="t-name">Додати випуск із поста</div>
+        <div class="t-sub">Встав текст поста з каналу — внизу з'явиться готовий блок для списку VIDEOS.</div>
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <div class="body imp">
+        <label>Текст поста<textarea id="impText" rows="9" placeholder="📕 : #RAW (2026.12.07) 🇺🇦&#10;Ведучі 🔥 : #Андрєєв, #Нікіфоров&#10;00:00:03 — Інтро&#10;…"></textarea></label>
+        <div class="imp-grid">
+          <label>Посилання на пост у Telegram<input id="impLink" placeholder="https://t.me/c/…/1234"></label>
+          <label>Постер (пряме посилання)<input id="impPoster" placeholder="https://i.ibb.co/…/poster.jpg"></label>
+          <label>Назва (якщо треба змінити)<input id="impTitle" placeholder="береться з поста"></label>
+          <label>Категорія<select id="impCat"><option value="">авто</option>${[...new Set(['Raw', 'SmackDown', 'NXT', 'PLE', ...VIDEOS.map(v => v.category)])].map(c => `<option>${esc(c)}</option>`).join('')}</select></label>
+        </div>
+        <label class="imp-chk"><input type="checkbox" id="impPick"> 🔥 Вибір авторів</label>
+        <div id="impInfo"></div>
+        <label>Готовий блок<textarea id="impOut" rows="12" readonly></textarea></label>
+        <button class="watch" id="impCopy">📋 Скопіювати блок</button>
+        <div class="d-hint" style="margin-top:10px">Встав його в index.html одразу після рядка <code>const VIDEOS = [</code>.</div>
+      </div>
+    </div>`;
+  showOverlay();
+  const upd = () => {
+    const p = parsePost($('impText').value);
+    const f = { link: $('impLink').value.trim(), poster: $('impPoster').value.trim(), title: $('impTitle').value.trim(), category: $('impCat').value, pick: $('impPick').checked };
+    $('impOut').value = $('impText').value.trim() ? buildBlock(p, f) : '';
+    const tags = [...new Set(p.segments.flatMap(s => [...s.matchAll(TAG_RE)].map(m => m[1])))];
+    const fresh = tags.filter(t => !WKEY[t.toLowerCase()] && !PEOPLE[t.toLowerCase()] && !GROUP_SET.has(t.toLowerCase()) && !STAFF_SET.has(t.toLowerCase()));
+    const warn = [...p.warn];
+    if (!f.link) warn.push('Не забудь посилання на пост.');
+    $('impInfo').innerHTML = !$('impText').value.trim() ? '' : `
+      <div class="imp-info">
+        ✅ Сегментів: <b>${p.segments.length}</b> · матчів: <b>${p.segments.filter(s => IS_MATCH.test(s)).length}</b> · імен: <b>${tags.length}</b>
+        ${fresh.length ? `<div>🆕 Нові в каталозі (поки без профілю): ${fresh.map(t => `<b>${esc(nameLabel(t))}</b>`).join(', ')}</div>` : ''}
+        ${warn.map(w => `<div class="imp-warn">⚠️ ${esc(w)}</div>`).join('')}
+      </div>`;
+  };
+  ['impText', 'impLink', 'impPoster', 'impTitle', 'impCat', 'impPick'].forEach(id => $(id).addEventListener('input', upd));
+  $('impCat').addEventListener('change', upd); $('impPick').addEventListener('change', upd);
+  $('impCopy').addEventListener('click', async () => {
+    const t = $('impOut').value; if (!t) return;
+    try { await navigator.clipboard.writeText(t); } catch (e) { $('impOut').select(); document.execCommand('copy'); }
+    $('impCopy').textContent = '✅ Скопійовано!'; setTimeout(() => $('impCopy').textContent = '📋 Скопіювати блок', 1500);
+  });
+}
+
+/* ---------- Оверлей і навігація ---------- */
+function showOverlay() {
+  detail.classList.add('open');
+  detail.scrollTop = 0;
+  document.body.classList.add('locked');
+  if (inTelegram) tg.BackButton.show();
+}
+function closeOverlay() {
+  current = null;
+  detail.classList.remove('open');
+  document.body.classList.remove('locked');
+  if (inTelegram) tg.BackButton.hide();
+}
+// номер кроку в історії — щоб «Назад» не виводив за межі сайту
+let idx = 0, replacing = false;
+try { history.replaceState({ i: 0 }, ''); } catch (e) {}
+function goBack() {
+  if (idx > 0) history.back();
+  else location.hash = tab === 'roster' ? '#roster' : '';
+}
+function route() {
+  const h = decodeURIComponent(location.hash);
+  let m;
+  if ((m = h.match(/^#v-(.+)$/))) {
+    const v = VIDEOS.find(x => x._id === m[1]);
+    if (v) return openVideo(v);
+  }
+  if (h === '#import') return openImport();
+  if ((m = h.match(/^#vs-([^~]*)~([^~]*)$/))) return openCompare(m[1], m[2]);
+  if ((m = h.match(/^#t-(.+)$/))) {
+    if (ALL_TITLES[m[1]]) return openTitle(m[1]);
+  }
+  if ((m = h.match(/^#w-(.+)$/))) {
+    const p = PEOPLE[m[1].toLowerCase()];
+    if (p) return openWrestler(p);
+  }
+  closeOverlay();
+  setTab(h === '#roster' ? 'roster' : 'videos');
+}
+window.addEventListener('hashchange', () => {
+  const st = history.state;
+  if (replacing) { replacing = false; try { history.replaceState({ i: idx }, ''); } catch (e) {} }
+  else if (st && typeof st.i === 'number') idx = st.i;
+  else { idx++; try { history.replaceState({ i: idx }, ''); } catch (e) {} }
+  route();
+  if (!detail.classList.contains('open')) tab === 'roster' ? renderRoster() : render();
+});
+
+detail.addEventListener('click', e => {
+  if (e.target === detail || e.target.closest('.close')) { e.preventDefault(); goBack(); return; }
+
+  const opt = e.target.closest('.cmp-opt');
+  if (opt) {
+    const box = $('cmpPick'); const k = opt.dataset.k;
+    replacing = true;
+    location.replace(box.dataset.side === 'a' ? `#vs-${k}~${box.dataset.b}` : `#vs-${box.dataset.a}~${k}`);
+    return;
+  }
+  const chg = e.target.closest('[data-chg]');
+  if (chg) {
+    const m = decodeURIComponent(location.hash).match(/^#vs-([^~]*)~([^~]*)$/);
+    if (m) { replacing = true; location.replace(chg.dataset.chg === 'a' ? `#vs-~${m[2]}` : `#vs-${m[1]}~`); }
+    return;
+  }
+  // спойлери: перший клік по рядку лише відкриває його
+  const sp = e.target.closest('.spoil:not(.shown)');
+  if (sp) { e.preventDefault(); e.stopPropagation(); sp.classList.add('shown'); return; }
+  if (e.target.closest('[data-unspoil]')) {
+    detail.querySelectorAll('.spoil').forEach(el => el.classList.add('shown'));
+    e.target.closest('.spoil-bar').remove(); return;
+  }
+
+  const host = e.target.closest('[data-host]');
+  if (host) {
+    activeHost = host.dataset.host; activeCat = 'Усі'; activeYear = ALL_YEARS; activeName = null;
+    location.hash = ''; window.scrollTo(0, 0); return;
+  }
+  const place = e.target.closest('[data-place]');
+  if (place) {
+    rPlaces.clear(); rTitles.clear(); rPlaces.add(place.dataset.place); rCat = 'Усі'; $('rSearch').value = '';
+    location.hash = '#roster'; window.scrollTo(0, 0); return;
+  }
+  const flt = e.target.closest('[data-filter]');
+  if (flt) {
+    e.preventDefault();
+    activeName = flt.dataset.filter; activeCat = 'Усі'; activeYear = ALL_YEARS; activeHost = null; vq = ''; search.value = '';
+    location.hash = ''; render(); window.scrollTo(0, 0); return;
+  }
+  if (e.target.closest('#markBtn')) {
+    setWatched(current, !isWatched(current)); openVideo(current); render(); return;
+  }
+  const nav = e.target.closest('[data-nav]');
+  if (nav) { e.preventDefault(); goNeighbour(nav.classList.contains('next') ? 'next' : 'prev'); return; }
+
+  const watch = e.target.closest('a.watch');
+  if (watch) {
+    markStarted(current); render();
+    if (inTelegram) { e.preventDefault(); tg.openTelegramLink(watch.href); }
+    return;
+  }
+  const alt = e.target.closest('a.alt[target]');
+  if (alt) {
+    markStarted(current); render();
+    if (inTelegram) { e.preventDefault(); tg.openLink(alt.href); }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (!detail.classList.contains('open')) return;
+  if (e.key === 'Escape') goBack();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    if (current) goNeighbour(e.key === 'ArrowLeft' ? 'prev' : 'next');
+  }
+});
+if (inTelegram) tg.BackButton.onClick(goBack);
+
+setTab(location.hash === '#roster' ? 'roster' : 'videos');
+route();
+loadCloud(() => { tab === 'roster' ? renderRoster() : render(); if (current) openVideo(current); });
+</script>
+</body>
+</html>
