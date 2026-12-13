@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797205186399,
+ "updatedAt": 1797205217590,
  "wrestlers": {},
  "videos": {
   "2026-11-07-4n3mba": {
@@ -30,14 +30,13 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
    "age": "16+",
-   "description": "оновлено на 60 фпс\n#супершоу #MITB #MoneyInTheBank\n💵 Віддячити",
    "segments": [
     "00:00:03 — Початок шоу",
-    "00:04:55 — 1️⃣ WWE World Heavyweight Title Match: #RomanReigns (c) vs. #LAKnight 🎦",
+    "00:04:55 — 1️⃣ WWE World Heavyweight Title Match: #RomanReigns (c) vs. #LAKnight",
     "00:43:02 — 946 та The Bloodline побилися на арені",
     "00:47:17 — 2️⃣ Money In The Bank Ladder Match: #JacyJayne vs. #RoxannePerez vs. #TiffanyStratton vs. #LashLegend vs. #SolRuca vs. #LolaVice",
     "01:13:21 — 3️⃣ #BronsonReed vs. #ObaFemi",
-    "01:31:42 — 4️⃣ WWE Women's World Title Triple Threat Match: #StephanieVaquer (c) vs. #BeckyLynch vs. #LivMorgan 🈁",
+    "01:31:42 — 4️⃣ WWE Women's World Title Triple Threat Match: #StephanieVaquer (c) vs. #BeckyLynch vs. #LivMorgan",
     "01:57:14 — 5️⃣ Money In The Bank Ladder Match: #CMPunk vs. #KevinOwens vs. #Penta vs. #BronBreakker vs. #TrickWilliams (w/#LilYachty) vs. #JeVonEvans"
    ]
   }
