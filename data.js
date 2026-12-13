@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797205568896,
+ "updatedAt": 1797205727549,
  "wrestlers": {},
  "videos": {
   "2026-11-07-4n3mba": {
@@ -52,7 +52,7 @@ window.CAT_DATA = {
    "age": "14+",
    "segments": [
     "00:00:03 — Реслери приїздять на арену",
-    "00:04:18 — 1️⃣ Undisputed WWE Title #1 Contendership Fatal Four Way Match: #KevinOwens vs. #SamiZayn vs. #FinnBalor vs. #Gunther",
+    "00:04:18 — 1️⃣ Undisputed WWE Title Contendership Fatal Four Way Match: #KevinOwens vs. #SamiZayn vs. #FinnBalor vs. #Gunther",
     "00:23:00 — 2️⃣ WWE United States Title Match: #TrickWilliams (w/#LilYachty) (c) vs. #BaronCorbin",
     "00:42:01 — 3️⃣ Interim WWE Women's Title Ladder Match (vakant): #CharlotteFlair vs. #ChelseaGreen vs. #JadeCargill vs. #TiffanyStratton vs. #LashLegend",
     "01:06:00 — Раджа не мовчи",
