@@ -41,6 +41,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   body.locked { overflow: hidden; }
+  html, body { overscroll-behavior-y: none; }
   button { font-family: inherit; }
 
   /* ---------- Шапка ---------- */
@@ -414,6 +415,20 @@
   .rt.t-top.rt-chip,.rt.t-bad.rt-chip,.rt.t-trash.rt-chip,.rt.t-great.rt-chip { color:#fff; }
   .seg li .mr { margin-left:8px; white-space:nowrap; }
   .rt-ml { flex-basis:100%; margin-top:2px; }
+  .d-awards { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 2px; }
+  .d-aw { display:inline-flex; align-items:center; gap:9px; padding:7px 12px 7px 10px; border-radius:12px; text-decoration:none; color:var(--text); font-size:18px;
+    border:1px solid rgba(246,207,79,.55); background:linear-gradient(135deg, rgba(246,207,79,.18), rgba(255,255,255,.02)); }
+  .d-aw span { display:flex; flex-direction:column; line-height:1.2; }
+  .d-aw b { font-size:13px; } .d-aw small { font-size:11px; color:#f6cf4f; font-weight:700; letter-spacing:.3px; }
+  .rt-rank { flex-basis:100%; display:flex; align-items:center; gap:12px; padding:9px 12px; border-radius:10px; text-decoration:none; color:var(--text);
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); }
+  .rt-rank .rk-n { font-weight:900; font-size:20px; white-space:nowrap; }
+  .rt-rank .rk-t { font-size:13px; font-weight:700; line-height:1.3; }
+  .rt-rank small { color:var(--muted); font-weight:500; }
+  .rt-rank.hot { border-color:rgba(226,59,59,.45); }
+  .rt-rank.gold { border-color:rgba(246,207,79,.6); background:linear-gradient(135deg, rgba(246,207,79,.16), rgba(255,255,255,.02)); }
+  .rt-rank.gold .rk-n { color:#f6cf4f; }
+  .rt-box.hid .rt-rank { visibility:hidden; }
   /* ---- Вкладка «Рейтинги» ---- */
   #ratingsBody { max-width: 980px; margin: 0 auto; }
   .k-note { color: var(--muted); font-size: 13px; margin: -6px 0 14px; }
@@ -5001,7 +5016,11 @@ const VIDEOS = [
    ===================================================================== */
 const tg = window.Telegram && window.Telegram.WebApp;
 const inTelegram = !!(tg && tg.platform && tg.platform !== 'unknown');
-if (inTelegram) { tg.ready(); tg.expand(); }
+if (inTelegram) {
+  tg.ready(); tg.expand();
+  // щоб свайп по списку не згортав застосунок (Telegram 7.7+)
+  try { if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7') && tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
+}
 
 const $ = id => document.getElementById(id);
 /* ---------- Брендування ---------- */
@@ -5036,10 +5055,26 @@ document.addEventListener('click', e => {
   /^https:\/\/t\.me\//.test(a.href) ? tg.openTelegramLink(a.href) : tg.openLink(a.href);
 });
 // стискання верхньої плашки при гортанні
+// Стискання міняє висоту плашки, а з нею й висоту сторінки. Щоб вона не «смикалась» туди-сюди:
+// 1) різні пороги на стискання і розгортання (гістерезис);
+// 2) на короткій сторінці не стискаємо взагалі — інакше після стискання прокрутка «зникає» і плашка розгортається знову;
+// 3) поки йде анімація, нові перемикання ігноруємо.
 (() => {
-  let on = false;
-  const upd = () => { const c = window.scrollY > 60; if (c !== on) { on = c; $('topbar').classList.toggle('compact', c); } };
-  window.addEventListener('scroll', upd, { passive: true }); upd();
+  const bar = $('topbar');
+  let on = false, lock = 0, delta = 60;
+  const upd = () => {
+    if (Date.now() < lock) return;
+    const y = window.scrollY, room = document.documentElement.scrollHeight - innerHeight;
+    const want = on ? y > 4 : (y > 90 && room - delta > 140);
+    if (want === on) return;
+    const h0 = bar.offsetHeight;
+    on = want; bar.classList.toggle('compact', on);
+    lock = Date.now() + 320;
+    if (on) setTimeout(() => { if (on) delta = Math.max(40, h0 - bar.offsetHeight); }, 330);
+  };
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd, { passive: true });
+  upd();
 })();
 // заставка
 const hideSplash = () => $('splash').classList.add('gone');
@@ -5746,6 +5781,80 @@ function ratingsOf(v) {
 }
 const ratingsOpen = v => saved.showRatings || isWatched(v) || openedRatings.has(v._id);
 const openedRatings = new Set();
+// усі оцінені випуски щотижневого шоу: [{d, r, show, n}]
+function weeklyList(show) {
+  const list = [], seen = new Set();
+  const add = (d, r) => { if (r == null || seen.has(d)) return; seen.add(d); list.push({ d, r: +r, show, n: show + ' — ' + fmtDate(d) }); };
+  for (const d in (DATE_RATINGS[show] || {})) add(d, DATE_RATINGS[show][d].viewers);
+  const Y = VIEWER_RATINGS[show] || {}, day = SHOW_DAY[show];
+  for (const y in Y) for (const m in Y[y]) Y[y][m].forEach((r, i) => {
+    const first = new Date(Date.UTC(+y, m - 1, 1)), off = (day - first.getUTCDay() + 7) % 7;
+    add(new Date(Date.UTC(+y, m - 1, 1 + off + i * 7)).toISOString().slice(0, 10), r);
+  });
+  return list;
+}
+// місця в топах (як на IMDb): щотижневі шоу — спільний топ + окремо по шоу; PLE — свій топ
+let RANKS = null;
+function rankTable(list, keyOf) {
+  const sorted = [...list].sort((a, b) => b.r - a.r), out = new Map();
+  let pos = 0, prev = null;
+  sorted.forEach((x, i) => { if (x.r !== prev) { pos = i + 1; prev = x.r; } out.set(keyOf(x), pos); });
+  return { map: out, total: sorted.length };
+}
+function ranks() {
+  if (RANKS) return RANKS;
+  const raw = weeklyList('Raw'), sd = weeklyList('SmackDown'), k = x => x.show + '|' + x.d;
+  RANKS = { weekly: rankTable([...raw, ...sd], k), Raw: rankTable(raw, k), SmackDown: rankTable(sd, k),
+    ple: rankTable(Object.entries(PLE_VIEWERS).map(([d, [r]]) => ({ d, r })), x => x.d) };
+  return RANKS;
+}
+function rankOf(v) {
+  const R = ranks();
+  if (SHOW_DAY[v.category] != null) {
+    const key = v.category + '|' + showDate(v), p = R.weekly.map.get(key);
+    return p ? { pos: p, total: R.weekly.total, label: 'у топі щотижневих шоу', sub: `#${R[v.category].map.get(key)} серед ${v.category}` } : null;
+  }
+  const hit = nearDate(v, PLE_VIEWERS); if (!hit) return null;
+  const d = Object.keys(PLE_VIEWERS).find(x => PLE_VIEWERS[x] === hit);
+  return { pos: R.ple.map.get(d), total: R.ple.total, label: 'у топі PLE' };
+}
+// нагороди самого шоу з Looks Awards (найкраще PLE/PPV року, щотижневе шоу року) — без спойлера
+function showAwards(v) {
+  if (!v.date) return [];
+  const y = +v.date.slice(0, 4), out = [];
+  const own = new Set(rTokens(v.title + ' ' + (v.subtitle || '') + ' ' + (v.ratingName || '')));
+  const pleDate = SHOW_DAY[v.category] == null ? (() => { const h = nearDate(v, PLE_VIEWERS); return h ? Object.keys(PLE_VIEWERS).find(d => PLE_VIEWERS[d] === h) : null; })() : null;
+  const isThis = text => text.split('/').some(part => {
+    const t = rTokens(part); if (!t.length) return false;
+    if (t.every(x => own.has(x))) return true;
+    // українська назва з таблиці PLE (напр. «Шарага Знищення») + збіг дати
+    return pleDate && rTokens(PLE_VIEWERS[pleDate][1]).join(' ') === t.join(' ');
+  });
+  for (const it of looksItems(y)) {
+    const weekly = /щотижнев/i.test(it.l), show = weekly || /шоу|PPV/i.test(it.l);
+    if (!show) continue;
+    for (const [who, text] of [['v', it.v], ['t', it.t]]) {
+      if (!text || (who === 't' && it.same)) continue;
+      const hit = weekly ? SHOW_DAY[v.category] != null && rTokens(text).includes(v.category.toLowerCase())
+                         : SHOW_DAY[v.category] == null && isThis(text);
+      if (!hit) continue;
+      const by = !it.t ? '' : it.same ? ' · безперечно' : who === 'v' ? ' · вибір глядачів' : ' · вибір команди';
+      out.push({ ic: it.ic === '🎟' ? '🏆' : it.ic, text: `${it.l} ${y}${by}`, sub: 'Looks Awards' });
+    }
+  }
+  return out;
+}
+function showAwardsHTML(v) {
+  const a = showAwards(v); if (!a.length) return '';
+  return `<div class="d-awards">${a.map(x => `<a class="d-aw" href="#ratings" data-goaw-years>${x.ic} <span><b>${esc(x.text)}</b><small>${x.sub}</small></span></a>`).join('')}</div>`;
+}
+function rankHTML(v) {
+  const r = rankOf(v); if (!r) return '';
+  const cls = r.pos <= 10 ? 'gold' : r.pos <= 50 ? 'hot' : '';
+  return `<a class="rt-rank ${cls}" href="#ratings" data-goshows="${SHOW_DAY[v.category] != null ? 'Щотижневі' : 'PLE'}">
+    <span class="rk-n">${r.pos <= 3 ? ['🥇', '🥈', '🥉'][r.pos - 1] : '🏅'} #${r.pos}</span>
+    <span class="rk-t">${r.label} <small>з ${r.total}</small>${r.sub ? `<br><small>${r.sub}</small>` : ''}</span></a>`;
+}
 function ratingsHTML(v) {
   const r = ratingsOf(v); if (!r) return '';
   const hid = !ratingsOpen(v);
@@ -5758,6 +5867,7 @@ function ratingsHTML(v) {
     <div class="rt-h"><span>⭐ Оцінки</span>${hid ? '<span class="rt-open">🙈 натисни, щоб відкрити</span>' : authAvg != null ? `<span class="rt-open">Автори в середньому: ${fmtR(authAvg)}</span>` : ''}</div>
     <div class="rt-body">
       ${r.viewers != null ? cell('Глядачі', r.viewers, true) : ''}
+      ${r.viewers != null ? rankHTML(v) : ''}
       ${r.authors.map(a => cell(a[0], a[1])).join('')}
       ${r.matches.length ? `<div class="rt-ml"><div class="rt-mlh">Оцінки матчів від глядачів</div>${r.matches.map(m =>
         `<div class="rt-mi"><span>${linkUA(m[0])}</span><span class="rt rt-chip ${tierOf(m[1] * 2)[1]}">★ ${fmtR(m[1])}/5</span></div>`).join('')}</div>` : ''}
@@ -6053,6 +6163,7 @@ function openVideo(v) {
           <span>${fmtDate(v.date)}</span>
           ${GC ? `<span class="vw" data-views="/v/${esc(v._id)}" hidden></span>` : ''}
         </div>
+        ${showAwardsHTML(v)}
         ${(hosts.length || v.quality || v.age) ? `<dl class="info">
           ${hosts.length ? `<dt>Ведучі</dt><dd>${hosts.map(h => esc(h)).join(', ')}</dd>` : ''}
           ${v.quality ? `<dt>Якість</dt><dd>${esc(v.quality)}</dd>` : ''}
@@ -6630,25 +6741,17 @@ function renderRatings() {
           <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul>
       ${all.length > kLimit ? `<button class="tool k-more" data-kmore>Показати ще (${all.length - kLimit})</button>` : ''}</section>`;
   } else if (kSec === 'shows') {
-    sub = ['PLE', 'Raw', 'SmackDown'].map(x => `<button class="chip ${x === kShow ? 'active' : ''}" data-kshow="${x}">${x}</button>`);
+    sub = ['PLE', 'Щотижневі', 'Raw', 'SmackDown'].map(x => `<button class="chip ${x === kShow ? 'active' : ''}" data-kshow="${x}">${x}</button>`);
     let list = [];
     if (kShow === 'PLE') list = Object.entries(PLE_VIEWERS).map(([d, [r, n, b]]) => ({ d, r, n: n.replace(/\s+/g, ' '), b }));
-    else {
-      const add = (d, r) => { if (r != null && !list.some(x => x.d === d)) list.push({ d, r, n: kShow + ' — ' + fmtDate(d) }); };
-      for (const d in (DATE_RATINGS[kShow] || {})) add(d, DATE_RATINGS[kShow][d].viewers);
-      const Y = VIEWER_RATINGS[kShow] || {}, day = SHOW_DAY[kShow];
-      for (const y in Y) for (const m in Y[y]) Y[y][m].forEach((r, i) => {
-        if (r == null) return;
-        const first = new Date(Date.UTC(+y, m - 1, 1)); const off = (day - first.getUTCDay() + 7) % 7;
-        add(new Date(Date.UTC(+y, m - 1, 1 + off + i * 7)).toISOString().slice(0, 10), r);
-      });
-    }
+    else if (kShow === 'Щотижневі') list = [...weeklyList('Raw'), ...weeklyList('SmackDown')];
+    else list = weeklyList(kShow);
     if (q) list = list.filter(x => x.n.toLowerCase().includes(q));
     list.sort((a, b) => b.r - a.r);
     html = `<section class="sec"><div class="sec-h"><h2>Рейтинг шоу <small>${kShow}</small></h2></div>
       <div class="k-note">Оцінки підписників каналу, з 10.</div>
       <ul class="k-list">${rankRows(list, x => x.r, (x, p) => {
-        const ep = VIDEOS.find(v => (kShow === 'PLE' ? SHOW_DAY[v.category] == null && nearDate(v, PLE_VIEWERS) === PLE_VIEWERS[x.d] : v.category === kShow && showDate(v) === x.d));
+        const ep = VIDEOS.find(v => (kShow === 'PLE' ? SHOW_DAY[v.category] == null && nearDate(v, PLE_VIEWERS) === PLE_VIEWERS[x.d] : v.category === x.show && showDate(v) === x.d));
         return `<li class="${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>
           <div><div class="k-nm">${ep ? `<a href="#v-${esc(ep._id)}" style="color:inherit">${esc(x.n)}</a>` : esc(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${x.b ? ' · ' + esc(x.b) : ''}${ep ? ' · є в каталозі' : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul></section>`;
@@ -6823,6 +6926,8 @@ detail.addEventListener('click', e => {
     location.hash = ''; render(); window.scrollTo(0, 0); return;
   }
   if (e.target.closest('[data-goaw]')) { kSec = 'awards'; kAw = 'Лідери'; }
+  if (e.target.closest('[data-goaw-years]')) { kSec = 'awards'; kAw = 'По роках'; }
+  const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; }
   const rt = e.target.closest('.rt-box.hid');
   if (rt && current) {
     openedRatings.add(current._id);
