@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797205426958,
+ "updatedAt": 1797205568896,
  "wrestlers": {},
  "videos": {
   "2026-11-07-4n3mba": {
@@ -60,6 +60,27 @@ window.CAT_DATA = {
     "01:21:15 — Флешку кинули",
     "01:22:37 — 5️⃣ WWE Intercontinental Title Match: #Penta (c) vs. #ChadGable",
     "01:44:32 — 6️⃣ WWE World Heavyweight Title Match: #RomanReigns (c) vs. #SethRollins"
+   ]
+  },
+  "2026-08-01-rs83qm": {
+   "title": "SummerSlam 2026",
+   "category": "PLE",
+   "date": "2026-08-01",
+   "poster": "",
+   "link": "https://t.me/c/2154937311/2076",
+   "subtitle": "Літня Бавовна 2026  - Ніч 1",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:00:03 — Реслери приїздять на арену",
+    "00:01:22 — Промо відкриття",
+    "00:04:18 — 1️⃣ WWE Women's World Title Match: #LivMorgan (c) vs. #IYOSKY",
+    "00:24:10 — 2️⃣ Six Man Tag Team Match: #LAKnight, #RoyceKeys & #SoloSikoa vs. #TheBloodline (#JacobFatu, #JeyUso & #JimmyUso)",
+    "00:46:29 — 3️⃣ #NickAldis vs. #Gunther",
+    "01:06:00 — 4️⃣ Six Man Tag Team Match: #TheBellaTwins (#BrieBella & #NikkiBella) & #Paige vs. #FatalInfluence (#FallonHenley, #JacyJayne & #LaineyReid)",
+    "01:21:25 — 5️⃣ Undisputed WWE Title Match: #CMPunk (c) vs. #CodyRhodes",
+    "02:07:18 — 6️⃣ Hell In A Cell Match: #BrockLesnar (w/#PaulHeyman) vs. #ObaFemi"
    ]
   }
  },
