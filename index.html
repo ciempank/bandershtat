@@ -549,6 +549,28 @@
   .imp-warn { color: #ffb35e; }
   .imp .watch { border: none; cursor: pointer; font-family: inherit; margin-top: 12px; }
   @media (max-width: 600px) { .imp-grid { grid-template-columns: 1fr; } }
+  /* ---- Режим адміна ---- */
+  .adm-edit { border-color: rgba(246,207,79,.5) !important; }
+  .adm-bar { position: fixed; left: 12px; bottom: 12px; z-index: 30; display: flex; gap: 6px; }
+  .adm-bar a { background: #f6cf4f; color: #111; font-weight: 900; font-size: 12px; padding: 7px 11px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+  .adm-msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; }
+  .adm-msg.ok { background: rgba(47,184,122,.12); border: 1px solid rgba(47,184,122,.4); }
+  .adm-msg.err { background: rgba(226,59,59,.12); border: 1px solid rgba(226,59,59,.45); }
+  .adm-msg.wait { background: rgba(255,255,255,.05); border: 1px solid var(--line); }
+  .adm-steps { margin: 6px 0 0 18px; padding: 0; font-size: 13px; line-height: 1.6; color: var(--text); }
+  .adm-steps b { color: #f6cf4f; }
+  .adm-prev { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+  .adm-prev img { width: 96px; height: 96px; object-fit: cover; border-radius: 12px; background: #222; }
+  .adm-prev img.wide { width: 160px; height: 90px; }
+  .adm-rows .adm-row { display: grid; grid-template-columns: 1fr 70px 34px; gap: 6px; margin-top: 6px; }
+  .adm-rows .adm-row input { margin: 0 !important; }
+  .adm-x { background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 8px; cursor: pointer; font-size: 16px; }
+  .adm-add { margin-top: 8px; }
+  .adm-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .adm-btns .watch { flex: 1; min-width: 160px; }
+  .adm-del { background: none; border: 1px solid rgba(226,59,59,.5); color: #ff8a8a; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-weight: 700; font-family: inherit; }
+  details.adm-post { margin-top: 12px; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 12px; }
+  details.adm-post summary { cursor: pointer; font-weight: 700; font-size: 13px; }
 
   /* ---------- Свайп ---------- */
   .panel.in-r { animation: inR .26s cubic-bezier(.2,.8,.3,1); }
@@ -736,6 +758,10 @@
 <div class="detail" id="detail"></div>
 
 <script>
+// правки з режиму адміна лежать у data.js поруч з index.html; підвантажуємо його в обхід кешу
+try { document.write('<script src="data.js?v=' + Math.floor(Date.now() / 20000) + '"><\/script>'); } catch (e) {}
+</script>
+<script>
 /* =====================================================================
    НАЛАШТУВАННЯ — міняй тут
    ===================================================================== */
@@ -747,6 +773,8 @@ const SITE = {
   donate: 'https://base.monobank.ua/wwelooks',         // кнопка «Підтримати»
   newDays: 7,  // скільки днів випуск вважається «НОВЕ»
   goatcounter: '',  // лічильник переглядів: код з GoatCounter, напр. 'wwelooks' (порожньо — вимкнено)
+  repo: 'ciempank/bandershtat',  // репозиторій GitHub, де лежить сайт (для режиму адміна)
+  branch: 'main',
 };
 
 /* Як правильно писати імена, які не вийде розбити автоматично.
@@ -5382,6 +5410,36 @@ const VIDEOS = [
   },
 ];
 
+/* ---------- Правки з режиму адміна (data.js) ----------
+   data.js: window.CAT_DATA = { updatedAt, wrestlers: {Ключ: {поле: значення | null}}, videos: {id: {...}}, videosDeleted: [id] }
+   Поверх вбудованих даних: рестлерам міняються лише змінені поля, випуски замінюються/додаються цілком. */
+const CAT_LS = 'catDataLocal', ADMIN_LS = 'catAdmin';
+const vidOf = v => v.id || ((v.date || 'x') + '-' + hash(v.title || '').toString(36));
+const CAT = (() => {
+  let d = window.CAT_DATA || null;
+  try { const loc = JSON.parse(localStorage.getItem(CAT_LS) || 'null'); if (loc && (!d || (loc.updatedAt || 0) > (d.updatedAt || 0))) d = loc; } catch (e) {}
+  d = d || {};
+  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [] };
+})();
+const BUILTIN_W = {};   // як було до правок — щоб у правці зберігати лише різницю
+(function applyCat(D) {
+  for (const k in D.wrestlers) {
+    const p = D.wrestlers[k];
+    if (WRESTLERS[k]) BUILTIN_W[k] = JSON.parse(JSON.stringify(WRESTLERS[k]));
+    if (!p || p._delete) { delete WRESTLERS[k]; continue; }
+    const w = WRESTLERS[k] || (WRESTLERS[k] = { name: k, photo: '' });
+    for (const f in p) { if (p[f] === null) delete w[f]; else w[f] = p[f]; }
+  }
+  const del = new Set(D.videosDeleted);
+  for (let i = VIDEOS.length - 1; i >= 0; i--) {
+    const id = vidOf(VIDEOS[i]);
+    if (del.has(id)) VIDEOS.splice(i, 1);
+    else if (D.videos[id]) VIDEOS[i] = { ...D.videos[id], id };
+  }
+  const have = new Set(VIDEOS.map(vidOf));
+  for (const id in D.videos) if (!have.has(id) && !del.has(id)) VIDEOS.unshift({ ...D.videos[id], id });
+})(CAT);
+
 /* =====================================================================
    Далі код — чіпати не обов'язково
    ===================================================================== */
@@ -5407,6 +5465,8 @@ if (SITE.logo) {
   const fav = document.createElement('link'); fav.rel = 'icon'; fav.href = SITE.logo; document.head.appendChild(fav);
 } else { $('siteLogo').remove(); $('splashLogo').remove(); }
 if (SITE.channel) $('chanBtn').href = SITE.channel; else $('chanBtn').remove();
+// 5 швидких натискань на лого — вхід у режим адміна
+(() => { let n = 0, t = 0; $('homeLink').addEventListener('click', e => { const now = Date.now(); n = now - t < 600 ? n + 1 : 1; t = now; if (n >= 5) { e.preventDefault(); e.stopImmediatePropagation(); n = 0; location.hash = '#admin'; } }); })();
 if (SITE.donate) $('donBtn').href = SITE.donate; else $('donBtn').remove();
 $('footer').innerHTML = `
   <div class="f-in">
@@ -5415,7 +5475,7 @@ $('footer').innerHTML = `
     <div class="f-links">
       ${SITE.channel ? `<a href="${esc(SITE.channel)}" target="_blank" rel="noopener">📢 Канал</a>` : ''}
       ${SITE.donate ? `<a href="${esc(SITE.donate)}" target="_blank" rel="noopener">💛 Підтримати проєкт</a>` : ''}
-      <a href="#import" class="f-admin" title="Для авторів">🛠</a>
+      <a href="#admin" class="f-admin" title="Для авторів">🛠</a>
     </div>
   </div>`;
 // у Telegram відкриваємо посилання «рідними» способами
@@ -6591,6 +6651,7 @@ function openVideo(v) {
           </a>
           <button class="mark ${w ? 'on' : ''}" id="markBtn">${w ? '✓ Переглянуто' : 'Позначити переглянутим'}</button>
         </div>
+        ${isAdmin() ? `<a class="alt adm-edit" href="#edit-v-${esc(v._id)}">✏️ Редагувати випуск</a>` : ''}
         ${(v.extraLinks || []).map(l => `<a class="alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
         ${typeof v.pick === 'string' && v.pick ? `<div class="pick-note"><b>🔥 Автори радять:</b> ${withNames(v.pick)}</div>` : ''}
         ${ratingsHTML(v)}
@@ -6711,6 +6772,7 @@ function openWrestler(p) {
 
   if (w) info += awardsHTML(WKEY[p.low] || p.raw);
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
+  if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
   if (w) info += `<a class="alt cmp-btn" href="#vs-${esc(WKEY[p.low])}~">⚔ Порівняти з іншим рестлером</a>`;
   if (w && w.cagematch) info += `<a class="alt" href="${esc(w.cagematch)}" target="_blank" rel="noopener">📖 Повний профіль на Cagematch ↗</a>`;
   if (w && w.updated) info += `<div class="d-hint" style="margin-top:8px;text-align:center">Дані оновлено ${fmtDate(w.updated)}</div>`;
@@ -7026,6 +7088,258 @@ function openImport() {
   });
 }
 
+/* ---------- Режим адміна: редагування прямо в застосунку ----------
+   Ключ GitHub (fine-grained token, тільки цей репозиторій, Contents: Read and write) зберігається
+   лише на пристрої адміна. Кожне збереження — коміт у data.js; глядачі бачать зміни за 1–2 хв. */
+function adminCfg() { try { return JSON.parse(localStorage.getItem(ADMIN_LS) || 'null'); } catch (e) { return null; } }
+const isAdmin = () => !!(adminCfg() || {}).token;
+const b64enc = str => btoa(unescape(encodeURIComponent(str)));
+const b64dec = b => decodeURIComponent(escape(atob(b.replace(/\s/g, ''))));
+const ghHead = A => ({ Authorization: 'Bearer ' + A.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
+const DATA_PATH = 'data.js';
+function parseCat(txt) { const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); const d = a >= 0 ? JSON.parse(txt.slice(a, b + 1)) : {};
+  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [] }; }
+const serializeCat = d => `/* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */\nwindow.CAT_DATA = ${JSON.stringify(d, null, 1)};\n`;
+async function saveCat(mutate, message) {
+  const A = adminCfg(); if (!A || !A.token) throw new Error('Режим адміна не ввімкнено.');
+  const url = `https://api.github.com/repos/${A.repo}/contents/${DATA_PATH}`;
+  const r = await fetch(`${url}?ref=${encodeURIComponent(A.branch)}&t=${Date.now()}`, { headers: ghHead(A), cache: 'no-store' });
+  let sha, data = { updatedAt: 0, wrestlers: {}, videos: {}, videosDeleted: [] };
+  if (r.ok) { const j = await r.json(); sha = j.sha; data = parseCat(b64dec(j.content)); }
+  else if (r.status !== 404) throw new Error(r.status === 401 ? 'Ключ недійсний або прострочений.' : `GitHub відповів ${r.status}.`);
+  mutate(data); data.updatedAt = Date.now();
+  const p = await fetch(url, { method: 'PUT', headers: { ...ghHead(A), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message, content: b64enc(serializeCat(data)), branch: A.branch, ...(sha ? { sha } : {}) }) });
+  if (!p.ok) { const t = await p.text(); throw new Error(p.status === 403 || p.status === 404 ? 'Ключ не має права запису в репозиторій (Contents: Read and write).' : p.status === 409 ? 'Конфлікт — спробуй ще раз.' : `GitHub відповів ${p.status}: ${t.slice(0, 120)}`); }
+  try { localStorage.setItem(CAT_LS, JSON.stringify(data)); } catch (e) {}
+  return data;
+}
+function admMsg(el, kind, html) { el.className = 'adm-msg ' + kind; el.innerHTML = html; el.hidden = false; }
+async function runSave(btn, msgEl, mutate, message, goHash) {
+  btn.disabled = true; const t = btn.textContent; btn.textContent = '⏳ Зберігаю…';
+  admMsg(msgEl, 'wait', 'Записую зміни в GitHub…');
+  try {
+    await saveCat(mutate, message);
+    admMsg(msgEl, 'ok', '✅ Збережено! У тебе вже видно, у глядачів оновиться за 1–2 хвилини.');
+    setTimeout(() => { if (goHash) location.hash = goHash; location.reload(); }, 900);
+  } catch (e) { admMsg(msgEl, 'err', '❌ ' + esc(e.message || String(e))); btn.disabled = false; btn.textContent = t; }
+}
+const extLink = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener" class="ext">${text}</a>`;
+function openAdmin() {
+  current = null;
+  const A = adminCfg();
+  const head = (icon, t, sub) => `<div class="t-head"><div class="t-icon">${icon}</div><div class="t-name">${t}</div><div class="t-sub">${sub}</div><button class="close" aria-label="Закрити">×</button></div>`;
+  if (A && A.token) {
+    detail.innerHTML = `<div class="panel">${head('🛠', 'Режим адміна', `Репозиторій: ${esc(A.repo)} · гілка ${esc(A.branch)}`)}
+      <div class="body imp">
+        <div class="adm-btns">
+          <a class="watch" href="#edit-v-new">➕ Новий випуск</a>
+          <a class="watch" href="#edit-w-new">➕ Новий рестлер</a>
+        </div>
+        <div class="d-hint" style="margin-top:12px">Щоб змінити існуючий випуск чи профіль — відкрий його і натисни <b>✏️ Редагувати</b>.</div>
+        <div class="adm-btns">
+          ${extLink(`https://github.com/${A.repo}/commits/${A.branch}`, '<span class="alt" style="display:block;text-align:center">📜 Історія змін на GitHub</span>')}
+        </div>
+        <div class="d-hint" style="margin-top:14px">Правок у data.js: рестлерів ${Object.keys(CAT.wrestlers).length}, випусків ${Object.keys(CAT.videos).length}, видалено ${CAT.videosDeleted.length}.</div>
+        <div class="adm-btns"><button class="adm-del" id="admOff">🚪 Вийти з режиму адміна на цьому пристрої</button></div>
+      </div></div>`;
+    showOverlay();
+    $('admOff').onclick = () => { localStorage.removeItem(ADMIN_LS); location.hash = ''; location.reload(); };
+    return;
+  }
+  detail.innerHTML = `<div class="panel">${head('🔐', 'Увімкнути режим адміна', 'Один раз на кожному пристрої, з якого будеш редагувати')}
+    <div class="body imp">
+      <div class="d-h" style="margin-top:0">Як отримати ключ GitHub (5 хвилин)</div>
+      <ol class="adm-steps">
+        <li>Відкрий ${extLink('https://github.com/settings/personal-access-tokens/new', '<b>github.com → створити Fine-grained token</b>')} (увійди у свій акаунт).</li>
+        <li><b>Token name</b>: будь-яка назва, напр. «Каталог». <b>Expiration</b>: 1 рік (або без терміну).</li>
+        <li><b>Repository access</b> → <b>Only select repositories</b> → обери репозиторій із сайтом.</li>
+        <li><b>Permissions → Repository permissions → Contents</b> → <b>Read and write</b>. Більше нічого не чіпай.</li>
+        <li>Натисни <b>Generate token</b> і скопіюй ключ (починається з <code>github_pat_</code>). Його покажуть лише раз.</li>
+      </ol>
+      <label>Ключ (token)<input id="admTok" placeholder="github_pat_…" autocomplete="off"></label>
+      <div class="imp-grid">
+        <label>Репозиторій сайту<input id="admRepo" value="${esc(SITE.repo || '')}" placeholder="нік/назва"></label>
+        <label>Гілка<input id="admBr" value="${esc(SITE.branch || 'main')}"></label>
+      </div>
+      <button class="watch" id="admOn">🔓 Перевірити і ввімкнути</button>
+      <div id="admMsg" hidden></div>
+      <div class="d-hint" style="margin-top:12px">Ключ зберігається тільки на цьому пристрої. Глядачі кнопок редагування не бачать. Якщо загубиш телефон — просто видали ключ на GitHub.</div>
+      <div class="d-hint" style="margin-top:8px">Старий інструмент без ключа: <a href="#import">🧾 блок випуску з тексту поста</a>.</div>
+    </div></div>`;
+  showOverlay();
+  $('admOn').onclick = async () => {
+    const A2 = { token: $('admTok').value.trim(), repo: $('admRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, ''), branch: $('admBr').value.trim() || 'main' };
+    const m = $('admMsg');
+    if (!A2.token || !/^[\w.-]+\/[\w.-]+$/.test(A2.repo)) return admMsg(m, 'err', 'Встав ключ і репозиторій у форматі <code>нік/назва</code>.');
+    admMsg(m, 'wait', 'Перевіряю…');
+    try {
+      const r = await fetch(`https://api.github.com/repos/${A2.repo}`, { headers: ghHead(A2) });
+      if (r.status === 401) throw new Error('Ключ недійсний — перевір, чи скопіював повністю.');
+      if (!r.ok) throw new Error(`Не бачу репозиторій ${A2.repo} (${r.status}). Перевір назву і чи дав ключу доступ саме до нього.`);
+      const j = await r.json();
+      if (j.permissions && !j.permissions.push) throw new Error('Ключ бачить репозиторій, але не має права запису. Постав Contents → Read and write.');
+      const ix = await fetch(`https://api.github.com/repos/${A2.repo}/contents/index.html?ref=${encodeURIComponent(A2.branch)}`, { headers: ghHead(A2) });
+      if (!ix.ok) throw new Error(`У гілці «${A2.branch}» немає index.html — схоже, сайт лежить в іншому репозиторії чи гілці.`);
+      localStorage.setItem(ADMIN_LS, JSON.stringify(A2));
+      admMsg(m, 'ok', '✅ Готово! Режим адміна ввімкнено.');
+      setTimeout(() => { location.hash = '#admin'; location.reload(); }, 700);
+    } catch (e) { admMsg(m, 'err', '❌ ' + esc(e.message)); }
+  };
+}
+const fval = id => ($(id).value || '').trim();
+function openVideoEditor(id) {
+  current = null;
+  const isNew = id === 'new';
+  const v = isNew ? { category: 'Raw', date: new Date().toISOString().slice(0, 10) } : VIDEOS.find(x => x._id === id);
+  if (!v) { location.hash = '#admin'; return; }
+  const cats = [...new Set(['Raw', 'SmackDown', 'NXT', 'PLE', 'AEW', ...VIDEOS.map(x => x.category).filter(Boolean)])];
+  detail.innerHTML = `<div class="panel">
+    <div class="t-head"><div class="t-icon">${isNew ? '➕' : '✏️'}</div><div class="t-name">${isNew ? 'Новий випуск' : 'Редагування випуску'}</div>
+      <div class="t-sub">${isNew ? 'Заповни поля або встав текст поста' : esc(v.title)}</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body imp">
+      <details class="adm-post" ${isNew ? 'open' : ''}><summary>📋 Заповнити з тексту поста</summary>
+        <textarea id="evPost" rows="6" placeholder="Встав сюди текст поста з каналу"></textarea>
+        <button class="alt" id="evFill" style="margin-top:8px">⬇️ Заповнити поля</button><div id="evFillInfo"></div></details>
+      <label>Назва<input id="evTitle" value="${esc(v.title || '')}"></label>
+      <label>Підзаголовок (необов'язково)<input id="evSub" value="${esc(v.subtitle || '')}"></label>
+      <div class="imp-grid">
+        <label>Категорія<input id="evCat" list="evCats" value="${esc(v.category || '')}"><datalist id="evCats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+        <label>Дата<input id="evDate" type="date" value="${esc(v.date || '')}"></label>
+      </div>
+      <label>Посилання на пост у Telegram<input id="evLink" value="${esc(v.link || '')}" placeholder="https://t.me/c/…/1234"></label>
+      <label>Постер (пряме посилання, 16:9)<input id="evPoster" value="${esc(v.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
+      <div class="adm-prev"><img id="evPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
+      <label class="imp-chk"><input type="checkbox" id="evPick" ${v.pick ? 'checked' : ''}> 🔥 Вибір авторів</label>
+      <label>Чому радимо (необов'язково)<input id="evPickNote" value="${esc(typeof v.pick === 'string' ? v.pick : '')}"></label>
+      <div class="imp-grid">
+        <label>Ведучі<input id="evHosts" value="${esc(v.hosts || '')}" placeholder="Андрєєв, Нікіфоров"></label>
+        <label>Якість<input id="evQ" value="${esc(v.quality || '')}" placeholder="1080p · 60fps"></label>
+        <label>Вік<input id="evAge" value="${esc(v.age || '')}" placeholder="16+"></label>
+        <label>Назва для оцінок (якщо не знаходить)<input id="evRName" value="${esc(v.ratingName || '')}"></label>
+      </div>
+      <label>Опис<textarea id="evDesc" rows="3">${esc(v.description || '')}</textarea></label>
+      <label>Таймлайн — кожен сегмент з нового рядка (імена через #)<textarea id="evSeg" rows="10" placeholder="00:00:03 — Початок шоу&#10;00:04:53 — 1️⃣ #CMPunk vs. #DrewMcIntyre">${esc((v.segments || []).join('\n'))}</textarea></label>
+      <div class="adm-btns"><button class="watch" id="evSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="evDel">🗑 Видалити</button>'}</div>
+      <div id="evMsg" hidden></div>
+    </div></div>`;
+  showOverlay();
+  const prev = () => { const u = fval('evPoster'); $('evPrev').src = u || ''; $('evPrev').style.visibility = u ? 'visible' : 'hidden'; };
+  $('evPoster').addEventListener('input', prev); prev();
+  $('evFill').onclick = () => {
+    const p = parsePost($('evPost').value);
+    if (p.title) $('evTitle').value = p.title;
+    if (p.subtitle) $('evSub').value = p.subtitle;
+    if (p.category) $('evCat').value = p.category;
+    if (p.date) $('evDate').value = p.date;
+    if (p.hosts) $('evHosts').value = p.hosts;
+    if (p.quality) $('evQ').value = p.quality;
+    if (p.age) $('evAge').value = p.age;
+    if (p.desc.length) $('evDesc').value = p.desc.join('\n');
+    if (p.segments.length) $('evSeg').value = p.segments.join('\n');
+    $('evFillInfo').innerHTML = `<div class="imp-info">✅ Сегментів: <b>${p.segments.length}</b>${p.warn.map(w => `<div class="imp-warn">⚠️ ${esc(w)}</div>`).join('')}</div>`;
+  };
+  $('evSave').onclick = () => {
+    const o = { title: fval('evTitle'), category: fval('evCat'), date: fval('evDate'), poster: fval('evPoster'), link: fval('evLink') };
+    if (!o.title || !o.date) return admMsg($('evMsg'), 'err', 'Потрібні щонайменше назва і дата.');
+    const add = (k, val) => { if (val) o[k] = val; };
+    add('subtitle', fval('evSub')); add('hosts', fval('evHosts')); add('quality', fval('evQ')); add('age', fval('evAge'));
+    add('ratingName', fval('evRName')); add('description', $('evDesc').value.trim());
+    if ($('evPick').checked) o.pick = fval('evPickNote') || true;
+    const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
+    // зберігаємо службові поля старого запису, яких немає у формі
+    if (!isNew) for (const k of ['viewers', 'votes', 'authors', 'matchRatings', 'extraLinks']) if (v[k] != null) o[k] = v[k];
+    const vid = isNew ? (o.date + '-' + hash(o.title).toString(36)) : v._id;
+    runSave($('evSave'), $('evMsg'), d => { d.videos[vid] = o; d.videosDeleted = d.videosDeleted.filter(x => x !== vid); },
+      `Каталог: ${isNew ? 'новий випуск' : 'правка випуску'} «${o.title}»`, '#v-' + vid);
+  };
+  if (!isNew) $('evDel').onclick = () => {
+    const b = $('evDel');
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '⚠️ Точно видалити? Натисни ще раз'; return; }
+    runSave(b, $('evMsg'), d => { delete d.videos[v._id]; if (!d.videosDeleted.includes(v._id)) d.videosDeleted.push(v._id); },
+      `Каталог: видалено випуск «${v.title}»`, '');
+  };
+}
+function openWrestlerEditor(arg) {
+  current = null;
+  const isNew = arg === 'new' || arg.startsWith('new~');
+  const key = isNew ? '' : arg;
+  const w = isNew ? { name: arg.startsWith('new~') ? nameLabel(arg.slice(4)) : '' } : WRESTLERS[key];
+  if (!w) { location.hash = '#admin'; return; }
+  const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Зала слави', 'Помер'];
+  const titleNames = Object.keys(ALL_TITLES).sort();
+  const rowsHTML = (obj, list) => Object.entries(obj || {}).map(([t, n]) => rowHTML(t, n, list)).join('');
+  const rowHTML = (t, n, list) => `<div class="adm-row"><input list="${list}" value="${esc(t)}" placeholder="назва"><input type="number" min="0" value="${esc(n)}"><button type="button" class="adm-x" title="Прибрати">✕</button></div>`;
+  detail.innerHTML = `<div class="panel">
+    <div class="t-head"><div class="t-icon">${isNew ? '➕' : '✏️'}</div><div class="t-name">${isNew ? 'Новий рестлер' : 'Редагування профілю'}</div>
+      <div class="t-sub">${isNew ? 'Ключ профілю = ім\'я без пробілів (для #хештегів)' : esc(w.name) + ' · #' + esc(key)}</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body imp">
+      <label>Ім'я<input id="ewName" value="${esc(w.name || '')}"></label>
+      ${isNew ? `<div class="d-hint" id="ewKeyInfo"></div>` : ''}
+      <label>Фото (пряме посилання)<input id="ewPhoto" value="${esc(w.photo || '')}" placeholder="https://…"></label>
+      <div class="adm-prev"><img id="ewPrev" alt=""><span class="d-hint">прев'ю фото</span></div>
+      <div class="imp-grid">
+        <label>Бренд / статус (через кому)<input id="ewBrand" list="ewBrands" value="${esc(w.brand || '')}"><datalist id="ewBrands">${brands.map(b => `<option value="${b}">`).join('')}</datalist></label>
+        <label>Звідки<input id="ewFrom" value="${esc(w.from || '')}" placeholder="Місто, штат, країна"></label>
+        <label>Дата народження<input id="ewBorn" type="date" value="${esc(w.born || '')}"></label>
+        <label>Дебют у WWE<input id="ewDebut" type="date" value="${esc(w.debut || '')}"></label>
+        <label>Зріст, см<input id="ewH" type="number" value="${esc(w.height || '')}"></label>
+        <label>Вага, кг<input id="ewW" type="number" value="${esc(w.weight || '')}"></label>
+      </div>
+      <label>Cagematch<input id="ewCage" value="${esc(w.cagematch || '')}" placeholder="https://www.cagematch.net/…"></label>
+      <label>Титули (назва · скільки разів)</label>
+      <div class="adm-rows" id="ewTitles">${rowsHTML(w.titles, 'ewTList')}</div>
+      <button type="button" class="alt adm-add" data-add="ewTitles" data-list="ewTList">➕ Додати титул</button>
+      <datalist id="ewTList">${titleNames.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
+      <label>Досягнення (Royal Rumble, Money in the Bank…)</label>
+      <div class="adm-rows" id="ewAwards">${rowsHTML(w.awards, 'ewAList')}</div>
+      <button type="button" class="alt adm-add" data-add="ewAwards" data-list="ewAList">➕ Додати досягнення</button>
+      <datalist id="ewAList">${['Royal Rumble', 'Women Royal Rumble', 'Money in the Bank', 'Women Money in the Bank', 'King of the Ring', 'Queen of the Ring', 'Triple Crown', 'Grand Slam Champion'].map(t => `<option value="${t}">`).join('')}</datalist>
+      <div class="adm-btns"><button class="watch" id="ewSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="ewDel">🗑 Видалити профіль</button>'}</div>
+      <div id="ewMsg" hidden></div>
+      <div class="d-hint" style="margin-top:10px">Зберігаються лише змінені поля. Якщо потім оновлю базу з Notion, твої правки з додатку залишаться поверх неї.</div>
+    </div></div>`;
+  showOverlay();
+  const prev = () => { const u = fval('ewPhoto'); $('ewPrev').src = u; $('ewPrev').style.visibility = u ? 'visible' : 'hidden'; };
+  $('ewPhoto').addEventListener('input', prev); prev();
+  const keyOf = n => n.normalize('NFKD').replace(/[^A-Za-z0-9]/g, '');
+  if (isNew) { const ki = () => { const k = keyOf(fval('ewName')); $('ewKeyInfo').innerHTML = k ? `Хештег у таймлайнах: <b>#${esc(k)}</b>${WRESTLERS[k] ? ' — ⚠️ такий профіль уже є' : ''}` : 'Ім\'я латиницею, як у хештегах.'; }; $('ewName').addEventListener('input', ki); ki(); }
+  detail.querySelectorAll('[data-add]').forEach(b => b.onclick = () => $(b.dataset.add).insertAdjacentHTML('beforeend', rowHTML('', 1, b.dataset.list)));
+  detail.querySelector('.body').addEventListener('click', e => { const x = e.target.closest('.adm-x'); if (x) x.parentElement.remove(); });
+  const readRows = id => { const o = {}; $(id).querySelectorAll('.adm-row').forEach(r => { const [a, b] = r.querySelectorAll('input'); const t = a.value.trim(), n = parseInt(b.value, 10); if (t && n > 0) o[t] = n; }); return o; };
+  $('ewSave').onclick = () => {
+    const name = fval('ewName'); if (!name) return admMsg($('ewMsg'), 'err', 'Потрібне ім\'я.');
+    const k = isNew ? keyOf(name) : key;
+    if (!k) return admMsg($('ewMsg'), 'err', 'Ім\'я має містити латинські літери — з нього робиться хештег.');
+    if (isNew && WRESTLERS[k]) return admMsg($('ewMsg'), 'err', 'Профіль з таким ім\'ям уже є — відкрий його і натисни «Редагувати».');
+    const num = id => { const n = parseInt(fval(id), 10); return n > 0 ? n : ''; };
+    const f = { name, photo: fval('ewPhoto'), brand: fval('ewBrand'), from: fval('ewFrom'), born: fval('ewBorn'), debut: fval('ewDebut'),
+      height: num('ewH'), weight: num('ewW'), cagematch: fval('ewCage'), titles: readRows('ewTitles'), awards: readRows('ewAwards') };
+    // різниця з поточними даними: змінене → значення, очищене → null
+    const patch = {};
+    for (const [fk, val] of Object.entries(f)) {
+      const empty = val === '' || (typeof val === 'object' && !Object.keys(val).length);
+      const old = w[fk], oldEmpty = old == null || old === '' || (typeof old === 'object' && !Object.keys(old).length);
+      if (empty) { if (!oldEmpty) patch[fk] = null; continue; }
+      if (JSON.stringify(val) !== JSON.stringify(old)) patch[fk] = val;
+    }
+    if (isNew) { patch.name = name; patch.photo = f.photo; }
+    if (!Object.keys(patch).length) return admMsg($('ewMsg'), 'ok', 'Нічого не змінено.');
+    runSave($('ewSave'), $('ewMsg'), d => { d.wrestlers[k] = { ...(d.wrestlers[k] || {}), ...patch }; delete d.wrestlers[k]._delete; },
+      `Каталог: ${isNew ? 'новий рестлер' : 'профіль'} ${name}`, '#w-' + k);
+  };
+  if (!isNew) $('ewDel').onclick = () => {
+    const b = $('ewDel');
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '⚠️ Точно видалити? Натисни ще раз'; return; }
+    runSave(b, $('ewMsg'), d => { d.wrestlers[key] = { _delete: true }; }, `Каталог: видалено профіль ${w.name}`, '#roster');
+  };
+}
+// посилання назовні з адмінки — через Telegram, якщо всередині нього
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.ext'); if (!a || !inTelegram) return;
+  e.preventDefault(); tg.openLink(a.href);
+});
+
 /* ---------- Зв'язок матчів з таблиці з рестлерами ---------- */
 const UA_RE = new RegExp('(?<![\\p{L}\'’])(' + Object.keys(UA_NAMES).sort((a, b) => b.length - a.length)
   .map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\'’])', 'gu');
@@ -7281,6 +7595,9 @@ function route() {
     if (v) return openVideo(v);
   }
   if (h === '#import') return openImport();
+  if (h === '#admin') return openAdmin();
+  if ((m = h.match(/^#edit-v-(.+)$/))) return isAdmin() ? openVideoEditor(m[1]) : openAdmin();
+  if ((m = h.match(/^#edit-w-(.+)$/))) return isAdmin() ? openWrestlerEditor(m[1]) : openAdmin();
   if ((m = h.match(/^#vs-([^~]*)~([^~]*)$/))) return openCompare(m[1], m[2]);
   if ((m = h.match(/^#t-(.+)$/))) {
     if (ALL_TITLES[m[1]]) return openTitle(m[1]);
@@ -7292,6 +7609,7 @@ function route() {
   closeOverlay();
   setTab(h === '#roster' ? 'roster' : h === '#ratings' ? 'ratings' : 'videos');
 }
+if (isAdmin()) document.body.insertAdjacentHTML('beforeend', '<div class="adm-bar"><a href="#admin">🛠 Адмін</a><a href="#edit-v-new">➕ Випуск</a></div>');
 window.addEventListener('hashchange', () => {
   const st = history.state;
   if (replacing) { replacing = false; try { history.replaceState({ i: idx }, ''); } catch (e) {} }
