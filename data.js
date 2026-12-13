@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797205217590,
+ "updatedAt": 1797205426958,
  "wrestlers": {},
  "videos": {
   "2026-11-07-4n3mba": {
@@ -38,6 +38,28 @@ window.CAT_DATA = {
     "01:13:21 — 3️⃣ #BronsonReed vs. #ObaFemi",
     "01:31:42 — 4️⃣ WWE Women's World Title Triple Threat Match: #StephanieVaquer (c) vs. #BeckyLynch vs. #LivMorgan",
     "01:57:14 — 5️⃣ Money In The Bank Ladder Match: #CMPunk vs. #KevinOwens vs. #Penta vs. #BronBreakker vs. #TrickWilliams (w/#LilYachty) vs. #JeVonEvans"
+   ]
+  },
+  "2026-08-02-rs83qm": {
+   "title": "SummerSlam 2026",
+   "category": "PLE",
+   "date": "2026-08-02",
+   "poster": "",
+   "link": "https://t.me/c/2154937311/2093",
+   "subtitle": "Літня Бавовна 2026  - Ніч 2",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:00:03 — Реслери приїздять на арену",
+    "00:04:18 — 1️⃣ Undisputed WWE Title #1 Contendership Fatal Four Way Match: #KevinOwens vs. #SamiZayn vs. #FinnBalor vs. #Gunther",
+    "00:23:00 — 2️⃣ WWE United States Title Match: #TrickWilliams (w/#LilYachty) (c) vs. #BaronCorbin",
+    "00:42:01 — 3️⃣ Interim WWE Women's Title Ladder Match (vakant): #CharlotteFlair vs. #ChelseaGreen vs. #JadeCargill vs. #TiffanyStratton vs. #LashLegend",
+    "01:06:00 — Раджа не мовчи",
+    "01:06:26 — 4️⃣ Human Monies On A Pole Match: #Danhausen vs. #DominikMysterio",
+    "01:21:15 — Флешку кинули",
+    "01:22:37 — 5️⃣ WWE Intercontinental Title Match: #Penta (c) vs. #ChadGable",
+    "01:44:32 — 6️⃣ WWE World Heavyweight Title Match: #RomanReigns (c) vs. #SethRollins"
    ]
   }
  },
