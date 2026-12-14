@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797234511299,
+ "updatedAt": 1797234568401,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -364,6 +364,30 @@ window.CAT_DATA = {
     "01:06:00 — 4️⃣ Six Man Tag Team Match: The Bella Twins (#BrieBella & #NikkiBella) & #Paige vs. #FatalInfluence (#FallonHenley, #JacyJayne & #LaineyReid)",
     "01:21:25 — 5️⃣ Undisputed WWE Title Match: #CMPunk (c) vs. #CodyRhodes",
     "02:07:18 — 6️⃣ Hell In A Cell Match: #BrockLesnar (w/#PaulHeyman) vs. #ObaFemi"
+   ]
+  },
+  "2026-11-29-5h4qde": {
+   "title": "Survivor Series: WarGames 2026",
+   "category": "PLE",
+   "date": "2026-11-29",
+   "poster": "https://raw.githubusercontent.com/ciempank/bandershtat/main/posters/WWE%20Survivor%20Series26.webp",
+   "link": "https://t.me/c/2154937311/2250",
+   "subtitle": "Козацькі Серії: Воля та Зброя 😀",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "description": "Оновлено до 60 fps.",
+   "segments": [
+    "00:00:03 — Початок шоу",
+    "00:04:53 — 1️⃣ WarGames Ten Man Tag Team Match: #AlexaBliss, #Bayley, #CharlotteFlair, #StephanieVaquer & #TatumPaxley vs. #FatalInfluence (#FallonHenley, #JacyJayne & #LaineyReid), #JadeCargill & #Michin (w/#BFab)",
+    "00:47:20 — Атмосфера в роздягальні команд",
+    "00:48:07 — #JohnCena анонсує #KevinOwens",
+    "01:02:38 — Doctor Doom на шоу",
+    "01:06:14 — 2️⃣ Survivor Series Elimination Ten Man Tag Team Match: #TeamMexico (#DragonLee, #ElGrandeAmericano, #Penta, #ReyFenix & #ReyMysterio) vs. #TeamUSA (#CMPunk, #CodyRhodes, #JeVonEvans, #LAKnight & #SethRollins)",
+    "02:11:50 — 3️⃣ WWE Women's World Title Match: #LivMorgan (c) vs. #BeckyLynch 🈁",
+    "02:29:30 — Відео про Рока",
+    "02:35:51 — #TheRock 30 років кар'єри",
+    "03:01:35 — 4️⃣ WarGames Ten Man Tag Team Match: #TheBloodline (#JacobFatu, #JeyUso, #JimmyUso, #RomanReigns & #SoloSikoa) vs. #The946 (#BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice & #RoyceKeys) (w/#JaidaParker)"
    ]
   }
  },
