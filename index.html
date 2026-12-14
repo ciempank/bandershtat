@@ -142,6 +142,7 @@
   .tool.on { color: var(--text); border-color: var(--ok); }
   .filters { display: flex; gap: 8px; margin-top: 10px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; align-items: center; }
   .filters::-webkit-scrollbar { display: none; }
+  .filters.dragging, .td-list.dragging, .tb-nav.dragging, .row4.dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
   .chip {
     flex-shrink: 0; padding: 7px 14px; border-radius: 999px;
     background: var(--card); border: 1px solid var(--line); color: var(--muted);
@@ -447,17 +448,21 @@
   .hb-name { font-size: 30px; font-weight: 900; letter-spacing: -.5px; line-height: 1; text-transform: uppercase; font-style: italic; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
   .hb-sub { font-size: 12px; opacity: .85; margin-top: 6px; font-weight: 600; }
   @media (min-width: 601px) {          /* ПК: по центру 4 квадрати, під ними 2 банери рівно по краях верхнього ряду */
-    .hb-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 920px; margin: 0 auto; }
-    .hb-tile { min-height: 0; aspect-ratio: 1 / 1; padding: 16px 18px; }
-    .hb-tile.wide { grid-column: span 2; aspect-ratio: 8 / 3; min-height: 0; }
-    .hb-tile.full { grid-column: 1 / -1; aspect-ratio: auto; height: 120px; }
+    .hb-grid { grid-template-columns: repeat(12, 1fr); gap: 14px; max-width: 920px; margin: 0 auto; }
+    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 1 / 1; padding: 16px 18px; }
+    .hb-tile.wide { grid-column: span 6; aspect-ratio: 8 / 3; min-height: 0; }
+    .hb-tile.third { grid-column: span 4; aspect-ratio: auto; height: 130px; }
+    .hb-tile.third .hb-name { font-size: clamp(15px, 1.9vw, 22px); }
     .hb-name { font-size: clamp(15px, 2.2vw, 24px); }
     .hb-tile.wide .hb-name { font-size: clamp(18px, 2.8vw, 30px); }
   }
   @media (max-width: 600px) {
-    .hb-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-    .hb-tile { min-height: 0; aspect-ratio: 1 / 1; padding: 12px 14px; }
-    .hb-tile.wide { aspect-ratio: auto; min-height: 96px; }
+    .hb-grid { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 1 / 1; padding: 12px 14px; }
+    .hb-tile.wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: 96px; }
+    .hb-tile.third { grid-column: span 2; aspect-ratio: auto; min-height: 0; height: 92px; padding: 10px 8px; }
+    .hb-tile.third .hb-name { font-size: clamp(11px, 3.1vw, 14px); letter-spacing: -.5px; }
+    .hb-tile.third .hb-sub { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .hb-name { font-size: clamp(17px, 5.4vw, 22px); }
     .hb-tile.wide .hb-name { font-size: 24px; }
   }
@@ -8619,6 +8624,7 @@ VIDEOS.forEach(v => {
   for (const s of [...(v.segments || []), v.description || '']) {
     const seen = new Set();
     for (const m of String(s).matchAll(TAG_RE)) {
+      if (/^\d+$/.test(m[1])) continue;            // «#1 Contender» — не ім'я
       const low = aliasLow(m[1]);
       v._tags.add(low);
       if (seen.has(low)) continue; seen.add(low);
@@ -9508,14 +9514,14 @@ const HOME_BRANDS = [
   { c: 'NXT', bg: 'linear-gradient(135deg,#c9a227,#3d3206)', sub: 'нове покоління', img: 'posters/brand-nxt.webp' },
   { c: 'PLE', label: 'PLE / Супершоу', bg: 'linear-gradient(135deg,#7a2bd1,#250b45)', sub: 'преміальні шоу', wide: true, img: 'posters/brand-ple.webp' },
   { c: 'Безкоштовно', label: '🆓 Безкоштовно', bg: 'linear-gradient(135deg,#1f9d5c,#0a3320)', sub: 'відкритий доступ для всіх', wide: true, img: 'posters/brand-free.webp' },
-  { c: 'Спецвипуски', label: '🎞 Спецвипуски', bg: 'linear-gradient(135deg,#c2410c,#3b1204)', sub: 'документалки, найкраще, шлях до…', wide: true, img: 'posters/brand-special.webp' },
-  { c: 'Lucha Underground', label: 'Lucha Underground', bg: 'linear-gradient(135deg,#9a1c1c,#1a0505)', sub: 'перший сезон', wide: true, img: 'posters/brand-lucha.webp' },
-  { c: 'Класика', label: '📼 Класика', bg: 'linear-gradient(135deg,#8a5a2b,#2a1808)', sub: 'шоу до 2010 року', full: true, img: 'posters/brand-classic.webp' },
+  { c: 'Спецвипуски', label: '🎞 Спецвипуски', bg: 'linear-gradient(135deg,#c2410c,#3b1204)', sub: 'документалки, найкраще', third: true, img: 'posters/brand-special.webp' },
+  { c: 'Lucha Underground', label: 'Lucha Underground', bg: 'linear-gradient(135deg,#9a1c1c,#1a0505)', sub: 'перший сезон', third: true, img: 'posters/brand-lucha.webp' },
+  { c: 'Класика', label: '📼 Класика', bg: 'linear-gradient(135deg,#8a5a2b,#2a1808)', sub: 'шоу до 2010 року', third: true, img: 'posters/brand-classic.webp' },
 ];
 function renderHome() {
   const counts = {}; VIDEOS.forEach(v => { counts[v.category] = (counts[v.category] || 0) + 1; if (isClassic(v)) counts[CLASSIC_CAT] = (counts[CLASSIC_CAT] || 0) + 1; });
   const extra = Object.keys(counts).filter(c => !HOME_BRANDS.some(b => b.c === c)).map(c => ({ c, bg: 'linear-gradient(135deg,#3a3a3a,#141414)', sub: '' }));
-  const tiles = [...HOME_BRANDS, ...extra].map(b => `<button class="hb-tile${counts[b.c] ? '' : ' empty'}${b.wide ? ' wide' : ''}${b.full ? ' wide full' : ''}" data-brand="${esc(b.c)}" style="background:linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.05) 60%)${b.img ? `, url('${esc(b.img)}') center / cover no-repeat` : ''}, ${b.bg}${b.ring ? `;box-shadow:inset 0 0 0 2px ${b.ring}` : ''}">
+  const tiles = [...HOME_BRANDS, ...extra].map(b => `<button class="hb-tile${counts[b.c] ? '' : ' empty'}${b.wide ? ' wide' : ''}${b.third ? ' third' : ''}" data-brand="${esc(b.c)}" style="background:linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.05) 60%)${b.img ? `, url('${esc(b.img)}') center / cover no-repeat` : ''}, ${b.bg}${b.ring ? `;box-shadow:inset 0 0 0 2px ${b.ring}` : ''}">
       <span class="hb-name">${esc(b.label || b.c)}</span><span class="hb-sub">${counts[b.c] ? `${counts[b.c]} ${pEp(counts[b.c])}` : 'скоро'}${b.sub ? ' · ' + esc(b.sub) : ''}</span></button>`).join('');
   const newest = [...VIDEOS].sort((a, b) => byDate(b, a));
   const cont = VIDEOS.filter(isStarted).sort((a, b) => saved.started[b._id] - saved.started[a._id]);
@@ -9785,8 +9791,14 @@ $('rActive').addEventListener('click', e => {
 
 /* ---------- Сторінка випуску ---------- */
 function withNames(text) {
-  return esc(text).replace(TAG_RE, (_, r) =>
-    `<a class="name" href="#w-${esc(WKEY[r.toLowerCase()] || r)}">${esc(nameLabel(r))}</a>`);
+  // хештеги шукаємо в сирому тексті (інакше «Інтерв'ю» → «&#39;» ламався), «#1» — не ім'я
+  let out = '', last = 0;
+  for (const m of String(text).matchAll(TAG_RE)) {
+    if (/^\d+$/.test(m[1])) continue;
+    out += esc(text.slice(last, m.index)) + `<a class="name" href="#w-${esc(WKEY[m[1].toLowerCase()] || m[1])}">${esc(nameLabel(m[1]))}</a>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(String(text).slice(last));
 }
 const spoilOn = v => saved.noSpoilers && !isWatched(v);
 function segmentsHTML(list, spoil, v) {
@@ -10192,19 +10204,19 @@ function openCompare(a, b) {
 /* ---------- Для авторів: випуск із поста ---------- */
 const MONTHS = { 'січ': '01', 'лют': '02', 'берез': '03', 'квіт': '04', 'трав': '05', 'черв': '06', 'лип': '07', 'серп': '08', 'верес': '09', 'жовт': '10', 'листоп': '11', 'груд': '12' };
 // вікові позначки каналу: 🟢 10+ · ⚠️ 14+ · 🫦/🔴 16+
-const AGE_EMOJI = [[/🫦|🔴/u, '16+'], [/⚠/u, '14+'], [/🟢/u, '10+']];
+const AGE_EMOJI = [[/🔞/u, '18+'], [/🫦|🔴/u, '16+'], [/⚠/u, '14+'], [/🟢/u, '10+']];
 function ageNorm(a) {
   a = String(a || '').trim(); if (!a) return '';
   const n = a.match(/\d+\s*\+/); if (n) return n[0].replace(/\s/g, '');
   for (const [re, v] of AGE_EMOJI) if (re.test(a)) return v;
   return a;
 }
-const AGE_HINT = { '10+': 'без лайки й пошлості', '14+': 'трохи лайки, можливі жорсткі моменти', '16+': 'багато лайки, дорослих висловів або насильства' };
+const AGE_HINT = { '18+': 'тільки для дорослих', '10+': 'без лайки й пошлості', '14+': 'трохи лайки, можливі жорсткі моменти', '16+': 'багато лайки, дорослих висловів або насильства' };
 const KEYCAPS = ['0️⃣','1️⃣','2️⃣','3️⃣','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
 const keycap = n => n <= 10 ? KEYCAPS[n] : String(n).split('').map(d => KEYCAPS[+d]).join('');
 const VS_RE = /\b(vs\.?|v\.)[\s,]|\s(проти)\s/i;
 // службові рядки, які не потрібні на сайті
-const JUNK_RE = /віддячити|monobank|попередній випуск|наступний випуск|^[\s\p{Extended_Pictographic}\p{Regional_Indicator}️‍⃣]+$/iu;
+const JUNK_RE = /віддячити|monobank|gofile\.io|попередній випуск|наступний випуск|^[\s\p{Extended_Pictographic}\p{Regional_Indicator}️‍⃣]+$/iu;
 function parsePost(text) {
   const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const out = { segments: [], desc: [], warn: [], tags: [] };
@@ -10236,7 +10248,14 @@ function parsePost(text) {
   for (const l of lines.slice(1)) {
     const tm = l.match(TIME_RE);
     if (tm) { out.segments.push(`${tm[1]} — ${asMatch(l.slice(tm[0].length).replace(/^[—–-]\s*/, ''))}`); continue; }
-    if (/^(?:[0-9]️?⃣)+|^🔟/u.test(l)) { out.segments.push(asMatch(l)); continue; }   // матчі без таймкодів
+    // «🟥 (5:55) #А vs. #Б» — позначка + час у дужках
+    const pt = l.match(/^([\p{Extended_Pictographic}️‍]+)\s*\((\d{1,2}(?::\d{2}){1,2})\)\s*(.+)$/u);
+    if (pt) { const t = pt[2].split(':'); while (t.length < 3) t.unshift('0');
+      out.segments.push(`${t.map(x => x.padStart(2, '0')).join(':')} — ${asMatch(pt[1] + ' ' + pt[3])}`); continue; }
+    if (/^(?:[0-9]️?⃣)+|^🔟/u.test(l) || (/^[\p{Extended_Pictographic}️‍]+\s*\S/u.test(l) && VS_RE.test(l) && !JUNK_RE.test(l))) { out.segments.push(asMatch(l)); continue; }   // матчі без таймкодів
+    // «(Royal Rumble Qualifying Match)» одразу після матчу — дописуємо до нього
+    if (/^\(.+\)$/.test(l) && out.segments.length && IS_MATCH.test(out.segments[out.segments.length - 1]) && !/ — \(/.test(out.segments[out.segments.length - 1])) {
+      out.segments[out.segments.length - 1] += ` — ${l.slice(1, -1)}`; continue; }
     if (JUNK_RE.test(l)) continue;
     if (/^(#[\p{L}\p{N}_]+[\s,]*)+$/u.test(l)) { out.tags.push(...l.match(/#[\p{L}\p{N}_]+/gu).map(x => x.slice(1))); continue; }
     // поле: «Назва [емодзі] [:] значення» — двокрапка не обов'язкова
@@ -11032,6 +11051,36 @@ setTab(tabOfHash(location.hash));
 route();
 gcHit('/', SITE.name);
 loadCloud(() => { renderTab(); if (current) openVideo(current); });
+
+/* ПК: рядки-вкладки (фільтри, роки, «Цей день») гортаються коліщатком миші та перетягуванням */
+(function hScroll() {
+  const SEL = '.filters, .td-list, .tb-nav, .row4';
+  const can = el => el && el.scrollWidth > el.clientWidth + 2;
+  document.addEventListener('wheel', e => {
+    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    const el = e.target.closest && e.target.closest(SEL);
+    if (!can(el)) return;
+    const max = el.scrollWidth - el.clientWidth;
+    if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return;   // на краю — гортаємо сторінку
+    el.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 30 : 1);
+    e.preventDefault();
+  }, { passive: false });
+  let drag = null;
+  document.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    const el = e.target.closest && e.target.closest(SEL);
+    if (can(el)) drag = { el, x: e.clientX, left: el.scrollLeft, moved: false };
+  });
+  document.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 5) { drag.moved = true; drag.el.classList.add('dragging'); }
+    if (drag.moved) drag.el.scrollLeft = drag.left - dx;
+  });
+  document.addEventListener('pointerup', () => { if (drag) { const d = drag; setTimeout(() => d.el.classList.remove('dragging'), 0); if (d.moved) window._hsMoved = Date.now(); } drag = null; });
+  // після перетягування не «клацаємо» по вкладці, на якій відпустили мишу
+  document.addEventListener('click', e => { if (window._hsMoved && Date.now() - window._hsMoved < 80) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
 </script>
 </body>
 </html>
