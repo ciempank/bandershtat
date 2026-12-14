@@ -9563,7 +9563,22 @@ search.addEventListener('input', () => {
 
 /* ---------- Ростер ---------- */
 let rCat = 'Усі', advOpen = false;
-const rTitles = new Set(), rPlaces = new Set();   // розширений пошук: усі умови разом (І)
+const rTitles = new Set(), rPlaces = new Set(), rStatus = new Set();
+let rSort = 'name';
+const R_STATUS = [
+  ['active', '🟢 Діючі', w => !!w && /\b(Raw|SmackDown|NXT|AEW|TNA|AAA|NJPW|CMLL|MLW|Stardom|WOW)\b/.test(w.brand || '') && !/Помер/.test(w.brand || '')],
+  ['free', '🆓 Вільний агент', w => !!w && /Вільний агент/.test(w.brand || '')],
+  ['hof', '🏛 Зала слави', w => !!w && /Зала слави/.test(w.brand || '')],
+  ['legend', '👑 Легенда', w => !!w && /Легенда/.test(w.brand || '')],
+  ['dead', '🕯 Померлі', w => !!w && (/Помер/.test(w.brand || '') || !!w.died)],
+];
+const R_SORT = [
+  ['name', '🔤 За ім\'ям'],
+  ['tall', '📏 Найвищі', w => w && w.height, -1],
+  ['short', '📏 Найнижчі', w => w && w.height, 1],
+  ['heavy', '⚖️ Найважчі', w => w && w.weight, -1],
+  ['light', '⚖️ Найлегші', w => w && w.weight, 1],
+];   // розширений пошук: усі умови разом (І)
 const placesOf = w => (w && w.from ? w.from.split(', ') : []);
 const ROSTER_CATS = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди', 'Інші', 'Команди', 'Персонал'];
 function personCats(p) {             // рестлер може бути одразу в кількох (Raw + Легенди)
@@ -9618,7 +9633,7 @@ function countApps(p) {
 }
 function holds(w, t) { return !!w && (((w.titles || {})[t] || 0) + ((w.awards || {})[t] || 0)) > 0; }
 function renderAdv() {
-  const n = rTitles.size + rPlaces.size;
+  const n = rTitles.size + rPlaces.size + rStatus.size + (rSort !== 'name' ? 1 : 0);
   $('advBtn').textContent = n ? `⚙ Фільтри · ${n}` : '⚙ Фільтри';
   $('advBtn').classList.toggle('on', n > 0 || advOpen);
   const box = $('rAdv');
@@ -9628,7 +9643,15 @@ function renderAdv() {
   for (const k in WRESTLERS) for (const pl of placesOf(WRESTLERS[k])) pc[pl] = (pc[pl] || 0) + 1;
   const places = Object.entries(pc).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
   const titles = Object.entries(ALL_TITLES).sort((x, y) => x[1].award - y[1].award || y[1].holders - x[1].holders);
+  const sc = {};
+  for (const [id, , f] of R_STATUS) sc[id] = Object.values(WRESTLERS).filter(f).length;
   box.innerHTML = `
+    <div class="adv-h">↕️ Сортування</div>
+    <div class="adv-chips">${R_SORT.map(([id, l]) =>
+      `<button class="chip ${rSort === id ? 'active' : ''}" data-as="${id}">${l}</button>`).join('')}</div>
+    <div class="adv-h">🏷 Статус <small>(можна кілька — мають бути всі)</small></div>
+    <div class="adv-chips">${R_STATUS.map(([id, l]) =>
+      `<button class="chip ${rStatus.has(id) ? 'active' : ''}" data-ast="${id}">${l} <small>${sc[id]}</small></button>`).join('')}</div>
     <div class="adv-h">🏆 Має титул <small>(можна кілька — мають бути всі)</small></div>
     <div class="adv-chips">${titles.map(([t, m]) =>
       `<button class="chip ${rTitles.has(t) ? 'active' : ''}" data-at="${esc(t)}">${m.award ? '⭐' : '🏆'} ${esc(t)} <small>${m.holders}</small></button>`).join('')}</div>
@@ -9642,7 +9665,7 @@ function renderRoster() {
     `<button class="chip ${c === rCat ? 'active' : ''}" data-rcat="${esc(c)}">${esc(c)}</button>`).join('');
   renderAdv();
   const q = $('rSearch').value.trim().toLowerCase();
-  const adv = rTitles.size + rPlaces.size > 0;
+  const adv = rTitles.size + rPlaces.size + rStatus.size > 0;
   const list = Object.values(PEOPLE)
     .map(p => ({ p, name: nameLabel(p.raw) }))
     .filter(({ p, name }) => {
@@ -9652,16 +9675,28 @@ function renderRoster() {
       for (const t of rTitles) if (!holds(w, t)) return false;
       const pls = placesOf(w);
       for (const pl of rPlaces) if (!pls.includes(pl)) return false;
+      for (const st of rStatus) if (!R_STATUS.find(x => x[0] === st)[2](w)) return false;
       return !q || qMatch(personHay(p.low), q) || p.low.includes(q.replace(/\s/g, ''));
     });
   // з одним титулом — сортуємо за кількістю, інакше за ім'ям
   const one = rTitles.size === 1 ? [...rTitles][0] : null;
   const cnt = w => one && w ? ((w.titles || {})[one] || (w.awards || {})[one] || 0) : 0;
-  list.sort((a, b) => cnt(WRESTLERS[WKEY[b.p.low]]) - cnt(WRESTLERS[WKEY[a.p.low]]) || a.name.localeCompare(b.name));
+  const srt = R_SORT.find(x => x[0] === rSort) || R_SORT[0];
+  const sv = srt[2] ? (p => srt[2](WRESTLERS[WKEY[p.low]]) || null) : null;
+  list.sort((a, b) => {
+    if (sv) {                                   // без даних — у кінець
+      const x = sv(a.p), y = sv(b.p);
+      if (x == null || y == null) { if (x != y) return x == null ? 1 : -1; }
+      else if (x !== y) return (x - y) * srt[3];
+    }
+    return cnt(WRESTLERS[WKEY[b.p.low]]) - cnt(WRESTLERS[WKEY[a.p.low]]) || a.name.localeCompare(b.name);
+  });
 
   const pills = [
     ...[...rTitles].map(t => `<span class="pill">${ALL_TITLES[t] && ALL_TITLES[t].award ? '⭐' : '🏆'} <b>${esc(t)}</b><button data-rt="${esc(t)}" aria-label="Прибрати">×</button></span>`),
     ...[...rPlaces].map(pl => `<span class="pill">📍 <b>${esc(pl)}</b><button data-rp="${esc(pl)}" aria-label="Прибрати">×</button></span>`),
+    ...[...rStatus].map(st => `<span class="pill"><b>${R_STATUS.find(x => x[0] === st)[1]}</b><button data-rs="${st}" aria-label="Прибрати">×</button></span>`),
+    ...(rSort !== 'name' ? [`<span class="pill"><b>${srt[1]}</b><button data-rsort aria-label="Прибрати">×</button></span>`] : []),
   ];
   $('rActive').innerHTML = pills.length ? pills.join(' ') + ` <span class="found">Знайдено: <b>${list.length}</b></span>` : '';
   $('rActive').classList.toggle('show', pills.length > 0);
@@ -9669,7 +9704,8 @@ function renderRoster() {
     const w = WRESTLERS[WKEY[p.low]];
     const c = countApps(p);
     const extra = one && w ? `${ALL_TITLES[one].award ? '⭐' : '🏆'}×${cnt(w)}` : '';
-    const meta = [extra, w && w.brand, c.matches ? `${c.matches} ${plural(c.matches, 'матч', 'матчі', 'матчів')}` : c.eps ? `${c.eps} ${pEp(c.eps)}` : 'ще немає у випусках']
+    const hw = !w ? '' : /tall|short/.test(rSort) ? (w.height ? w.height + ' см' : 'зріст ?') : /heavy|light/.test(rSort) ? (w.weight ? w.weight + ' кг' : 'вага ?') : '';
+    const meta = [hw, extra, w && w.brand, c.matches ? `${c.matches} ${plural(c.matches, 'матч', 'матчі', 'матчів')}` : c.eps ? `${c.eps} ${pEp(c.eps)}` : 'ще немає у випусках']
       .filter(Boolean).join(' · ');
     return `<a class="wcard ${w ? '' : 'nodata'}" href="#w-${esc(p.raw)}">
       <div class="avatar">${avatarHTML(p, name)}</div>
@@ -9686,15 +9722,21 @@ $('rSearch').addEventListener('input', renderRoster);
 $('advBtn').addEventListener('click', () => { advOpen = !advOpen; renderRoster(); });
 $('rAdv').addEventListener('click', e => {
   const t = e.target.closest('[data-at]'), pl = e.target.closest('[data-ap]');
-  if (t) { rTitles.has(t.dataset.at) ? rTitles.delete(t.dataset.at) : rTitles.add(t.dataset.at); }
+  const st = e.target.closest('[data-ast]'), so = e.target.closest('[data-as]');
+  if (st) { rStatus.has(st.dataset.ast) ? rStatus.delete(st.dataset.ast) : rStatus.add(st.dataset.ast); }
+  else if (so) rSort = so.dataset.as;
+  else if (t) { rTitles.has(t.dataset.at) ? rTitles.delete(t.dataset.at) : rTitles.add(t.dataset.at); }
   else if (pl) { rPlaces.has(pl.dataset.ap) ? rPlaces.delete(pl.dataset.ap) : rPlaces.add(pl.dataset.ap); }
-  else if (e.target.closest('[data-reset]')) { rTitles.clear(); rPlaces.clear(); }
+  else if (e.target.closest('[data-reset]')) { rTitles.clear(); rPlaces.clear(); rStatus.clear(); rSort = 'name'; }
   else return;
   renderRoster();
 });
 $('rActive').addEventListener('click', e => {
   const t = e.target.closest('[data-rt]'), pl = e.target.closest('[data-rp]');
-  if (t) rTitles.delete(t.dataset.rt);
+  const st = e.target.closest('[data-rs]');
+  if (st) rStatus.delete(st.dataset.rs);
+  else if (e.target.closest('[data-rsort]')) rSort = 'name';
+  else if (t) rTitles.delete(t.dataset.rt);
   else if (pl) rPlaces.delete(pl.dataset.rp);
   else return;
   renderRoster();
