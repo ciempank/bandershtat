@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797216016737,
+ "updatedAt": 1797216050608,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -281,7 +281,7 @@ window.CAT_DATA = {
  },
  "videos": {
   "2026-11-07-4n3mba": {
-   "title": "CrownJewel 2026",
+   "title": "Crown Jewel 2026",
    "category": "PLE",
    "date": "2026-11-07",
    "poster": "",
@@ -292,7 +292,7 @@ window.CAT_DATA = {
    "segments": [
     "00:36 — Cold Open",
     "03:37 —1️⃣ #CodyRhodes vs. #RandyOrton - Last Man Standing Match",
-    "40:39 —2️⃣ #TheVision (#AustinTheory & #BronBreakker)  (c) vs. #JeVonEvans & #Penta - матч за титули командних чемпіонів світу",
+    "40:39 —2️⃣ The Vision (#AustinTheory & #BronBreakker)  (c) vs. #JeVonEvans & #Penta - матч за титули командних чемпіонів світу",
     "01:05:30 —3️⃣ #ChelseaGreen vs. #LivMorgan - матч за титул чемпіонки Crown Jewel",
     "01:35:32 —4️⃣ #RomanReigns vs. #SamiZayn - матч за титул чемпіона Crown Jewel"
    ]
