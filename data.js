@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797216124203,
+ "updatedAt": 1797216192261,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -280,6 +280,9 @@ window.CAT_DATA = {
   },
   "VantaTheUnknown": {
    "photo": "https://static.wikia.nocookie.net/prowrestling/images/2/25/Jessica_Bogdanov.png/revision/latest?cb=20260614154034"
+  },
+  "ShidoAsh": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8f6d0cb1-82fa-48f9-abbe-3a72efcba428/dn92jjp-4e6e0ea5-79e9-46c3-8e00-0d6cec9d0044.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi84ZjZkMGNiMS04MmZhLTQ4ZjktYWJiZS0zYTcyZWZjYmE0MjgvZG45MmpqcC00ZTZlMGVhNS03OWU5LTQ2YzMtOGUwMC0wZDZjZWM5ZDAwNDQucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.8cskRwQyEbnDP5GHB6piDCK7ZoPCEFJwsnE16LGtK1s"
   }
  },
  "videos": {
