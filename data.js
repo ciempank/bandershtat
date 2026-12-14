@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797211948100,
+ "updatedAt": 1797212004544,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -201,6 +201,9 @@ window.CAT_DATA = {
   },
   "ShawnMichaels": {
    "photo": "https://freepngimg.com/thumb/shawn_michaels/11-2-shawn-michaels-transparent.png"
+  },
+  "Sheamus": {
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2021/08/69640_Sheamus_12202019rf_056_Profile--e78f54cfb27b1ded3e1663a36ddc3175.png"
   }
  },
  "videos": {
