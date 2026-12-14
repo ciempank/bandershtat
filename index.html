@@ -151,6 +151,10 @@
   .filters.small { margin-top: 8px; }
   .filters.small .chip { padding: 5px 12px; font-size: 12px; }
   .filters.small .chip.active { background: #fff; border-color: #fff; color: #000; }
+  #headVideos .chip { padding: 8px 16px; font-size: 15px; }
+  #headVideos .filters.small .chip { padding: 6px 14px; font-size: 14px; }
+  .chip.free { border-color: rgba(47,191,113,.6); color: #5fe39b; }
+  .chip.free.active { background: #2fbf71; border-color: #2fbf71; color: #fff; }
   .sep { flex-shrink: 0; width: 1px; height: 20px; background: var(--line); margin: 0 4px; }
 
   /* активний фільтр за іменем / ведучим */
@@ -206,7 +210,7 @@
     transition: transform .15s;
   }
   .item:hover { transform: translateY(-4px); }
-  .item:hover .poster { box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 0 1px rgba(226,59,59,.55), 0 0 26px rgba(226,59,59,.25); }
+  .item:hover .poster, .item:active .poster { box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 0 1px rgba(var(--glow, 226,59,59),.7), 0 0 26px rgba(var(--glow, 226,59,59),.35); }
   .poster { transition: box-shadow .2s; }
   .item:active { transform: scale(.98); }
   .poster {
@@ -392,6 +396,7 @@
 
 
   /* ---------- Вибір авторів ---------- */
+  .freeb { position: absolute; top: 8px; right: 8px; padding: 3px 8px; border-radius: 6px; background: #2fbf71; color: #fff; font-size: 11px; font-weight: 900; letter-spacing: .6px; box-shadow: 0 2px 10px rgba(47,191,113,.5); }
   .pickb {
     position: absolute; bottom: 8px; left: 8px; padding: 3px 8px; border-radius: 6px;
     background: linear-gradient(135deg, #ff7a18, #e23b3b); color: #fff;
@@ -606,7 +611,14 @@
   @media (max-width: 600px) { .imp-grid { grid-template-columns: 1fr; } }
   /* ---- Режим адміна ---- */
   .adm-edit { border-color: rgba(246,207,79,.5) !important; }
-  .adm-bar { position: fixed; left: 12px; bottom: 12px; z-index: 30; display: flex; gap: 6px; }
+  .adm-bar { position: fixed; right: 12px; bottom: 12px; z-index: 30; display: flex; gap: 6px; }
+  .back-fab { display: none; }
+  @media (max-width: 900px) {
+    .back-fab:not([hidden]) { display: block; position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 70;
+      padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(16,16,20,.72); color: #fff;
+      font: 700 13px/1 inherit; font-family: inherit; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgba(0,0,0,.45); opacity: .9; }
+    .back-fab:active { transform: scale(.95); }
+  }
   .adm-bar a { background: #f6cf4f; color: #111; font-weight: 900; font-size: 12px; padding: 7px 11px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
   .adm-msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; }
   .adm-msg.ok { background: rgba(47,184,122,.12); border: 1px solid rgba(47,184,122,.4); }
@@ -817,6 +829,7 @@
 <div class="splash" id="splash"><img id="splashLogo" alt=""><div class="splash-name" id="splashName"></div></div>
 
 <div class="detail" id="detail"></div>
+<button class="back-fab" id="backFab" hidden aria-label="Назад">← Назад</button>
 
 <script>
 // правки з режиму адміна лежать у data.js поруч з index.html; підвантажуємо його в обхід кешу
@@ -5658,7 +5671,8 @@ VIDEOS.forEach(v => {
 });
 const byDate = (a, b) => (a.date || '').localeCompare(b.date || '');
 const PICK_CAT = '🔥 Вибір авторів';
-const cats = ['Усі', ...new Set([...VIDEOS].sort(byDate).reverse().map(v => v.category).filter(Boolean))];
+const FREE_CAT = 'Безкоштовно';          // відкриті відео й нарізки — кнопка завжди є, навіть поки порожньо
+const cats = ['Усі', FREE_CAT, ...new Set([...VIDEOS].sort(byDate).reverse().map(v => v.category).filter(c => c && c !== FREE_CAT))];
 if (VIDEOS.some(v => v.pick)) cats.push(PICK_CAT);
 const allHosts = [...new Set(VIDEOS.flatMap(hostsOf))];
 
@@ -5780,6 +5794,7 @@ function setTab(t) {
   search.placeholder = t === 'home' ? 'Пошук: випуск, рестлер, матч…' : t === 'roster' ? 'Пошук рестлера…' : t === 'ratings' ? 'Пошук у рейтингах…' : 'Пошук: випуск, рестлер, матч…';
   search.value = t === 'roster' ? $('rSearch').value : t === 'ratings' ? kq : vq;
   renderTab();
+  updateBack();
 }
 function renderTab() { tab === 'home' ? renderHome() : tab === 'roster' ? renderRoster() : tab === 'ratings' ? renderRatings() : render(); }
 const TAB_HASH = { home: '', videos: '#videos', roster: '#roster', ratings: '#ratings' };
@@ -5815,7 +5830,7 @@ function renderHeader() {
   $('spoilBtn').classList.toggle('on', saved.noSpoilers);
   $('rateBtn').classList.toggle('on', saved.showRatings);
   $('filters').innerHTML = cats.map(c =>
-    `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+    `<button class="chip ${c === activeCat ? 'active' : ''}${c === FREE_CAT ? ' free' : ''}" data-cat="${esc(c)}">${c === FREE_CAT ? '🆓 ' : ''}${esc(c)}</button>`).join('');
 
   const avail = new Set(VIDEOS.filter(v => baseFilter(v, true)).map(yearOf));
   if (activeYear !== ALL_YEARS && !avail.has(activeYear)) activeYear = ALL_YEARS;
@@ -6440,15 +6455,18 @@ function ratingChip(v) {
   return ` <span class="rt rt-chip ${tierOf(r.viewers)[1]}" title="Оцінка глядачів">★ ${fmtR(r.viewers)}</span>`;
 }
 
+// колір підсвітки картки при наведенні — за брендом (r,g,b)
+const CAT_GLOW = { Raw: '226,59,59', SmackDown: '58,160,255', PLE: '155,77,255', NXT: '242,194,48', AEW: '170,176,184', 'Безкоштовно': '47,191,113' };
 function card(v) {
   const w = isWatched(v), s = isStarted(v);
   return `
-    <a class="item ${w ? 'watched' : ''}" href="#v-${esc(v._id)}">
+    <a class="item ${w ? 'watched' : ''}" href="#v-${esc(v._id)}"${CAT_GLOW[v.category] ? ` style="--glow:${CAT_GLOW[v.category]}"` : ''}>
       <div class="poster">
         ${posterHTML(v)}
         ${v.category ? `<div class="badge">${esc(v.category)}</div>` : ''}
         ${isNew(v) && !w ? '<div class="new">НОВЕ</div>' : ''}
         ${v.pick ? '<div class="pickb" title="Вибір авторів">🔥 Вибір авторів</div>' : ''}
+        ${v.category === FREE_CAT ? '<div class="freeb">FREE</div>' : ''}
         ${w ? '<div class="state w">✓ Переглянуто</div>' : s ? '<div class="state s">▶ Почато</div><div class="bar"></div>' : ''}
         <div class="hover">Детальніше</div>
       </div>
@@ -6526,6 +6544,7 @@ const HOME_BRANDS = [
   { c: 'AEW', bg: 'linear-gradient(135deg,#2a2a2a,#000)', sub: 'All Elite Wrestling', ring: '#c9a227', img: 'posters/brand-aew.webp' },
   { c: 'NXT', bg: 'linear-gradient(135deg,#c9a227,#3d3206)', sub: 'нове покоління', img: 'posters/brand-nxt.webp' },
   { c: 'PLE', label: 'PLE / Супершоу', bg: 'linear-gradient(135deg,#7a2bd1,#250b45)', sub: 'преміальні шоу', wide: true, img: 'posters/brand-ple.webp' },
+  { c: 'Безкоштовно', label: '🆓 Безкоштовно', bg: 'linear-gradient(135deg,#1f9d5c,#0a3320)', sub: 'відкритий доступ для всіх', wide: true, img: 'posters/brand-free.webp' },
 ];
 function renderHome() {
   const counts = {}; VIDEOS.forEach(v => { counts[v.category] = (counts[v.category] || 0) + 1; });
@@ -6914,7 +6933,7 @@ function openWrestler(p) {
   if (w) {
     const st = [];
     if (w.born && w.died) { const a = yearsSince(w.born) - yearsSince(w.died) - (w.died.slice(5) < w.born.slice(5) ? 1 : 0); st.push(['Прожив', `${a} ${pYears(a)}`, `${fmtDate(w.born)} — ${fmtDate(w.died)}`]); }
-    else if (w.born) { const al = ageList(), ix = al.findIndex(x => x.k === WKEY[p.low]); st.push(['Вік', `${yearsSince(w.born)} ${pYears(yearsSince(w.born))}`, fmtDate(w.born) + (ix >= 0 ? ` · #${ix + 1} найстарший з ${al.length}` : ''), ix >= 0 ? WKEY[p.low] : '']); }
+    else if (w.born) { const al = ageList(), ix = al.findIndex(x => x.k === WKEY[p.low]); st.push(['Вік', `${yearsSince(w.born)} ${pYears(yearsSince(w.born))}`, fmtDate(w.born), ix >= 0 ? WKEY[p.low] : '']); }
     if (w.died && !w.born) st.push(['Помер', fmtDate(w.died), '']);
     if (w.height) st.push(['Зріст', `${w.height} см`, '']);
     if (w.weight) st.push(['Вага', `${w.weight} кг`, '']);
@@ -7375,7 +7394,7 @@ function openVideoEditor(id) {
   const isNew = id === 'new';
   const v = isNew ? { category: 'Raw', date: new Date().toISOString().slice(0, 10) } : VIDEOS.find(x => x._id === id);
   if (!v) { location.hash = '#admin'; return; }
-  const cats = [...new Set(['Raw', 'SmackDown', 'NXT', 'PLE', 'AEW', ...VIDEOS.map(x => x.category).filter(Boolean)])];
+  const cats = [...new Set(['Raw', 'SmackDown', 'NXT', 'PLE', 'AEW', FREE_CAT, ...VIDEOS.map(x => x.category).filter(Boolean)])];
   detail.innerHTML = `<div class="panel">
     <div class="t-head"><div class="t-icon">${isNew ? '➕' : '✏️'}</div><div class="t-name">${isNew ? 'Новий випуск' : 'Редагування випуску'}</div>
       <div class="t-sub">${isNew ? 'Заповни поля або встав текст поста' : esc(v.title)}</div><button class="close" aria-label="Закрити">×</button></div>
@@ -7827,24 +7846,31 @@ $('ratingsBody').addEventListener('click', e => {
 });
 
 /* ---------- Оверлей і навігація ---------- */
+// «Назад»: рідна стрілка Telegram угорі + маленька кнопка внизу на телефоні. На Головній — немає.
+function updateBack() {
+  const can = detail.classList.contains('open') || tab !== 'home';
+  if (inTelegram) can ? tg.BackButton.show() : tg.BackButton.hide();
+  const f = document.getElementById('backFab'); if (f) f.hidden = !can;
+}
 function showOverlay() {
   detail.classList.add('open');
   detail.scrollTop = 0;
   document.body.classList.add('locked');
-  if (inTelegram) tg.BackButton.show();
+  updateBack();
 }
 function closeOverlay() {
   current = null;
   detail.classList.remove('open');
   document.body.classList.remove('locked');
-  if (inTelegram) tg.BackButton.hide();
+  updateBack();
 }
 // номер кроку в історії — щоб «Назад» не виводив за межі сайту
 let idx = 0, replacing = false;
 try { history.replaceState({ i: 0 }, ''); } catch (e) {}
 function goBack() {
+  const open = detail.classList.contains('open');
   if (idx > 0) history.back();
-  else location.hash = TAB_HASH[tab] || '';
+  else location.hash = open ? (TAB_HASH[tab] || '') : '';
 }
 function route() {
   const h = decodeURIComponent(location.hash);
@@ -7955,6 +7981,7 @@ document.addEventListener('keydown', e => {
   }
 });
 if (inTelegram) tg.BackButton.onClick(goBack);
+$('backFab').addEventListener('click', goBack);
 
 setTab(tabOfHash(location.hash));
 route();
