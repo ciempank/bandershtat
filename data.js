@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797234568401,
+ "updatedAt": 1797234819683,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -389,6 +389,16 @@ window.CAT_DATA = {
     "02:35:51 — #TheRock 30 років кар'єри",
     "03:01:35 — 4️⃣ WarGames Ten Man Tag Team Match: #TheBloodline (#JacobFatu, #JeyUso, #JimmyUso, #RomanReigns & #SoloSikoa) vs. #The946 (#BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice & #RoyceKeys) (w/#JaidaParker)"
    ]
+  },
+  "2025-10-11-gfrhtl": {
+   "title": "Crown Jewel 2025",
+   "category": "PLE",
+   "date": "2025-10-11",
+   "poster": "posters/Crown Jewel'25 Заглушка.webp",
+   "link": "https://t.me/c/2154937311/1423",
+   "subtitle": "Австралійський Руднічок",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 30fps"
   }
  },
  "videosDeleted": []
