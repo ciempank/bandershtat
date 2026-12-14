@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797209965782,
+ "updatedAt": 1797210235837,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -142,6 +142,14 @@ window.CAT_DATA = {
   },
   "LexLuger": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Lex_Luger_pro.png"
+  },
+  "LilYachty": {
+   "photo": "https://wrestlingprofiles.com/wp-content/uploads/2026/08/Lil-Yachty.webp",
+   "brand": "SmackDown",
+   "from": "Atlanta, Georgia, USA",
+   "born": "1997-08-23",
+   "debut": "2026-04-03",
+   "name": "Lil Yachty"
   }
  },
  "videos": {
