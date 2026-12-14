@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797215598719,
+ "updatedAt": 1797215637335,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -262,6 +262,9 @@ window.CAT_DATA = {
   },
   "JacksonGoonrey": {
    "photo": "https://static.wikia.nocookie.net/prowrestling/images/e/e9/Scott_Green.png/revision/latest/scale-to-width/360?cb=20260709225149"
+  },
+  "JohnnieRobbie": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/441a93a7-b36d-484e-84a6-7fb208959b07/dgw0j7j-5270ede1-80da-46da-b8df-51b3afead71b.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi80NDFhOTNhNy1iMzZkLTQ4NGUtODRhNi03ZmIyMDg5NTliMDcvZGd3MGo3ai01MjcwZWRlMS04MGRhLTQ2ZGEtYjhkZi01MWIzYWZlYWQ3MWIucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.xPTg9Fc3sANMbgxeq6sg1PwYemTr-qufnvltX8srKAU"
   }
  },
  "videos": {
