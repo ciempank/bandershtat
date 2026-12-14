@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797215533092,
+ "updatedAt": 1797215567111,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -256,6 +256,9 @@ window.CAT_DATA = {
   },
   "ElijahHolyfield": {
    "photo": "https://ripped.topps.com/wp-content/uploads/2025/04/elijah-holyfield-700x566.webp"
+  },
+  "GypsyMac": {
+   "photo": "https://i.namu.wiki/i/p5hAWAbG-WwGWwaWlMLtz8OmKie_oSuX7O7PqUU1Yz1WAgeXUQkpyqzmimmWmDSQOB6PgEUh8u7MaHf1ouhKEg.webp"
   }
  },
  "videos": {
