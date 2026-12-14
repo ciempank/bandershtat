@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797210652802,
+ "updatedAt": 1797210752964,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -15,7 +15,7 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/04/AleisterBlack_03172025AK_15093_Profile--c3e2607d6ede84bd77e0f4e4465abf1f.png"
   },
   "AngeloDawkins": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/07/PROFITS_05042026RW_5024_Profile.png"
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/78972eb6-ae5a-412e-844a-21a92ae0ced3/dm31mkq-4bbc278f-db7a-4d96-97a5-48569a428ed5.png/v1/fill/w_1280,h_1591/angelo_dawkins_wwe_new_render_2026_by_maryxavier_dm31mkq-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTU5MSIsInBhdGgiOiIvZi83ODk3MmViNi1hZTVhLTQxMmUtODQ0YS0yMWE5MmFlMGNlZDMvZG0zMW1rcS00YmJjMjc4Zi1kYjdhLTRkOTYtOTdhNS00ODU2OWE0MjhlZDUucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.9aPoCXMhFkCgUz0H8-w3VWu8vc2l_OJN48z8EweXfGU"
   },
   "Asuka": {
    "brand": "Легенда"
