@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797234491252,
+ "updatedAt": 1797234511299,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -307,7 +307,7 @@ window.CAT_DATA = {
    "title": "Money in the Bank 2026",
    "category": "PLE",
    "date": "2026-10-10",
-   "poster": "",
+   "poster": "posters/money in the bank 2026.webp",
    "link": "https://t.me/c/2154937311/2179",
    "subtitle": "Гривня в Банці 2026  😀",
    "hosts": "Андрєєв, Нікіфоров",
