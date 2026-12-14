@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797234819683,
+ "updatedAt": 1797234832814,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -398,7 +398,8 @@ window.CAT_DATA = {
    "link": "https://t.me/c/2154937311/1423",
    "subtitle": "Австралійський Руднічок",
    "hosts": "Андрєєв, Нікіфоров, Безлад",
-   "quality": "1080p · 30fps"
+   "quality": "1080p · 30fps",
+   "pick": true
   }
  },
  "videosDeleted": []
