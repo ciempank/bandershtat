@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797212595473,
+ "updatedAt": 1797212648213,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -220,6 +220,9 @@ window.CAT_DATA = {
   "TheRock": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/78972eb6-ae5a-412e-844a-21a92ae0ced3/dkrwa51-b2f18ac7-72ae-4386-9427-7f49fe3b5d25.png/v1/fill/w_1280,h_1918/the_rock_wwe_render_png_2025_by_maryxavier_dkrwa51-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTkxOCIsInBhdGgiOiIvZi83ODk3MmViNi1hZTVhLTQxMmUtODQ0YS0yMWE5MmFlMGNlZDMvZGtyd2E1MS1iMmYxOGFjNy03MmFlLTQzODYtOTQyNy03ZjQ5ZmUzYjVkMjUucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.J48HnXeBPA55CsdiVcUVJmaHqqcyvf5urVpwlUmm1vQ",
    "from": "Miami, Florida, USA"
+  },
+  "TitoSantana": {
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Tito_Santana_pro.png"
   }
  },
  "videos": {
