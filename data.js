@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797212191800,
+ "updatedAt": 1797212286910,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -213,6 +213,9 @@ window.CAT_DATA = {
   },
   "TamaTonga": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/08/MFTS_08212026RW_0068_Profile.png"
+  },
+  "TedDiBiase": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/9d0ec099-4a20-469d-98ed-2203317e4c30/dgxm6ih-5df8da50-c07c-4f07-8405-efbf1be39c5e.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi85ZDBlYzA5OS00YTIwLTQ2OWQtOThlZC0yMjAzMzE3ZTRjMzAvZGd4bTZpaC01ZGY4ZGE1MC1jMDdjLTRmMDctODQwNS1lZmJmMWJlMzljNWUucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.QArIfljJVOiYT5QXXZY10EnlUeZ1QLe5E3OuGvuM0v4"
   }
  },
  "videos": {
