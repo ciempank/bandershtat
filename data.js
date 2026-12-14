@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797209881061,
+ "updatedAt": 1797209965782,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -139,6 +139,9 @@ window.CAT_DATA = {
   },
   "LeonSlather": {
    "photo": "https://ds8qsozpt6l3b.cloudfront.net/fighters/cutouts/7f3fa0b30d57f7a6f29a8bad88c8c74b-1-2.png"
+  },
+  "LexLuger": {
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Lex_Luger_pro.png"
   }
  },
  "videos": {
