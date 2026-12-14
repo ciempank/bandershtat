@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797211722814,
+ "updatedAt": 1797211829208,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -192,6 +192,9 @@ window.CAT_DATA = {
   },
   "RickySteamboat": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ricky_Steamboat_pro.png"
+  },
+  "RobVanDam": {
+   "photo": "https://images.squarespace-cdn.com/content/v1/63162d92e5302f1a8f91e419/243f19ee-a607-4557-9cb0-5443a6d2d9ad/RVD%2BPNG+CN.png?format=500w"
   }
  },
  "videos": {
