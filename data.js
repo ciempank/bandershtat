@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797207097043,
+ "updatedAt": 1797207218082,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -48,6 +48,12 @@ window.CAT_DATA = {
   "BrockLesnar": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2025/09/brock_lesnar_Profile.png",
    "brand": "Легенда"
+  },
+  "Carlito": {
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/04/Carlito_07082024ca_0559_Profile--2b31e46eb3df030a20a97d4aa0642090.png",
+   "brand": "Легенда, Вільний агент",
+   "from": "San Juan, Puerto Rico",
+   "name": "Carlito"
   }
  },
  "videos": {
