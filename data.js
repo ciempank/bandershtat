@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797215703108,
+ "updatedAt": 1797215802646,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -268,6 +268,9 @@ window.CAT_DATA = {
   },
   "MaxAbrams": {
    "photo": "https://static.wikia.nocookie.net/prowrestling/images/2/2d/Mike_Cunningham.png/revision/latest/smart/width/250/height/250?cb=20251126000238"
+  },
+  "LaylaDiggs": {
+   "photo": "https://ripped.topps.com/wp-content/uploads/2025/04/layla-diggs-700x566.webp"
   }
  },
  "videos": {
