@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797210435487,
+ "updatedAt": 1797210566393,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -159,6 +159,9 @@ window.CAT_DATA = {
   },
   "MachiManRandySavage": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Randy_Savage_pro.png"
+  },
+  "MattHardy": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1f2e3247-62d6-4d91-8b66-596cdde4d62b/de4jqwv-30403108-d70e-435a-ae62-8cbcfec5527e.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8xZjJlMzI0Ny02MmQ2LTRkOTEtOGI2Ni01OTZjZGRlNGQ2MmIvZGU0anF3di0zMDQwMzEwOC1kNzBlLTQzNWEtYWU2Mi04Y2JjZmVjNTUyN2UucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.Y5DxY9DMQp7iK96Pukd5kUYLqh7YXTTLK-K23ZVDZcE"
   }
  },
  "videos": {
