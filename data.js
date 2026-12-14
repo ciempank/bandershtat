@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797215886771,
+ "updatedAt": 1797215955266,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -274,6 +274,10 @@ window.CAT_DATA = {
   },
   "TateWilder": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8f6d0cb1-82fa-48f9-abbe-3a72efcba428/dly0pch-cbcce40b-9f9a-4701-9168-6de3503fbdf6.png/v1/fill/w_637,h_1254/tate_wilder_wwe_nxt_evolve_2026_by_wwestarrender_dly0pch-pre.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI3MCIsInBhdGgiOiIvZi84ZjZkMGNiMS04MmZhLTQ4ZjktYWJiZS0zYTcyZWZjYmE0MjgvZGx5MHBjaC1jYmNjZTQwYi05ZjlhLTQ3MDEtOTE2OC02ZGUzNTAzZmJkZjYucG5nIiwid2lkdGgiOiI8PTY0NiJ9XV0sImF1ZCI6WyJ1cm46c2VydmljZTppbWFnZS5vcGVyYXRpb25zIl19._TQCXQlxUVM1DtQjtRFevaC9pa-C9fPdybM0GGn8QP4"
+  },
+  "TheBellaTwins": {
+   "photo": "https://static.wikia.nocookie.net/prowrestling/images/6/63/Bellas-1.png/revision/latest?cb=20170728071320",
+   "name": "The Bella Twins"
   }
  },
  "videos": {
