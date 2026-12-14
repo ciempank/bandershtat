@@ -446,6 +446,13 @@
   .hb-tile.empty { opacity: .55; }
   .hb-name { font-size: 30px; font-weight: 900; letter-spacing: -.5px; line-height: 1; text-transform: uppercase; font-style: italic; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
   .hb-sub { font-size: 12px; opacity: .85; margin-top: 6px; font-weight: 600; }
+  @media (min-width: 601px) {          /* ПК: по центру 4 квадрати, під ними 2 банери рівно по краях верхнього ряду */
+    .hb-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; max-width: 920px; margin: 0 auto; }
+    .hb-tile { min-height: 0; aspect-ratio: 1 / 1; padding: 16px 18px; }
+    .hb-tile.wide { grid-column: span 2; aspect-ratio: 8 / 3; min-height: 0; }
+    .hb-name { font-size: clamp(15px, 2.2vw, 24px); }
+    .hb-tile.wide .hb-name { font-size: clamp(18px, 2.8vw, 30px); }
+  }
   @media (max-width: 600px) {
     .hb-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
     .hb-tile { min-height: 0; aspect-ratio: 1 / 1; padding: 12px 14px; }
