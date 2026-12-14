@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797206537069,
+ "updatedAt": 1797206682437,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -23,6 +23,9 @@ window.CAT_DATA = {
   "Batista": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0c782e4c-fae0-4a87-b7b1-a752598d9df9/daq3l02-d57dd8b5-63f2-43bc-beb1-a37e1144ba9a.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8wYzc4MmU0Yy1mYWUwLTRhODctYjdiMS1hNzUyNTk4ZDlkZjkvZGFxM2wwMi1kNTdkZDhiNS02M2YyLTQzYmMtYmViMS1hMzdlMTE0NGJhOWEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.IgUyjOZ73keyLwbdNeNrwOZxipd1oiF6DrG15g-nTNY",
    "from": "Washington, D.C., USA"
+  },
+  "BigJohnStudd": {
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Big_John_Studd_pro.png"
   }
  },
  "videos": {
