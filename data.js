@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797210235837,
+ "updatedAt": 1797210293652,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -150,6 +150,9 @@ window.CAT_DATA = {
    "born": "1997-08-23",
    "debut": "2026-04-03",
    "name": "Lil Yachty"
+  },
+  "LolaVice": {
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/06/Loyla_07132025ca_071_Profile.png"
   }
  },
  "videos": {
