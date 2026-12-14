@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797207218082,
+ "updatedAt": 1797207288467,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -54,6 +54,9 @@ window.CAT_DATA = {
    "brand": "Легенда, Вільний агент",
    "from": "San Juan, Puerto Rico",
    "name": "Carlito"
+  },
+  "Carmella": {
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2023/02/Carmella_02062023PM_00036_profile--dc68050b52124929c2c3955bd4012282.png"
   }
  },
  "videos": {
