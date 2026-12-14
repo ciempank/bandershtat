@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797210566393,
+ "updatedAt": 1797210652802,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -162,6 +162,9 @@ window.CAT_DATA = {
   },
   "MattHardy": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1f2e3247-62d6-4d91-8b66-596cdde4d62b/de4jqwv-30403108-d70e-435a-ae62-8cbcfec5527e.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8xZjJlMzI0Ny02MmQ2LTRkOTEtOGI2Ni01OTZjZGRlNGQ2MmIvZGU0anF3di0zMDQwMzEwOC1kNzBlLTQzNWEtYWU2Mi04Y2JjZmVjNTUyN2UucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.Y5DxY9DMQp7iK96Pukd5kUYLqh7YXTTLK-K23ZVDZcE"
+  },
+  "MontezFord": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8aa31cae-6bc0-45e3-b190-dc937bd1b827/dmap6sz-ba0de04b-87a1-4ca0-8c3c-e7c8aa74e71d.png/v1/fill/w_1280,h_1297/wwe_montez_ford_2026_render_by_vlysyuk_dmap6sz-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI5NyIsInBhdGgiOiIvZi84YWEzMWNhZS02YmMwLTQ1ZTMtYjE5MC1kYzkzN2JkMWI4MjcvZG1hcDZzei1iYTBkZTA0Yi04N2ExLTRjYTAtOGMzYy1lN2M4YWE3NGU3MWQucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.BnqdYKpOW_wDg2hJM86oIOcQkX9okEF7uk-kTho8TJA"
   }
  },
  "videos": {
