@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797215401836,
+ "updatedAt": 1797215533092,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -253,6 +253,9 @@ window.CAT_DATA = {
   },
   "AZM": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/bebd93ea-c8c8-4620-9eea-6433d0a7eb5b/dm0x3bf-ccb5aed5-ddcc-473a-97e5-55c0f75510a7.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9iZWJkOTNlYS1jOGM4LTQ2MjAtOWVlYS02NDMzZDBhN2ViNWIvZG0weDNiZi1jY2I1YWVkNS1kZGNjLTQ3M2EtOTdlNS01NWMwZjc1NTEwYTcucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.W0uBlSFr89mH5aA-3yAQmRNIhaOTe1Mcf6fTJVyAhqw"
+  },
+  "ElijahHolyfield": {
+   "photo": "https://ripped.topps.com/wp-content/uploads/2025/04/elijah-holyfield-700x566.webp"
   }
  },
  "videos": {
