@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797207677566,
+ "updatedAt": 1797207785716,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -71,7 +71,8 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2024/11/Dexter_Lumis_PROFILE--1d145ce2da499684d3f29f1cc8c52200.png"
   },
   "DolphZiggler": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2021/07/DOLPH_02052021ej_00063_Profile--6a06df61d18ec0d0646204fb16af373c.png"
+   "photo": "https://ds8qsozpt6l3b.cloudfront.net/fighters/cutouts/759eb21472904c8ebc3a79838aa5ecf0-1-1.png",
+   "from": "Hollywood, Florida, USA"
   }
  },
  "videos": {
