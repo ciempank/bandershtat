@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797213295301,
+ "updatedAt": 1797215361759,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -247,6 +247,9 @@ window.CAT_DATA = {
   },
   "ZoeyStark": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2022/08/Zoey_Stark_PROFILE--e21a485ac636e7db6ccfe8e332886baf.png"
+  },
+  "AndiSummers": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/8f6d0cb1-82fa-48f9-abbe-3a72efcba428/djy5m8w-c5c14549-8dff-41a5-8677-1f3c800abd4e.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi84ZjZkMGNiMS04MmZhLTQ4ZjktYWJiZS0zYTcyZWZjYmE0MjgvZGp5NW04dy1jNWMxNDU0OS04ZGZmLTQxYTUtODY3Ny0xZjNjODAwYWJkNGUucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.MUf12AlBuJKzqFh10k0ZyvCmkBildUw-hq8exIaTdEs"
   }
  },
  "videos": {
