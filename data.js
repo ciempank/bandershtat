@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797215980485,
+ "updatedAt": 1797216016737,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -355,7 +355,7 @@ window.CAT_DATA = {
     "00:04:18 — 1️⃣ WWE Women's World Title Match: #LivMorgan (c) vs. #IYOSKY",
     "00:24:10 — 2️⃣ Six Man Tag Team Match: #LAKnight, #RoyceKeys & #SoloSikoa vs. #TheBloodline (#JacobFatu, #JeyUso & #JimmyUso)",
     "00:46:29 — 3️⃣ #NickAldis vs. #Gunther",
-    "01:06:00 — 4️⃣ Six Man Tag Team Match: #TheBellaTwins (#BrieBella & #NikkiBella) & #Paige vs. #FatalInfluence (#FallonHenley, #JacyJayne & #LaineyReid)",
+    "01:06:00 — 4️⃣ Six Man Tag Team Match: The Bella Twins (#BrieBella & #NikkiBella) & #Paige vs. #FatalInfluence (#FallonHenley, #JacyJayne & #LaineyReid)",
     "01:21:25 — 5️⃣ Undisputed WWE Title Match: #CMPunk (c) vs. #CodyRhodes",
     "02:07:18 — 6️⃣ Hell In A Cell Match: #BrockLesnar (w/#PaulHeyman) vs. #ObaFemi"
    ]
