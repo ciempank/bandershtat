@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322611477,
+ "updatedAt": 1797322628406,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -490,7 +490,7 @@ window.CAT_DATA = {
     "01:10:41 — #BeckyLynch інтерв'ю",
     "01:12:52 — #JeVonEvans хоче #AJStyles",
     "01:13:31 — Зла #RaquelRodriguez",
-    "01:18:17 — #TheVision обговорює плани на #RoyalRumble",
+    "01:18:17 — #TheVision обговорює плани на Royal Rumble",
     "4️⃣ 01:19:18 — #CMPunk (c) vs. #AJStyles — WWE World Heavyweight Title Match"
    ],
    "extraLinks": [
