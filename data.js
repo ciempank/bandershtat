@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322549535,
+ "updatedAt": 1797322611477,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -485,7 +485,7 @@ window.CAT_DATA = {
     "47:45 — #JeVonEvans стан здоров'я",
     "50:25 — #RomanReigns повертається",
     "52:25 — #Gunther інтерв'ю",
-    "57:09 — #FinnBalor хоче в #RoyalRumble",
+    "57:09 — #FinnBalor хоче в Royal Rumble",
     "3️⃣ 58:40 — #NewDay vs. #AlphaAcademy vs. #AmericanMade vs. #LosAmericanos — World Tag Team Title #1 Contendership Four Way Match",
     "01:10:41 — #BeckyLynch інтерв'ю",
     "01:12:52 — #JeVonEvans хоче #AJStyles",
