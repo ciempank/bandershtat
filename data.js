@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321679528,
+ "updatedAt": 1797321758221,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1611,6 +1611,41 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/521"
+    }
+   ]
+  },
+  "p1584": {
+   "title": "SMACKDOWN — 09.01.2026",
+   "category": "SmackDown",
+   "date": "2026-01-09",
+   "poster": "posters/t/1584.webp",
+   "link": "https://t.me/c/2154937311/1584",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 30fps",
+   "age": "14+",
+   "segments": [
+    "02:43 — #RandyOrton відкриває шоу",
+    "06:33 — Трік Віллямс не бажає знати плати Ортона",
+    "1️⃣ (14:18) #ReyFenix vs. #TrickWilliams",
+    "31:15 — Що далі для #DamianPriest",
+    "32:33 — Дрю Мак вкрав годинники Коді",
+    "34:05 — Алекса Блісс телефонує Шарлоті",
+    "2️⃣ (35:08) #Giulia (w/#KianaJames) (c) vs. #AlexaBliss — WWE Women's United States Title Match",
+    "49:00 — #MattCardona налаштований взяти титул WWE",
+    "3️⃣ (51:01) #DexterLumis, #ErickRowan, #JoeGacy & #UncleHowdy (w/#NikkiCross) vs. #SoloSikoa, #TallaTonga, #TamaTonga & #TongaLoa (w/#JCMateo) — Eight Man Tag Team Match",
+    "01:09:30 — #TheMiz хоче стати 3х разовим гранд слем чемпіоном",
+    "4️⃣ (01:11:00) #AlbaFyre (w/#ChelseaGreen) vs. #JordynneGrace",
+    "01:16:44 — #JadeCargill має декілька слів для Грейс",
+    "01:17:51 — #SamiZayn робить ставку на головну подію",
+    "01:21:30 — #Axiom не зміг прийняти виклик через #JohnnyGargano",
+    "5️⃣ (01:22:07) #CarmeloHayes (c) vs. #ShinsukeNakamura — WWE United States Title Match",
+    "01:45:49 — Хто наступні претенденти на головний титул",
+    "6️⃣ (01:49:21) #CodyRhodes (c) vs. #DrewMcIntyre — Undisputed WWE Title Three Stages Of Hell Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1587"
     }
    ]
   }
