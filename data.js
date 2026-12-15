@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322459368,
+ "updatedAt": 1797322549535,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1110,7 +1110,7 @@ window.CAT_DATA = {
     "00:37:40 — Сегмент #TrickWilliams & #LilYachty",
     "00:45:53 — 3️⃣ #TrickWilliams vs. #CarmeloHayes",
     "00:57:02 — Бекстейдж: #SamiZayn",
-    "00:58:27 — Інтерв’ю #RickySaintz",
+    "00:58:27 — Інтерв’ю #RickySaints",
     "00:58:55 — 4️⃣ #RheaRipley & #CharlotteFlair vs. #LaineyReid & #FallonHenley",
     "01:12:58 — Інтерв’ю #CodyRhodes",
     "01:14:10 — Інтерв’ю Джейд, Мічін. Бі-Фаб",
