@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315702076,
+ "updatedAt": 1797315741401,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -723,6 +723,46 @@ window.CAT_DATA = {
     {
      "label": "▶ Оригінал з субтитрами",
      "url": "https://t.me/c/2154937311/643"
+    }
+   ]
+  },
+  "p1670": {
+   "title": "SMACKDOWN — 20.02.2026",
+   "category": "SmackDown",
+   "date": "2026-02-20",
+   "poster": "posters/t/1670.webp",
+   "link": "https://t.me/c/2154937311/1670",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:41 — #CodyRhodes відкриває шоу",
+    "10:43 — #JacobFatu та #NickAldis за лаштунками",
+    "11:28 — 1️⃣ #IlyaDragunov vs. #TamaTonga",
+    "13:48 — #SoloSikoa наказує #TheMFT надзюрити на смоктунова",
+    "15:10 — #UncleHowdy викликає #SoloSikoa",
+    "16:29 — #DrewMcIntyre на проводі",
+    "17:15 — #RandyOrton дає інтерв'ю",
+    "19:14 — #JadeCargill звертається до #LivMorgan",
+    "24:44 — 2️⃣ #CharlotteFlair vs. #NiaJax vs. #KianaJames — Elimination Chamber Triple Threat Qualifying Match",
+    "33:00 — #IYOSKY & #RheaRipley інтерв'ю",
+    "34:36 — 3️⃣ #ObaFemi vs. #KitWilson",
+    "42:07 — Що в коробці? #RTruth і #DamianPriest і #NickAldis",
+    "43:49 — 4️⃣ #TiffanyStratton vs. #AlbaFyre",
+    "49:14 — #CodyRhodes та #SamiZayn розмовляють на підвищених тонах",
+    "52:41 — 5️⃣ #TrickWilliams vs. #DamianPriest vs. #CarmeloHayes — Elimination Chamber Triple Threat Qualifying Match",
+    "01:08:56 — Що в коробці? Мега Джоббери!",
+    "01:10:34 — #JadeCargill фоткається, але #BFab злиться",
+    "01:11:22 — 6️⃣ #RheaRipley vs. #Giulia",
+    "01:14:02 — #TheMiz ділиться досвідом з #ObaFemi",
+    "01:15:16 — Сегмент з #AlexaBliss та #CharlotteFlair і #Giulia і #KianaJames",
+    "01:17:20 — #TheMFT в роздягальні",
+    "01:18:59 — 7️⃣ #RandyOrton vs. #AleisterBlack"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1669"
     }
    ]
   }
