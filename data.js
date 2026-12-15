@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321892197,
+ "updatedAt": 1797321950990,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1680,6 +1680,46 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1683"
+    }
+   ]
+  },
+  "p1861": {
+   "title": "SMACKDOWN — 01.05.2026",
+   "category": "SmackDown",
+   "date": "2026-05-01",
+   "poster": "posters/t/1861.webp",
+   "link": "https://t.me/c/2154937311/1861",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:03:31 — Cody Rhodes відкрив шоу",
+    "00:05:20 — Ricky Saints: дебют на SmackDown",
+    "00:12:04 — Charlotte Flair, #AlexaBliss та #RheaRipley перед матчем",
+    "00:14:43 — 1️⃣ Charlotte Flair (w/ Alexa Bliss) vs. #JacyJayne (w/#FallonHenley & #LaineyReid)",
+    "00:25:32 — Інтерв'ю у Paige та Brie Bella",
+    "00:26:44 — #TheMiz, #KitWilson та #Danhausen бекстейдж",
+    "00:28:00 — #Fraxiom напросились на матч проти Р-Труфа і Пріста",
+    "00:29:34 — 2️⃣ WWE Tag Team Title Match: #DamianPriest & #RTruth (c) vs. Fraxiom (#Axiom & #NathanFrazer)",
+    "00:34:58 — Solo Sikoa, Talla Tonga та Усо: промо",
+    "00:41:40 — #SamiZayn та Cody Rhodes бекстейдж",
+    "00:43:42 — 3️⃣ #CodyRhodes vs. #RickySaints",
+    "00:50:56 — #Gunther напав на Коді",
+    "00:54:56 — Danhausen, Keith Lee та The Miz: промо",
+    "01:03:10 — #BlakeMonroe: промо",
+    "01:03:44 — 4️⃣ #Angel (w/#Berto) vs. #RoyceKeys",
+    "01:07:31 — #TiffanyStratton, #ChelseaGreen, #Giulia та #KianaJames: інтерв'ю",
+    "01:09:14 — Royce Keys, #JacobFatu та Solo Sikoa бекстейдж",
+    "01:11:22 — Sami Zayn: промо",
+    "01:17:54 — #TrickWilliams про стан Пряничка",
+    "01:19:22 — 5️⃣ WWE Women's Tag Team Title Match: #BrieBella & #Paige (c) vs. #TheIrresistibleForces (#LashLegend & #NiaJax)",
+    "01:26:17 — Sami Zayn та #NickAldis бекстейдж",
+    "01:29:06 — 6️⃣ Tag Team Match: #TheUsos (#JeyUso & #JimmyUso) vs. #TheMFTs (#SoloSikoa & #TallaTonga)"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1863"
     }
    ]
   }
