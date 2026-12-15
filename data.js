@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797333705482,
+ "updatedAt": 1797333728758,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2183,6 +2183,29 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1134"
+    }
+   ]
+  },
+  "p932": {
+   "title": "Elimination Chamber 2010",
+   "category": "PLE",
+   "date": "2010-02-21",
+   "poster": "posters/t/931.webp",
+   "link": "https://t.me/c/2154937311/932",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p · 30fps",
+   "age": "10+",
+   "segments": [
+    "11:50 — 1️⃣ #JohnCena vs. #KofiKingston vs. #RandyOrton vs. #Sheamus vs. #TedDiBiase vs. #TripleH",
+    "56:06 — 2️⃣ #DrewMcIntyre vs. #Kane",
+    "1:13:38 — 3️⃣ #GailKim & #Maryse vs. #Layla & #MichelleMcCool",
+    "1:30:38 — 4️⃣ #MVP vs. #TheMiz",
+    "1:46:38 — 5️⃣ #ChrisJericho vs. #CMPunk vs. #JohnMorrison vs. #RTruth vs. #ReyMysterio vs. #Undertaker"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/931"
     }
    ]
   }
