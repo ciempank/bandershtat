@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315551066,
+ "updatedAt": 1797315591257,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -618,6 +618,41 @@ window.CAT_DATA = {
    "quality": "1080p",
    "age": "10+",
    "description": "Історичне промо #CMPunk, яке отримало назву «Pipe Bomb» і є одним з найяскравіших моментів в історії компанії."
+  },
+  "p1870": {
+   "title": "RAW №624 — 09.05.2005",
+   "category": "Raw",
+   "date": "2005-05-09",
+   "poster": "posters/t/1870.webp",
+   "link": "https://t.me/c/2154937311/1870",
+   "quality": "720p",
+   "age": "14+",
+   "description": "Озвучка 🔥 : Нікіфоров, Jim Ross Jerry Lawler",
+   "segments": [
+    "00:05:08 — #Batista змусив #TripleH залишити арену — Raw",
+    "00:17:37 — Triple H покидає арену, Ric Flair намагається його зупинити",
+    "00:18:18 — Daivari вибачається перед Muhammad Hassan",
+    "00:20:28 — 1️⃣ #ChrisJericho vs. #KhosrowDaivari",
+    "00:24:04 — Eric Bischoff, #ChristyHemme та розбрат у команді La Résistance",
+    "00:25:50 — #Christian провокує Ric Flair",
+    "00:27:36 — Jerry \"The King\" Lawler виграє титул AWA в 80х",
+    "00:28:17 — 2️⃣ #SylvainGrenier (w/#RobertConway) vs. #Viscera",
+    "00:31:34 — Viscera та #LilianGarcia",
+    "00:34:07 — Kane та Lita — «Мила парочка»",
+    "00:36:22 — 3️⃣ Gold Rush Tournament Semi Final Match: #Kane (w/#Lita) vs. #ChrisBenoit",
+    "00:48:30 — 4️⃣ #TysonTomko (w/#Christian) vs. #RicFlair",
+    "00:53:19 — #Rosey та #TheHurricane рятують #StacyKeibler від знущань #SimonDean та #Maven",
+    "01:00:26 — Eric Bischoff та Jonathan Coachman обговорюють ECW One Night Stand",
+    "01:01:56 — 5️⃣ #RobertConway vs. #SheltonBenjamin",
+    "01:07:38 — Shawn Michaels дає інтерв'ю Maria Kanellis перед матчем проти Edge",
+    "01:08:58 — 6️⃣ Gold Rush Tournament Semi Final Match: #ShawnMichaels vs. #Edge"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1869"
+    }
+   ]
   }
  },
  "videosDeleted": [
