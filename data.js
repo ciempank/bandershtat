@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797335385443,
+ "updatedAt": 1797335393878,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2419,6 +2419,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/967"
+    }
+   ]
+  },
+  "p955": {
+   "title": "SMACKDOWN — 28.02.2025",
+   "category": "SmackDown",
+   "date": "2025-02-28",
+   "poster": "posters/t/954.webp",
+   "link": "https://t.me/c/2154937311/955",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "11:34 — 1️⃣ #ChelseaGreen vs. #TiffanyStratton",
+    "19:38 — 2️⃣ #Andrade vs. #JacobFatu",
+    "55:35 — 3️⃣ #LAKnight vs. #SantosEscobar",
+    "1:10:19 — 4️⃣ #CarmeloHayes vs. #BraunStrowman",
+    "1:13:38 — 5️⃣ #Bayley, #BiancaBelair & #Naomi vs. #LivMorgan, #RaquelRodriguez & #RoxannePerez",
+    "1:23:55 — 6️⃣ #CarmeloHayes vs. #JacobFatu vs. #LAKnight"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/954"
     }
    ]
   }
