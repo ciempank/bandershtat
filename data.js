@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797334710517,
+ "updatedAt": 1797334741382,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2301,6 +2301,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1480"
+    }
+   ]
+  },
+  "p1475": {
+   "title": "SMACKDOWN — 07.11.2025",
+   "category": "SmackDown",
+   "date": "2025-11-07",
+   "poster": "posters/t/1474.webp",
+   "link": "https://t.me/c/2154937311/1475",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "description": "Для ПК 💻 : https://new.fex.net/uk/s/bokvobt\nДля ТБ 💡 : https://fex.net/uk/s/bokvobt\n#смактунов vs. #JohnnyGargano (w/ #CandiceLeRae)\n#CharlotteFlair (w/ #AlexaBliss) vs. #NiaJax\n#Giulia (w/ #KianaJames) (c) vs. #ChelseaGreen (w/ #AlbaFyre)\n#ReyFenix vs. #TallaTonga (w/ #SoloSikoa)\n#AleisterBlack (w/ #Zelina) vs. #CodyRhodes",
+   "segments": [
+    "1️⃣ WWE United States Title Match",
+    "2️⃣ Singles Match",
+    "3️⃣ WWE Women’s United States Title Match",
+    "4️⃣ Singles Match",
+    "5️⃣ Non Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1476"
     }
    ]
   }
