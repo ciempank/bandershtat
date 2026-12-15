@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797306419308,
+ "updatedAt": 1797306443236,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -457,6 +457,42 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1750"
+    }
+   ]
+  },
+  "p1616": {
+   "title": "RAW — 26.01.2026",
+   "category": "Raw",
+   "date": "2026-01-26",
+   "poster": "posters/t/1616.webp",
+   "link": "https://t.me/c/2154937311/1616",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:46 — #AJStyles відкриває шоу",
+    "05:43 — #CMPunk хоче матчу",
+    "1️⃣ 14:21 — #RHIYO (#IYOSKY & #RheaRipley) & #StephanieVaquer vs. #JudgmentDay (#LivMorgan, #RaquelRodriguez & #RoxannePerez) — Six Woman Tag Team Match",
+    "25:56 — #CMPunk дає пораду #FinnBalor",
+    "28:32 — #TheVision та #AdamPearce",
+    "2️⃣ 37:16 — #ReyMysterio (w/ #DragonLee & #Penta) vs. #AustinTheory (w/ #BronBreakker, #BronsonReed, #LoganPaul & #PaulHeyman)",
+    "45:55 — #Natalya звертається до #MaxxineDupri",
+    "47:04 — #RaquelRodriguez та #StephanieVaquer - бекстейдж",
+    "47:45 — #JeVonEvans стан здоров'я",
+    "50:25 — #RomanReigns повертається",
+    "52:25 — #Gunther інтерв'ю",
+    "57:09 — #FinnBalor хоче в #RoyalRumble",
+    "3️⃣ 58:40 — #NewDay vs. #AlphaAcademy vs. #AmericanMade vs. #LosAmericanos — World Tag Team Title #1 Contendership Four Way Match",
+    "01:10:41 — #BeckyLynch інтерв'ю",
+    "01:12:52 — #JeVonEvans хоче #AJStyles",
+    "01:13:31 — Зла #RaquelRodriguez",
+    "01:18:17 — #TheVision обговорює плани на #RoyalRumble",
+    "4️⃣ 01:19:18 — #CMPunk (c) vs. #AJStyles — WWE World Heavyweight Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1619"
     }
    ]
   }
