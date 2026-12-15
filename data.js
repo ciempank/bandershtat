@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321651825,
+ "updatedAt": 1797321679528,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1585,6 +1585,32 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1569"
+    }
+   ]
+  },
+  "p517": {
+   "title": "WrestleMania 39 — Ніч 1",
+   "category": "PLE",
+   "date": "2023-04-01",
+   "poster": "posters/t/517.webp",
+   "link": "https://t.me/c/2154937311/517",
+   "subtitle": "Реслманія 39",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "segments": [
+    "1️⃣ #AustinTheory vs. #JohnCena",
+    "2️⃣ #BraunStrowman & #Ricochet vs. #Erik & #Ivar vs. #AngeloDawkins & #MontezFord vs. #ChadGable & #Otis",
+    "3️⃣ #SethRollins vs. #LoganPaul",
+    "4️⃣ #BeckyLynch, #Lita & #TrishStratus vs. #Bayley, #DakotaKai & #IYOSKY",
+    "5️⃣ #ReyMysterio vs. #DominikMysterio",
+    "6️⃣ #CharlotteFlair vs. #RheaRipley",
+    "7️⃣ #JeyUso & #JimmyUso vs. #KevinOwens & #SamiZayn"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/521"
     }
    ]
   }
