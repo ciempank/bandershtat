@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315341709,
+ "updatedAt": 1797315388805,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -598,6 +598,16 @@ window.CAT_DATA = {
      "url": "https://t.me/c/2154937311/917"
     }
    ]
+  },
+  "p1015": {
+   "title": "RAW — 31.03.2025",
+   "category": "Спецвипуски",
+   "date": "2025-03-31",
+   "poster": "posters/t/1015.webp",
+   "link": "https://t.me/c/2154937311/1015",
+   "quality": "1080p",
+   "age": "16+",
+   "description": "#JohnCena та #CodyRhodes зіткнулися на мікрофоні.\n\"В твоїх промо більше ху***і, ніж у твоїх шортах\""
   }
  },
  "videosDeleted": [
