@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797320553690,
+ "updatedAt": 1797320573261,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1244,6 +1244,42 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/648"
+    }
+   ]
+  },
+  "p1658": {
+   "title": "SMACKDOWN — 13.02.2026",
+   "category": "SmackDown",
+   "date": "2026-02-13",
+   "poster": "posters/t/1658.webp",
+   "link": "https://t.me/c/2154937311/1658",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:41 — Обговорення планів від #TiffanyStratton",
+    "06:41 — 1️⃣ #IYOSKY & #RheaRipley (c) vs. #LashLegend & #NiaJax — WWE Women's Tag Team Title Match",
+    "15:47 — Залаштунковий сегмент з Коді Роудсом",
+    "17:34 — Залаштунковий сегмент з Кардоною, Аполло та Мелло",
+    "19:04 — Звернення #AleisterBlack",
+    "20:25 — 2️⃣ The MFT vs. #CarmeloHayes, #смактунов, #ShinsukeNakamura, #Apollo Crews & #MattCardona",
+    "36:27 — #CharlotteFlair дарує Алексі подарунки",
+    "37:35 — Сегмент у кабінеті генерального менеджера з #RTruth #DamienPriest #KitWilson",
+    "41:54 — 3️⃣ #Zelina vs. #AlexaBliss vs. #Giulia — Elimination Chamber Qualifying Triple Threat Match",
+    "52:54 — Залаштунковий сегмент з Тіффані та #ChelseaGreen",
+    "55:18 — 4️⃣ #ReyFenix vs. #TrickWilliams",
+    "01:10:28 — Промо Джордін Грейс",
+    "01:12:15 — Промо Джейкоба Фату",
+    "01:13:48 — 5️⃣ #JadeCargill (c) vs. #JordynneGrace — WWE Women's Title Match",
+    "01:25:10 — #JohnnyGargano в депресії а джобери з нього ржуть",
+    "01:26:40 — #ObaFemi на Смекдауні",
+    "01:28:47 — #DrewMcIntyre промо",
+    "01:29:56 — 6️⃣ #SamiZayn vs. #CodyRhodes vs. #JacobFatu — Elimination Chamber Qualifying Triple Threat Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1661"
     }
    ]
   }
