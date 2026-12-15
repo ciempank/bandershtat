@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797335470626,
+ "updatedAt": 1797335487439,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2548,6 +2548,40 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1989"
+    }
+   ]
+  },
+  "p1652": {
+   "title": "RAW — 09.02.2026",
+   "category": "Raw",
+   "date": "2026-02-09",
+   "poster": "posters/t/1651.webp",
+   "link": "https://t.me/c/2154937311/1652",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "14+",
+   "description": "Для ПК 💻 : https://fex.net/uk/s/ybtravt",
+   "segments": [
+    "00:03 — Інтро",
+    "01:08 — #AJLee кидає виклик #BeckyLynch",
+    "10:31 — 1️⃣ #JeyUso & #JimmyUso (c) vs. #AkiraTozawa & #Otis — WWE World Tag Team Title Match",
+    "22:46 — #LivMorgan та #DominikMysterio викликали #StephanieVaquer",
+    "29:54 — 2️⃣ #RheaRipley vs. #LyraValkyria vs. #IvyNile — Elimination Chamber Qualifying Triple Threat Match",
+    "36:46 — Судний день бекстейдж",
+    "38:16 — #FinnBalor псує інтервю #CMPunk",
+    "48:41 — Пол Хейман розмовляє з Адамом Пірсом",
+    "51:25 — 3️⃣ #Nattie vs. #MaxxineDupri",
+    "56:30 — ЛА Найт",
+    "58:07 — 4️⃣ #ElGrandeAmericano & #JeVonEvans vs. #BravoAmericano & #RayoAmericano (w/#ElGrandeAmericano) — Tag Team Match",
+    "01:10:06 — Тіорі та Пента",
+    "01:11:18 — #ObaFemi промо",
+    "01:12:13 — #Gunther про свій шлях до Реслманії",
+    "01:17:10 — 5️⃣ #LAKnight vs. #Penta vs. #AustinTheory (w/#PaulHeyman) — Elimination Chamber Qualifying Triple Threat Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1653"
     }
    ]
   }
