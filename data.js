@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797369123478,
+ "updatedAt": 1797369150808,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3205,12 +3205,18 @@ window.CAT_DATA = {
   "2026-12-14-1gvcuu": {
    "title": "RAW JohnCenaClassic — 14.12.2026",
    "category": "Raw",
-   "date": "2026-12-14",
+   "date": "2026-12-15",
    "poster": "posters/t/2292.webp",
    "link": "https://t.me/c/2154937311/2292",
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
-   "age": "14+"
+   "age": "14+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2291"
+    }
+   ]
   }
  },
  "videosDeleted": [
