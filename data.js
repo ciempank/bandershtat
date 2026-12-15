@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322379294,
+ "updatedAt": 1797322459368,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1930,6 +1930,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1689"
+    }
+   ]
+  },
+  "p543": {
+   "title": "WrestleMania 20",
+   "category": "PLE",
+   "date": "2004-03-14",
+   "poster": "posters/t/543.webp",
+   "link": "https://t.me/c/2154937311/543",
+   "subtitle": "Реслманія 20",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #BigShow проти #JohnCena",
+    "2️⃣ #BookerT & #RVD проти  #GarrisonCade & #MarkJindrak проти #DudleyBoyz проти #LaResistance",
+    "3️⃣ #ChrisJericho проти #Christian",
+    "4️⃣ #MickFoley & #TheRock проти #Batista, #RandyOrton & #RicFlair",
+    "5️⃣ #MissJackie & #StacyKeibler проти #Sable & #Torrie Wilson",
+    "6️⃣ #ChavoGuerrero vs. #Tajiri vs. #Nunzio vs. #Akio vs. #ReyMysterio vs. #JamieNoble vs. #BillyKidman vs. #Funaki vs. #ShannonMoore vs. #UltimoDragon",
+    "7️⃣ #Goldberg проти #BrockLesnar",
+    "8️⃣ #Rikishi & #Scotty2Hotty vs. #JBL & #Faarooq vs. #BashamBrothers vs. #CharlieHaas & #SheltonBenjamin",
+    "9️⃣ #Victoria проти #MollyHolly",
+    "🔟 #EddieGuerrero проти #KurtAngle",
+    "1️⃣1️⃣ #Kane проти #Undertaker",
+    "1️⃣2️⃣ #TripleH проти #ChrisBenoit проти #ShawnMichaels"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/547"
     }
    ]
   }
