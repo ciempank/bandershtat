@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797334351900,
+ "updatedAt": 1797334374182,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2279,6 +2279,17 @@ window.CAT_DATA = {
    "hosts": "Андрєєв Влад, Нікіфоров Влад",
    "quality": "Full · HD · (60 · FPS)",
    "age": "🟥",
+   "description": "———————————\nWWE Looks 💎 Записи шоу"
+  },
+  "p398": {
+   "title": "NXT — 20.02.2024",
+   "category": "NXT",
+   "date": "2024-02-23",
+   "poster": "posters/t/398.webp",
+   "link": "https://t.me/c/2154937311/398",
+   "hosts": "Андрєєв Влад",
+   "quality": "480p",
+   "age": "18+",
    "description": "———————————\nWWE Looks 💎 Записи шоу"
   }
  },
