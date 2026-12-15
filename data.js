@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322644665,
+ "updatedAt": 1797322654693,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1983,6 +1983,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/882"
+    }
+   ]
+  },
+  "p1042": {
+   "title": "Royal Rumble 1998",
+   "category": "PLE",
+   "date": "1998-01-18",
+   "poster": "posters/t/1042.webp",
+   "link": "https://t.me/c/2154937311/1042",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "3:33 — 1️⃣ #Vader vs. #Goldust",
+    "15:33 — 2️⃣ #MaxMini, #Mosaic & #Nova vs. #Battalion, #ElTorito & #Tarantula",
+    "32:38 — 3️⃣ #TheRock vs. #KenShamrock",
+    "52:03 — 4️⃣ #BillyGunn & #RoadDogg vs. #Animal & #Hawk",
+    "1:06:00 — 5️⃣ Royal Rumble Match (#CactusJack vs. #DudeLove vs. #Mankind vs. #PhineasIGodwinn vs. #Vader vs. #TomBrandi vs. #MarcMero vs. #KenShamrock vs. #HonkyTonkMan vs. #BlackjackBradshaw vs. #SavioVega vs. #OwenHart vs. #Chainz vs. #Mosh vs. #DLoBrown vs. #MarkHenry vs. #Kurrgan vs. #ChainsawCharlie vs. #SteveBlackman vs. #JeffJarrett vs. #AhmedJohnson vs. #SteveAustin vs. #Faarooq vs. #8Ball vs. #Kama vs. #Goldust vs. #HenryOGodwinn vs. #TheRock vs. #Thrasher)",
+    "2:12:46 — 6️⃣ #ShawnMichaels vs. #Undertaker"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1041"
     }
    ]
   }
