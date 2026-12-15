@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315628447,
+ "updatedAt": 1797315656405,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -667,6 +667,26 @@ window.CAT_DATA = {
     {
      "label": "▶ Оригінал з субтитрами",
      "url": "https://t.me/c/2154937311/7"
+    }
+   ]
+  },
+  "p640": {
+   "title": "Хто вбив WCW? — Епізод 2",
+   "category": "Спецвипуски",
+   "date": "2024-07-26",
+   "poster": "posters/t/640.webp",
+   "link": "https://t.me/c/2154937311/640",
+   "quality": "1080p",
+   "age": "14+",
+   "description": "Хто вбив WCW ? / Who Killed WCW?\nОзвучка ⚡️: Нікіфоров\nПереклад 🔥 : Володимир Лисюк, Нікіфоров Влад",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/639"
+    },
+    {
+     "label": "▶ Оригінал з субтитрами",
+     "url": "https://t.me/c/2154937311/21"
     }
    ]
   }
