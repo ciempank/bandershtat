@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316297379,
+ "updatedAt": 1797316326806,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -993,6 +993,34 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1959"
+    }
+   ]
+  },
+  "p1932": {
+   "title": "SMACKDOWN №302 — 26.05.2005",
+   "category": "SmackDown",
+   "date": "2005-05-26",
+   "poster": "posters/t/1932.webp",
+   "link": "https://t.me/c/2154937311/1932",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "segments": [
+    "00:03:21 — Carlito’s Cabana та неочікувані анонси від #TeddyLong",
+    "00:10:46 — Інтерв'ю Rey Mysterio про помсту Eddie Guerrero",
+    "00:11:41 — 1️⃣ WWE Tag Team Title Match: #MNM (#JoeyMercury & #JohnnyNitro) (w/#Melina) (c) vs. #CharlieHaas & #HardcoreHolly",
+    "00:25:28 — Booker T та #Sharmell святкують тріумф над Kurt Angle",
+    "00:29:48 — Конфронтація #JohnCena та #JBL — Триб'ют-відео від John Cena для Джей Бі Ель",
+    "00:51:28 — 2️⃣ #BigShow vs. #Carlito (w/#MattMorgan)",
+    "00:51:28 — Промо про повернення шоу ECW One Night Stand",
+    "00:55:43 — Kurt Angle ненавидить ECW",
+    "00:58:45 — 3️⃣ Kurt Angle Invitational Match: #KurtAngle vs. #RobertFury",
+    "01:01:10 — 4️⃣ Winner's Choice Battle Royal: #HardcoreHolly vs. #Carlito vs. #MarkJindrak vs. #OrlandoJordan vs. #DannyBasham vs. #JoeyMercury vs. #Nunzio vs. #Heidenreich vs. #EddieGuerrero vs. #Scotty2Hotty vs. #CharlieHaas vs. #Akio vs. #KurtAngle vs. #DougBasham vs. #ReyMysterio vs. #BookerT vs. #BillyKidman vs. #ChavoGuerrero vs. #Funaki vs. #ShannonMoore vs. #PaulLondon vs. #JohnnyNitro"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1931"
     }
    ]
   }
