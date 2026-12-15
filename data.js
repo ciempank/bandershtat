@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316515760,
+ "updatedAt": 1797316597414,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1080,6 +1080,46 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1156"
+    }
+   ]
+  },
+  "p1912": {
+   "title": "SMACKDOWN — 22.05.2026",
+   "category": "SmackDown",
+   "date": "2026-05-22",
+   "poster": "posters/t/1912.webp",
+   "link": "https://t.me/c/2154937311/1912",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:00:38 — #RheaRipley відкриває шоу відповіддю для Джейд Каргілл",
+    "00:08:46 — Інтерв’ю #MFT",
+    "00:11:09 — Бекстейдж: #AlexaBliss & #CharlotteFlair",
+    "00:11:46 — 1️⃣ #TallaTonga vs. #ShinsukeNakamura",
+    "00:21:21 — Промо Трайбл Комбат",
+    "00:22:49 — Бекстейдж: #NickAldis & #CodyRhodes & #SamiZayn",
+    "00:25:40 — Бекстейдж: #MFT",
+    "00:26:33 — 2️⃣ #TiffanyStratton vs. #LashLegend - Women's United States Title Open Challenge  🇺🇸",
+    "00:34:52 — Бекстейдж:  #NickAldis & #Danhausen",
+    "00:36:03 — Інтерв’ю #TheMiz & #KitWilson",
+    "00:37:40 — Сегмент #TrickWilliams & #LilYachty",
+    "00:45:53 — 3️⃣ #TrickWilliams vs. #CarmeloHayes",
+    "00:57:02 — Бекстейдж: #SamiZayn",
+    "00:58:27 — Інтерв’ю #RickySaintz",
+    "00:58:55 — 4️⃣ #RheaRipley & #CharlotteFlair vs. #LaineyReid & #FallonHenley",
+    "01:12:58 — Інтерв’ю #CodyRhodes",
+    "01:14:10 — Інтерв’ю Джейд, Мічін. Бі-Фаб",
+    "01:15:33 — 5️⃣ #SoloSikoa vs. #DamianPriest",
+    "01:26:51 — Промо #ScreamMode",
+    "01:27:54 — Бекстейдж: #ChelseaGreen & #BlakeMonroe",
+    "01:28:36 — Бекстейдж: #RoyceKeys & #DamianPriest",
+    "01:29:28 — 6️⃣ #CodyRhodes vs. #SamiZayn"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1915"
     }
    ]
   }
