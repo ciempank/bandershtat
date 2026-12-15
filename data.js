@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797306463325,
+ "updatedAt": 1797306525167,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -495,6 +495,16 @@ window.CAT_DATA = {
      "url": "https://t.me/c/2154937311/1619"
     }
    ]
+  },
+  "p881": {
+   "title": "RAW — 07.01.2013",
+   "category": "Raw",
+   "date": "2013-01-07",
+   "poster": "posters/t/881.webp",
+   "link": "https://t.me/c/2154937311/881",
+   "quality": "1080p",
+   "age": "10+",
+   "description": "🥨Опис :\nПереклад сегменту де CM Punk та The Rock зіткнулися на мікрофоні.\nДуже  емоційне промо у якому  Скеля назвав СМ Панка - Папаєм під креком, а Панк відповів, що у Скелі короткі руки щоб боксувати з Богом.\nОзвучка⚡️: Нікіфоров Андрєєв"
   }
  },
  "videosDeleted": [
