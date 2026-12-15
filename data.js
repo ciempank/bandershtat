@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316965199,
+ "updatedAt": 1797320510213,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1220,6 +1220,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1699"
+    }
+   ]
+  },
+  "p645": {
+   "title": "Money in the Bank 2011",
+   "category": "PLE",
+   "date": "2011-07-17",
+   "poster": "posters/t/645.webp",
+   "link": "https://t.me/c/2154937311/645",
+   "hosts": "Андрєєв, Безлад, Нікіфоров, Олеже",
+   "quality": "1080p",
+   "age": "10+",
+   "segments": [
+    "1️⃣ #Sheamus vs #Kane vs #WadeBarrett vs #SinCara vs #DanielBryan vs #HeathSlater vs #CodyRhodes vs #JustinGabriel",
+    "2️⃣ #KellyKelly vs #BrieBella",
+    "3️⃣ #BigShow vs #MarkHenry",
+    "4️⃣ #RTruth vs #ReyMysterio vs #AlbertoDelRio vs #EvanBourne vs #TheMiz vs #KofiKingston vs #JackSwagger vs #AlexRiley",
+    "5️⃣ #RandyOrton vs #Christian",
+    "6️⃣ #JohnCena vs #CMPunk"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/648"
     }
    ]
   }
