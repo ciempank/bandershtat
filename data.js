@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321975623,
+ "updatedAt": 1797321995519,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1739,7 +1739,7 @@ window.CAT_DATA = {
     "00:01:37 — Відкриваюче промо РеслМанії 42 🏙",
     "00:03:46 — #JohnCena відкриває шоу",
     "00:07:09 — 1️⃣ #BrockLesnar vs. #ObaFemi",
-    "00:29:04 — 2️⃣ #Penta (ч) vs. #DragonLee vs. #JDMcDonagh vs. #JeVonEvans vs. #ReyMysterio vs. #Rusev — #LadderMatch за Інтерконтинентальне чемпіонство",
+    "00:29:04 — 2️⃣ #Penta (ч) vs. #DragonLee vs. #JDMcDonagh vs. #JeVonEvans vs. #ReyMysterio vs. #Rusev — Ladder Match за Інтерконтинентальне чемпіонство",
     "00:55:56 — 3️⃣ #SamiZayn (ч) vs. #TrickWilliams — матч за титул чемпіона США",
     "01:14:22 — 4️⃣ #FinnBalor (#Demon) vs. #DominikMysterio — #StreetFight",
     "01:37:08 — 5️⃣ #JadeCargill (ч) vs. #RheaRipley — матч за титул чемпіонки WWE",
