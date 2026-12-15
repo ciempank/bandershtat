@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316777775,
+ "updatedAt": 1797316908600,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1162,6 +1162,28 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2020"
+    }
+   ]
+  },
+  "p853": {
+   "title": "RAW — 30.12.2024",
+   "category": "Raw",
+   "date": "2024-12-30",
+   "poster": "posters/t/853.webp",
+   "link": "https://t.me/c/2154937311/853",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #ChadGable vs. #Otis",
+    "2️⃣ #DakotaKai vs. #ZoeyStark",
+    "3️⃣ #DamianPriest, #Ivar & #Erik vs. #FinnBalor, #DominikMysterio & #JDMcDonagh",
+    "4️⃣ #IYOSKY vs. #LyraValkyria"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/852"
     }
    ]
   }
