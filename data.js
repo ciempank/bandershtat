@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797337022920,
+ "updatedAt": 1797337468648,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -502,7 +502,7 @@ window.CAT_DATA = {
   },
   "p881": {
    "title": "СМ Панк та Скеля Промо на RAW — 07.01.2013",
-   "category": "Raw",
+   "category": "Спецвипуски",
    "date": "2013-01-07",
    "poster": "https://www.wwe.com/f/styles/wwe_16_9_xl/public/article/thumb/2013/01/RAW_1024_Photo_192.jpg",
    "link": "https://t.me/c/2154937311/881",
