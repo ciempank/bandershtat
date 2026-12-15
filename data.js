@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322341202,
+ "updatedAt": 1797322379294,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1895,6 +1895,41 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2030"
+    }
+   ]
+  },
+  "p1690": {
+   "title": "RAW №615 — 07.03.2005",
+   "category": "Raw",
+   "date": "2005-03-07",
+   "poster": "posters/t/1690.webp",
+   "link": "https://t.me/c/2154937311/1690",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "segments": [
+    "02:53 — #ShawnMichaels хоче знати звідки вся ця лють від #KurtAngle",
+    "13:19 — 1️⃣ #Rosey vs. #TripleH",
+    "20:47 — Крісті Хеммі як фоткалась для плейбою",
+    "21:35 — Тріпл Ейч обіцяє Ріку Флеїру взяти \"друга\" на його матч",
+    "23:12 — Ерік Бішофф анонсував матч Money in the Bank",
+    "25:46 — 2️⃣ #Kane vs. #Christian (w/#TysonTomko)",
+    "31:48 — #StacyKeibler прихорашує Ортона до виходу на ринг",
+    "32:41 — 3️⃣ #ChrisJericho vs. #Edge",
+    "49:12 — Бішофф анонсує що наступні два тижні Батіста та Тріпл Ейч обиратимуть один одному суперників",
+    "52:06 — Кому #RandyOrton кидає свій виклик на Реслманію",
+    "01:01:07 — 4️⃣ #ChrisBenoit vs. #SheltonBenjamin",
+    "01:07:41 — Трейлер до Реслманії 21 у стилі Брудного Гаррі з #Undertaker",
+    "01:11:09 — Ерік Бішофф та #MohamedHassan",
+    "01:14:14 — #Tajiri та #WilliamRegal дивляться плейбой з Хеммі",
+    "01:14:49 — #CristyHemme має тренеркицю #Lita і кидає виклик #TrishStratus на бій",
+    "01:21:58 — Бішофф наказує Тріпл Ейчу віддати кувалду",
+    "01:23:46 — 5️⃣ #Batista vs. #RicFlair (w/#TripleH)"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1689"
     }
    ]
   }
