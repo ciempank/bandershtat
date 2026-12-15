@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322628406,
+ "updatedAt": 1797322644665,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1961,6 +1961,28 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/547"
+    }
+   ]
+  },
+  "p885": {
+   "title": "Royal Rumble 2013",
+   "category": "PLE",
+   "date": "2013-01-27",
+   "poster": "posters/t/885.webp",
+   "link": "https://t.me/c/2154937311/885",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p · 30fps",
+   "age": "10+",
+   "segments": [
+    "10:00 — 1️⃣ #AlbertoDelRio vs. #BigShow",
+    "39:15 — 2️⃣ #CodyRhodes & #DamienSandow vs. #DanielBryan & #Kane",
+    "56:34 — Royal Rumble Match",
+    "2:12:38 — 3️⃣ #CMPunk vs. #TheRock"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/882"
     }
    ]
   }
