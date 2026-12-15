@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321607363,
+ "updatedAt": 1797321651825,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1551,6 +1551,40 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/605"
+    }
+   ]
+  },
+  "p1570": {
+   "title": "SMACKDOWN — 02.01.2026",
+   "category": "SmackDown",
+   "date": "2026-01-02",
+   "poster": "posters/t/1570.webp",
+   "link": "https://t.me/c/2154937311/1570",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "01:38 — #TheMiz вітає всіх в новому році",
+    "05:49 — Повернення #RandyOrton",
+    "1️⃣ (13:31) #AlexaBliss, #CharlotteFlair, #IYOSKY & #RheaRipley vs. #LashLegend, #NiaJax, #Asuka & #KairiSane — Eight Man Tag Team Match",
+    "26:31 — #JordynneGrace на смекдауні",
+    "2️⃣ (28:00) #MattCardona vs. #KitWilson",
+    "36:44 — повідомлення від #UncleHowdy",
+    "38:31 — #SamiZayn повернення",
+    "41:59 — #TrickWilliams дебютує на смекдауні",
+    "3️⃣ (46:54) #CarmeloHayes (c) vs. #JohnnyGargano (w/#CandiceLeRae) — WWE United States Title Match",
+    "01:02:07 — #TamaTonga та # ShinsukeNakamura зустрілись в роздягальні",
+    "01:03:44 — Алістер Блек повідомлення для Пріста",
+    "01:04:42 — #JadeCargill інтерв'ю",
+    "01:05:41 — #CodyRhodes має що сказати Семі Зейну",
+    "01:11:19 — #DrewMcIntyre називає умови матчу",
+    "4️⃣ (01:19:12) #ChelseaGreen (w/#AlbaFyre) (c) vs. #Giulia (w/#KianaJames) — WWE Women's United States Title Match",
+    "5️⃣ (01:32:38) #AleisterBlack (w/#Zelina) vs. #DamianPriest — Ambulance Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1569"
     }
    ]
   }
