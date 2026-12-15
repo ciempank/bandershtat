@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321357787,
+ "updatedAt": 1797321490356,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1504,6 +1504,29 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1876"
+    }
+   ]
+  },
+  "p1128": {
+   "title": "SMACKDOWN — 23.05.2025",
+   "category": "SmackDown",
+   "date": "2025-05-23",
+   "poster": "posters/t/1128.webp",
+   "link": "https://t.me/c/2154937311/1128",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "12:38 — 1️⃣ #ZelinaVega vs. #CharlotteFlair vs. #Giulia — Money In The Bank Qualifying Triple Threat Match",
+    "23:54 — 2️⃣ #ChrisSabin vs. #TommasoCiampa",
+    "41:46 — 3️⃣ #JimmyUso & #ReyFenix vs. #JacobFatu & #JCMateo — Tag Team Match",
+    "1:07:46 — 4️⃣ #ShinsukeNakamura vs. #AleisterBlack vs. #LAKnight — Money In The Bank Qualifying Triple Threat Match",
+    "1:24:33 — 5️⃣ #StreetProfits (c) vs. #Fraxiom (#Axiom & #NathanFrazer) — WWE Tag Team Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1127"
     }
    ]
   }
