@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315961978,
+ "updatedAt": 1797315982274,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -901,6 +901,36 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/422"
+    }
+   ]
+  },
+  "p512": {
+   "title": "WrestleMania X-Seven (WrestleMania 17)",
+   "category": "PLE",
+   "date": "2001-04-01",
+   "poster": "posters/t/512.webp",
+   "link": "https://t.me/c/2154937311/512",
+   "subtitle": "Реслманія 17",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "1️⃣ #ChrisJericho vs. #WilliamRegal",
+    "2️⃣ #Tazz & #JBL & #Faarooq #BullBuchanan, #TheGoodfather & #ValVenis",
+    "3️⃣ #Raven vs. #Kane vs. #BigShow",
+    "4️⃣ #Test vs. #EddieGuerrero",
+    "5️⃣ #KurtAngle vs. #ChrisBenoit",
+    "6️⃣ #Ivory vs. #Chyna",
+    "7️⃣ #ShaneMcMahon vs. #VinceMcMahon",
+    "8️⃣ #DudleyBoyz vs. #Christian & #Edge vs. #JeffHardy & #MattHardy",
+    "9️⃣ Battle Royal",
+    "🔟 #TripleH vs. #Undertaker",
+    "1️⃣1️⃣ #TheRock vs. #SteveAustin"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/516"
     }
    ]
   }
