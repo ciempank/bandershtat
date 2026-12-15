@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322972298,
+ "updatedAt": 1797322984311,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -821,7 +821,7 @@ window.CAT_DATA = {
    "quality": "1080p",
    "age": "10+",
    "segments": [
-    "1️⃣ #DanielBryan проти #Triple H",
+    "1️⃣ #DanielBryan проти #TripleH",
     "2️⃣ #SethRollins & #DeanAmbrose #RomanReigns проти #Kane & #BillyGunn & #RoadDogg",
     "3️⃣ Andre The Giant Battle Royal",
     "4️⃣ #JohnCena проти #BrayWyatt",
