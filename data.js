@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322984311,
+ "updatedAt": 1797323826080,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2066,6 +2066,39 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1642"
+    }
+   ]
+  },
+  "p1950": {
+   "title": "RAW — 01.06.2026",
+   "category": "Raw",
+   "date": "2026-06-01",
+   "poster": "posters/t/1950.webp",
+   "link": "https://t.me/c/2154937311/1950",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "14+",
+   "segments": [
+    "00:00:06 — #JacobFatu має визнати #RomanReigns",
+    "00:21:45 — Турнірна сітка King and Queen of the Ring",
+    "00:22:45 — 1️⃣ King Of The Ring 2026 First Round Match: #ObaFemi vs. #SoloSikoa vs. #CarmeloHayes vs. #Penta",
+    "00:40:43 — #ObaFemi звернення до Brock Lesnar",
+    "00:45:57 — #SolRuca інтерв'ю",
+    "00:51:19 — #CodyRhodes та #RomanReigns зустрілись поглядами після Забиву в Італії",
+    "00:51:39 — Roman Reigns каже що робити #JeyUso та #JimmyUso",
+    "00:52:32 — 2️⃣ Tag Team Match: #DragonLee & #ReyMysterio vs. #Rusev & #EthanPage",
+    "01:07:11 — #LAKnight назвав Adam Pearce почесним Усом",
+    "01:09:48 — 3️⃣ Queen Of The Ring 2026 First Round Match: #IyoSky vs. #RoxannePerez vs. #LashLegend vs. #Giulia",
+    "01:25:12 — #MaxxineDupri та #Otis #AkiraTozawa бекстейдж",
+    "01:26:24 — #ElGrandeAmericano звернення іспанською",
+    "01:27:57 — #LyraValkyria та #Bayley бекстейдж",
+    "01:29:58 — #LivMorgan обіцяє #JudgmentDay що буде перемога",
+    "01:31:17 — 4️⃣ #SethRollins vs. #BronBreakker"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1949"
     }
    ]
   }
