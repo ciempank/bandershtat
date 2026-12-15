@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797335393878,
+ "updatedAt": 1797335402627,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2443,6 +2443,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/954"
+    }
+   ]
+  },
+  "p936": {
+   "title": "SMACKDOWN — 14.02.2025",
+   "category": "SmackDown",
+   "date": "2025-02-14",
+   "poster": "posters/t/935.webp",
+   "link": "https://t.me/c/2154937311/936",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "18:06 — 1️⃣ #ChelseaGreen vs. #Naomi",
+    "25:14 — 2️⃣ #AlexShelley & #ChrisSabin vs. #Angel & #Berto",
+    "43:38 — 3️⃣ #LAKnight vs. #TheMiz",
+    "55:10 — 4️⃣ #CarmeloHayes vs. #RTruth",
+    "1:04:06 — 5️⃣ #NiaJax vs. #TiffanyStratton",
+    "1:25:06 — 6️⃣ #BraunStrowman vs. #DamianPriest vs. #JacobFatu"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/935"
     }
    ]
   }
