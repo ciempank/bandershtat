@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797334741382,
+ "updatedAt": 1797334785549,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2325,6 +2325,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1476"
+    }
+   ]
+  },
+  "p1209": {
+   "title": "SMACKDOWN — 27.06.2025",
+   "category": "SmackDown",
+   "date": "2025-06-27",
+   "poster": "posters/t/1211.webp",
+   "link": "https://t.me/c/2154937311/1209",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "description": "ОНОВЛЕНО на 60фпс, та вирізана реклама плюс новий переклад деяких сегментів",
+   "segments": [
+    "15:33 — 1️⃣ #JimmyUso vs. #JCMateo",
+    "32:34 — 2️⃣ #ZelinaVega (c) vs. #Giulia — WWE Women's United States Title Match",
+    "58:34 — 3️⃣ #Andrade & #ReyFenix vs. #TommasoCiampa & #JohnnyGargano — Tag Team Match",
+    "1:24:34 — 4️⃣ #AngeloDawkins & #MontezFord (c) vs. #DexterLumis & #JoeGacy — WWE Tag Team Title Match",
+    "1:38:33 — 5️⃣ #TiffanyStratton (c) vs. #NiaJax — WWE Women's Title Last Woman Standing Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1208"
     }
    ]
   }
