@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797320849046,
+ "updatedAt": 1797321046368,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1395,6 +1395,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1548"
+    }
+   ]
+  },
+  "p1782": {
+   "title": "SMACKDOWN №296 — 14.04.2005",
+   "category": "SmackDown",
+   "date": "2005-04-14",
+   "poster": "posters/t/1782.webp",
+   "link": "https://t.me/c/2154937311/1782",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "segments": [
+    "00:03:26 — 1️⃣ #OrlandoJordan vs. #BookerT",
+    "00:08:56 — 2️⃣ Three On Two Handicap Match: Orlando Jordan & #TheBashamBrothers (#DannyBasham & #DougBasham) vs. Booker T & #BigShow",
+    "00:12:01 — 3️⃣ #DawnMarie vs. #TorrieWilson",
+    "00:13:51 — Carlito's Cabana: перший випуск з #ReyMysterio",
+    "00:21:33 — Дебют MNM (#JohnnyNitro #Melina #JoeyMercury",
+    "00:27:36 — #JBL відчитує кабінет",
+    "00:30:13 — Рей Містеріо запитує у Eddie Guerrero, де той був і чому не допоміг",
+    "00:32:53 — #JohnCena презентує новий пояс чемпіонства WWE",
+    "00:43:47 — 4️⃣ #Heidenreich vs. ???",
+    "00:47:26 — Heidenreich зачитав пайп-бомбу",
+    "00:49:21 — Kurt Angle «докопався» до Booker T та його дружини #Sharmell",
+    "00:51:16 — #PaulLondon викликає #ChavoGuerrero та #BillyKidman на бійку",
+    "00:55:29 — 5️⃣ WWE Heavyweight Title #1 Contendership Tournament First Round Match: #EddieGuerrero vs. #KurtAngle"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1781"
     }
    ]
   }
