@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797320510213,
+ "updatedAt": 1797320553690,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1206,7 +1206,7 @@ window.CAT_DATA = {
     "36:27 — 2️⃣ #AlexaBliss & #CharlotteFlair vs. #Giulia & #KianaJames — Tag Team Match",
     "39:12 — Коді Роудс та #SammiZayn",
     "42:27 — 3️⃣ #DamianPriest & #RTruth vs. #AlexShelley & #ChrisSabin vs. #Angel & #Berto vs. #Axiom & #NathanFrazer vs. #DexterLumis & #JoeGacy — WWE Tag Team Title #1 Contendership Tag Team Turmoil Match",
-    "59:13 — Ренді Ортон та #AlisterBlack натупили Семмі Зейна",
+    "59:13 — Ренді Ортон та #AleisterBlack натупили Семмі Зейна",
     "01:01:32 — #RheaRipley та #JadeCargill",
     "01:11:01 — Кенді хоче щоб Гаргано став Джонні Реслінгом",
     "01:12:34 — #UncleHowdy промо",
