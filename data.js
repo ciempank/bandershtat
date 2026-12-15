@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797334294960,
+ "updatedAt": 1797334318310,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2269,6 +2269,17 @@ window.CAT_DATA = {
      "url": "https://t.me/c/2154937311/653"
     }
    ]
+  },
+  "p376": {
+   "title": "RAW — 13.05.2024",
+   "category": "Raw",
+   "date": "2024-05-14",
+   "poster": "posters/t/377.webp",
+   "link": "https://t.me/c/2154937311/376",
+   "hosts": "Андрєєв Влад, Нікіфоров Влад",
+   "quality": "Full · HD · (60 · FPS)",
+   "age": "🟥",
+   "description": "———————————\nWWE Looks 💎 Записи шоу"
   }
  },
  "videosDeleted": [
