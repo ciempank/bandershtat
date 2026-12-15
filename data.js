@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797334535426,
+ "updatedAt": 1797334710517,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2280,6 +2280,29 @@ window.CAT_DATA = {
    "quality": "Full · HD · (60 · FPS)",
    "age": "🟥",
    "description": "———————————\nWWE Looks 💎 Записи шоу"
+  },
+  "p1482": {
+   "title": "SMACKDOWN — 14.11.2025",
+   "category": "SmackDown",
+   "date": "2025-11-14",
+   "poster": "posters/t/1481.webp",
+   "link": "https://t.me/c/2154937311/1482",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "description": "Для ПК 💻 : https://fex.net/uk/s/mxycv3v\nДля ТБ 💡 : https://fex.net/uk/s/mxycv3v\n#TheMiz vs. #JeyUso\n#ZackRyder vs. #LAKnight",
+   "segments": [
+    "1️⃣ The Last Time Is Now Tournament — First Round Match",
+    "2️⃣ The Last Time Is Now Tournament — First Round Match",
+    "3️⃣ #JadeCargill vs. #BFab",
+    "4️⃣ #CodyRhodes (c) vs. #BronsonReed (w/ #PaulHeyman) — Undisputed WWE Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1480"
+    }
+   ]
   }
  },
  "videosDeleted": [
