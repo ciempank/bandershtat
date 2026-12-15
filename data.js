@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797336980376,
+ "updatedAt": 1797337022920,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3150,7 +3150,7 @@ window.CAT_DATA = {
    "title": "Night of Champions 2023",
    "category": "PLE",
    "date": "2023-05-27",
-   "poster": "https://image.tmdb.org/t/p/original/i53IlpqAUtZJ8yRFuo3f9qPHCnm.jpg",
+   "poster": "posters/t/415 (2).webp",
    "link": "https://t.me/c/2154937311/415",
    "subtitle": "Ніч Чемпіонів",
    "hosts": "Андрєєв, Нікіфоров, Олеже",
