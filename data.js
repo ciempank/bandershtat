@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322130013,
+ "updatedAt": 1797322156077,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1815,6 +1815,45 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/9"
+    }
+   ]
+  },
+  "p1777": {
+   "title": "RAW — 06.04.2026",
+   "category": "Raw",
+   "date": "2026-04-06",
+   "poster": "posters/t/1777.webp",
+   "link": "https://t.me/c/2154937311/1777",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:00:00 — Тоді. Зараз. Назавжди",
+    "00:00:38 — Вітання",
+    "00:01:22 — Пайп-бомба #CMPunk",
+    "00:15:08 — #LAKnight увірвався на хату #IShowSpeed",
+    "00:17:24 — 1️⃣ #AustinTheory vs. #LAKnight",
+    "00:30:30 — #ElGrandeAmericano інтерв'ю",
+    "00:32:12 — 2️⃣ #FinnBalor vs. #JDMcDonagh",
+    "00:34:55 — #AJLee дає інтерв'ю",
+    "00:40:03 — 3️⃣ #Bayley vs. #LashLegend",
+    "00:46:07 — #Danhausen дуже злий, дуже добрий",
+    "00:48:54 — #SethRollins звертається до #Gunther",
+    "00:56:31 — Бекстейдж - #Gunther & #PaulHeyman",
+    "00:57:59 — Промо-ролик #StephanieVaquer",
+    "00:59:55 — 4️⃣ #Penta & #JeVonEvans & #DragonLee vs. #ElGrandeAmericano & #LosAmericanos",
+    "01:07:28 — #ReyMysterio робить важливе оголошення",
+    "01:09:51 — #Bayley & #LyraValkyria дають інтерв'ю",
+    "01:12:16 — #Asuka промо-ролик",
+    "01:14:00 — 5️⃣ #BFab & #Michin vs. #RheaRipley & #IYOSKY",
+    "01:22:05 — #FinnBalor промо-ролик",
+    "01:23:13 — #JudgementDay в своєму клаб-хаусі",
+    "01:24:52 — Підпис контракту між #ObaFemi та #BrockLesnar"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1776"
     }
    ]
   }
