@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322020328,
+ "updatedAt": 1797322093810,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1750,6 +1750,46 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1819"
+    }
+   ]
+  },
+  "p1894": {
+   "title": "RAW — 11.05.2026",
+   "category": "Raw",
+   "date": "2026-05-11",
+   "poster": "posters/t/1894.webp",
+   "link": "https://t.me/c/2154937311/1894",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:00:41 — Backlash Recap",
+    "00:04:02 — Roman Reigns приїжджає на арену",
+    "00:07:15 — The Vision промо",
+    "00:14:57 — 1️⃣ Six Man Tag Team Match: #JoeHendry & #TheStreetProfits (#AngeloDawkins & #MontezFord) vs. #TheVision (#AustinTheory, #BronBreakker & #LoganPaul) (w/#PaulHeyman)",
+    "00:22:36 — #SethRollins допоміг Грицьку та Стефану",
+    "00:23:43 — Los Americanos та The Judgment Day бекстейдж",
+    "00:25:57 — #Penta, #EthanPage, Rusev та Je'Von Evans сегмент",
+    "00:33:17 — 2️⃣ #Rusev vs. #JeVonEvans",
+    "00:42:04 — #Asuka та IYO SKY бекстейдж",
+    "00:43:48 — #Paige, #BrieBella, #RaquelRodriguez та #RoxannePerez #LivMorgan сегмент",
+    "00:48:16 — Roman Reigns та #JimmyUso бекстейдж",
+    "00:50:27 — Dominik Mysterio промо",
+    "00:51:20 — 3️⃣ #IYOSKY vs. #SolRuca",
+    "01:03:40 — #JeyUso чекає на Jacob Fatu",
+    "01:05:17 — Street Profits та Seth Rollins бекстейдж",
+    "01:06:53 — Sol Ruca та IYO SKY бекстейдж",
+    "01:07:27 — 4️⃣ Two On One Handicap Match: #ObaFemi vs. #LosGarza (#Angel & #Berto)",
+    "01:13:49 — Промо El Grande",
+    "01:14:30 — #FinnBalor напав на #JDMcDonagh",
+    "01:16:13 — 5️⃣ AAA Mega Title Match: #DominikMysterio (c) vs. #TheOriginalElGrandeAmericano",
+    "01:23:56 — The Vision поїхала з арени",
+    "01:25:18 — #RomanReigns: церемонія визнання #JacobFatu Вождя"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1896"
     }
    ]
   }
