@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797337468648,
+ "updatedAt": 1797337665234,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3169,6 +3169,36 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/418"
+    }
+   ]
+  },
+  "2005-06-26-y05wcp": {
+   "title": "Vengeance 2005",
+   "category": "PLE",
+   "date": "2005-06-26",
+   "poster": "posters/t/2023.webp",
+   "link": "https://t.me/c/2154937311/2023",
+   "hosts": "Нікіфоров, Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "pick": true,
+   "segments": [
+    "00:00:03 — Інтро",
+    "00:03:46 — 1️⃣ Intercontinental Title Match: #Carlito (c) vs. #SheltonBenjamin 🌍",
+    "00:20:35 — 2️⃣ #Victoria vs. #ChristyHemme",
+    "00:28:23 — #JohnCena інтерв'ю",
+    "00:31:12 — 3️⃣ #Kane vs. #Edge (w/#Lita)",
+    "00:49:57 — 4️⃣ #KurtAngle vs. #ShawnMichaels",
+    "01:24:49 — Інтерв'ю з #Batista та #TripleH",
+    "01:26:47 — #LilianGarcia та #Viscera любовний сегмент",
+    "01:33:09 — #TheGodfather з ПОвійТягом",
+    "01:41:07 — 5️⃣ WWE Heavyweight Title Triple Threat Match: #JohnCena (c) vs. #ChrisJericho vs. #Christian (w/#TysonTomko) 📢",
+    "02:06:02 — 6️⃣ World Heavyweight Title Hell In A Cell Match: #Batista (c) vs. #TripleH 📣"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2026"
     }
    ]
   }
