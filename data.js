@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321315455,
+ "updatedAt": 1797321357787,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1264,7 +1264,7 @@ window.CAT_DATA = {
     "19:04 — Звернення #AleisterBlack",
     "20:25 — 2️⃣ The MFT vs. #CarmeloHayes, #смактунов, #ShinsukeNakamura, #Apollo Crews & #MattCardona",
     "36:27 — #CharlotteFlair дарує Алексі подарунки",
-    "37:35 — Сегмент у кабінеті генерального менеджера з #RTruth #DamienPriest #KitWilson",
+    "37:35 — Сегмент у кабінеті генерального менеджера з #RTruth #DamianPriest #KitWilson",
     "41:54 — 3️⃣ #Zelina vs. #AlexaBliss vs. #Giulia — Elimination Chamber Qualifying Triple Threat Match",
     "52:54 — Залаштунковий сегмент з Тіффані та #ChelseaGreen",
     "55:18 — 4️⃣ #ReyFenix vs. #TrickWilliams",
