@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797334785549,
+ "updatedAt": 1797335209737,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2349,6 +2349,31 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1208"
+    }
+   ]
+  },
+  "p1119": {
+   "title": "SMACKDOWN — 16.05.2025",
+   "category": "SmackDown",
+   "date": "2025-05-16",
+   "poster": "posters/t/1116.webp",
+   "link": "https://t.me/c/2154937311/1119",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "description": "🎧 Оновили звук, прохання надати фідбек в коментарях",
+   "segments": [
+    "13:03 — 1️⃣ #Michin vs. #AlexaBliss vs. #ChelseaGreen — Money In The Bank Qualifying Triple Threat Match",
+    "21:07 — 2️⃣ #JohnnyGargano & #TommasoCiampa vs. #Axiom & #NathanFrazer — Tag Team Match",
+    "43:17 — 3️⃣ #AleisterBlack vs. #CarmeloHayes",
+    "1:06:33 — 4️⃣ #JimmyUso vs. #ReyFenix vs. #SoloSikoa — Money In The Bank Qualifying Triple Threat Match",
+    "1:18:33 — 5️⃣ #LAKnight vs. #JCmateo",
+    "1:38:03 — 6️⃣ #TiffanyStratton (c) vs. #NiaJax — WWE Women's Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1121"
     }
    ]
   }
