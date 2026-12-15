@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797330777489,
+ "updatedAt": 1797330793375,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2143,6 +2143,24 @@ window.CAT_DATA = {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/492"
     }
+   ]
+  },
+  "p463": {
+   "title": "Survivor Series War Games 2022",
+   "category": "PLE",
+   "date": "2022-11-26",
+   "poster": "posters/t/463 (2).webp",
+   "link": "https://t.me/c/2154937311/463",
+   "subtitle": "Козацькі Серії Воля та Зброя",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #AlexaBliss, #Asuka, #BeckyLynch, #BiancaBelair & #MiaYim vs. #Bayley, #DakotaKai, #IYOSKY, #NikkiCross & #RheaRipley",
+    "2️⃣ #AJStyles vs. #FinnBalor",
+    "3️⃣ #RondaRousey vs. #Shotzi",
+    "4️⃣ #SethRollins vs. #BobbyLashley vs. #AustinTheory",
+    "5️⃣ #DrewMcIntyre, #KevinOwens & #PeteDunne, #RidgeHolland & #Sheamus vs. #JeyUso, #JimmyUso, #RomanReigns, #SamiZayn & #SoloSikoa"
    ]
   }
  },
