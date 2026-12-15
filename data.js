@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321046368,
+ "updatedAt": 1797321163876,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1426,6 +1426,40 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1781"
+    }
+   ]
+  },
+  "p2022": {
+   "title": "SMACKDOWN №306 — 23.06.2005",
+   "category": "SmackDown",
+   "date": "2005-06-23",
+   "poster": "posters/t/2022.webp",
+   "link": "https://t.me/c/2154937311/2022",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "segments": [
+    "00:00:03 — Інтро",
+    "00:01:39 — #RandyOrton обіцяє зробити історію після свого переходу на SmackDown",
+    "00:07:50 — #Undertaker прийшов по душу Randy Orton",
+    "00:09:36 — 1️⃣ #JoeyMercury (w/#JohnnyNitro & #Melina) vs. #Heidenreich",
+    "00:17:02 — Інтерв'ю з Rey Mysterio перед матчем проти Eddie Guerrero",
+    "00:18:27 — Melina хоче викликати МакКул на матч",
+    "00:19:42 — JBL має здогадки, що буде якесь чемпіонство SmackDown",
+    "00:20:55 — 2️⃣ WWE Cruiserweight Title Match: #PaulLondon (c) vs. #ChavoGuerrero",
+    "00:24:08 — Дебют Mexicools (#SuperCrazy #Psicosis #Juventud)",
+    "00:28:21 — #JBL, #BookerT, Big Show та #ChrisBenoit хочуть матчу за титул",
+    "00:40:09 — Muhammad Hassan перейшов на SmackDown",
+    "00:45:32 — 3️⃣ #MuhammadHassan (w/#KhosrowDaivari",
+    ") vs. #BigShow",
+    "00:51:20 — Історія до матчу Rey Mysterio проти Eddie Guerrero",
+    "00:56:25 — Інтерв'ю з Eddie Guerrero перед матчем",
+    "00:58:11 — 4️⃣ #EddieGuerrero vs. #ReyMysterio"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2021"
     }
    ]
   }
