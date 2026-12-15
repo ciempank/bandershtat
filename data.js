@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322888463,
+ "updatedAt": 1797322919370,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -920,7 +920,7 @@ window.CAT_DATA = {
    "age": "16+",
    "segments": [
     "1️⃣ #ChrisJericho vs. #WilliamRegal",
-    "2️⃣ #Tazz & #JBL & #Faarooq #BullBuchanan, #TheGoodfather & #ValVenis",
+    "2️⃣ #Tazz & #JBL & #Faarooq #BullBuchanan, #TheGodfather & #ValVenis",
     "3️⃣ #Raven vs. #Kane vs. #BigShow",
     "4️⃣ #Test vs. #EddieGuerrero",
     "5️⃣ #KurtAngle vs. #ChrisBenoit",
