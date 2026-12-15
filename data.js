@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315917732,
+ "updatedAt": 1797315944212,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -852,6 +852,28 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1442"
+    }
+   ]
+  },
+  "p794": {
+   "title": "RAW — 04.11.2024",
+   "category": "Raw",
+   "date": "2024-11-04",
+   "poster": "posters/t/794.webp",
+   "link": "https://t.me/c/2154937311/794",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "1️⃣ Battle Royal",
+    "2️⃣ #Erik & #Ivar vs. #KofiKingston & #XavierWoods",
+    "3️⃣ #DragonLee vs. #ChadGable",
+    "4️⃣ #SethRollins vs. #Sheamus vs. #DamianPriest vs. #DominikMysterio"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/796"
     }
    ]
   }
