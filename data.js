@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797320629834,
+ "updatedAt": 1797320815715,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1337,6 +1337,42 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1702"
+    }
+   ]
+  },
+  "p2038": {
+   "title": "SMACKDOWN — 17.07.2026",
+   "category": "SmackDown",
+   "date": "2026-07-17",
+   "poster": "posters/t/2038.webp",
+   "link": "https://t.me/c/2154937311/2038",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:02:00 — Сегмент #Gunther",
+    "00:04:26 — #AdamPearce приєднується до розмови",
+    "00:06:18 — #CodyRhodes надоїло слухати цю балаканину",
+    "00:09:00 — #AdamPearce робить важливий анонс",
+    "00:12:53 — 1️⃣ #FinnBalor vs. #TallaTonga",
+    "00:20:00 — Бекстейдж #AdamPearce і #CMPunk",
+    "00:21:39 — Віньєтка #JadeCargill, #NiaJax, #JacyJayne, #TiffanyStratton",
+    "00:25:59 — 2️⃣ WWE Women's Title Qualification Match: #TiffanyStratton vs. #JacyJayne",
+    "00:32:07 — Віньєтка #BaronCorbin",
+    "00:33:03 — Інтерв'ю #TrickWilliams",
+    "00:37:27 — 3️⃣ WWE Women's Title Qualification Match: #NiaJax vs. #JadeCargill",
+    "00:40:12 — Інтерв'ю #Gunther",
+    "00:41:42 — #BlakeMonroe атакує #CandiceLeRae",
+    "00:42:57 — Бекстейдж #AdamPearce та #NiaJax і #LashLegend",
+    "00:45:15 — 4️⃣ #Axiom та #NathanFrazer vs. #WarRaiders (#Erik і #Ivar)",
+    "00:52:47 — #CodyRhodes і #CMPunk у роздягальні",
+    "00:53:52 — Інтерв'ю #Danhausen",
+    "00:55:29 — 5️⃣ #Gunther vs. #CodyRhodes"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2040"
     }
    ]
   }
