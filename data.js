@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316439660,
+ "updatedAt": 1797316515760,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1054,6 +1054,32 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2136"
+    }
+   ]
+  },
+  "p1152": {
+   "title": "Money in the Bank 2016",
+   "category": "PLE",
+   "date": "2016-06-19",
+   "poster": "posters/t/1152.webp",
+   "link": "https://t.me/c/2154937311/1152",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "10+",
+   "segments": [
+    "11:33 — 1️⃣ #TheNewDay vs. #BigCass & #EnzoAmore vs. #TheVaudevillains vs. #TheClub — WWE Tag Team Title Fatal Four Way Match",
+    "33:00 — 2️⃣ #DolphZiggler vs. #BaronCorbin",
+    "46:38 — 3️⃣ #BeckyLynch & #Natalya vs. #CharlotteFlair & #DanaBrooke — Tag Team Match",
+    "1:01:46 — 4️⃣ #Sheamus vs. #ApolloCrews",
+    "1:22:00 — 5️⃣ #JohnCena vs. #AJStyles",
+    "1:55:00 — 6️⃣ #Cesaro vs. #ChrisJericho vs. #AlbertoDelRio vs. #KevinOwens vs. #SamiZayn vs. #DeanAmbrose — Money In The Bank Ladder Match",
+    "2:21:00 — 7️⃣ #Rusev vs. #TitusONeil — WWE United States Title Match",
+    "2:31:46 — 8️⃣ #RomanReigns vs. #SethRollins — WWE World Heavyweight Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1156"
     }
    ]
   }
