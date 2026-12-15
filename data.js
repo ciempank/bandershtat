@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797330730924,
+ "updatedAt": 1797330777489,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2119,6 +2119,30 @@ window.CAT_DATA = {
     "4️⃣ #Edge & #ReyMysterio vs. #DamianPriest & #FinnBalor",
     "5️⃣ #SethRollins vs. #MattRiddle",
     "6️⃣ #RomanReigns vs. #DrewMcIntyre"
+   ]
+  },
+  "p490": {
+   "title": "NXT Deadline 2022",
+   "category": "NXT",
+   "date": "2022-12-10",
+   "poster": "posters/t/490 (2).webp",
+   "link": "https://t.me/c/2154937311/490",
+   "subtitle": "Ля Фініта",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "1️⃣ #ZoeyStark vs. #IndiHartwell vs. #CoraJade vs. #RoxannePerez vs. #KianaJames",
+    "2️⃣ #AlbaFyre vs. #IslaDawn",
+    "3️⃣ #EltonPrince & #KitWilson vs. #KofiKingston & #XavierWoods",
+    "4️⃣ #JDMcDonagh vs. #JoeGacy vs. #CarmeloHayes vs. #Axiom vs. #GraysonWaller",
+    "5️⃣ #BronBreakker vs. #ApolloCrews"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/492"
+    }
    ]
   }
  },
