@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322706161,
+ "updatedAt": 1797322753996,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2007,6 +2007,31 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1041"
+    }
+   ]
+  },
+  "p576": {
+   "title": "Backlash 2007",
+   "category": "PLE",
+   "date": "2007-04-29",
+   "poster": "posters/t/576.webp",
+   "link": "https://t.me/c/2154937311/576",
+   "subtitle": "Насол",
+   "hosts": "Андрєєв, Нікіфоров, Олеже, Безлад",
+   "quality": "1080p",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #JeffHardy & MattHardy проти #LanceCade & #TrevorMurdoch",
+    "2️⃣ #Melina проти #MickieJames",
+    "3️⃣ #ChrisBenoit проти #MVP",
+    "4️⃣ #BobbyLashley проти #ShaneMcMahon & #Umaga & #VinceMcMahon",
+    "5️⃣ #Undertaker проти #Batista",
+    "6️⃣ #JohnCena проти #ShawnMichaels проти #Edge проти #RandyOrton"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/575"
     }
    ]
   }
