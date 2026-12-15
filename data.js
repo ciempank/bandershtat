@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316326806,
+ "updatedAt": 1797316379462,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1021,6 +1021,39 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1931"
+    }
+   ]
+  },
+  "p2134": {
+   "title": "SMACKDOWN — 11.09.2026",
+   "category": "SmackDown",
+   "date": "2026-09-11",
+   "poster": "posters/t/2134.webp",
+   "link": "https://t.me/c/2154937311/2134",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:03:40 — Промо від #RandyOrton",
+    "00:08:24 — Бекстейдж #ChelseaGreen і #NickAldis",
+    "00:12:01 — 1️⃣ AAA World Cruiserweight Title Match ☘️ : #ReyFenix (c) vs. #RickySaints",
+    "00:19:10 — #CathyKelly бере інтерв'ю у #SamiZayn",
+    "00:21:20 — 2️⃣ #NikkiBella vs. #Paige",
+    "00:25:59 — #CathyKelley бере інтерв'ю у #NiaJax і #LashLegend",
+    "00:29:09 — Новий чемпіон Сполучених Штатів #TrickWilliams має що сказати Всесвіту WWE;",
+    "00:34:38 — #FinnBalor у кабінеті #NickAldis",
+    "00:38:14 — 3️⃣ WWE Women's Title Match 👐 : #ChelseaGreen (w/ #TiffanyStratton) (c) vs. #NiaJax (w/ #LashLegend)",
+    "00:44:58 — #CathyKelley бере інтерв'ю у #CMPunk",
+    "00:49:35 — 4️⃣ AAA World Tag Team Title Match 🎍 : #TheWarRaiders (#Erik & #Ivar) (c) vs. #DamianPriest & #RTruth",
+    "00:57:14 — Бекстейдж #AlexaBliss і #CharlotteFlair",
+    "00:58:42 — Промо до матчу між #CMPunk і #SamiZayn",
+    "01:00:45 — #CathyKelley бере інтерв'ю у #ReyFenix",
+    "01:06:54 — 5️⃣ Undisputed WWE Title Match ✝️ : #CMPunk (c) vs. #SamiZayn"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2136"
     }
    ]
   }
