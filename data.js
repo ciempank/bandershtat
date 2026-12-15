@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315944212,
+ "updatedAt": 1797315961978,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -874,6 +874,33 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/796"
+    }
+   ]
+  },
+  "p423": {
+   "title": "SummerSlam 2023",
+   "category": "PLE",
+   "date": "2023-08-05",
+   "poster": "posters/t/423.webp",
+   "link": "https://t.me/c/2154937311/423",
+   "subtitle": "Літня Бавовна",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #Ricochet vs. #LoganPaul",
+    "2️⃣ #BrockLesnar vs. #CodyRhodes",
+    "3️⃣ Battle Royal",
+    "4️⃣ #ShaynaBaszler vs. #RondaRousey",
+    "5️⃣ #Gunther vs. #DrewMcIntyre",
+    "6️⃣ #SethRollins vs. #FinnBalor",
+    "7️⃣ #Asuka vs. #CharlotteFlair vs. #BiancaBelair",
+    "8️⃣ #RomanReigns vs. #JeyUso"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/422"
     }
    ]
   }
