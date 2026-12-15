@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797320600343,
+ "updatedAt": 1797320629834,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1305,6 +1305,38 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/471"
+    }
+   ]
+  },
+  "p1703": {
+   "title": "RAW — 09.03.2026",
+   "category": "Raw",
+   "date": "2026-03-09",
+   "poster": "posters/t/1703.webp",
+   "link": "https://t.me/c/2154937311/1703",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "01:03 — Адам Пірс хоче відмовити #SethRollins від помсти Візії, але все пішло не за планом та вийшли #AustinTheory #LoganPaul #LAKnight",
+    "09:04 — Брати Усо хотіли піти але їм є що сказати",
+    "09:56 — 1️⃣ WWE Women's Intercontinental Title #1 Contendership Gauntlet Match: #Asuka (w/#KairiSane) vs. #Bayley vs. #IYOSKY vs. #RaquelRodriguez vs. #LyraValkyria vs. #IvyNile",
+    "38:43 — #MaxxineDupri напала на #Nattie",
+    "41:11 — #Danhausen прокляв Ель Гранде",
+    "44:51 — Пента промо",
+    "48:40 — 2️⃣ WWE Intercontinental Title Match: #Penta (c) vs. #ElGrandeAmericano",
+    "57:08 — #StephanieVaquer звернення до #LivMorgan",
+    "01:00:18 — Денхаусен продає бандерштат",
+    "01:02:09 — #FinnBalor зраджує #DominikMysterio #JDMcDonagh",
+    "01:11:31 — #KofiKingston вибачається перед #JeVonEvans",
+    "01:13:12 — Лайра і Бейлі",
+    "01:14:40 — 3️⃣ #Rusev vs. #ObaFemi",
+    "01:22:14 — #JeyUso та #JimmyUso хочуть щоб #CMPunk вибачився"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1702"
     }
    ]
   }
