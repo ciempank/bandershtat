@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797335743746,
+ "updatedAt": 1797335760725,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2710,6 +2710,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/65"
+    }
+   ]
+  },
+  "p69": {
+   "title": "SMACKDOWN — 15.09.2023",
+   "category": "SmackDown",
+   "date": "2023-09-15",
+   "poster": "posters/t/68.webp",
+   "link": "https://t.me/c/2154937311/69",
+   "hosts": "Андрєєв, Олеже",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/68"
     }
    ]
   }
