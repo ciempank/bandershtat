@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315252935,
+ "updatedAt": 1797315288726,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -525,6 +525,29 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/913"
+    }
+   ]
+  },
+  "p538": {
+   "title": "Royal Rumble 2024",
+   "category": "PLE",
+   "date": "2024-01-27",
+   "poster": "posters/t/538.webp",
+   "link": "https://t.me/c/2154937311/538",
+   "subtitle": "Королівська Битва",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Олеже",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "1️⃣ Жіноча Королівська Битва",
+    "2️⃣ #RomanReigns vs. #AJStyles vs. #RandyOrton vs. #LAKnight",
+    "3️⃣ #LoganPaul vs. #KevinOwens",
+    "4️⃣ Royal Rumble Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/542"
     }
    ]
   }
