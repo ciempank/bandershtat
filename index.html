@@ -8441,12 +8441,17 @@ const CAT = (() => {
 /* Випуски з videos.js: вбудовані вище мають пріоритет (там постери й оцінки), з імпорту до них дописуємо лише 480p і тривалість */
 const tgPost = l => ((String(l || '').match(/\/(\d+)\/?$/) || [])[1] || '');
 const sameShow = (a, b) => (a.link && tgPost(a.link) === tgPost(b.link)) || (a.category === b.category && a.date === b.date && a.date);
+// автообкладинка: posters/t/<номер поста>.webp (якщо файлу нема — показується кольорова заглушка)
+const POSTER_AUTO_DIR = 'posters/t/';
+const autoPoster = x => POSTER_AUTO_DIR + tgPost(x.link) + '.webp';
 (function mergeImported(list) {
   if (!Array.isArray(list)) return;
   const own = VIDEOS.slice();
   for (const x of list) {
     const o = own.find(v => sameShow(v, x));
-    if (o) { if (!o.extraLinks && x.extraLinks) o.extraLinks = x.extraLinks; if (!o.dur && x.dur) o.dur = x.dur; if (!o.thumb) o.thumb = x.thumb; continue; }
+    if (o) { if (!o.extraLinks && x.extraLinks) o.extraLinks = x.extraLinks; if (!o.dur && x.dur) o.dur = x.dur; if (!o.thumb) o.thumb = x.thumb;
+      if (!o.poster) o.poster = autoPoster(x); continue; }
+    if (!x.poster) x.poster = autoPoster(x);
     VIDEOS.push(x);
   }
 })(window.CAT_VIDEOS);
