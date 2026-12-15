@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316908600,
+ "updatedAt": 1797316965199,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1184,6 +1184,42 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/852"
+    }
+   ]
+  },
+  "p1696": {
+   "title": "SMACKDOWN — 06.03.2026",
+   "category": "SmackDown",
+   "date": "2026-03-06",
+   "poster": "posters/t/1696.webp",
+   "link": "https://t.me/c/2154937311/1696",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:41 — #RandyOrton провів рко #TrickWilliams",
+    "13:15 — Нік Алдіс каже Кармелло що його чекає новий опонент",
+    "13:54 — 1️⃣ #CarmeloHayes (c) vs. #ElHijoDeDrWagnerJr — WWE United States Title Match",
+    "23:49 — #смактунов #KitWilson і Міз бекстейдж",
+    "25:55 — Р Труф та Деміан Пріст готуються до матчу а Нік Алдіс перемовився словами з Дрю МакІнтаїром",
+    "28:30 — #NiaJax #LashLedgend святкування",
+    "36:27 — 2️⃣ #AlexaBliss & #CharlotteFlair vs. #Giulia & #KianaJames — Tag Team Match",
+    "39:12 — Коді Роудс та #SammiZayn",
+    "42:27 — 3️⃣ #DamianPriest & #RTruth vs. #AlexShelley & #ChrisSabin vs. #Angel & #Berto vs. #Axiom & #NathanFrazer vs. #DexterLumis & #JoeGacy — WWE Tag Team Title #1 Contendership Tag Team Turmoil Match",
+    "59:13 — Ренді Ортон та #AlisterBlack натупили Семмі Зейна",
+    "01:01:32 — #RheaRipley та #JadeCargill",
+    "01:11:01 — Кенді хоче щоб Гаргано став Джонні Реслінгом",
+    "01:12:34 — #UncleHowdy промо",
+    "01:13:17 — Джонні Гаргано промо",
+    "01:16:07 — 4️⃣ #JohnnyGargano (w/#CandiceLeRae) vs. #ObaFemi",
+    "01:18:03 — #Michin та #BFab бикують на Джейд",
+    "01:18:38 — #Danhausen хоче щоб #TheMiz наставляв його до чемпіонства",
+    "01:24:19 — 5️⃣ #DrewMcIntyre (c) vs. #CodyRhodes — Undisputed WWE Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1699"
     }
    ]
   }
