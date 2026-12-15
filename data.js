@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797234832814,
+ "updatedAt": 1797298862985,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -400,6 +400,28 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров, Безлад",
    "quality": "1080p · 30fps",
    "pick": true
+  },
+  "p865": {
+   "title": "RAW — 06.01.2025",
+   "category": "Raw",
+   "date": "2025-01-06",
+   "poster": "posters/t/865.webp",
+   "link": "https://t.me/c/2154937311/865",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "10+",
+   "segments": [
+    "1️⃣ #RomanReigns vs. #SoloSikoa",
+    "2️⃣ #LivMorgan vs. #RheaRipley",
+    "3️⃣ #DrewMcIntyre vs. #JeyUso",
+    "4️⃣ #CMPunk vs. #SethRollins"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/864"
+    }
+   ]
   }
  },
  "videosDeleted": []
