@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321490356,
+ "updatedAt": 1797321561201,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1296,7 +1296,7 @@ window.CAT_DATA = {
    "segments": [
     "1️⃣ #BaronCorbin vs. #BronBreakker",
     "2️⃣ #DominikMysterio vs. #TrickWilliams",
-    "3️⃣ #ChanningLorenzo & #TonyDAngelo vs. #Angel & #HumbertoCarrillo vs. #BrutusCreed & #JuliusCreed vs. #BroncoNima & #LucienPrice",
+    "3️⃣ #ChanningLorenzo & #TonyDAngelo vs. #Angel & #Berto vs. #BrutusCreed & #JuliusCreed vs. #BroncoNima & #LucienPrice",
     "4️⃣ #NoamDar vs. #PeteDunne",
     "5️⃣ #CarmeloHayes vs. Смактунов",
     "6️⃣ #BeckyLynch vs. #TiffanyStratton"
