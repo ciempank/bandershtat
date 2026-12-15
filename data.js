@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797298877142,
+ "updatedAt": 1797306419308,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -420,6 +420,43 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/864"
+    }
+   ]
+  },
+  "p1751": {
+   "title": "RAW — 30.03.2026",
+   "category": "Raw",
+   "date": "2026-03-30",
+   "poster": "posters/t/1751.webp",
+   "link": "https://t.me/c/2154937311/1751",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:00:00 — Інтро",
+    "00:00:38 — #CodyRhodes на арені Медісон-сквер-гарден",
+    "00:13:31 — Бекстейдж : #IShowSpeed та #Danhausen",
+    "00:14:39 — 1️⃣ #TheUsos (#JeyUso & #JimmyUso) (ч) vs. #TheVision (#AustinTheory & #LoganPaul) — вулична бійка за титули чемпіонів світу у командних змаганнях",
+    "00:25:43 — #LivMorgan викликає #StephanieVaquer",
+    "00:30:52 — Бекстейдж : #TheVision та #IShowSpeed",
+    "00:32:22 — 2️⃣ #NiaJax & #LashLegend (ч) vs. #Bayley & #LyraValkyria — матч за командні титули",
+    "00:41:33 — Сегмент #Danhausen",
+    "00:44:30 — Сегмент #BrockLesnar і #PaulHeyman",
+    "00:55:07 — Промо-ролік #FinnBalor",
+    "00:56:31 — 3️⃣ #Penta (ч) проти #KofiKingston — матч за титул Інтерконтинентального чемпіона",
+    "01:07:59 — Бекстейдж : #AdamPierce і #PaulHeyman",
+    "01:09:15 — Сегмент #DominikMysterio",
+    "01:10:45 — #PaulHeyman викликає #SethRollins",
+    "01:17:06 — 4️⃣ #IyoSky vs. #RaquelRodriguez",
+    "01:21:29 — Анонси на РеслМанію 42 🏙",
+    "01:23:48 — Інтерв’ю #JeVonEvans",
+    "01:25:34 — Інтерв’ю з #AdamPearce",
+    "01:26:17 — #CMPunk та #RomanReigns - битва титанів"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1750"
     }
    ]
   }
