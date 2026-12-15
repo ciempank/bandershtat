@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316416550,
+ "updatedAt": 1797316439660,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1043,7 +1043,7 @@ window.CAT_DATA = {
     "00:29:09 — Новий чемпіон Сполучених Штатів #TrickWilliams має що сказати Всесвіту WWE;",
     "00:34:38 — #FinnBalor у кабінеті #NickAldis",
     "00:38:14 — 3️⃣ WWE Women's Title Match 👐 : #ChelseaGreen (w/ #TiffanyStratton) (c) vs. #NiaJax (w/ #LashLegend)",
-    "00:44:58 — #CathyKelley бере інтерв'ю у #CMPunk",
+    "00:44:58 — #CathyKelly бере інтерв'ю у #CMPunk",
     "00:49:35 — 4️⃣ AAA World Tag Team Title Match 🎍 : #TheWarRaiders (#Erik & #Ivar) (c) vs. #DamianPriest & #RTruth",
     "00:57:14 — Бекстейдж #AlexaBliss і #CharlotteFlair",
     "00:58:42 — Промо до матчу між #CMPunk і #SamiZayn",
