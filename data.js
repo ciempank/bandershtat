@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797333728758,
+ "updatedAt": 1797333811251,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2206,6 +2206,29 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/931"
+    }
+   ]
+  },
+  "p1182": {
+   "title": "In Your House 20 No Way Out 1998",
+   "category": "PLE",
+   "date": "1998-02-15",
+   "poster": "posters/t/1183.webp",
+   "link": "https://t.me/c/2154937311/1182",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "4:33 — 1️⃣ #MarcMero & #Goldust vs. #TheHeadBangers — Tag Team Match",
+    "26:33 — 2️⃣ #TakaMichinoku (c) vs. #Pantera — WWF Light Heavyweight Title Match",
+    "48:46 — 3️⃣ #AhmedJohnson, #KenShamrock & #8Ball, #Chainz & #Skull vs. #TheRock & #DLoBrown, #Faarooq, #Kama, #MarkHenry — Ten Man Tag Team Match",
+    "1:14:46 — 4️⃣ #Vader vs. #Kane",
+    "1:39:33 — 5️⃣ #CactusJack, #ChainsawCharlie, #OwenHart & #SteveAustin vs. #SavioVega, #BillyGunn & #RoadDogg & #TripleH — No Disqualification Eight Man Tag Team Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1183"
     }
    ]
   }
