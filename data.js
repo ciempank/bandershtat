@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315388805,
+ "updatedAt": 1797315490721,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -608,6 +608,16 @@ window.CAT_DATA = {
    "quality": "1080p",
    "age": "16+",
    "description": "#JohnCena та #CodyRhodes зіткнулися на мікрофоні.\n\"В твоїх промо більше ху***і, ніж у твоїх шортах\""
+  },
+  "p644": {
+   "title": "RAW — 27.06.2024",
+   "category": "Спецвипуски",
+   "date": "2024-06-27",
+   "poster": "posters/t/644.webp",
+   "link": "https://t.me/c/2154937311/644",
+   "quality": "1080p",
+   "age": "10+",
+   "description": "Історичне промо CM Punk-а, яке отримало назву «Pipe Bomb» і є одним з найяскравіших моментів в історії компанії."
   }
  },
  "videosDeleted": [
