@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797334005978,
+ "updatedAt": 1797334042046,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2229,6 +2229,25 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1183"
+    }
+   ]
+  },
+  "p667": {
+   "title": "Шлях Коді Роудса та Романа Рейнса до WrestleMania 39",
+   "category": "Спецвипуски",
+   "date": "2024-08-06",
+   "poster": "posters/t/666.webp",
+   "link": "https://t.me/c/2154937311/667",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p",
+   "age": "10+",
+   "segments": [
+    "1️⃣ #CodyRhodes vs. #RomanReigns"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/666"
     }
    ]
   }
