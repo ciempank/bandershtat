@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797335402627,
+ "updatedAt": 1797335413634,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2467,6 +2467,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/935"
+    }
+   ]
+  },
+  "p925": {
+   "title": "SMACKDOWN — 07.02.2025",
+   "category": "SmackDown",
+   "date": "2025-02-07",
+   "poster": "posters/t/926.webp",
+   "link": "https://t.me/c/2154937311/925",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "20:03 — 1️⃣ #BiancaBelair vs. #PiperNiven",
+    "29:38 — 2️⃣ #EltonPrince & #KitWilson vs. #JohnnyGargano & #TommasoCiampa",
+    "44:50 — 3️⃣ #DrewMcIntyre vs. #JimmyUso vs. #LAKnight",
+    "1:03:05 — 4️⃣ #AkiraTozawa vs. #CarmeloHayes",
+    "1:20:03 — 5️⃣ #AlexaBliss vs. #CandiceLeRae",
+    "1:33:50 — 6️⃣ #CodyRhodes & #JeyUso vs. #JacobFatu & #TamaTonga"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/926"
     }
    ]
   }
