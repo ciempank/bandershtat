@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797336202296,
+ "updatedAt": 1797336260188,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3015,6 +3015,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/117"
+    }
+   ]
+  },
+  "p73": {
+   "title": "SMACKDOWN — 28.07.2023",
+   "category": "SmackDown",
+   "date": "2023-07-28",
+   "poster": "posters/t/122.webp",
+   "link": "https://t.me/c/2154937311/73",
+   "hosts": "Андрєєв",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/122"
     }
    ]
   }
