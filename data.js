@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797335332298,
+ "updatedAt": 1797335385443,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2395,6 +2395,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/970"
+    }
+   ]
+  },
+  "p968": {
+   "title": "SMACKDOWN — 07.03.2025",
+   "category": "SmackDown",
+   "date": "2025-03-07",
+   "poster": "posters/t/967.webp",
+   "link": "https://t.me/c/2154937311/968",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "16:38 — 1️⃣ #PiperNiven vs. #TiffanyStratton",
+    "23:34 — 2️⃣ #AlexShelley & #ChrisSabin vs. #Angel & #Berto vs. #EltonPrince & #KitWilson",
+    "47:38 — 3️⃣ #BraunStrowman vs. #SoloSikoa",
+    "1:00:06 — 4️⃣ #ChelseaGreen vs. #Michin",
+    "1:24:38 — 5️⃣ #DrewMcIntyre vs. #JimmyUso",
+    "1:36:50 — 6️⃣ #LAKnight vs. #ShinsukeNakamura"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/967"
     }
    ]
   }
