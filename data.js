@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322093810,
+ "updatedAt": 1797322130013,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1790,6 +1790,31 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1896"
+    }
+   ]
+  },
+  "p8": {
+   "title": "NXT Battleground 2024",
+   "category": "NXT",
+   "date": "2024-06-09",
+   "poster": "posters/t/8.webp",
+   "link": "https://t.me/c/2154937311/8",
+   "subtitle": "Поле Битви",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "segments": [
+    "1️⃣ #Michin vs. #FallonHenley vs. #LashLegend vs. #SolRuca vs. #JaidaParker vs. #KelaniJordan",
+    "2️⃣ #Axiom & #NathanFrazer vs. #KarlAnderson & #LukeGallows",
+    "3️⃣ #ShaynaBaszler vs. #LolaVice",
+    "4️⃣ #ObaFemi vs. #JoeCoffey vs. #WesLee",
+    "5️⃣ #RoxannePerez vs. #JordynneGrace",
+    "6️⃣ #TrickWilliams vs. #EthanPage"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/9"
     }
    ]
   }
