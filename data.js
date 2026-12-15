@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797330590382,
+ "updatedAt": 1797330730924,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2100,6 +2100,25 @@ window.CAT_DATA = {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1949"
     }
+   ]
+  },
+  "p449": {
+   "title": "Clash at the Castle 2022",
+   "category": "PLE",
+   "date": "2022-09-03",
+   "poster": "posters/t/451.webp",
+   "link": "https://t.me/c/2154937311/449",
+   "subtitle": "Забив на Січі (запис 2022 року)",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #AlexaBliss, #Asuka & #BiancaBelair vs. #Bayley, #DakotaKai & #IYOSKY",
+    "2️⃣ #Gunther vs. #Sheamus",
+    "3️⃣ #LivMorgan vs. #ShaynaBaszler",
+    "4️⃣ #Edge & #ReyMysterio vs. #DamianPriest & #FinnBalor",
+    "5️⃣ #SethRollins vs. #MattRiddle",
+    "6️⃣ #RomanReigns vs. #DrewMcIntyre"
    ]
   }
  },
