@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797316250320,
+ "updatedAt": 1797316297379,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -963,6 +963,36 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1620"
+    }
+   ]
+  },
+  "p1960": {
+   "title": "SMACKDOWN №303 — 02.06.2005",
+   "category": "SmackDown",
+   "date": "2005-06-02",
+   "poster": "posters/t/1960.webp",
+   "link": "https://t.me/c/2154937311/1960",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "segments": [
+    "00:01:45 — John Cena стає гостем шоу «Carlito's Cabana»",
+    "00:12:25 — Booker T вимагає скасувати матч його дружини",
+    "00:14:17 — 1️⃣ WWE Tag Team Title 15 Minute Iron Man Match: #MNM (#JoeyMercury & #JohnnyNitro) (w/#Melina) (c) vs. #CharlieHaas & #HardcoreHolly",
+    "00:31:47 — Kurt Angle згадує образи минулого та закликає #Tazz зрадити ECW",
+    "00:35:12 — 2️⃣ Two On One Handicap Match: #KurtAngle vs. #BookerT & #Sharmell",
+    "00:45:39 — John Cena на радіошоу «Drew Unleashed» у Нью-Йорку",
+    "00:48:00 — 3️⃣ #Heidenreich vs. #DevonNicholson",
+    "00:51:42 — Закулісна суперечка дів та #MarkJindrak через Драфт",
+    "00:54:20 — JBL оголошує війну ECW та заявляє свої права на Нью-Йорк",
+    "00:58:11 — 4️⃣ ECW Rules Match: #JBL (w/#DannyBasham, #DougBasham & #OrlandoJordan) vs. #Nunzio",
+    "01:00:27 — Booker T жадає помсти, а Teddy Long обіцяє матч після Драфту",
+    "01:02:48 — 5️⃣ Tag Team Match: #Carlito & #MattMorgan vs. #JohnCena & #BigShow"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1959"
     }
    ]
   }
