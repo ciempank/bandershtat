@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321950990,
+ "updatedAt": 1797321975623,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1720,6 +1720,36 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1863"
+    }
+   ]
+  },
+  "p1820": {
+   "title": "WrestleMania 42 — Ніч 2",
+   "category": "PLE",
+   "date": "2026-04-19",
+   "poster": "posters/t/1820.webp",
+   "link": "https://t.me/c/2154937311/1820",
+   "subtitle": "Реслманія 42",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p · 30fps",
+   "age": "14+",
+   "segments": [
+    "00:00:00 — Інтро",
+    "00:00:38 — Зірки приїхали на арену",
+    "00:01:37 — Відкриваюче промо РеслМанії 42 🏙",
+    "00:03:46 — #JohnCena відкриває шоу",
+    "00:07:09 — 1️⃣ #BrockLesnar vs. #ObaFemi",
+    "00:29:04 — 2️⃣ #Penta (ч) vs. #DragonLee vs. #JDMcDonagh vs. #JeVonEvans vs. #ReyMysterio vs. #Rusev — #LadderMatch за Інтерконтинентальне чемпіонство",
+    "00:55:56 — 3️⃣ #SamiZayn (ч) vs. #TrickWilliams — матч за титул чемпіона США",
+    "01:14:22 — 4️⃣ #FinnBalor (#Demon) vs. #DominikMysterio — #StreetFight",
+    "01:37:08 — 5️⃣ #JadeCargill (ч) vs. #RheaRipley — матч за титул чемпіонки WWE",
+    "01:59:43 — #JohnCena з #TheMiz і #KitWilson та поява #Danhausen",
+    "02:09:07 — 6️⃣ #CMPunk (ч) vs. #RomanReigns — матч за титул чемпіонки світу"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1819"
     }
    ]
   }
