@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797306525167,
+ "updatedAt": 1797315252935,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -505,6 +505,28 @@ window.CAT_DATA = {
    "quality": "1080p",
    "age": "10+",
    "description": "🥨Опис :\nПереклад сегменту де CM Punk та The Rock зіткнулися на мікрофоні.\nДуже  емоційне промо у якому  Скеля назвав СМ Панка - Папаєм під креком, а Панк відповів, що у Скелі короткі руки щоб боксувати з Богом.\nОзвучка⚡️: Нікіфоров Андрєєв"
+  },
+  "p907": {
+   "title": "Royal Rumble 2025",
+   "category": "PLE",
+   "date": "2025-02-01",
+   "poster": "posters/t/907.webp",
+   "link": "https://t.me/c/2154937311/907",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "10:38 — Жіноча Королівська Битва",
+    "1:43:42 — 1️⃣ #AlexShelley, #ChrisSabin vs. #JohnnyGargano, #TommasoCiampa",
+    "2:18:06 — 2️⃣ #CodyRhodes vs. #KevinOwens",
+    "3:00:38 — Королівська Битва"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/913"
+    }
+   ]
   }
  },
  "videosDeleted": [
