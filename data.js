@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322753996,
+ "updatedAt": 1797322804122,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2032,6 +2032,40 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/575"
+    }
+   ]
+  },
+  "p1643": {
+   "title": "RAW №612 — 14.02.2005",
+   "category": "Raw",
+   "date": "2005-02-14",
+   "poster": "posters/t/1643.webp",
+   "link": "https://t.me/c/2154937311/1643",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "segments": [
+    "03:04 — Highlight Reel Кріса Джеріко з #CandiceMichelle",
+    "11:27 — 1️⃣ #MuhammadHassan (w/#KhosrowDaivari) vs. #ChrisJericho",
+    "18:00 — #TripleH та #RicFlair готуються до бійки з Джей Бі Елем",
+    "20:57 — #StacyKeibler запрошує Ренді Ортона на побачення",
+    "21:54 — Рік Флеїр повідомляє Батісті про сьогодні",
+    "23:11 — 2️⃣ #SheltonBenjamin (c) vs. #GeneSnitsky — Intercontinental Title Match",
+    "31:05 — 3️⃣ #Tajiri & #WilliamRegal (c) vs. #RobertConway & #SylvainGrenier — World Tag Team Title Match",
+    "38:08 — 4️⃣ #Christian vs. #RandyOrton",
+    "54:39 — Ерік Бішофф сперечається з Еджем",
+    "56:34 — Згадки поїздки до Японії",
+    "57:23 — #TrishStratus має що сказати дівам та #ChristyHemme",
+    "01:04:37 — 5️⃣ #SimonDean vs. #Kane",
+    "01:12:23 — #ShawnMichaels про Курта Енгла",
+    "01:14:10 — Батіста каже Тріпл Ейчу щоб той не впрягався за нього",
+    "01:16:55 — 6️⃣ #Edge vs. #Batista",
+    "01:25:30 — Лімузин #JBL приїхав"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1642"
     }
    ]
   }
