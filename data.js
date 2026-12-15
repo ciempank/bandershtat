@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797331065168,
+ "updatedAt": 1797333609240,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2161,6 +2161,29 @@ window.CAT_DATA = {
     "3️⃣ #RondaRousey vs. #Shotzi",
     "4️⃣ #SethRollins vs. #BobbyLashley vs. #AustinTheory",
     "5️⃣ #DrewMcIntyre, #KevinOwens & #PeteDunne, #RidgeHolland & #Sheamus vs. #JeyUso, #JimmyUso, #RomanReigns, #SamiZayn & #SoloSikoa"
+   ]
+  },
+  "p1133": {
+   "title": "NXT Battleground 2025",
+   "category": "NXT",
+   "date": "2025-05-25",
+   "poster": "https://image.tmdb.org/t/p/original/1faatY9e757PNSsvM80bdSjVLKz.jpg",
+   "link": "https://t.me/c/2154937311/1133",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "5:38 — 1️⃣ #SolRuca (c) vs. #KelaniJordan — WWE NXT Women's North American Title Match",
+    "30:33 — 2️⃣ #TonyDAngelo vs. #ChanningLorenzo",
+    "54:00 — 3️⃣ #StephanieVaquer (c) vs. #JordynneGrace — WWE NXT Women's Title Match",
+    "1:24:07 — 4️⃣ #ObaFemi (c) vs. #MylesBorne — WWE NXT Title Match",
+    "1:51:54 — 5️⃣ #JoeHendry (c) vs. #TrickWilliams — TNA World Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1134"
+    }
    ]
   }
  },
