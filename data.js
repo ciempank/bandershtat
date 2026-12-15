@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797321758221,
+ "updatedAt": 1797321892197,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1646,6 +1646,40 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1587"
+    }
+   ]
+  },
+  "p1684": {
+   "title": "Elimination Chamber 2026",
+   "category": "PLE",
+   "date": "2026-02-28",
+   "poster": "posters/t/1684.webp",
+   "link": "https://t.me/c/2154937311/1684",
+   "subtitle": "Клітка Знищення 2026",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p · 30fps",
+   "age": "14+",
+   "description": "2026 Women’s Elimination Chamber Match 🦹‍♀️\nWomen’s Intercontinental Championship Match 🌐\nWWE World Heavyweight Title Match ☪️\n2026 Men’s Elimination Chamber Match 🦹‍♀️",
+   "segments": [
+    "00:00:00 — початок",
+    "00:00:38 — вітання",
+    "00:01:28 — Cold Open Promo",
+    "00:03:25 — в головних ролях",
+    "00:05:21 — 1️⃣ #AlexaBliss vs. #RheaRipley vs. #Asuka vs. #KianaJames vs. #RaquelRodriguez vs. #TiffanyStratton",
+    "00:45:18 — анонси на майбутнє",
+    "00:46:00 — промо до матчу Беккі Лінч та Ей Джей Лі",
+    "00:48:12 — 2️⃣ #BeckyLynch (c) vs. #AJLee",
+    "01:10:23 — реклама піци",
+    "01:11:19 — промо до матчу СМ Панка та Фінна Балора",
+    "01:13:26 — 3️⃣ #CMPunk (c) vs. #FinnBalor",
+    "01:48:22 — анонси на РеслМанію 42 🏙",
+    "01:48:57 — відкриття секрету коробки",
+    "01:52:21 — 4️⃣ #CodyRhodes vs. #JeVonEvans vs. #LAKnight vs. #LoganPaul vs. #RandyOrton vs. #TrickWilliams"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1683"
     }
    ]
   }
