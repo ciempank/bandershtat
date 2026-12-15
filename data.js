@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315865397,
+ "updatedAt": 1797315917732,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -828,6 +828,30 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/566"
+    }
+   ]
+  },
+  "p1443": {
+   "title": "RAW — 20.10.2025",
+   "category": "Raw",
+   "date": "2025-10-20",
+   "poster": "posters/t/1443.webp",
+   "link": "https://t.me/c/2154937311/1443",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "description": "Для ПК 💻 : https://new.fex.net/uk/s/mtpaztt\nДля ТБ 💡 : https://fex.net/uk/s/mtpaztt",
+   "segments": [
+    "1️⃣ #FinnBalor & #JDMcDonagh (c) vs. #AJStyles & #DragonLee — World Tag Team Title Championship Match 👬",
+    "2️⃣ #DominikMysterio (c) vs. #Rusev — Intercontinental Championship Match ☸️",
+    "3️⃣ #BeckyLynch vs. #MaxxineDupri — Women’s Intercontinental Championship Match 🌐",
+    "4️⃣ #StephanieVaquer vs. #RoxannePerez",
+    "5️⃣ World Heavyweight Title 1 Contender's BattleRoyal"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1442"
     }
    ]
   }
