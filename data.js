@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797322156077,
+ "updatedAt": 1797322341202,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1854,6 +1854,47 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1776"
+    }
+   ]
+  },
+  "p2027": {
+   "title": "RAW — 06.07.2026",
+   "category": "Raw",
+   "date": "2026-07-06",
+   "poster": "posters/t/2027.webp",
+   "link": "https://t.me/c/2154937311/2027",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:01:33 — #SamiZayn прибуває на арену",
+    "00:02:09 — Розмова між #SamiZayn і #CodyRhodes",
+    "00:06:30 — Сегмент #SethRollins",
+    "00:15:46 — #LAKnight перериває розмову Візіонера",
+    "00:23:26 — Бекстейдж #AdamPearce вичитує #Gunther",
+    "00:25:25 — Тизер MITB",
+    "00:25:51 — Інтерв'ю #BronBreakker, #AustinTheory, #LoganPaul",
+    "00:28:20 — 1️⃣ WWE World Tag Team Title Match: #AngeloDawkins & #MontezFord (c) vs.  #BronBreakker & #AustinTheory (w/#LoganPaul)",
+    "00:36:07 — Лікарі перевіряють стан #CodyRhodes",
+    "00:36:56 — Бекстейдж #BronBreakker, #LoganPaul, #AustinTheory, #MaxxineDupri",
+    "00:38:13 — Бекстейдж клубхаус #TheJudgmentDay",
+    "00:39:41 — Інтерв'ю #Penta",
+    "00:41:16 — 2️⃣ WWE Women's Intercontinental Title Match: #SolRuca (c) vs. #RaquelRodriguez",
+    "00:50:20 — Сегмент #PaulHeyman",
+    "00:53:09 — #ObaFemi має що добавити до промо адвоката Брока Леснара",
+    "01:03:07 — Інтерв'ю #SamiZayn",
+    "01:06:50 — 3️⃣ #ChadGable & #DragonLee vs. #Rusev & #EthanPage",
+    "01:15:44 — Інтерв'ю #JimmyUso",
+    "01:16:51 — Віньєтка #Bayley",
+    "01:18:30 — Анонси на наступний тиждень",
+    "01:19:18 — Бекстейдж #AdamPearce із своїм колегою",
+    "01:20:12 — Віньєтка #JDMcDonagh & #DominikMysterio",
+    "01:23:20 — 4️⃣ Undisputed WWE Title Match: #SamiZayn vs. ???"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2030"
     }
    ]
   }
