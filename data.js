@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797330527341,
+ "updatedAt": 1797330590382,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -614,7 +614,7 @@ window.CAT_DATA = {
    "description": "#JohnCena та #CodyRhodes зіткнулися на мікрофоні.\n\"В твоїх промо більше ху***і, ніж у твоїх шортах\""
   },
   "p644": {
-   "title": "RAW — 27.06.2011",
+   "title": "Пайп Бомба СМ Панка на RAW — 27.06.2011",
    "category": "Спецвипуски",
    "date": "2011-06-27",
    "poster": "posters/t/644.webp",
