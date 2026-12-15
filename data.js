@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797315982274,
+ "updatedAt": 1797316250320,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -931,6 +931,38 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/516"
+    }
+   ]
+  },
+  "p1621": {
+   "title": "SMACKDOWN №286 — 03.02.2005",
+   "category": "SmackDown",
+   "date": "2005-02-03",
+   "poster": "posters/t/1621.webp",
+   "link": "https://t.me/c/2154937311/1621",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "description": "(Kurt Angle Invitational Match",
+   "segments": [
+    "00:17 — #JohnCena відкриває шоу",
+    "04:09 — Тедді оголошує турнір за претенденство",
+    "1️⃣ 11:40 — #Nunzio vs. #KurtAngle",
+    "20:38 — Курт Енгл дає настанови хлопакам",
+    "21:50 — #Carlito вже подав скаргу на Лонга",
+    "2️⃣ 23:18 — #MarkJindrak vs. #ReyMysterio",
+    "30:53 — Еммі Вебер вимагає гроші у Джой",
+    "3️⃣ 33:41 — #BigShow vs. #DannyBasham & #DougBasham — Two On One Handicap Match",
+    "4️⃣ 43:27 — #Undertaker vs. #ReneDupree — WWE Heavyweight Title #1 Contendership Tournament First Round Match",
+    "58:15 — Біг Шоу інтерв'ю",
+    "59:51 — Коментарі Едді та Букера перед матчем",
+    "01:00:56 — Реслманія 21 трейлер Хоробрий ніс #TripleH",
+    "5️⃣ 01:02:50 — #EddieGuerrero vs. #BookerT — WWE Heavyweight Title #1 Contendership Tournament First Round Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1620"
     }
    ]
   }
