@@ -46,25 +46,42 @@
 
   /* ---------- Шапка ---------- */
   /* ---------- Верхня плашка ---------- */
-  .topbar {
-    position: sticky; top: 0; z-index: 40;
-    background: rgba(10,10,12,.78); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
-    border-bottom: 1px solid rgba(255,255,255,.06);
+  /* Верхня плашка. Нагорі сторінки: тонша смуга, опущена від краю, великий логотип «звисає» з неї.
+     При гортанні — плавно стає звичайною суцільною смугою, притиснутою до верху (клас .compact). */
+  .topbar { position: sticky; top: 0; z-index: 40; background: none; }
+  .topbar::before {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--tg-top, 0px) + 26px); z-index: -1;
+    background: rgba(10,10,12,.84); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.07);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: top .3s ease;
   }
-  .tb-in { transition: height .25s ease, padding .25s ease; max-width: 1240px; margin: 0 auto; height: 116px; padding: 0 20px; display: flex; align-items: center; gap: 26px; }
+  .topbar.compact::before { top: 0; border-top-color: transparent; }
+  .tb-in { transition: height .3s ease, padding .3s ease; max-width: 1240px; margin: 0 auto; height: 92px; padding: 26px 20px 0; display: flex; align-items: center; gap: 20px; }
   .tb-logo { display: flex; align-items: center; text-decoration: none; color: var(--text); flex-shrink: 0; }
-  .tb-logo img { transition: height .25s ease; height: 85px; width: auto; max-width: 357px; object-fit: contain; filter: drop-shadow(0 2px 10px rgba(226,59,59,.35)); }
+  .tb-logo img { transition: height .3s ease; height: 118px; width: auto; max-width: 340px; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0,0,0,.6)) drop-shadow(0 2px 10px rgba(226,59,59,.35)); position: relative; z-index: 2; }
   .tb-logo span { font-size: 20px; font-weight: 900; letter-spacing: .3px; }
   .tb-logo.has-logo span { display: none; }
+  /* пошук: іконка-лупа праворуч; натиснув — поле розгортається на місці меню */
+  .tb-sbtn { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
+    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: var(--text); transition: .15s; flex-shrink: 0; }
+  .tb-sbtn:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+  .tb-sbtn.has-q::after { content: ''; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
   .tb-search {
-    position: relative; display: flex; align-items: center; width: 220px; flex-shrink: 0;
-    background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 999px; transition: .2s;
+    position: relative; display: none; align-items: center; flex: 1; min-width: 0;
+    background: rgba(255,255,255,.06); border: 1px solid var(--accent); border-radius: 999px;
+    animation: sIn .22s ease;
   }
-  .tb-search:focus-within { border-color: var(--accent); background: rgba(255,255,255,.06); width: 280px; }
+  @keyframes sIn { from { opacity: 0; transform: scaleX(.92); } to { opacity: 1; transform: none; } }
+  .topbar.searching .tb-search { display: flex; }
+  .topbar.searching .tb-nav, .topbar.searching .tb-right { display: none; }
+  .tb-sclose { background: none; border: none; color: var(--muted); font-size: 18px; cursor: pointer; padding: 6px 14px 6px 4px; }
+  .tb-sclose:hover { color: var(--text); }
   .tb-search input { flex: 1; min-width: 0; background: none; border: none; outline: none; color: var(--text); font-size: 14px; padding: 9px 4px 9px 16px; }
   .tb-search input::-webkit-search-cancel-button { filter: invert(1) opacity(.5); }
-  .tb-search svg { color: var(--muted); margin-right: 13px; flex-shrink: 0; }
-  .tb-nav { display: flex; align-items: center; gap: 26px; }
+  .tb-search svg { color: var(--muted); margin-left: 16px; flex-shrink: 0; }
+  .tb-search input { font-size: 15px; padding: 10px 8px 10px 10px; }
+  .tb-search input::-webkit-search-cancel-button { display: none; }
+  .tb-nav { display: flex; align-items: center; gap: 22px; }
   .tb-nav .tab {
     background: none; border: none; padding: 6px 0; cursor: pointer; text-decoration: none;
     color: #9a9ca5; font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
@@ -77,7 +94,7 @@
     background: var(--accent); box-shadow: 0 0 12px rgba(226,59,59,.8);
   }
   .tb-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
-  .tb-link { color: #9a9ca5; text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; transition: .15s; }
+  .tb-link { color: #9a9ca5; text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; transition: .15s; white-space: nowrap; }
   .tb-link:hover { color: var(--text); }
   .tb-fs { background: none; border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 4px 9px; font-size: 18px; cursor: pointer; color: var(--text); }
   .topbar { padding-top: var(--tg-top, 0px); }
@@ -89,8 +106,8 @@
   }
   .tb-don:hover { filter: brightness(1.12); transform: translateY(-1px); }
   /* при гортанні плашка стискається, щоб не з'їдати екран */
-  .topbar.compact .tb-in { height: 64px; }
-  .topbar.compact .tb-logo img { height: 37px; }
+  .topbar.compact .tb-in { height: 58px; padding-top: 0; }
+  .topbar.compact .tb-logo img { height: 36px; }
   .subbar { max-width: 1240px; margin: 0 auto; padding: 16px 20px 0; }
   .sb-row { display: flex; align-items: center; gap: 12px; }
   .sb-row .filters { flex: 1; min-width: 0; margin-top: 0; }
@@ -100,24 +117,24 @@
   @media (min-width: 901px) and (max-width: 1400px) {
     .tb-in { gap: 18px; } .tb-nav { gap: 18px; } .tb-right { gap: 14px; }
     .tb-link span { display: none; } .tb-link { font-size: 18px; }
-    .tb-search { width: 190px; } .tb-search:focus-within { width: 230px; }
   }
   @media (min-width: 901px) and (max-width: 1200px) {
-    .tb-logo img { height: 60px; max-width: 170px; }
+    .tb-logo img { height: 92px; max-width: 230px; }
     .tb-nav { min-width: 0; flex: 1 1 auto; overflow-x: auto; scrollbar-width: none; }
     .tb-nav::-webkit-scrollbar { display: none; } .tb-nav .tab { flex: none; }
-    .tb-search { width: 160px; }
   }
   @media (max-width: 900px) {
-    .tb-in { flex-wrap: wrap; height: auto; padding: 10px 14px; gap: 10px 14px; }
-    .tb-logo img { height: 72px; max-width: 53vw; }
-    .topbar.compact .tb-in { height: auto; }
-    .topbar.compact .tb-logo img { height: 32px; }
+    /* телефон: смуга відступає від краю на 10px, лого більше й трохи виступає вгору; при гортанні — компактно */
+    .topbar::before { top: calc(var(--tg-top, 0px) + 10px); }
+    .tb-in { flex-wrap: wrap; height: auto; padding: 16px 14px 10px; gap: 8px 14px; }
+    .tb-logo img { height: 66px; max-width: 55vw; margin: -12px 0 -4px; }
+    .topbar.compact .tb-in { height: auto; padding: 6px 14px 8px; }
+    .topbar.compact .tb-logo img { height: 30px; margin: 0; }
     .tb-nav { order: 3; gap: 16px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
     .tb-nav::-webkit-scrollbar { display: none; }
     .tb-nav .tab { flex: none; }
-    .tb-search { order: 4; width: 100%; }
-    .tb-search:focus-within { width: 100%; }
+    .topbar.searching .tb-right { display: flex; }
+    .tb-search { order: 4; flex-basis: 100%; }
     .tb-right { gap: 10px; }
     .tb-link span, .tb-don span { display: none; }
     .tb-don { padding: 8px 11px; font-size: 15px; }
@@ -774,9 +791,10 @@
     <a class="tb-logo" href="#" id="homeLink" title="На головну">
       <img id="siteLogo" alt=""><span id="siteTitle"></span>
     </a>
-    <label class="tb-search">
-      <input id="search" type="search" placeholder="Пошук…" autocomplete="off">
+    <label class="tb-search" id="searchBox">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="search" type="search" placeholder="Пошук: випуск, рестлер, титул…" autocomplete="off">
+      <button type="button" class="tb-sclose" id="searchClose" title="Закрити пошук" aria-label="Закрити пошук">✕</button>
     </label>
     <nav class="tb-nav">
       <button class="tab" data-tab="home">Головна</button>
@@ -786,6 +804,7 @@
       <a class="tab" href="#vs-~">Порівняти</a>
     </nav>
     <div class="tb-right">
+      <button class="tb-sbtn" id="searchBtn" title="Пошук" aria-label="Пошук"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
       <a class="tb-link" id="newsBtn" target="_blank" rel="noopener" title="Канал">📢 <span>Канал</span></a>
       <a class="tb-link" id="chanBtn" target="_blank" rel="noopener" title="Підписка">⭐ <span>Підписка</span></a>
       <button class="tb-link tb-fs" id="fsBtn" hidden title="На весь екран">⛶</button>
@@ -8769,7 +8788,7 @@ function setTab(t) {
   $('headRoster').hidden = $('paneRoster').hidden = t !== 'roster';
   $('headRatings').hidden = $('paneRatings').hidden = t !== 'ratings';
   search.placeholder = t === 'home' ? 'Пошук: випуск, рестлер, матч…' : t === 'roster' ? 'Пошук рестлера…' : t === 'ratings' ? 'Пошук у рейтингах…' : 'Пошук: випуск, рестлер, матч…';
-  search.value = t === 'roster' ? $('rSearch').value : t === 'ratings' ? kq : vq;
+  search.value = t === 'roster' ? $('rSearch').value : t === 'ratings' ? kq : vq; sDot();
   renderTab();
   updateBack();
 }
@@ -8778,7 +8797,7 @@ const TAB_HASH = { home: '', videos: '#videos', roster: '#roster', ratings: '#ra
 const tabOfHash = h => h === '#videos' ? 'videos' : h === '#roster' ? 'roster' : h === '#ratings' ? 'ratings' : 'home';
 $('homeLink').addEventListener('click', e => {
   e.preventDefault();
-  activeCat = 'Усі'; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; search.value = '';
+  activeCat = 'Усі'; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; search.value = ''; sDot();
   if (location.hash && location.hash !== '#') location.hash = ''; else setTab('home');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
@@ -9619,6 +9638,20 @@ $('sortBtn').addEventListener('click', () => { saved.sortOld = !saved.sortOld; p
 $('hideBtn').addEventListener('click', () => { saved.hideWatched = !saved.hideWatched; persist(); render(); });
 $('rateBtn').addEventListener('click', () => { saved.showRatings = !saved.showRatings; persist(); render(); if (current) openVideo(current); });
 $('spoilBtn').addEventListener('click', () => { saved.noSpoilers = !saved.noSpoilers; persist(); render(); });
+/* пошук-іконка: відкрити / закрити поле; червона крапка — якщо пошук активний */
+function sDot() { const b = document.getElementById('searchBtn'), i = document.getElementById('search'); if (b && i) b.classList.toggle('has-q', !!i.value); }
+const sOpen = () => { $('topbar').classList.add('searching'); setTimeout(() => search.focus(), 30); };
+const sClose = (clear) => { if (clear && search.value) { search.value = ''; search.dispatchEvent(new Event('input')); } $('topbar').classList.remove('searching'); sDot(); };
+$('searchBtn').addEventListener('click', sOpen);
+$('searchClose').addEventListener('click', e => { e.preventDefault(); sClose(true); });
+search.addEventListener('keydown', e => { if (e.key === 'Escape') sClose(true); if (e.key === 'Enter') search.blur(); });
+document.addEventListener('pointerdown', e => {
+  if ($('topbar').classList.contains('searching') && !e.target.closest('#searchBox, #searchBtn')) sClose(false);
+});
+document.addEventListener('keydown', e => {      // «/» на ПК — швидко відкрити пошук
+  if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); sOpen(); }
+});
+search.addEventListener('input', sDot);
 search.addEventListener('input', () => {
   if (tab === 'roster') { $('rSearch').value = search.value; renderRoster(); }
   else if (tab === 'ratings') { kq = search.value; renderRatings(); }
@@ -11064,7 +11097,7 @@ detail.addEventListener('click', e => {
   const flt = e.target.closest('[data-filter]');
   if (flt) {
     e.preventDefault();
-    activeName = flt.dataset.filter; activeCat = 'Усі'; activeYear = ALL_YEARS; activeHost = null; vq = ''; search.value = '';
+    activeName = flt.dataset.filter; activeCat = 'Усі'; activeYear = ALL_YEARS; activeHost = null; vq = ''; search.value = ''; sDot();
     location.hash = ''; render(); window.scrollTo(0, 0); return;
   }
   if (e.target.closest('[data-goaw]')) { kSec = 'awards'; kAw = 'Лідери'; }
