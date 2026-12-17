@@ -19,6 +19,7 @@ const SITE = {
 const NAMES = {
   JeVonEvans: "Je'Von Evans",
   BFab: 'B-Fab',
+  '2ColdScorpio': '2 Cold Scorpio',
 };
 
 /* Команди / угруповання — у них теж буде сторінка з матчами,
@@ -98,6 +99,17 @@ const autoPoster = x => POSTER_AUTO_DIR + tgPost(x.link) + '.webp';
     VIDEOS.push(x);
   }
 })(window.CAT_VIDEOS);
+/* Описки в іменах у базі Notion: старий ключ → [правильний ключ, правильне ім'я].
+   Коли в Notion виправлять, рядок просто перестане спрацьовувати — правки з data.js під старим ключем не загубляться. */
+const KEY_FIX = {
+  KenShemrock: ['KenShamrock', 'Ken Shamrock'], LeonSlather: ['LeonSlater', 'Leon Slater'], MachiManRandySavage: ['MachoManRandySavage', 'Macho Man Randy Savage'],
+};
+for (const old in KEY_FIX) {
+  const [k, name] = KEY_FIX[old];
+  if (WRESTLERS[old]) { if (!WRESTLERS[k]) WRESTLERS[k] = { ...WRESTLERS[old], name }; delete WRESTLERS[old]; }
+  if (CAT.wrestlers[old]) { CAT.wrestlers[k] = { ...CAT.wrestlers[old], ...(CAT.wrestlers[k] || {}) }; delete CAT.wrestlers[old]; }
+  for (const n in UA_NAMES) UA_NAMES[n] = Array.isArray(UA_NAMES[n]) ? UA_NAMES[n].map(x => x === old ? k : x) : UA_NAMES[n] === old ? k : UA_NAMES[n];
+}
 const BUILTIN_W = {};   // як було до правок — щоб у правці зберігати лише різницю
 (function applyCat(D) {
   for (const k in D.wrestlers) {
@@ -240,7 +252,16 @@ const NAME_ALIASES = {
   PeteDunne: 'RayoAmericano', TylerBate: 'BravoAmericano', LudwigKaiser: 'ElGrandeAmericano', BrutusCreed: 'DrewKasper', JuliusCreed: 'JacobKasper',
   Mankind: 'MickFoley', CactusJack: 'MickFoley', DudeLove: 'MickFoley', JohnnyNitro: 'JohnMorrison', JBL: 'JohnBradshawLayfield', Faarooq: 'RonSimmons',
   'смактунов': 'IljaDragunov', Andrade: 'AndradeElIdolo', Goldust: 'DustinRhodes', Hawk: 'RoadWarriorHawk', Animal: 'RoadWarriorAnimal', MaxxineDupri: 'MaxxineDuprie', IlyaDragunov: 'IljaDragunov',
+  Bradshaw: 'JohnBradshawLayfield', Cage: 'BrianCage', PrincePuma: 'Ricochet', BrutoCreedo: 'DrewKasper', JulioCreedo: 'JacobKasper', BigRyck: 'EzekielJackson',
+  ChainsawCharlie: 'TerryFunk', DeanAmbrose: 'JonMoxley', DustinRunnels: 'DustinRhodes', FlashFunk: '2ColdScorpio', Scorpio: '2ColdScorpio', JohnnyMundo: 'JohnMorrison',
+  Juventud: 'JuventudGuerrera', KenShemrock: 'KenShamrock', KingCuerno: 'SantosEscobar', LeonSlather: 'LeonSlater', MalakaiBlack: 'AleisterBlack', ZackRyder: 'MattCardona',
+  MattRiddle: 'Riddle', MiaYim: 'Michin', MikeRotundo: 'IRS', RandySavage: 'MachoManRandySavage', MachiManRandySavage: 'MachoManRandySavage', RazorRamon: 'ScottHall',
+  RickyStarks: 'RickySaints', SashaBanks: 'MercedesMone', Stardust: 'CodyRhodes', StevenRegal: 'WilliamRegal', StevenRichards: 'StevieRichards',
+  TheRoadDogg: 'RoadDogg', TheUndertaker: 'Undertaker', Zelina: 'ZelinaVega',
 };
+/* Під одним іменем у різні роки виступали різні люди: [ім'я, основний профіль, лише випуски до цієї дати]. */
+const DATED_ALIASES = { sincara: ['Mistico', '2014-01-01'] };   // пізніший Sin Cara — це Hunico
+const tagFor = (raw, v) => { const a = DATED_ALIASES[String(raw).toLowerCase()]; return a && v && v.date && v.date < a[1] ? a[0] : raw; };
 const ALIAS_LOW = {}; for (const a in NAME_ALIASES) { ALIAS_LOW[a.toLowerCase()] = NAME_ALIASES[a]; if (!WKEY[a.toLowerCase()]) WKEY[a.toLowerCase()] = NAME_ALIASES[a]; }
 const aliasLow = raw => { const l = String(raw).toLowerCase(); return ALIAS_LOW[l] ? ALIAS_LOW[l].toLowerCase() : l; };
 const GROUP_SET = new Set(GROUPS.map(g => g.toLowerCase()));
@@ -248,13 +269,14 @@ const STAFF_SET = new Set(STAFF.map(g => g.toLowerCase()));
 function nameLabel(raw) {
   const w = WRESTLERS[WKEY[raw.toLowerCase()]];
   if (w && w.name) return w.name;
+  raw = NAME_ALIASES[raw] || ALIAS_LOW[raw.toLowerCase()] || raw;   // псевдонім без профілю — теж під основним іменем
   if (NAMES[raw]) return NAMES[raw];
   return raw.replace(/_/g, ' ')
     .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
     .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
     .replace(/(\p{L})(\p{N})/gu, '$1 $2');
 }
-const plainText = s => String(s || '').replace(TAG_RE, (_, r) => nameLabel(r));
+const plainText = (s, v) => String(s || '').replace(TAG_RE, (_, r) => nameLabel(tagFor(r, v)));
 const hostsOf = v => (v.hosts || '').split(',').map(h => h.replace(/#/g, '').trim()).filter(Boolean);
 const IS_MATCH = /[0-9]️?⃣/;
 const TIME_RE = /^(\d{1,2}:\d{2}(?::\d{2})?)\s*[—–-]?\s*/;
@@ -268,25 +290,28 @@ function person(raw) {
   return PEOPLE[low];
 }
 for (const k in WRESTLERS) person(k);
+const cleanQuality = q => String(q || '').split(/\s*·\s*/).filter(x => x && !/реслінг_?гіг/i.test(x)).join(' · ');
 VIDEOS.forEach(v => {
+  if (v.quality) v.quality = cleanQuality(v.quality);
   v._id = v.id || ((v.date || 'x') + '-' + hash(v.title).toString(36));
   v._tags = new Set();
   for (const s of [...(v.segments || []), v.description || '']) {
     const seen = new Set();
     for (const m of String(s).matchAll(TAG_RE)) {
       if (/^\d+$/.test(m[1])) continue;            // «#1 Contender» — не ім'я
-      const low = aliasLow(m[1]);
+      const raw = tagFor(m[1], v), low = aliasLow(raw);
       v._tags.add(low);
       if (seen.has(low)) continue; seen.add(low);
       const tm = String(s).match(TIME_RE);
-      person(m[1]).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', match: IS_MATCH.test(s), tags: seen });
+      person(raw).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', match: IS_MATCH.test(s), tags: seen });
     }
   }
   v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
-    .map(plainText).join(' ').toLowerCase() + ' ' + (v.segments || []).join(' ').toLowerCase();
+    .map(x => plainText(x, v)).join(' ').toLowerCase() + ' ' + (v.segments || []).join(' ').toLowerCase();
 });
 const byDate = (a, b) => (a.date || '').localeCompare(b.date || '');
 const PICK_CAT = '🔥 Вибір авторів';
+const LATER_CAT = 'Подивитися потім';        // особистий список глядача; кнопка є, лише коли він не порожній
 const CLASSIC_CAT = 'Класика';              // усі шоу до 2010 року, незалежно від бренду
 const isClassic = v => !!v.date && v.date < '2010';
 const FREE_CAT = 'Безкоштовно';          // відкриті відео й нарізки — кнопка завжди є, навіть поки порожньо
@@ -310,19 +335,22 @@ const pYears = n => plural(n, 'рік', 'роки', 'років');
 
 /* ---------- Збережений стан ---------- */
 const KEY = 'catalog_state_v1';
-let saved = { watched: {}, started: {}, sortOld: false, hideWatched: false, noSpoilers: false, showRatings: false };
+let saved = { watched: {}, started: {}, later: {}, sortOld: false, hideWatched: false, noSpoilers: false, showRatings: false };
 try { Object.assign(saved, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
 
 /* Хмара Telegram: у Mini App позначки зберігаються в акаунті глядача
-   і однакові на всіх його пристроях. Поза Telegram — лише пам'ять браузера. */
+   і однакові на всіх його пристроях. Поза Telegram — лише пам'ять браузера.
+   Позначка = час: +t — поставлено, −t — знято. При злитті перемагає новіша дія,
+   тому знята на одному пристрої позначка не «воскресає» з іншого. */
+const mergeMarks = (a, b) => { const o = { ...(a || {}) }; for (const id in b || {}) if (!o[id] || Math.abs(b[id]) > Math.abs(o[id])) o[id] = b[id]; return o; };
 const CLOUD = (() => {
   try { return inTelegram && tg.CloudStorage && tg.isVersionAtLeast && tg.isVersionAtLeast('6.9') ? tg.CloudStorage : null; }
   catch (e) { return null; }
 })();
 const CHUNK = 4000;          // одне значення в CloudStorage — до 4096 символів
-let cloudTimer = null;
+let cloudTimer = null, cloudReady = false;   // поки хмару не прочитано — не пишемо, щоб не затерти позначки з інших пристроїв
 function saveCloud() {
-  if (!CLOUD) return;
+  if (!CLOUD || !cloudReady) return;
   clearTimeout(cloudTimer);
   cloudTimer = setTimeout(() => {
     try {
@@ -337,18 +365,19 @@ function loadCloud(done) {
   if (!CLOUD) return;
   try {
     CLOUD.getItem('st_n', (err, n) => {
+      if (err) return;
       n = parseInt(n, 10);
-      if (err || !n) { saveCloud(); return; }          // у хмарі ще порожньо — заливаємо локальне
+      if (!n) { cloudReady = true; saveCloud(); return; }          // у хмарі ще порожньо — заливаємо локальне
       const keys = Array.from({ length: n }, (_, i) => 'st_' + i);
       CLOUD.getItems(keys, (err2, obj) => {
         if (err2 || !obj) return;
         let remote;
         try { remote = JSON.parse(keys.map(k => obj[k] || '').join('')); } catch (e) { return; }
         // зливаємо: позначки з обох місць, налаштування — з хмари
-        const w = Object.assign({}, saved.watched, remote.watched || {});
-        const st = Object.assign({}, saved.started, remote.started || {});
-        for (const id in w) delete st[id];
-        saved = Object.assign({}, saved, remote, { watched: w, started: st });
+        const w = mergeMarks(saved.watched, remote.watched), st = mergeMarks(saved.started, remote.started), lt = mergeMarks(saved.later, remote.later);
+        for (const id in w) if (w[id] > 0) delete st[id];
+        saved = Object.assign({}, saved, remote, { watched: w, started: st, later: lt });
+        cloudReady = true;
         try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
         saveCloud();
         done && done();
@@ -360,11 +389,14 @@ function persist() {
   try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
   saveCloud();
 }
-const isWatched = v => !!saved.watched[v._id];
-const isStarted = v => !!saved.started[v._id] && !isWatched(v);
+const isWatched = v => saved.watched[v._id] > 0;
+const isStarted = v => saved.started[v._id] > 0 && !isWatched(v);
+const isLater = v => saved.later[v._id] > 0;
+const laterList = () => VIDEOS.filter(isLater).sort((a, b) => saved.later[b._id] - saved.later[a._id]);   // останні додані — перші
+function setLater(v, on) { saved.later[v._id] = on ? Date.now() : -Date.now(); persist(); }
 function setWatched(v, on) {
-  if (on) { saved.watched[v._id] = Date.now(); delete saved.started[v._id]; }
-  else delete saved.watched[v._id];
+  if (on) { saved.watched[v._id] = Date.now(); delete saved.started[v._id]; if (isLater(v)) saved.later[v._id] = -Date.now(); }
+  else saved.watched[v._id] = -Date.now();
   persist();
 }
 function markStarted(v) { if (!isWatched(v)) { saved.started[v._id] = Date.now(); persist(); } }
@@ -434,7 +466,8 @@ let activeCat = 'Усі', activeYear = ALL_YEARS, activeHost = null, activeName 
 let vq = '', showAll = false;      // пошук по випусках; «Усі →» на головній
 
 function baseFilter(v, ignoreYear) {
-  if (activeCat === PICK_CAT) { if (!v.pick) return false; }
+  if (activeCat === LATER_CAT) { if (!isLater(v)) return false; }
+  else if (activeCat === PICK_CAT) { if (!v.pick) return false; }
   else if (activeCat === CLASSIC_CAT) { if (!isClassic(v)) return false; }
   else if (activeCat !== 'Усі' && v.category !== activeCat) return false;
   if (!ignoreYear && activeYear !== ALL_YEARS && yearOf(v) !== activeYear) return false;
@@ -448,8 +481,9 @@ function renderHeader() {
   $('hideBtn').classList.toggle('on', saved.hideWatched);
   $('spoilBtn').classList.toggle('on', saved.noSpoilers);
   $('rateBtn').classList.toggle('on', saved.showRatings);
-  $('filters').innerHTML = cats.map(c =>
-    `<button class="chip ${c === activeCat ? 'active' : ''}${c === FREE_CAT ? ' free' : ''}" data-cat="${esc(c)}">${c === FREE_CAT ? '🆓 ' : c === CLASSIC_CAT ? '📼 ' : ''}${esc(c)}</button>`).join('');
+  const nLater = laterList().length;
+  $('filters').innerHTML = (nLater || activeCat === LATER_CAT ? [cats[0], LATER_CAT, ...cats.slice(1)] : cats).map(c =>
+    `<button class="chip ${c === activeCat ? 'active' : ''}${c === FREE_CAT ? ' free' : ''}" data-cat="${esc(c)}">${c === LATER_CAT ? '🔖 ' : c === FREE_CAT ? '🆓 ' : c === CLASSIC_CAT ? '📼 ' : ''}${esc(c)}${c === LATER_CAT ? ` · ${nLater}` : ''}</button>`).join('');
 
   const avail = new Set(VIDEOS.filter(v => baseFilter(v, true)).map(yearOf));
   if (activeYear !== ALL_YEARS && !avail.has(activeYear)) activeYear = ALL_YEARS;
@@ -697,8 +731,41 @@ function nearDate(v, table) {
   for (const n of [0, -1, 1]) { const x = table[shiftD(v.date, n)]; if (x) return x; }
   return null;
 }
-const pleViewers = v => SHOW_DAY[v.category] == null ? nearDate(v, PLE_VIEWERS) : null;
-const matchList = v => [...(nearDate(v, MATCH_LIST) || [])].sort((a, b) => a[0].localeCompare(b[0], 'uk'));
+// Загальна оцінка шоу: якщо поруч у календарі кілька випусків — вона належить тому, чий бренд вказано в таблиці (WWE → PLE, NXT → NXT)
+let PLE_OWN = null;
+function pleViewers(v) {
+  if (SHOW_DAY[v.category] != null) return null;
+  const hit = nearDate(v, PLE_VIEWERS); if (!hit) return null;
+  const fits = x => x.category === (hit[2] === 'NXT' || hit[2] === 'AEW' ? hit[2] : 'PLE');
+  if (!PLE_OWN) { PLE_OWN = new Map(); for (const x of VIDEOS) if (SHOW_DAY[x.category] == null) { const h = nearDate(x, PLE_VIEWERS); if (h) PLE_OWN.set(h, [...(PLE_OWN.get(h) || []), x]); } }
+  return fits(v) || !PLE_OWN.get(hit).some(fits) ? hit : null;
+}
+/* Оцінки матчів у таблиці записані на дату, а не на шоу. Якщо на дату припадає кілька випусків (NXT Stand & Deliver і WrestleMania),
+   матч дістається тому, де в карді є його учасники; якщо це не видно з карду — важливішому: PLE, потім щотижневе, NXT, AEW. */
+const SHOW_PRIO = { PLE: 5, Raw: 4, SmackDown: 4, NXT: 3, AEW: 2 };
+let M_OWN = null;                          // дата → Map(назва матчу → [випуски])
+function matchOwners(d, n) {
+  if (!M_OWN) {
+    M_OWN = {}; const dateOf = new Map(Object.entries(MATCH_LIST).map(([k, l]) => [l, k])), byDay = {};
+    for (const v of VIDEOS) { const l = nearDate(v, MATCH_LIST); if (l) (byDay[dateOf.get(l)] ||= []).push(v); }
+    for (const day in byDay) {
+      const c = byDay[day].map(v => ({ v, prio: (SHOW_PRIO[v.category] || 0) + (SHOW_DAY[v.category] != null || v.date === day ? 10 : 0),
+        card: (v.segments || []).filter(s => IS_MATCH.test(s)).map(s => new Set([...s.matchAll(TAG_RE)].map(m => aliasLow(tagFor(m[1], v))))) }))
+        .sort((a, b) => b.prio - a.prio);
+      M_OWN[day] = new Map(MATCH_LIST[day].map(([name]) => {
+        const ks = uaKeys(name).map(aliasLow);
+        const sc = c.map(x => ks.length ? Math.max(0, ...x.card.map(t => ks.filter(k => t.has(k)).length / ks.length)) : 0), top = Math.max(...sc);
+        if (top >= .5) return [name, c.filter((x, i) => sc[i] === top).map(x => x.v)];
+        const main = c.filter(x => SHOW_PRIO[x.v.category]);
+        return [name, main.filter(x => x.prio === main[0].prio).map(x => x.v)];
+      }));
+    }
+  }
+  return (M_OWN[d] && M_OWN[d].get(n)) || [];
+}
+const matchList = v => { const l = nearDate(v, MATCH_LIST); if (!l) return [];
+  const d = Object.keys(MATCH_LIST).find(k => MATCH_LIST[k] === l);
+  return l.filter(m => matchOwners(d, m[0]).includes(v)).sort((a, b) => a[0].localeCompare(b[0], 'uk')); };
 function viewerRating(v) {
   if (v.viewers != null) return +v.viewers;
   if (pleViewers(v)) return pleViewers(v)[0];
@@ -752,7 +819,7 @@ function rankOf(v) {
     const key = v.category + '|' + showDate(v), p = R.weekly.map.get(key);
     return p ? { pos: p, total: R.weekly.total, label: 'у топі щотижневих шоу', sub: `#${R[v.category].map.get(key)} серед ${v.category}` } : null;
   }
-  const hit = nearDate(v, PLE_VIEWERS); if (!hit) return null;
+  const hit = pleViewers(v); if (!hit) return null;
   const d = Object.keys(PLE_VIEWERS).find(x => PLE_VIEWERS[x] === hit);
   return { pos: R.ple.map.get(d), total: R.ple.total, label: 'у топі PLE' };
 }
@@ -761,7 +828,7 @@ function showAwards(v) {
   if (!v.date) return [];
   const y = +v.date.slice(0, 4), out = [];
   const own = new Set(rTokens(v.title + ' ' + (v.subtitle || '') + ' ' + (v.ratingName || '')));
-  const pleDate = SHOW_DAY[v.category] == null ? (() => { const h = nearDate(v, PLE_VIEWERS); return h ? Object.keys(PLE_VIEWERS).find(d => PLE_VIEWERS[d] === h) : null; })() : null;
+  const pleDate = SHOW_DAY[v.category] == null ? (() => { const h = pleViewers(v); return h ? Object.keys(PLE_VIEWERS).find(d => PLE_VIEWERS[d] === h) : null; })() : null;
   const isThis = text => text.split('/').some(part => {
     const t = rTokens(part); if (!t.length) return false;
     if (t.every(x => own.has(x))) return true;
@@ -830,7 +897,7 @@ function card(v) {
         ${isNew(v) && !w ? '<div class="new">НОВЕ</div>' : ''}
         ${v.pick ? '<div class="pickb" title="Вибір авторів">🔥 Вибір авторів</div>' : ''}
         ${v.category === FREE_CAT ? '<div class="freeb">FREE</div>' : ''}
-        ${w ? '<div class="state w">✓ Переглянуто</div>' : s ? '<div class="state s">▶ Почато</div><div class="bar"></div>' : ''}
+        ${w ? '<div class="state w">✓ Переглянуто</div>' : s ? '<div class="state s">▶ Почато</div><div class="bar"></div>' : isLater(v) ? '<div class="state s">🔖 Потім</div>' : ''}
         <div class="hover">Дивитися</div>
       </div>
       <div class="title">${esc(v.title)}</div>
@@ -904,7 +971,7 @@ function todayHTML() {
 const HOME_BRANDS = [
   { c: 'Raw', bg: 'linear-gradient(135deg,#b3121b,#4a0508)', sub: 'щовівторка', img: 'posters/brand-raw.webp' },
   { c: 'SmackDown', bg: 'linear-gradient(135deg,#1747c9,#0a1a4d)', sub: 'щосуботи', img: 'posters/brand-smackdown.webp' },
-  { c: 'AEW', bg: 'linear-gradient(135deg,#2a2a2a,#000)', sub: 'All Elite Wrestling', ring: '#c9a227', img: 'posters/brand-aew.webp' },
+  { c: 'AEW', bg: 'linear-gradient(135deg,#2a2a2a,#000)', sub: 'All Elite Wrestling', img: 'posters/brand-aew.webp' },
   { c: 'NXT', bg: 'linear-gradient(135deg,#c9a227,#3d3206)', sub: 'нове покоління', img: 'posters/brand-nxt.webp' },
   { c: 'PLE', label: 'PLE / Супершоу', bg: 'linear-gradient(135deg,#7a2bd1,#250b45)', sub: 'преміальні шоу', wide: true, img: 'posters/brand-ple.webp' },
   { c: 'Безкоштовно', label: '🆓 Безкоштовно', bg: 'linear-gradient(135deg,#1f9d5c,#0a3320)', sub: 'відкритий доступ для всіх', wide: true, img: 'posters/brand-free.webp' },
@@ -915,14 +982,16 @@ const HOME_BRANDS = [
 function renderHome() {
   const counts = {}; VIDEOS.forEach(v => { counts[v.category] = (counts[v.category] || 0) + 1; if (isClassic(v)) counts[CLASSIC_CAT] = (counts[CLASSIC_CAT] || 0) + 1; });
   const extra = Object.keys(counts).filter(c => !HOME_BRANDS.some(b => b.c === c)).map(c => ({ c, bg: 'linear-gradient(135deg,#3a3a3a,#141414)', sub: '' }));
-  const tiles = [...HOME_BRANDS, ...extra].map(b => `<button class="hb-tile${counts[b.c] ? '' : ' empty'}${b.wide ? ' wide' : ''}${b.third ? ' third' : ''}" data-brand="${esc(b.c)}" style="background:linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.05) 60%)${b.img ? `, url('${esc(b.img)}') center / cover no-repeat` : ''}, ${b.bg}${b.ring ? `;box-shadow:inset 0 0 0 2px ${b.ring}` : ''}">
+  const tiles = [...HOME_BRANDS, ...extra].map(b => `<button class="hb-tile${counts[b.c] ? '' : ' empty'}${b.wide ? ' wide' : ''}${b.third ? ' third' : ''}" data-brand="${esc(b.c)}" style="background:linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.05) 60%)${b.img ? `, url('${esc(b.img)}') center / cover no-repeat` : ''}, ${b.bg}">
       <span class="hb-name">${esc(b.label || b.c)}</span><span class="hb-sub">${counts[b.c] ? `${counts[b.c]} ${pEp(counts[b.c])}` : 'скоро'}${b.sub ? ' · ' + esc(b.sub) : ''}</span></button>`).join('');
   const newest = [...VIDEOS].sort((a, b) => byDate(b, a));
   const cont = VIDEOS.filter(isStarted).sort((a, b) => saved.started[b._id] - saved.started[a._id]);
+  const later = laterList();
   $('homeBody').innerHTML = `
     <section class="sec"><div class="hb-grid">${tiles}</div></section>
     ${todayHTML()}
     ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
+    ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}
     ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}`;
   fillViews($('homeBody'));
 }
@@ -930,7 +999,7 @@ $('homeBody').addEventListener('click', e => {
   const b = e.target.closest('[data-brand]');
   if (b) { activeCat = b.dataset.brand; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; location.hash = '#videos'; window.scrollTo(0, 0); return; }
   const m = e.target.closest('[data-more]');
-  if (m) { activeCat = 'Усі'; activeYear = ALL_YEARS; showAll = true; location.hash = '#videos'; window.scrollTo(0, 0); return; }
+  if (m) { const all = m.dataset.more === 'all'; activeCat = all ? 'Усі' : m.dataset.more.slice(4); activeYear = ALL_YEARS; activeName = null; activeHost = null; vq = ''; showAll = all; location.hash = '#videos'; window.scrollTo(0, 0); return; }
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; }
 });
 function render() {
@@ -1197,13 +1266,107 @@ $('rActive').addEventListener('click', e => {
   renderRoster();
 });
 
+/* ---------- Типи матчів (Hell in a Cell, Ladder, Steel Cage…) ----------
+   Тип береться з підпису матчу в таймлайні. Новий тип — новий рядок: [адреса, назва, опис, вираз для пошуку в підписі]. */
+const QT = "(?:'|’|&#39;)?";
+const MATCH_TYPES = [
+  ['hell-in-a-cell', 'Hell in a Cell', 'Клітка з дахом навколо рингу', 'hell in a cell'],
+  ['elimination-chamber', 'Elimination Chamber', 'Шестеро в сталевій конструкції, виходять по черзі', 'elimination chamber(?= match)'],
+  ['wargames', 'WarGames', 'Дві команди, два ринги, одна клітка', 'war ?games(?= (?:[\\w-]+ man tag team )?match)'],
+  ['royal-rumble', 'Royal Rumble', 'Королівська битва з виходом за таймером', 'royal rumble(?= match)|корол\\S*ська битва'],
+  ['money-in-the-bank', 'Money in the Bank', 'Матч із драбинами за кейс', 'money in the bank(?= (?:ladder )?match)'],
+  ['ladder', 'Ladder Match', 'Трофей висить над рингом, дістати — драбиною', '\\bladder\\b'],
+  ['tlc', 'Tables / TLC', 'Столи, а в TLC — ще й драбини та стільці', '\\btables?(?= match)|tables?,? ladders?,?(?: and| &amp;| &)? chairs|\\btlc\\b'],
+  ['steel-cage', 'Steel Cage', 'Бій у сталевій клітці', '(?:barbed wire )?steel cage'],
+  ['last-man-standing', 'Last Man Standing', 'Програє той, хто не встане на рахунок десять', 'last (?:(?:wo)?man|luchador) standing'],
+  ['iron-man', 'Iron Man', 'Хто набере більше перемог за відведений час', '(?:\\d+[- ]minute )?iron (?:wo)?man'],
+  ['iron-survivor', 'Iron Survivor Challenge', 'П’ятеро, очки й штрафний бокс', 'iron survivor(?: challenge)?'],
+  ['survivor-series', 'Survivor Series Elimination', 'Командний бій на вибування', 'survivor series (?:style )?(?:[\\w-]+ man tag team )?elimination'],
+  ['street-fight', 'Street Fight', 'Бійка без правил', '(?:(?:sin city|boyle heights|long island|chicago|philadelphia|miracle on (?:\\S+ )?34th) )?street fight|вулична бійка'],
+  ['no-dq', 'No Disqualification', 'Без дискваліфікацій, зокрема No Holds Barred', 'no disqualification|no dq|no hold' + QT + 's?' + QT + ' barred'],
+  ['extreme-rules', 'Extreme / ECW Rules', 'Хардкорні правила', '(?:extreme|ecw|hardcore) rules(?= match)'],
+  ['falls-count-anywhere', 'Falls Count Anywhere', 'Утримання зараховується будь-де', 'falls count anywhere'],
+  ['stages', 'Матчі до двох перемог', '2 out of 3 Falls і Three Stages of Hell', '(?:best )?(?:two|2) out of (?:three|3) falls|three stages of hell'],
+  ['submission', 'Submission / I Quit', 'Перемога лише здачею суперника', 'submission(?= match)|\\bi quit\\b'],
+  ['gauntlet', 'Gauntlet / Turmoil', 'Суперники виходять один за одним', 'gauntlet|tag team turmoil'],
+  ['battle-royal', 'Battle Royal', 'Вибування через верхній канат', 'battle ?royal|батл.?ро[яіє]\\S*'],
+  ['handicap', 'Handicap Match', 'Нерівні сторони', '(?:\\w+ on \\w+ )?handicap'],
+  ['aztec-warfare', 'Aztec Warfare', 'Королівська битва Lucha Underground', 'aztec warfare(?= match)'],
+  ['special', 'Інші незвичні матчі', 'Casket, Ambulance, Inferno, First Blood та інша екзотика',
+    'casket|ambulance|inferno|first blood|dumpster rules|buried alive|demon rules|donnybrook|on a pole|\\bchain\\b|kimono|evening gown|lingerie pillow fight|cat fight|mask vs\\.? mask|double jeopardy|lumberjack|\\bstrap\\b|brawl (?:4|for) all'],
+].map(([id, name, about, re]) => ({ id, name, about, re: new RegExp(`(?:${re})(?:\\s+match\\b)?`, 'i') }));
+// «Money In The Bank Qualifying Match» — це ще не сам Money in the Bank
+const typesOf = raw => { let t = String(raw).replace(TAG_RE, '#');
+  if (/qualif|advantage|кваліф/i.test(t)) t = t.replace(/elimination chamber|money in the bank|royal rumble|war ?games/gi, '');
+  return MATCH_TYPES.filter(x => x.re.test(t)); };
+function linkTypes(html, raw) {
+  for (const t of typesOf(raw)) {
+    let done = false;
+    html = html.split(/(<a\b[^>]*>.*?<\/a>|<[^>]+>)/).map(x => done || x.startsWith('<') ? x
+      : x.replace(t.re, m => { done = true; return `<a class="mtype" href="#m-${t.id}" title="Усі матчі: ${esc(t.name)}">${m}</a>`; })).join('');
+  }
+  return html;
+}
+let TYPE_ROWS = null;                      // id → [{v, text, time}]
+function typeRows(id) {
+  if (!TYPE_ROWS) {
+    TYPE_ROWS = {};
+    for (const v of VIDEOS) for (const s of v.segments || []) if (IS_MATCH.test(s)) {
+      const tm = s.match(TIME_RE);
+      for (const t of typesOf(s)) (TYPE_ROWS[t.id] ||= []).push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '' });
+    }
+    for (const k in TYPE_ROWS) TYPE_ROWS[k].sort((a, b) => byDate(b.v, a.v));
+  }
+  return TYPE_ROWS[id] || [];
+}
+const typesAll = () => MATCH_TYPES.map(t => ({ ...t, n: typeRows(t.id).length })).filter(t => t.n);
+const pMatch = n => plural(n, 'матч', 'матчі', 'матчів');
+function typeLeaders(id) {                 // хто найчастіше бився в таких матчах (менеджери «w/» і рефері не рахуються)
+  const c = {};
+  for (const x of typeRows(id)) {
+    const t = x.text.replace(/\(\s*w\/[^)]*\)/gi, '').replace(/special (?:referee|enforcer).*$/i, '');
+    for (const low of new Set([...t.matchAll(TAG_RE)].filter(m => !/^\d+$/.test(m[1])).map(m => aliasLow(tagFor(m[1], x.v)))))
+      if (PEOPLE[low] && !GROUP_SET.has(low) && !STAFF_SET.has(low)) c[low] = (c[low] || 0) + 1;
+  }
+  return Object.entries(c).map(([low, n]) => ({ p: PEOPLE[low], n, name: nameLabel(PEOPLE[low].raw) })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+}
+function openMatchType(t) {
+  current = null;
+  gcHit('/m/' + t.id, t.name);
+  const rows = typeRows(t.id), top = typeLeaders(t.id).filter(x => x.n > 1).slice(0, 8);
+  const years = [...new Set(rows.map(x => yearOf(x.v)))];
+  detail.innerHTML = `
+    <div class="panel">
+      <div class="t-head">
+        <div class="t-icon">⚔</div>
+        <div class="t-name">${esc(t.name)}</div>
+        <div class="t-sub">${esc(t.about)}<br>${rows.length} ${pMatch(rows.length)} у каталозі</div>
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <div class="body">
+        ${top.length ? `<div class="d-h">Найчастіші учасники</div>
+          <div class="belts">${top.map(x => `<a class="belt" href="#w-${esc(x.p.raw)}">${esc(x.name)}<b>×${x.n}</b></a>`).join('')}</div>` : ''}
+        ${years.map(y => `<div class="d-h">${esc(y)}</div>
+          <ul class="apps">${rows.filter(x => yearOf(x.v) === y).map(x => `
+            <li>
+              <a class="ep" href="#v-${esc(x.v._id)}"><span>${esc(x.v.title)}</span><small>${vDate(x.v)}</small></a>
+              <div class="line match ${spoilOn(x.v) ? 'spoil' : ''}">${x.time ? `<span class="t">${esc(x.time)}</span>` : ''}<span class="txt">${withNames(x.text, x.v)}</span></div>
+            </li>`).join('')}</ul>`).join('')}
+        <div class="d-hint" style="margin-top:14px">Рахуються матчі, у яких тип підписано в таймлайні випуску.</div>
+        <div class="d-h">Інші типи матчів</div>
+        <div class="belts">${typesAll().filter(x => x.id !== t.id).map(x => `<a class="belt aw" href="#m-${x.id}">${esc(x.name)}<b>${x.n}</b></a>`).join('')}</div>
+      </div>
+    </div>`;
+  showOverlay();
+}
+
 /* ---------- Сторінка випуску ---------- */
-function withNames(text) {
+function withNames(text, v) {
   // хештеги шукаємо в сирому тексті (інакше «Інтерв'ю» → «&#39;» ламався), «#1» — не ім'я
   let out = '', last = 0;
   for (const m of String(text).matchAll(TAG_RE)) {
     if (/^\d+$/.test(m[1])) continue;
-    out += esc(text.slice(last, m.index)) + `<a class="name" href="#w-${esc(WKEY[m[1].toLowerCase()] || m[1])}">${esc(nameLabel(m[1]))}</a>`;
+    out += esc(text.slice(last, m.index)) + `<a class="name" href="#w-${esc(WKEY[tagFor(m[1], v).toLowerCase()] || m[1])}">${esc(nameLabel(tagFor(m[1], v)))}</a>`;
     last = m.index + m[0].length;
   }
   return out + esc(String(text).slice(last));
@@ -1243,7 +1406,12 @@ function linkTitle(html) {
     const lead = m.match(/^\s*(?:[0-9]️?⃣\s*)*/u)[0], rest = m.slice(lead.length);
     const ph = rest.replace(/[\s\p{Extended_Pictographic}️‍;]+$/u, ''), tail = rest.slice(ph.length).replace(/[\p{Extended_Pictographic}️‍]/gu, '');
     const t = titleKey(ph);
-    return t ? `${lead}<a class="tlink" href="#t-${encodeURIComponent(t)}" title="${esc(t)} — рейтинг">🏆 ${ph}</a>${tail}` : m; });
+    if (!t) return m;
+    const a = x => `<a class="tlink" href="#t-${encodeURIComponent(t)}" title="${esc(t)} — рейтинг">🏆 ${x}</a>`;
+    // «World Title Steel Cage Match» → окремо титул, окремо тип матчу (його посилання ставить linkTypes)
+    const g = typesOf(ph).map(x => ph.match(x.re)).sort((x, y) => x.index - y.index)[0];
+    if (g && /title|championship/i.test(ph.slice(0, g.index))) return `${lead}${a(ph.slice(0, g.index).trim())} ${ph.slice(g.index)}${tail}`;
+    return lead + a(ph) + tail; });
 }
 function segmentsHTML(list, spoil, v) {
   const hasTimes = list.some(s => TIME_RE.test(s));
@@ -1259,8 +1427,8 @@ function segmentsHTML(list, spoil, v) {
     const cls = [IS_MATCH.test(s) && 'match', spoil && 'spoil'].filter(Boolean).join(' ');
     // у рядку матчу — без смайлика-«значка титулу» в кінці (♐️ 📢 🌍 …)
     const raw = m ? s.slice(m[0].length) : s;
-    const body = withNames(IS_MATCH.test(s) ? raw.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : raw);
-    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTitle(body) : body}${star}</span></li>`;
+    const body = withNames(IS_MATCH.test(s) ? raw.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : raw, v);
+    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body), raw) : body}${star}</span></li>`;
   }).join('');
 }
 // попередній / наступний — за датою випуску, серед усіх шоу
@@ -1279,6 +1447,8 @@ function autoMatchesHTML(v) {
     <ul class="seg">${list.map((m, i) =>
       `<li class="match${sp ? ' spoil' : ''}"><span class="n">${i + 1}.</span><span class="txt">${linkUA(m[0])}<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span></span></li>`).join('')}</ul>`;
 }
+const laterBtnHTML = v => `<button class="mark later ${isLater(v) ? 'on' : ''}" id="laterBtn">🔖 ${isLater(v) ? 'У списку' : 'Подивитися потім'}</button>`;
+const is480 = l => /480p/i.test(l.label);
 function openVideo(v) {
   current = v;
   gcHit('/v/' + v._id, v.title);
@@ -1310,17 +1480,21 @@ function openVideo(v) {
           ${v.age ? `<dt>Вік</dt><dd>${esc(ageNorm(v.age))}${AGE_HINT[ageNorm(v.age)] ? ` <small style="opacity:.7">· ${AGE_HINT[ageNorm(v.age)]}</small>` : ''}</dd>` : ''}
         </dl>` : ''}
         <div class="actions">
-          <a class="watch" href="${esc(v.link)}" target="_blank" rel="noopener">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
-            Дивитися в Telegram
-          </a>
+          <div class="w-col">
+            <a class="watch" href="${esc(v.link)}" target="_blank" rel="noopener">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+              Дивитися в Telegram
+            </a>
+            ${(v.extraLinks || []).filter(is480).map(l => `<a class="alt q480" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+          </div>
+          ${laterBtnHTML(v)}
           <button class="mark ${w ? 'on' : ''}" id="markBtn">${w ? '✓ Переглянуто' : 'Позначити переглянутим'}</button>
         </div>
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-v-${esc(v._id)}">✏️ Редагувати випуск</a>` : ''}
-        ${(v.extraLinks || []).map(l => `<a class="alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
-        ${typeof v.pick === 'string' && v.pick ? `<div class="pick-note"><b>🔥 Автори радять:</b> ${withNames(v.pick)}</div>` : ''}
+        ${(v.extraLinks || []).filter(l => !is480(l)).map(l => `<a class="alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+        ${typeof v.pick === 'string' && v.pick ? `<div class="pick-note"><b>🔥 Автори радять:</b> ${withNames(v.pick, v)}</div>` : ''}
         ${ratingsHTML(v)}
-        ${v.description ? `<div class="d-desc">${withNames(v.description)}</div>` : ''}
+        ${v.description ? `<div class="d-desc">${withNames(v.description, v)}</div>` : ''}
         ${v.segments && v.segments.length ? `
           <div class="d-h">Що у випуску</div>
           ${spoilOn(v)
@@ -1457,7 +1631,7 @@ function openWrestler(p) {
     <ul class="apps">${apps.map(a => `
       <li>
         <a class="ep" href="#v-${esc(a.v._id)}"><span>${esc(a.v.title)}</span><small>${fmtDate(a.v.date)}</small></a>
-        <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${withNames(a.text)}</span></div>
+        <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${a.match ? linkTypes(withNames(a.text, a.v), a.text) : withNames(a.text, a.v)}</span></div>
       </li>`).join('')}</ul>
     <a class="alt" href="#" data-filter="${esc(p.low)}">Показати ${c.eps} ${pEp(c.eps)} в каталозі</a>`
     : '<div class="muted-note">У каталозі поки немає випусків з цим рестлером.</div>';
@@ -1621,7 +1795,7 @@ function openCompare(a, b) {
       <ul class="apps">${shared.map(x => `
         <li>
           <a class="ep" href="#v-${esc(x.v._id)}"><span>${esc(x.v.title)}</span><small>${fmtDate(x.v.date)}</small></a>
-          <div class="line ${x.match ? 'match' : ''} ${spoilOn(x.v) ? 'spoil' : ''}">${x.time ? `<span class="t">${esc(x.time)}</span>` : ''}<span class="txt">${withNames(x.text)}</span></div>
+          <div class="line ${x.match ? 'match' : ''} ${spoilOn(x.v) ? 'spoil' : ''}">${x.time ? `<span class="t">${esc(x.time)}</span>` : ''}<span class="txt">${x.match ? linkTypes(withNames(x.text, x.v), x.text) : withNames(x.text, x.v)}</span></div>
         </li>`).join('')}</ul>`
       : `<div class="muted-note">У каталозі поки немає сегментів, де вони разом.</div>`;
 
@@ -1724,7 +1898,7 @@ function parsePost(text) {
         if (ym && mo) { out.date = `${ym[1]}-${MONTHS[mo]}-01`; out.dateApprox = true; out.warn.push('Точної дати в пості немає — поставив 1-ше число місяця, виправ за потреби.'); }
       }
     } else if (/^(ведуч|коментатор)/.test(label)) out.hosts = val.replace(/#/g, '');
-    else if (label.startsWith('якість')) out.quality = val.replace(/#/g, '').split(/\s+/).filter(Boolean).join(' · ');
+    else if (label.startsWith('якість')) out.quality = cleanQuality(val.replace(/#/g, '').split(/\s+/).filter(Boolean).join(' · '));
     else if (/^(дивит|завантаж|одним)/.test(label)) { /* посилання на fex не потрібні */ }
     else if (label.startsWith('рейтинг')) out.age = ageNorm(rawVal);
   }
@@ -2094,7 +2268,8 @@ const P_HAY = new Map();
 function personHay(low) {
   if (P_HAY.has(low)) return P_HAY.get(low);
   const p = PEOPLE[low], key = (p && p.raw) || WKEY[low] || low, name = nameLabel(key);
-  const h = normQ([name, key, lat2cyr(name), ...uaNamesOf(key)].join(' '));
+  const al = Object.keys(NAME_ALIASES).filter(a => NAME_ALIASES[a] === key).map(a => a.replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2'));   // «Dean Ambrose» → Jon Moxley
+  const h = normQ([name, key, lat2cyr(name), ...uaNamesOf(key), ...al, ...al.map(lat2cyr)].join(' '));
   P_HAY.set(low, h); return h;
 }
 const V_HAY = new Map();
@@ -2147,7 +2322,7 @@ function awardsHTML(key) {
 function bestMatchesHTML(key) {
   const list = wrestlerMatches(key); if (!list.length) return '';
   const avg = list.reduce((s, x) => s + x.r, 0) / list.length;
-  const row = (x, pos, cls) => { const ep = episodeFor(x.d);
+  const row = (x, pos, cls) => { const ep = episodeFor(x.d, x.n);
     return `<li class="${cls}"><span class="k-pos">${pos}</span>
       <div><div class="k-nm">${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
       <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; };
@@ -2180,13 +2355,11 @@ const MAIN_TITLES = {
   AAA: ['AAA Mega Championship', 'AAA Latin American Championship', 'AAA World Tag Team Championship', 'AAA World Trios Championship',
         'AAA World Mixed Tag Team Championship', 'AAA World Cruiserweight Championship', 'AAA Fusion Championship'],
 };
-const K_SECTIONS = [['matches', '⚔ Матчі'], ['shows', '📺 Шоу'], ['titles', '🏆 Титули'], ['ages', '🎂 Вік'], ['awards', '🎖 Нагороди']];
+const K_SECTIONS = [['matches', '⚔ Матчі'], ['shows', '📺 Шоу'], ['titles', '🏆 Титули'], ['types', '⚔ Типи матчів'], ['ages', '🎂 Вік'], ['awards', '🎖 Нагороди']];
 let kSec = 'matches', kYear = 'Усі роки', kComp = 'WWE', kShow = 'PLE', kLimit = 30, kq = '', kAw = 'Лідери', kAgeOld = true, kAgeCat = 'Усі', kAgeHl = '';
 const MONTHS_UA = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
 // матч → випуск у каталозі (якщо є)
-function episodeFor(date) {
-  return VIDEOS.find(v => { const l = nearDate(v, MATCH_LIST); return l && l === MATCH_LIST[date]; }) || null;
-}
+const episodeFor = (date, match) => matchOwners(date, match)[0] || null;
 const medalOf = p => p === 1 ? '🥇' : p === 2 ? '🥈' : p === 3 ? '🥉' : p;
 function rankRows(items, val, row) {        // однакові оцінки — однакове місце
   let pos = 0, prev = null;
@@ -2241,7 +2414,7 @@ function renderRatings() {
     const shown = all.slice(0, kLimit);
     html = `<section class="sec"><div class="sec-h"><h2>Рейтинг матчів <small>${all.length} ${plural(all.length, 'матч', 'матчі', 'матчів')}</small></h2></div>
       <div class="k-note">Оцінки підписників каналу, з 5. ⚠️ Тут видно результати оцінювання — можливі спойлери.</div>
-      <ul class="k-list">${rankRows(shown, x => x.r, (x, p) => { const ep = episodeFor(x.d);
+      <ul class="k-list">${rankRows(shown, x => x.r, (x, p) => { const ep = episodeFor(x.d, x.n);
         return `<li class="${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>
           <div><div class="k-nm">${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul>
@@ -2257,7 +2430,7 @@ function renderRatings() {
     html = `<section class="sec"><div class="sec-h"><h2>Рейтинг шоу <small>${kShow}</small></h2></div>
       <div class="k-note">Оцінки підписників каналу, з 10.</div>
       <ul class="k-list">${rankRows(list, x => x.r, (x, p) => {
-        const ep = VIDEOS.find(v => (kShow === 'PLE' ? SHOW_DAY[v.category] == null && nearDate(v, PLE_VIEWERS) === PLE_VIEWERS[x.d] : v.category === x.show && showDate(v) === x.d));
+        const ep = VIDEOS.find(v => (kShow === 'PLE' ? pleViewers(v) === PLE_VIEWERS[x.d] : v.category === x.show && showDate(v) === x.d));
         return `<li class="${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>
           <div><div class="k-nm">${ep ? `<a href="#v-${esc(ep._id)}" style="color:inherit">${esc(x.n)}</a>` : esc(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${x.b ? ' · ' + esc(x.b) : ''}${ep ? ' · є в каталозі' : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul></section>`;
@@ -2275,6 +2448,14 @@ function renderRatings() {
           <div style="display:flex;align-items:center;gap:10px"><div class="k-av">${avatarHTML(x.p, x.w.name)}</div><div><div class="k-nm"><a class="name" href="#w-${esc(x.k)}">${esc(x.w.name)}</a></div><div class="k-sub">${fmtDate(x.w.born)}${x.w.brand ? ' · ' + esc(x.w.brand) : ''}</div></div></div>
           <span class="k-cnt">${x.age} ${pYears(x.age)}</span></li>`).join('')}</ul>
       ${shown.length > lim ? `<button class="tool k-more" data-kmore>Показати ще (${shown.length - lim})</button>` : ''}</section>`;
+  } else if (kSec === 'types') {
+    const list = typesAll().filter(t => !q || qMatch(normQ(t.name + ' ' + t.about + ' ' + lat2cyr(t.name)), q)).sort((a, b) => (a.id === 'special') - (b.id === 'special') || b.n - a.n);
+    html = `<section class="sec"><div class="sec-h"><h2>Типи матчів <small>${list.length}</small></h2></div>
+      <div class="k-note">Натисни на тип — відкриються всі такі матчі з каталогу. Під назвою — хто бився в них найчастіше.</div>
+      <div class="k-titles">${list.map(t => `<a class="k-title" href="#m-${t.id}">
+        <div class="k-th k-ty"><div><b>${esc(t.name)}</b><small>${esc(t.about)}</small></div></div>
+        ${typeLeaders(t.id).filter(x => x.n > 1).slice(0, 3).map((x, i) => `<div class="k-row"><span class="m">${['🥇', '🥈', '🥉'][i]}</span><span class="n">${esc(x.name)}</span><span class="c">×${x.n}</span></div>`).join('')}
+        <div class="k-all">${t.n} ${pMatch(t.n)} · дивитися всі →</div></a>`).join('')}</div></section>`;
   } else if (kSec === 'titles') {
     sub = Object.keys(MAIN_TITLES).map(c => `<button class="chip ${c === kComp ? 'active' : ''}" data-kc="${c}">${c}</button>`);
     const cards = MAIN_TITLES[kComp].filter(t => !q || t.toLowerCase().includes(q)).map(t => {
@@ -2401,6 +2582,10 @@ function route() {
   if ((m = h.match(/^#t-(.+)$/))) {
     if (ALL_TITLES[m[1]]) return openTitle(m[1]);
   }
+  if ((m = h.match(/^#m-(.+)$/))) {
+    const t = MATCH_TYPES.find(x => x.id === m[1]);
+    if (t) return openMatchType(t);
+  }
   if ((m = h.match(/^#w-(.+)$/))) {
     const p = PEOPLE[aliasLow(m[1])];
     if (p) return openWrestler(p);
@@ -2472,6 +2657,8 @@ detail.addEventListener('click', e => {
   if (e.target.closest('#markBtn')) {
     setWatched(current, !isWatched(current)); openVideo(current); render(); return;
   }
+  const lb = e.target.closest('#laterBtn');
+  if (lb) { setLater(current, !isLater(current)); lb.outerHTML = laterBtnHTML(current); render(); return; }
   const nav = e.target.closest('[data-nav]');
   if (nav) { e.preventDefault(); goNeighbour(nav.classList.contains('next') ? 'next' : 'prev'); return; }
 
@@ -2529,6 +2716,7 @@ function sgBuild() {
     const ua = SG_TITLE_UA.filter(([re]) => re.test(t)).map(([, u]) => normQ(u)).join(' ');
     L.push({ kind: m.award ? 'Нагорода' : 'Титул', ic: m.award ? 'star' : 'trophy', icc: 'gold', label: t, sub: `${m.holders || ''} ${m.award ? 'переможців' : 'чемпіонів'}`.trim(),
       href: '#t-' + encodeURIComponent(t), keys: [low(t), cy(t), ua], id: 't:' + t, w: 2 }); }
+  for (const t of typesAll()) L.push({ kind: 'Тип матчу', ic: 'swords', label: t.name, sub: `${t.n} ${pMatch(t.n)}`, href: '#m-' + t.id, keys: [low(t.name), cy(t.name)], id: 'm:' + t.id, w: 1.5 });
   const shows = {};
   for (const v of VIDEOS) if (v.category === 'PLE' || /^NXT [A-Z]/.test(v.title) && !/^NXT( 2300)? —/.test(v.title)) {
     const base = v.title.replace(/\s+—.*$/, '').replace(/\s+(19|20)\d\d.*$/, '').replace(/\s+\d+$/, '').trim(); if (base.length < 3) continue;
@@ -2662,6 +2850,7 @@ const IC_P = {
   skull: '<path d="M12 3a8 8 0 0 0-5 14.2V21h10v-3.8A8 8 0 0 0 12 3z"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/>',
   smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5v.01M15 9.5v.01"/>',
   zap: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  bookmark: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
   back: '<path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/>',
 };
 const EMO_IC = {
@@ -2673,7 +2862,7 @@ const EMO_IC = {
   '🏷': 'tag', '📍': 'pin', '↕': 'arrows-v', '↔': 'arrows-h', '⏱': 'clock', '📖': 'book', '✏': 'pencil', '➕': 'plus', '🎖': 'award gold',
   '💩': 'thumbs-down bad', '📊': 'chart', '📈': 'trend-up ok', '📉': 'trend-down bad', '👴': 'hourglass', '👶': 'sprout', '📋': 'clipboard', '⚠': 'alert warn',
   '⏳': 'hourglass', '❌': 'x bad', '💾': 'save', '📜': 'history', '🚪': 'logout', '🔐': 'lock', '🔓': 'unlock', '🧾': 'file', '⬇': 'download', '▶': 'play',
-  '↗': 'external', '💀': 'skull', '😇': 'sparkle', '😈': 'zap', '😱': 'zap', '😬': 'alert', '🤣': 'smile', '🔙': 'back',
+  '↗': 'external', '💀': 'skull', '😇': 'sparkle', '😈': 'zap', '😱': 'zap', '😬': 'alert', '🤣': 'smile', '🔙': 'back', '🔖': 'bookmark',
 };
 function icon(name, cls) { return `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC_P[name] || ''}</svg>`; }
 const EMO_RE = /([0-9#*])\uFE0F?\u20E3|🔟|★|[\u{1F1E6}-\u{1F1FF}]{2}|\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic}\uFE0F?)*\uFE0F?/gu;
