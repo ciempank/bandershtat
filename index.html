@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Каталог відео</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="css/style.css?v=202612170901">
+<link rel="stylesheet" href="css/style.css?v=202612170951">
 </head>
 <body>
 
@@ -38,16 +38,17 @@
 
 <div class="subbar">
   <div class="pane" id="headVideos">
-    <div class="sb-row">
-      <div class="filters" id="filters"></div>
-      <div class="sb-tools">
-        <button class="tool" id="sortBtn"></button>
-        <button class="tool" id="hideBtn" title="Сховати переглянуті">✓ <span>Сховати</span></button>
-        <button class="tool" id="rateBtn" title="Показувати оцінки одразу, навіть для непереглянутих">⭐ <span>Оцінки</span></button>
-        <button class="tool" id="spoilBtn" title="Ховати таймлайн непереглянутих випусків">🙈 <span>Без спойлерів</span></button>
-      </div>
+    <!-- фільтри: що показувати -->
+    <div class="v-cats" id="filters"></div>
+    <div class="v-bar">
+      <div class="dd" id="yearBox"></div>
+      <button class="tool eye" id="hideBtn"></button>
+      <i class="sep"></i>
+      <button class="tool" id="rateBtn" title="Показувати оцінки одразу, навіть для непереглянутих">⭐ <span>Оцінки</span></button>
+      <button class="tool" id="spoilBtn" title="Ховати таймлайн непереглянутих випусків"></button>
+      <!-- сортування: окремо, праворуч -->
+      <div class="sortz" id="sortBox"><small>Сортування</small><button class="sort-b" id="sortBtn"></button></div>
     </div>
-    <div class="filters small" id="filters2"></div>
     <div class="active-bar" id="activeBar"></div>
   </div>
   <div class="pane" id="headRoster" hidden>
@@ -57,6 +58,7 @@
       <div class="sb-tools">
         <button class="tool" id="advBtn">⚙ Фільтри</button>
         <a class="tool cmp-tool" href="#vs-~" title="Порівняти двох рестлерів">⚔ <span>Порівняти</span></a>
+        <div class="sortz"><small>Сортування</small><div class="dd" id="rSortBox"></div></div>
       </div>
     </div>
     <div class="adv" id="rAdv" hidden></div>
@@ -64,7 +66,7 @@
   </div>
   <div class="pane" id="headRatings" hidden>
     <div class="sb-row"><div class="filters" id="kFilters"></div></div>
-    <div class="filters small" id="kFilters2"></div>
+    <div class="sb-row k-row2"><div class="filters small" id="kFilters2"></div><div class="sortz" id="kSortZ" hidden><small>Сортування</small><div class="dd" id="kSortBox"></div></div></div>
   </div>
 </div>
 
@@ -96,7 +98,7 @@ try { document.write('<script src="data.js?v=' + Math.floor(Date.now() / 20000) 
 // усі випуски, перенесені з каналу (videos.js), — кеш на годину
 try { document.write('<script src="videos.js?v=' + Math.floor(Date.now() / 3600000) + '"><\/script>'); } catch (e) {}
 </script>
-<script src="js/catalog-data.js?v=202612170901"></script>
-<script src="js/app.js?v=202612170901"></script>
+<script src="js/catalog-data.js?v=202612170951"></script>
+<script src="js/app.js?v=202612170951"></script>
 </body>
 </html>

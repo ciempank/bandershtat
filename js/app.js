@@ -466,11 +466,32 @@ const ALL_YEARS = 'Усі роки';
 let activeCat = 'Усі', activeYear = ALL_YEARS, activeHost = null, activeName = null;
 let vq = '', showAll = false;      // пошук по випусках; «Усі →» на головній
 
+/* Одразу видно лише ключові категорії, решта — у списку «Ще» */
+const KEY_CATS = ['PLE', 'Raw', 'SmackDown'];
+const inCat = (v, c) => c === 'Усі' ? true : c === LATER_CAT ? isLater(v) : c === PICK_CAT ? !!v.pick : c === CLASSIC_CAT ? isClassic(v) : v.category === c;
+const moreCats = () => [...(laterList().length || activeCat === LATER_CAT ? [LATER_CAT] : []), ...(cats.includes(PICK_CAT) ? [PICK_CAT] : []),
+  ...cats.filter(c => c !== 'Усі' && c !== PICK_CAT && c !== FREE_CAT && !KEY_CATS.includes(c)), FREE_CAT];
+const catIcon = c => c === LATER_CAT ? '🔖 ' : c === FREE_CAT ? '🆓 ' : c === CLASSIC_CAT ? '📼 ' : '';
+
+/* Випадаючий список: кнопка .dd-b + меню .dd-m; відкривається одне за раз, закривається кліком повз або Esc */
+const ddHTML = (label, menu, cls = '', btnCls = 'tool') => `<button class="${btnCls} dd-b" aria-haspopup="true" aria-expanded="false">${label}</button><div class="dd-m ${cls}" hidden>${menu}</div>`;
+function ddClose() {
+  document.querySelectorAll('.dd-m:not([hidden])').forEach(m => { m.hidden = true; m.parentElement.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); });
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.dd-b');
+  if (!b) { if (!e.target.closest('.dd-m')) ddClose(); return; }
+  const m = b.parentElement.querySelector('.dd-m'), open = m.hidden;
+  ddClose(); if (!open) return;
+  m.hidden = false; b.setAttribute('aria-expanded', 'true'); m.style.left = '0px';
+  const r = m.getBoundingClientRect(), vw = document.documentElement.clientWidth;      // не вилазити за край екрана
+  const want = b.closest('.sortz') ? b.offsetWidth - r.width : 0;                        // список сортування — по правому краю кнопки
+  m.style.left = Math.max(14 - r.left, Math.min(want, vw - 14 - r.right)) + 'px';
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') ddClose(); });
+
 function baseFilter(v, ignoreYear) {
-  if (activeCat === LATER_CAT) { if (!isLater(v)) return false; }
-  else if (activeCat === PICK_CAT) { if (!v.pick) return false; }
-  else if (activeCat === CLASSIC_CAT) { if (!isClassic(v)) return false; }
-  else if (activeCat !== 'Усі' && v.category !== activeCat) return false;
+  if (!inCat(v, activeCat)) return false;
   if (!ignoreYear && activeYear !== ALL_YEARS && yearOf(v) !== activeYear) return false;
   if (activeHost && !hostsOf(v).includes(activeHost)) return false;
   if (activeName && !v._tags.has(activeName)) return false;
@@ -478,22 +499,27 @@ function baseFilter(v, ignoreYear) {
   return true;
 }
 function renderHeader() {
-  $('sortBtn').textContent = saved.sortOld ? '↑ Старі' : '↓ Нові';
+  $('sortBtn').innerHTML = `↕ ${saved.sortOld ? 'Старі' : 'Нові'}<span> спочатку</span>`;
+  $('sortBox').hidden = isBlocks();            // у блоках порядок сталий — сортувати нічого
   $('hideBtn').classList.toggle('on', saved.hideWatched);
+  $('hideBtn').innerHTML = saved.hideWatched ? '🙈' : '👁';
+  $('hideBtn').title = saved.hideWatched ? 'Переглянуті сховано — показати' : 'Сховати переглянуті';
+  $('hideBtn').setAttribute('aria-label', $('hideBtn').title);
+  $('hideBtn').setAttribute('aria-pressed', saved.hideWatched);
   $('spoilBtn').classList.toggle('on', saved.noSpoilers);
+  $('spoilBtn').innerHTML = `${saved.noSpoilers ? '🔐' : '🔓'} <span>Без спойлерів</span>`;
   $('rateBtn').classList.toggle('on', saved.showRatings);
-  const nLater = laterList().length;
-  $('filters').innerHTML = (nLater || activeCat === LATER_CAT ? [cats[0], LATER_CAT, ...cats.slice(1)] : cats).map(c =>
-    `<button class="chip ${c === activeCat ? 'active' : ''}${c === FREE_CAT ? ' free' : ''}" data-cat="${esc(c)}">${c === LATER_CAT ? '🔖 ' : c === FREE_CAT ? '🆓 ' : c === CLASSIC_CAT ? '📼 ' : ''}${esc(c)}${c === LATER_CAT ? ` · ${nLater}` : ''}</button>`).join('');
+  const keys = ['Усі', ...KEY_CATS], inMore = !keys.includes(activeCat);
+  $('filters').innerHTML = keys.map(c => `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')
+    + `<div class="dd" id="moreBox">${ddHTML(inMore ? catIcon(activeCat) + esc(activeCat) : 'Ще', moreCats().map(c => { const n = VIDEOS.filter(v => inCat(v, c)).length;
+      return `<button class="dd-i ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}"><span>${catIcon(c)}${esc(c)}</span><small>${n || 'скоро'}</small></button>`; }).join(''), '', `chip${inMore ? ' active' : ''}`)}</div>`;
 
   const avail = new Set(VIDEOS.filter(v => baseFilter(v, true)).map(yearOf));
   if (activeYear !== ALL_YEARS && !avail.has(activeYear)) activeYear = ALL_YEARS;
   const years = [...avail].sort((a, b) => saved.sortOld ? a.localeCompare(b) : b.localeCompare(a));
-  let html = '';
-  if (years.length > 1) html += [ALL_YEARS, ...years].map(y =>
-    `<button class="chip ${y === activeYear ? 'active' : ''}" data-year="${esc(y)}">${esc(y)}</button>`).join('');
-  $('filters2').innerHTML = html;
-  $('filters2').style.display = html ? '' : 'none';
+  $('yearBox').hidden = years.length < 2 && activeYear === ALL_YEARS;
+  $('yearBox').innerHTML = ddHTML(`📅 ${esc(activeYear)}`, [ALL_YEARS, ...years].map(y =>
+    `<button class="dd-i ${y === activeYear ? 'active' : ''}" data-year="${esc(y)}">${esc(y)}</button>`).join(''), 'years', `tool${activeYear !== ALL_YEARS ? ' on' : ''}`);
 
   const pills = [];
   if (activeName) pills.push(`<span class="pill">Випуски з: <b>${esc(nameLabel(PEOPLE[activeName].raw))}</b><button data-clear="name" aria-label="Скинути">×</button></span>`);
@@ -1003,23 +1029,47 @@ $('homeBody').addEventListener('click', e => {
   if (m) { const all = m.dataset.more === 'all'; activeCat = all ? 'Усі' : m.dataset.more.slice(4); activeYear = ALL_YEARS; activeName = null; activeHost = null; vq = ''; showAll = all; location.hash = '#videos'; window.scrollTo(0, 0); return; }
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; }
 });
+const isBlocks = () => !vq.trim() && !showAll && activeCat === 'Усі' && activeYear === ALL_YEARS && !activeHost && !activeName;
+/* Стрілочки внизу списку року: сусідні роки, де є випуски за тими ж фільтрами */
+function yearNavHTML() {
+  if (activeYear === ALL_YEARS) return '';
+  const q = vq.trim().toLowerCase();
+  const ys = [...new Set(VIDEOS.filter(v => baseFilter(v, true) && (!q || qMatch(videoHay(v), q))).map(yearOf))].sort();
+  const prev = ys.filter(y => y < activeYear).pop(), next = ys.find(y => y > activeYear);
+  if (!prev && !next) return '';
+  return `<nav class="y-nav" aria-label="Сусідні роки">${prev ? `<button data-goyear="${esc(prev)}" aria-label="Попередній рік: ${esc(prev)}">← ${esc(prev)}</button>` : '<i></i>'}
+    <b>${esc(activeYear)}</b>${next ? `<button data-goyear="${esc(next)}" aria-label="Наступний рік: ${esc(next)}">${esc(next)} →</button>` : '<i></i>'}</nav>`;
+}
+/* У межах вибраного року кожен місяць — під тоненькою пунктирною лінією з назвою.
+   Місяці з 1–2 випусками стають поруч в одному ряду, щоб не лишати порожнечі */
+function monthsHTML(items) {
+  const ms = [];
+  for (const v of items) {
+    const x = (v.date || '').slice(5, 7);
+    if (!ms.length || ms[ms.length - 1].x !== x) ms.push({ x, items: [] });
+    ms[ms.length - 1].items.push(v);
+  }
+  return ms.map(m => `<div class="mg${m.items.length < 3 ? ' m' + m.items.length : ''}"><div class="mon"><span>${MONTHS_UA[+m.x - 1] || 'Без дати'}</span></div>${m.items.map(card).join('')}</div>`).join('');
+}
 function render() {
   renderHeader();
   const q = vq.trim().toLowerCase();
   const list = VIDEOS
     .filter(v => baseFilter(v) && (!q || qMatch(videoHay(v), q)))
     .sort((a, b) => saved.sortOld ? byDate(a, b) : byDate(b, a));
-  const home = !q && !showAll && activeCat === 'Усі' && activeYear === ALL_YEARS && !activeHost && !activeName;
+  const home = isBlocks();
   let html = '';
   if (home) {
     // головна: секції по центру, як на стрімінгах
     const newest = [...list].sort((a, b) => byDate(b, a));
     const cont = VIDEOS.filter(isStarted).sort((a, b) => saved.started[b._id] - saved.started[a._id]);
     html += section('Продовжити дивитися', cont.slice(0, 4), '', '');
-    html += section('🔥 Вибір авторів', newest.filter(v => v.pick).slice(0, 4), newest.filter(v => v.pick).length > 4 ? 'cat:' + PICK_CAT : '', 'маст вотч');
+    const later = laterList();
+    html += section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '');
     html += section('Останні випуски', newest.slice(0, 4), 'all', '');
-    for (const c of cats.filter(c => c !== 'Усі' && c !== PICK_CAT)) {
-      const items = newest.filter(v => v.category === c);
+    html += section('🔥 Вибір авторів', newest.filter(v => v.pick).slice(0, 4), newest.filter(v => v.pick).length > 4 ? 'cat:' + PICK_CAT : '', 'маст вотч');
+    for (const c of [...KEY_CATS, ...moreCats().filter(c => c !== LATER_CAT && c !== PICK_CAT)]) {
+      const items = newest.filter(v => inCat(v, c));
       html += section(esc(c), items.slice(0, 4), 'cat:' + c, `${items.length} ${pEp(items.length)}`);
     }
   } else {
@@ -1031,7 +1081,7 @@ function render() {
     }
     html += groups.map(g => `
       <div class="section-h">${esc(g.y)} <small>${g.items.length} ${pEp(g.items.length)}</small></div>
-      <div class="grid">${g.items.map(card).join('')}</div>`).join('');
+      <div class="grid">${activeYear !== ALL_YEARS ? monthsHTML(g.items) : g.items.map(card).join('')}</div>`).join('') + yearNavHTML();
   }
   grid.innerHTML = html;
   fillViews(grid);
@@ -1039,20 +1089,19 @@ function render() {
 }
 grid.addEventListener('click', e => {
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; return; }
+  const gy = e.target.closest('[data-goyear]'); if (gy) { activeYear = gy.dataset.goyear; render(); window.scrollTo(0, 0); return; }
   const m = e.target.closest('[data-more]'); if (!m) return;
   const v = m.dataset.more;
   if (v === 'all') showAll = true; else activeCat = v.slice(4);
   render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 $('filters').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
+  const b = e.target.closest('[data-cat]'); if (!b) return;
   activeCat = b.dataset.cat; if (activeCat === 'Усі') showAll = false; render();
 });
-$('filters2').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
-  if (b.dataset.year) activeYear = b.dataset.year;
-  if (b.dataset.host) activeHost = b.dataset.host;
-  render(); window.scrollTo({ top: 0, behavior: 'smooth' });
+$('yearBox').addEventListener('click', e => {
+  const b = e.target.closest('[data-year]'); if (!b) return;
+  activeYear = b.dataset.year; render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 $('activeBar').addEventListener('click', e => {
   const b = e.target.closest('[data-clear]'); if (!b) return;
@@ -1158,7 +1207,7 @@ function countApps(p) {
 }
 function holds(w, t) { return !!w && (((w.titles || {})[t] || 0) + ((w.awards || {})[t] || 0)) > 0; }
 function renderAdv() {
-  const n = rTitles.size + rPlaces.size + rStatus.size + (rSort !== 'name' ? 1 : 0);
+  const n = rTitles.size + rPlaces.size + rStatus.size;
   $('advBtn').textContent = n ? `⚙ Фільтри · ${n}` : '⚙ Фільтри';
   $('advBtn').classList.toggle('on', n > 0 || advOpen);
   const box = $('rAdv');
@@ -1171,9 +1220,6 @@ function renderAdv() {
   const sc = {};
   for (const [id, , f] of R_STATUS) sc[id] = Object.values(WRESTLERS).filter(f).length;
   box.innerHTML = `
-    <div class="adv-h">↕️ Сортування</div>
-    <div class="adv-chips">${R_SORT.map(([id, l]) =>
-      `<button class="chip ${rSort === id ? 'active' : ''}" data-as="${id}">${l}</button>`).join('')}</div>
     <div class="adv-h">🏷 Статус <small>(можна кілька — мають бути всі)</small></div>
     <div class="adv-chips">${R_STATUS.map(([id, l]) =>
       `<button class="chip ${rStatus.has(id) ? 'active' : ''}" data-ast="${id}">${l} <small>${sc[id]}</small></button>`).join('')}</div>
@@ -1189,6 +1235,8 @@ function renderRoster() {
   $('rFilters').innerHTML = ROSTER_CATS.map(c =>
     `<button class="chip ${c === rCat ? 'active' : ''}" data-rcat="${esc(c)}">${esc(c)}</button>`).join('');
   renderAdv();
+  $('rSortBox').innerHTML = ddHTML('↕ ' + R_SORT.find(x => x[0] === rSort)[1].replace(/^\S+\s/, ''), R_SORT.map(([id, l]) =>
+    `<button class="dd-i ${rSort === id ? 'active' : ''}" data-as="${id}">${l}</button>`).join(''), '', 'sort-b');
   const q = $('rSearch').value.trim().toLowerCase();
   const adv = rTitles.size + rPlaces.size + rStatus.size > 0;
   const list = Object.values(PEOPLE)
@@ -1221,7 +1269,6 @@ function renderRoster() {
     ...[...rTitles].map(t => `<span class="pill">${ALL_TITLES[t] && ALL_TITLES[t].award ? '⭐' : '🏆'} <b>${esc(t)}</b><button data-rt="${esc(t)}" aria-label="Прибрати">×</button></span>`),
     ...[...rPlaces].map(pl => `<span class="pill">📍 <b>${esc(pl)}</b><button data-rp="${esc(pl)}" aria-label="Прибрати">×</button></span>`),
     ...[...rStatus].map(st => `<span class="pill"><b>${R_STATUS.find(x => x[0] === st)[1]}</b><button data-rs="${st}" aria-label="Прибрати">×</button></span>`),
-    ...(rSort !== 'name' ? [`<span class="pill"><b>${srt[1]}</b><button data-rsort aria-label="Прибрати">×</button></span>`] : []),
   ];
   $('rActive').innerHTML = pills.length ? pills.join(' ') + ` <span class="found">Знайдено: <b>${list.length}</b></span>` : '';
   $('rActive').classList.toggle('show', pills.length > 0);
@@ -1247,20 +1294,19 @@ $('rSearch').addEventListener('input', renderRoster);
 $('advBtn').addEventListener('click', () => { advOpen = !advOpen; renderRoster(); });
 $('rAdv').addEventListener('click', e => {
   const t = e.target.closest('[data-at]'), pl = e.target.closest('[data-ap]');
-  const st = e.target.closest('[data-ast]'), so = e.target.closest('[data-as]');
+  const st = e.target.closest('[data-ast]');
   if (st) { rStatus.has(st.dataset.ast) ? rStatus.delete(st.dataset.ast) : rStatus.add(st.dataset.ast); }
-  else if (so) rSort = so.dataset.as;
   else if (t) { rTitles.has(t.dataset.at) ? rTitles.delete(t.dataset.at) : rTitles.add(t.dataset.at); }
   else if (pl) { rPlaces.has(pl.dataset.ap) ? rPlaces.delete(pl.dataset.ap) : rPlaces.add(pl.dataset.ap); }
-  else if (e.target.closest('[data-reset]')) { rTitles.clear(); rPlaces.clear(); rStatus.clear(); rSort = 'name'; }
+  else if (e.target.closest('[data-reset]')) { rTitles.clear(); rPlaces.clear(); rStatus.clear(); }
   else return;
   renderRoster();
 });
+$('rSortBox').addEventListener('click', e => { const b = e.target.closest('[data-as]'); if (b) { rSort = b.dataset.as; renderRoster(); } });
 $('rActive').addEventListener('click', e => {
   const t = e.target.closest('[data-rt]'), pl = e.target.closest('[data-rp]');
   const st = e.target.closest('[data-rs]');
   if (st) rStatus.delete(st.dataset.rs);
-  else if (e.target.closest('[data-rsort]')) rSort = 'name';
   else if (t) rTitles.delete(t.dataset.rt);
   else if (pl) rPlaces.delete(pl.dataset.rp);
   else return;
@@ -1462,6 +1508,10 @@ function neighbours(v) {
   return { prev: all[i - 1], next: all[i + 1] };
 }
 let current = null;
+// кнопка бренду на сторінці випуску: [фон, колір тексту]; веде в каталог бренду
+const BRAND_BTN = { Raw: ['#d42a2a', '#fff'], SmackDown: ['#2460dc', '#fff'], NXT: ['#f2c230', '#1d1600'], AEW: ['#121214', '#fff'], PLE: ['#8136d8', '#fff'] };
+const brandBtnHTML = c => { const [bg, fg] = BRAND_BTN[c] || ['#4a4e5a', '#fff'];
+  return `<button class="tag br" data-gocat="${esc(c)}" style="--b:${bg};--f:${fg}" title="Усі випуски: ${esc(c)}">${esc(c)} <i>›</i></button>`; };
 // таймкодів ще немає — показуємо матчі цієї дати з бази оцінок
 function autoMatchesHTML(v) {
   const list = matchList(v); if (!list.length) return '';
@@ -1483,13 +1533,15 @@ function openVideo(v) {
     <div class="panel">
       <div class="poster">
         ${posterHTML(v)}
+        <a class="p-play" href="${esc(v.link)}" target="_blank" rel="noopener" aria-label="Дивитися в Telegram"><span>▶</span></a>
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">
-        <div class="d-title">${esc(v.title)}</div>
+        <div class="d-top"><div class="d-title">${esc(v.title)}</div>
+          <button class="tool eye ${w ? 'seen' : ''}" id="markBtn" aria-pressed="${w}" aria-label="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}" title="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}">👁</button></div>
         ${v.subtitle ? `<div class="d-sub">${esc(v.subtitle)}</div>` : ''}
         <div class="d-meta">
-          ${v.category ? `<span class="tag">${esc(v.category)}</span>` : ''}
+          ${v.category ? brandBtnHTML(v.category) : ''}
           ${isNew(v) ? '<span class="tag">НОВЕ</span>' : ''}
           ${v.pick ? '<span class="tag pick">🔥 Вибір авторів</span>' : ''}
           ${w ? '<span class="tag ok">✓ Переглянуто</span>' : ''}
@@ -1512,7 +1564,6 @@ function openVideo(v) {
             ${(v.extraLinks || []).filter(is480).map(l => `<a class="alt q480" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
           </div>
           ${laterBtnHTML(v)}
-          <button class="mark ${w ? 'on' : ''}" id="markBtn">${w ? '✓ Переглянуто' : 'Позначити переглянутим'}</button>
         </div>
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-v-${esc(v._id)}">✏️ Редагувати випуск</a>` : ''}
         ${(v.extraLinks || []).filter(l => !is480(l)).map(l => `<a class="alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
@@ -2468,6 +2519,7 @@ function renderRatings() {
   const q = kq.trim().toLowerCase();
   $('kFilters').innerHTML = K_SECTIONS.map(([k, l]) => `<button class="chip ${k === kSec ? 'active' : ''}" data-ks="${k}">${l}</button>`).join('');
   let sub = [], html = '';
+  $('kSortZ').hidden = kSec !== 'ages';
   if (kSec === 'matches') {
     const years = ['Усі роки', ...[...new Set(Object.keys(MATCH_LIST).map(d => d.slice(0, 4)))].sort().reverse()];
     sub = years.map(y => `<button class="chip ${y === kYear ? 'active' : ''}" data-ky="${y}">${y}</button>`);
@@ -2499,8 +2551,8 @@ function renderRatings() {
           <div><div class="k-nm">${ep ? `<a href="#v-${esc(ep._id)}" style="color:inherit">${esc(x.n)}</a>` : esc(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${x.b ? ' · ' + esc(x.b) : ''}${ep ? ' · є в каталозі' : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul></section>`;
   } else if (kSec === 'ages') {
-    sub = [`<button class="chip ${kAgeOld ? 'active' : ''}" data-kage="old">👴 Найстаріші</button>`, `<button class="chip ${!kAgeOld ? 'active' : ''}" data-kage="young">👶 Наймолодші</button>`,
-      ...['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди'].map(c => `<button class="chip ${c === kAgeCat ? 'active' : ''}" data-kagecat="${c}">${c}</button>`)];
+    sub = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди'].map(c => `<button class="chip ${c === kAgeCat ? 'active' : ''}" data-kagecat="${c}">${c}</button>`);
+    $('kSortBox').innerHTML = ddHTML(`↕ ${kAgeOld ? 'Найстаріші' : 'Наймолодші'}`, `<button class="dd-i ${kAgeOld ? 'active' : ''}" data-kage="old">👴 Найстаріші</button><button class="dd-i ${!kAgeOld ? 'active' : ''}" data-kage="young">👶 Наймолодші</button>`, '', 'sort-b');
     const all = ageList(kAgeCat);
     const list = kAgeOld ? all : [...all].reverse();
     const shown = list.filter(x => !q || qMatch(personHay(x.p.low), q));
@@ -2590,7 +2642,7 @@ function renderRatings() {
   $('ratingsBody').innerHTML = html;
 }
 $('headRatings').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
+  const b = e.target.closest('.chip, .dd-i'); if (!b) return;
   if (b.dataset.ks) { kSec = b.dataset.ks; kLimit = 30; }
   if (b.dataset.ky) { kYear = b.dataset.ky; kLimit = 30; }
   if (b.dataset.kc) kComp = b.dataset.kc;
@@ -2691,6 +2743,11 @@ detail.addEventListener('click', e => {
     e.target.closest('.spoil-bar').remove(); return;
   }
 
+  const gc = e.target.closest('[data-gocat]');
+  if (gc) {
+    activeCat = gc.dataset.gocat; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; search.value = ''; sDot();
+    location.hash = '#videos'; window.scrollTo(0, 0); return;
+  }
   const host = e.target.closest('[data-host]');
   if (host) {
     activeHost = host.dataset.host; activeCat = 'Усі'; activeYear = ALL_YEARS; activeName = null;
@@ -2705,7 +2762,7 @@ detail.addEventListener('click', e => {
   if (flt) {
     e.preventDefault();
     activeName = flt.dataset.filter; activeCat = 'Усі'; activeYear = ALL_YEARS; activeHost = null; vq = ''; search.value = ''; sDot();
-    location.hash = ''; render(); window.scrollTo(0, 0); return;
+    location.hash = '#videos'; render(); window.scrollTo(0, 0); return;
   }
   if (e.target.closest('[data-goaw]')) { kSec = 'awards'; kAw = 'Лідери'; }
   const ga = e.target.closest('[data-goage]'); if (ga) { kSec = 'ages'; kAgeOld = true; kAgeCat = 'Усі'; kAgeHl = ga.dataset.goage; kLimit = 30; setTimeout(() => { const el = document.getElementById('kAgeHl'); if (el) el.scrollIntoView({ block: 'center' }); }, 350); }
@@ -2726,7 +2783,7 @@ detail.addEventListener('click', e => {
   const nav = e.target.closest('[data-nav]');
   if (nav) { e.preventDefault(); goNeighbour(nav.classList.contains('next') ? 'next' : 'prev'); return; }
 
-  const watch = e.target.closest('a.watch');
+  const watch = e.target.closest('a.watch, a.p-play');
   if (watch) {
     markStarted(current); render();
     if (inTelegram) { e.preventDefault(); tg.openTelegramLink(watch.href); }
