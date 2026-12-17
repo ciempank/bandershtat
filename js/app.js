@@ -1206,6 +1206,73 @@ function countApps(p) {
   return { eps: eps.size, matches };
 }
 function holds(w, t) { return !!w && (((w.titles || {})[t] || 0) + ((w.awards || {})[t] || 0)) > 0; }
+/* Фільтри рестлерів: одразу видно лише 5 головних титулів і 5 найчастіших місць, решта — через пошук у самому фільтрі */
+const ADV_TOP = 5, ADV_MAX = 8;
+const TOP_TITLES = ['WWE Championship', 'World Heavyweight Championship', 'Intercontinental Championship', 'United States Championship', "Women's Championship"];
+const advQ = { t: '', p: '' };
+// українські назви місць (у базі — англійською): для пошуку й підказки
+const PLACE_UA = { USA: 'США', Canada: 'Канада', UK: 'Велика Британія', England: 'Англія', Scotland: 'Шотландія', Ireland: 'Ірландія', 'Northern Ireland': 'Північна Ірландія', Japan: 'Японія', Mexico: 'Мексика',
+  Australia: 'Австралія', 'New Zealand': 'Нова Зеландія', Germany: 'Німеччина', France: 'Франція', Italy: 'Італія', Spain: 'Іспанія', Austria: 'Австрія', Switzerland: 'Швейцарія', Netherlands: 'Нідерланди', Poland: 'Польща',
+  Russia: 'Росія', Moldova: 'Молдова', Bulgaria: 'Болгарія', Croatia: 'Хорватія', Israel: 'Ізраїль', Egypt: 'Єгипет', Iran: 'Іран', India: 'Індія', Samoa: 'Самоа', Fiji: 'Фіджі', Cuba: 'Куба', 'Puerto Rico': 'Пуерто-Рико',
+  Nigeria: 'Нігерія', Ghana: 'Гана', Guinea: 'Гвінея', Guyana: 'Гаяна', Chile: 'Чилі', Malta: 'Мальта',
+  California: 'Каліфорнія', 'New York': 'Нью-Йорк', 'New York City': 'Нью-Йорк (місто)', Texas: 'Техас', Florida: 'Флорида', Minnesota: 'Міннесота', Georgia: 'Джорджія', Michigan: 'Мічиган', 'North Carolina': 'Північна Кароліна',
+  'South Carolina': 'Південна Кароліна', Pennsylvania: 'Пенсильванія', 'New Jersey': 'Нью-Джерсі', Ohio: 'Огайо', Illinois: 'Іллінойс', Washington: 'Вашингтон', Tennessee: 'Теннессі', Massachusetts: 'Массачусетс', Indiana: 'Індіана',
+  Oklahoma: 'Оклахома', Hawaii: 'Гаваї', Virginia: 'Вірджинія', Alabama: 'Алабама', Missouri: 'Міссурі', Connecticut: 'Коннектикут', Iowa: 'Айова', Nebraska: 'Небраска', Maryland: 'Меріленд', Nevada: 'Невада', Louisiana: 'Луїзіана',
+  Arizona: 'Аризона', Arkansas: 'Арканзас', Kansas: 'Канзас', Kentucky: 'Кентуккі', Colorado: 'Колорадо', Mississippi: 'Міссісіпі', Oregon: 'Орегон', Wisconsin: 'Вісконсин', Utah: 'Юта', Idaho: 'Айдахо', 'New Mexico': 'Нью-Мексико',
+  'New Hampshire': 'Нью-Гемпшир', 'South Dakota': 'Південна Дакота', Ontario: 'Онтаріо', Quebec: 'Квебек', Alberta: 'Альберта', 'British Columbia': 'Британська Колумбія', Manitoba: 'Манітоба', 'Nova Scotia': 'Нова Шотландія',
+  Queensland: 'Квінсленд', 'New South Wales': 'Новий Південний Уельс', 'Western Australia': 'Західна Австралія',
+  Chicago: 'Чикаго', Cleveland: 'Клівленд', Minneapolis: 'Міннеаполіс', Detroit: 'Детройт', Atlanta: 'Атланта', Dallas: 'Даллас', 'San Francisco': 'Сан-Франциско', Orlando: 'Орландо', Calgary: 'Калгарі', 'San Diego': 'Сан-Дієго',
+  'Los Angeles': 'Лос-Анджелес', Honolulu: 'Гонолулу', Pittsburgh: 'Піттсбург', Montreal: 'Монреаль', Seattle: 'Сіетл', Austin: 'Остін', 'Las Vegas': 'Лас-Вегас', Houston: 'Г\'юстон', Glasgow: 'Глазго', Columbus: 'Колумбус',
+  Monterrey: 'Монтеррей', Cincinnati: 'Цинциннаті', Sacramento: 'Сакраменто', Tokyo: 'Токіо', Dublin: 'Дублін', Knoxville: 'Ноксвілл', Tampa: 'Тампа', 'Kansas City': 'Канзас-Сіті', Auckland: 'Окленд', Charlotte: 'Шарлотт',
+  Philadelphia: 'Філадельфія', London: 'Лондон', Memphis: 'Мемфіс', Miami: 'Маямі', Birmingham: 'Бірмінгем', Rome: 'Рим', Osaka: 'Осака', Madrid: 'Мадрид', Toronto: 'Торонто', Jacksonville: 'Джексонвілл', 'Mexico City': 'Мехіко',
+  'St. Louis': 'Сент-Луїс', Sydney: 'Сідней', Buffalo: 'Баффало', 'San Antonio': 'Сан-Антоніо', Edmonton: 'Едмонтон', Amsterdam: 'Амстердам', Kobe: 'Кобе', Yokohama: 'Йокогама', 'San Jose': 'Сан-Хосе', Manchester: 'Манчестер',
+  Oakland: 'Окленд', Vancouver: 'Ванкувер', 'San Juan': 'Сан-Хуан', Boston: 'Бостон', Winnipeg: 'Вінніпег', Hollywood: 'Голлівуд', Paris: 'Париж', Vienna: 'Відень', Wien: 'Відень', Moscow: 'Москва', Krakow: 'Краків',
+  Baltimore: 'Балтимор', Edinburgh: 'Единбург', Hiroshima: 'Хіросіма', Kyoto: 'Кіото', Fukuoka: 'Фукуока', Portland: 'Портленд', Perth: 'Перт', 'Tel Aviv': 'Тель-Авів', Lagos: 'Лагос', Nashville: 'Нашвілл', 'New Orleans': 'Новий Орлеан',
+  Havana: 'Гавана', Plovdiv: 'Пловдив', Queens: 'Квінз', 'Salt Lake City': 'Солт-Лейк-Сіті', 'Long Island': 'Лонг-Айленд', 'Jersey City': 'Джерсі-Сіті', Louisville: 'Луїсвілл', Split: 'Спліт', Nottingham: 'Ноттінгем' };
+// «ІК титул», «інтерконтинентальне чемпіонство» → зайві слова відкидаємо, скорочення розгортаємо
+const ADV_NOISE = /^(титул|чемпион|пояс|champion|title|belt)/;
+const ADV_ABBR = { 'ик': 'ic', 'юс': 'us', 'вгц': 'whc', 'митб': 'mitb', 'котр': 'kotr', 'рр': 'rr' };
+const advWords = t => normQ(String(t || '').replace(/['’ʼ`]/g, '').replace(/[-–—.,()/]/g, ' ')).split(/\s+/).filter(Boolean);
+function advHit(q, w) {                      // початок слова або та сама основа з іншим закінченням
+  if (w.startsWith(q)) return w === q ? 3 : 2;
+  let i = 0; while (i < q.length && q[i] === w[i]) i++;
+  return q.length >= 5 && i >= Math.max(4, q.length - 3) ? 1 : 0;
+}
+function advFind(q, items) {                 // items: [{ id, n, words, abbr?, main? }] → найкращі збіги
+  let qs = advWords(q); const core = qs.filter(x => !ADV_NOISE.test(x)); if (core.length) qs = core;
+  if (!qs.length) return [];
+  const ab = qs.length === 1 ? ADV_ABBR[qs[0]] || qs[0] : '', out = [];
+  for (const it of items) {
+    let sc = 0, ok = true, weak = false;
+    for (const x of qs) { const b = Math.max(0, ...it.words.map(w => advHit(x, w))); if (!b) { ok = false; break; } if (b === 1) weak = true; sc += b; }
+    if (ab && it.abbr && it.abbr.includes(ab)) { ok = true; weak = false; sc += 20; }
+    if (ok) out.push({ it, weak, sc: sc + (it.main ? 2 : 0) - it.id.split(' ').length * .1 });
+  }
+  const good = out.some(x => !x.weak) ? out.filter(x => !x.weak) : out;      // є точні збіги — приблизні не показуємо
+  return good.sort((a, b) => b.sc - a.sc || b.it.n - a.it.n).slice(0, ADV_MAX).map(x => x.it);
+}
+let ADV = null;
+function advData() {
+  if (ADV) return ADV;
+  const ab = {}; for (const [k, refs] of Object.entries(SG_ABBR)) for (const r of refs) if (r.startsWith('t:')) (ab[r.slice(2)] ||= []).push(k);
+  Object.assign(ab, { 'Royal Rumble': ['rr'], 'Money in the Bank': ['mitb'], 'King of the Ring': ['kotr'] });
+  const titles = Object.entries(ALL_TITLES).map(([id, m]) => ({ id, n: m.holders, award: m.award, main: MAIN_TITLES.WWE.includes(id), abbr: ab[id],
+    words: advWords([id, lat2cyr(id), ...SG_TITLE_UA.filter(([re]) => re.test(id)).map(x => x[1])].join(' ')) }));
+  const pc = {}; for (const k in WRESTLERS) for (const pl of placesOf(WRESTLERS[k])) pc[pl] = (pc[pl] || 0) + 1;
+  const places = Object.entries(pc).map(([id, n]) => ({ id, n, ua: PLACE_UA[id], words: advWords([id, lat2cyr(id), PLACE_UA[id] || ''].join(' ')) }))
+    .sort((a, b) => b.n - a.n || a.id.localeCompare(b.id));
+  return ADV = { titles, places };
+}
+// обрані — завжди першими; далі головні, а коли щось написано — знайдене
+function advChips(kind) {
+  const { titles, places } = advData(), T = kind === 't', all = T ? titles : places, sel = T ? rTitles : rPlaces, q = advQ[kind].trim();
+  const base = q ? advFind(q, all) : T ? TOP_TITLES.map(t => titles.find(x => x.id === t)).filter(Boolean) : places.slice(0, ADV_TOP);
+  const list = [...all.filter(x => sel.has(x.id)), ...base.filter(x => !sel.has(x.id))];
+  return list.map(x => `<button class="chip ${sel.has(x.id) ? 'active' : ''}" data-a${kind}="${esc(x.id)}">${T ? (x.award ? '⭐ ' : '🏆 ') : ''}${esc(x.id)}${q && x.ua ? ` · ${esc(x.ua)}` : ''} <small>${x.n}</small></button>`).join('')
+    + (q && !base.length ? '<span class="adv-none">Нічого не знайшлося</span>' : !q && all.length > list.length ? `<span class="adv-none">та ще ${all.length - list.length} — через пошук</span>` : '');
+}
+const advSearchHTML = (kind, ph) => `<input class="search adv-q" type="search" data-aq="${kind}" value="${esc(advQ[kind])}" placeholder="${ph}" aria-label="${ph}" autocomplete="off" enterkeyhint="search">
+    <div class="adv-chips" id="advC_${kind}">${advChips(kind)}</div>`;
 function renderAdv() {
   const n = rTitles.size + rPlaces.size + rStatus.size;
   $('advBtn').textContent = n ? `⚙ Фільтри · ${n}` : '⚙ Фільтри';
@@ -1213,10 +1280,6 @@ function renderAdv() {
   const box = $('rAdv');
   box.hidden = !advOpen;
   if (!advOpen) return;
-  const pc = {};
-  for (const k in WRESTLERS) for (const pl of placesOf(WRESTLERS[k])) pc[pl] = (pc[pl] || 0) + 1;
-  const places = Object.entries(pc).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]));
-  const titles = Object.entries(ALL_TITLES).sort((x, y) => x[1].award - y[1].award || y[1].holders - x[1].holders);
   const sc = {};
   for (const [id, , f] of R_STATUS) sc[id] = Object.values(WRESTLERS).filter(f).length;
   box.innerHTML = `
@@ -1224,11 +1287,9 @@ function renderAdv() {
     <div class="adv-chips">${R_STATUS.map(([id, l]) =>
       `<button class="chip ${rStatus.has(id) ? 'active' : ''}" data-ast="${id}">${l} <small>${sc[id]}</small></button>`).join('')}</div>
     <div class="adv-h">🏆 Має титул <small>(можна кілька — мають бути всі)</small></div>
-    <div class="adv-chips">${titles.map(([t, m]) =>
-      `<button class="chip ${rTitles.has(t) ? 'active' : ''}" data-at="${esc(t)}">${m.award ? '⭐' : '🏆'} ${esc(t)} <small>${m.holders}</small></button>`).join('')}</div>
+    ${advSearchHTML('t', 'Пошук: ІК, інтерконтинентальний…')}
     <div class="adv-h">📍 Звідки</div>
-    <div class="adv-chips">${places.map(([pl, c]) =>
-      `<button class="chip ${rPlaces.has(pl) ? 'active' : ''}" data-ap="${esc(pl)}">${esc(pl)} <small>${c}</small></button>`).join('')}</div>
+    ${advSearchHTML('p', 'Пошук: Чикаго, Техас, Канада…')}
     ${n ? '<button class="tool reset" data-reset>Скинути фільтри</button>' : ''}`;
 }
 function renderRoster() {
@@ -1300,7 +1361,19 @@ $('rAdv').addEventListener('click', e => {
   else if (pl) { rPlaces.has(pl.dataset.ap) ? rPlaces.delete(pl.dataset.ap) : rPlaces.add(pl.dataset.ap); }
   else if (e.target.closest('[data-reset]')) { rTitles.clear(); rPlaces.clear(); rStatus.clear(); }
   else return;
+  if (t) advQ.t = ''; if (pl) advQ.p = '';          // вибрали — поле знову чисте
   renderRoster();
+});
+$('rAdv').addEventListener('input', e => {         // оновлюємо лише підказки, щоб не губити фокус і клавіатуру
+  const k = e.target.dataset.aq; if (!k) return;
+  advQ[k] = e.target.value; $('advC_' + k).innerHTML = advChips(k);
+});
+if (matchMedia('(pointer: coarse)').matches) $('rAdv').addEventListener('focusin', e => {      // телефон: поле — вгору, щоб клавіатура не закрила підказки
+  if (e.target.dataset.aq) setTimeout(() => e.target.scrollIntoView({ block: 'start', behavior: 'smooth' }), 300);
+});
+$('rAdv').addEventListener('keydown', e => {       // Enter — вибрати перше знайдене
+  const k = e.target.dataset.aq; if (!k || e.key !== 'Enter') return;
+  e.preventDefault(); const b = advQ[k].trim() && $('advC_' + k).querySelector('.chip:not(.active)'); if (b) b.click();
 });
 $('rSortBox').addEventListener('click', e => { const b = e.target.closest('[data-as]'); if (b) { rSort = b.dataset.as; renderRoster(); } });
 $('rActive').addEventListener('click', e => {
@@ -2558,10 +2631,10 @@ function renderRatings() {
     const shown = list.filter(x => !q || qMatch(personHay(x.p.low), q));
     const hlIdx = kAgeHl ? shown.findIndex(x => x.k === kAgeHl) : -1;
     const lim = Math.max(kLimit, hlIdx + 6);
-    html = `<section class="sec"><div class="sec-h"><h2>${kAgeOld ? 'Найстаріші' : 'Наймолодші'} рестлери <small>${shown.length}</small></h2></div>
+    html = `<section class="sec k-ages"><div class="sec-h"><h2>${kAgeOld ? 'Найстаріші' : 'Наймолодші'} рестлери <small>${shown.length}</small></h2></div>
       <div class="k-note">За датою народження. Лише живі${kAgeCat !== 'Усі' ? ' · ' + esc(kAgeCat) : ''}.</div>
       <ul class="k-list">${shown.slice(0, lim).map((x, i) => `<li class="${i < 3 ? 'top' + (i + 1) : ''}${x.k === kAgeHl ? ' k-hl' : ''}" ${x.k === kAgeHl ? 'id="kAgeHl"' : ''}><span class="k-pos">${medalOf(i + 1)}</span>
-          <div style="display:flex;align-items:center;gap:10px"><div class="k-av">${avatarHTML(x.p, x.w.name)}</div><div><div class="k-nm"><a class="name" href="#w-${esc(x.k)}">${esc(x.w.name)}</a></div><div class="k-sub">${fmtDate(x.w.born)}${x.w.brand ? ' · ' + esc(x.w.brand) : ''}</div></div></div>
+          <div class="k-who"><div class="k-av">${avatarHTML(x.p, x.w.name)}</div><div><div class="k-nm"><a class="name" href="#w-${esc(x.k)}">${esc(x.w.name)}</a></div><div class="k-sub">${fmtDate(x.w.born)}${x.w.brand ? ' · ' + esc(x.w.brand) : ''}</div></div></div>
           <span class="k-cnt">${x.age} ${pYears(x.age)}</span></li>`).join('')}</ul>
       ${shown.length > lim ? `<button class="tool k-more" data-kmore>Показати ще (${shown.length - lim})</button>` : ''}</section>`;
   } else if (kSec === 'types') {
@@ -2816,6 +2889,7 @@ loadCloud(() => { renderTab(); if (current) openVideo(current); });
    Ключові слова, абревіатури (US, IC, WM, MITB…), початок слова; українською, російською чи латиницею ---------- */
 const SG_ABBR = {
   us: ['t:United States Championship'], ic: ['t:Intercontinental Championship'], whc: ['t:World Heavyweight Championship'], wh: ['t:World Heavyweight Championship'],
+  'ік': ['t:Intercontinental Championship'], 'юс': ['t:United States Championship'],
   na: ['t:NXT North American Championship'], tt: ['t:Tag Team Championship'], wwe: ['t:WWE Championship', 'c:Raw', 'c:SmackDown'], uni: ['t:Universal Championship'],
   wm: ['s:wrestlemania'], rr: ['s:royal rumble'], ss: ['s:summerslam', 's:survivor series'], mitb: ['s:money in the bank'], ec: ['s:elimination chamber'],
   kotr: ['s:king of the ring', 's:king & queen of the ring'], noc: ['s:night of champions'], snme: ["s:saturday night's main event"], cj: ['s:crown jewel'],
@@ -2823,8 +2897,8 @@ const SG_ABBR = {
 };
 const SG_CAT_WORDS = { Raw: 'ро рав роу', SmackDown: 'смекдаун смакдаун смэкдаун', NXT: 'нхт некст нікст', AEW: 'аев ей и дабл ю', PLE: 'пле суперш ппв супершоу',
   'Класика': 'класика классика олдскул', 'Спецвипуски': 'спецвипуски документалки спецвыпуски', 'Lucha Underground': 'луча андеграунд', 'Безкоштовно': 'безкоштовно бесплатно free' };
-const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес'], [/tag team/i, 'командний командні'],
-  [/women/i, 'жіночий женский'], [/world/i, 'світу мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
+const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
+  [/women/i, 'жіночий женский'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/king of the ring/i, 'король рингу'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
 let SG = null;
 function sgBuild() {
   const L = [], low = t => String(t || '').toLowerCase(), cy = t => normQ(lat2cyr(t));
@@ -2848,7 +2922,7 @@ function sgBuild() {
   for (const c of Object.keys(SG_CAT_WORDS)) L.push({ kind: 'Розділ', ic: 'tv', label: c, sub: cnt[c] ? `${cnt[c]} ${plural(cnt[c], 'випуск', 'випуски', 'випусків')}` : 'скоро', cat: c,
     keys: [low(c), cy(c), ...normQ(SG_CAT_WORDS[c]).split(' ')], id: 'c:' + c, w: 2.5 });
   const pc = {}; for (const k in WRESTLERS) for (const pl of placesOf(WRESTLERS[k])) pc[pl] = (pc[pl] || 0) + 1;
-  for (const [pl, n] of Object.entries(pc)) L.push({ kind: 'Місце', ic: 'pin', label: pl, sub: `${n} ${plural(n, 'рестлер', 'рестлери', 'рестлерів')} звідси`, place: pl, keys: [low(pl), cy(pl)], w: 1 });
+  for (const [pl, n] of Object.entries(pc)) L.push({ kind: 'Місце', ic: 'pin', label: pl, sub: `${n} ${plural(n, 'рестлер', 'рестлери', 'рестлерів')} звідси`, place: pl, keys: [low(pl), cy(pl), ...(PLACE_UA[pl] ? [normQ(PLACE_UA[pl]), normQ(PLACE_UA[pl].replace(/-/g, ' '))] : [])], w: 1 });
   for (const v of VIDEOS) L.push({ kind: 'Випуск', ic: 'play', label: v.title, sub: vDate(v), href: '#v-' + v._id, ep: 1,
     keys: [low(v.title), cy(v.title), normQ(showAliasHay(v.title || ''))], w: 0 });
   for (const it of L) it.words = it.keys.join(' ').split(/\s+/).filter(Boolean);

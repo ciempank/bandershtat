@@ -322,8 +322,8 @@
   .info { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin-top: 16px; font-size: 14px; }
   .info dt { color: var(--muted); }
   .info dd { color: var(--text); font-weight: 600; }
-  .actions { display: flex; gap: 8px; margin-top: 16px; align-items: flex-start; }
-  .w-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .actions { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }   /* «Подивитися потім» — під «Дивитися» та 480p */
+  .w-col { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .watch {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     padding: 14px; background: var(--accent); color: #fff; border-radius: 12px;
@@ -766,7 +766,7 @@
   @keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: none; opacity: 1; } }
 
   /* ---------- Розширений пошук ---------- */
-  .adv { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); max-height: 46vh; overflow-y: auto; }
+  .adv { margin-top: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
   .adv[hidden] { display: none; }
   .adv-h { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); margin: 4px 0 8px; }
   .adv-h small { text-transform: none; letter-spacing: 0; font-weight: 600; }
@@ -811,8 +811,6 @@
     .rels { grid-template-columns: 1fr 1fr; }
     .rel { padding: 7px 8px; gap: 8px; }
     .rel .td-av { width: 36px; height: 36px; }
-    .actions { flex-direction: column; align-items: stretch; }
-    .w-col { flex: none; }
     .mark { padding: 12px; }
   }
 
@@ -875,3 +873,23 @@
   .tag.br { border: 1px solid rgba(255,255,255,.18); background: var(--b); color: var(--f); cursor: pointer; padding: 5px 11px; border-radius: 8px; font-size: 13px; font-weight: 800; transition: .15s; }
   .tag.br i { font-style: normal; opacity: .75; margin-left: 2px; }
   .tag.br:hover { filter: brightness(1.15); }
+
+  /* пошук у фільтрах рестлерів */
+  .adv-q { scroll-margin-top: 130px; display: block; width: 100%; max-width: 420px; margin-bottom: 8px; padding: 10px 14px; background: var(--bg); font-size: 16px; }
+  .adv-q::-webkit-search-cancel-button { filter: invert(1) opacity(.5); }
+  .adv-none { align-self: center; color: var(--muted); font-size: 12px; padding: 0 4px; }
+  @media (max-width: 600px) { .adv-q { max-width: none; } .adv-chips .chip { padding: 8px 12px; font-size: 13px; } }
+
+  /* Рейтинги → Вік: на ПК список вужчий, по центру й більший (~11 рядків на екран замість 16) */
+  .k-who { display: flex; align-items: center; gap: 10px; }
+  @media (min-width: 901px) {
+    .k-ages { max-width: 720px; margin-left: auto; margin-right: auto; }
+    .k-ages .k-list li { grid-template-columns: 52px 1fr auto; gap: 16px; padding: 12px 14px; }
+    .k-ages .k-who { gap: 18px; }
+    .k-ages .k-av { width: 64px; height: 64px; }
+    .k-ages .k-av .photo-bg, .k-ages .k-av .initials { font-size: 22px !important; }
+    .k-ages .k-nm { font-size: 19px; }
+    .k-ages .k-sub { font-size: 14px; }
+    .k-ages .k-pos { font-size: 20px; } .k-ages .k-list li[class*="top"] .k-pos { font-size: 28px; }
+    .k-ages .k-cnt { font-size: 20px; }
+  }
