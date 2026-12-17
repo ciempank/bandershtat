@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797490266139,
+ "updatedAt": 1797490393814,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3265,6 +3265,43 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2016"
+    }
+   ]
+  },
+  "p90": {
+   "title": "RAW — 10.07.2023",
+   "category": "Raw",
+   "date": "2023-07-10",
+   "poster": "posters/t/90.webp",
+   "link": "https://t.me/c/2154937311/90",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "#FinnBalor відкриває шоу — промо після Money in the Bank та поява #JudgmentDay (#RheaRipley, #DominikMysterio) і #SethRollins",
+    "#JudgmentDay (#DamianPriest, #RheaRipley, #DominikMysterio) за лаштунками — розмова щодо ситуації з #FinnBalor",
+    "1️⃣ Tag Team Match: #MattRiddle & #DrewMcIntyre vs. #Imperium (#LudwigKaiser & #GiovanniVinci) (w/#Imperium (#Gunther))",
+    "#JudgmentDay (#FinnBalor, #DamianPriest, #RheaRipley, #DominikMysterio) за лаштунками — суперечка щодо титульного матчу та Money in the Bank",
+    "#KevinOwens і #SamiZayn за лаштунками — інтерв'ю та поява #JudgmentDay (#RheaRipley, #DominikMysterio)",
+    "Відео-промо про #IndusSher (#Sanga & #VeerMahaan)",
+    "2️⃣ Singles Match: #SethRollins vs. #DominikMysterio — зірваний матч через атаку #JudgmentDay (#DominikMysterio, #DamianPriest, #FinnBalor) та втручання #SamiZayn і #KevinOwens",
+    "#Ricochet і #LoganPaul — конфронтація після Money in the Bank та сутичка біля рингу",
+    "3️⃣ Singles Match: #BeckyLynch vs. #ZoeyStark (w/#TrishStratus)",
+    "#SethRollins, #KevinOwens і #SamiZayn за лаштунками — обговорення плану на головну подію вечора",
+    "Церемонія посвяти #MaxxineDupri до #AlphaAcademy (#ChadGable, #Otis) та напад #VikingRaiders (#Valhalla, #Erik, #Ivar)",
+    "4️⃣ Singles Match: #Emma vs. #ShaynaBaszler",
+    "Поява #RondaRousey після матчу та сутичка з #ShaynaBaszler",
+    "Промо #CodyRhodes — звернення до глядачів та виклик #BrockLesnar на SummerSlam",
+    "5️⃣ No Disqualification Match: #TommasoCiampa vs. #TheMiz — втручання #BronsonReed",
+    "#JudgmentDay (#RheaRipley, #DominikMysterio, #DamianPriest), #DamageCTRL (#IyoSky), #LivMorgan, #RaquelRodriguez, #SonyaDeville і #ChelseaGreen за лаштунками — перепалка перед титульним матчем",
+    "6️⃣ Tag Team Match: #KaydenCarter & #KatanaChance vs. #ChelseaGreen & #SonyaDeville",
+    "#DrewMcIntyre, #MattRiddle і #ByronSaxton за лаштунками — розмова про #Imperium (#Gunther, #LudwigKaiser, #GiovanniVinci) та майбутній матч",
+    "7️⃣ Six-Man Tag Team Match: #SethRollins, #KevinOwens & #SamiZayn vs. #JudgmentDay (#FinnBalor, #DominikMysterio & #DamianPriest) (w/#JudgmentDay (#RheaRipley))"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/86"
     }
    ]
   }
