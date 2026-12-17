@@ -7882,5 +7882,5 @@ const RELATIONS = {
   "Vincent J. McMahon": "Vince McMahon — син; Stephanie McMahon — онука",
   "Yokozuna": "Roman Reigns — двоюрідний брат; Rikishi — двоюрідний брат; Afa — дядько; Sika — дядько",
   "Zelina Vega": "Aleister Black — чоловік",
-  "Zilla Fatu": "Umaga — батько",
+  "Zilla Fatu": "Umaga — батько; Rikishi — дядько; Jey Uso — двоюрідний брат; Jimmy Uso — двоюрідний брат; Solo Sikoa — двоюрідний брат; Jacob Fatu — двоюрідний брат",
 };
