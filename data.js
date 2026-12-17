@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797490898742,
+ "updatedAt": 1797490979451,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3059,6 +3059,7 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
    "age": "14+",
+   "description": "#JudgmentDay (#DamianPriest, #FinnBalor, #RheaRipley, #DominikMysterio) на ринзі — промо, поява #KevinOwens і #SamiZayn та виклик на титульний матч\n\n1️⃣ Singles Match: #BeckyLynch vs. #ZoeyStark (w/#TrishStratus) — за реванш проти #TrishStratus або татуювання\n\nПромо #CodyRhodes — реакція на напад #BrockLesnar та виклик на SummerSlam\n#Ricochet за лаштунками — інтерв'ю щодо #LoganPaul\n\n2️⃣ North American Championship Match: #DominikMysterio vs. #SamiZayn\n\n#KevinOwens і #AdamPearce у медпункті за лаштунками — огляд після нападу #JudgmentDay (#DamianPriest, #RheaRipley, #DominikMysterio)\n#Ricochet, #ShinsukeNakamura і #TommasoCiampa за лаштунками — розмови про #LoganPaul та майбутній матч\n#JudgmentDay (#DamianPriest, #RheaRipley, #DominikMysterio), #ApolloCrews і #AkiraTozawa за лаштунками — перепалка та призначення матчу\n\n3️⃣ Singles Match: #BronsonReed vs. #TommasoCiampa — втручання #ShinsukeNakamura та сутичка після матчу\n\n#LivMorgan, #ChelseaGreen, #SonyaDeville і #RheaRipley за лаштунками — розмови перед матчем та напад #RheaRipley на #LivMorgan до гонгу\n#LivMorgan і #AdamPearce у медпункті за лаштунками — перевірка стану після атаки #RheaRipley\n#AlphaAcademy (#ChadGable, #Otis, #MaxxineDupri) за лаштунками — виклик #VikingRaiders (#Erik, #Ivar, #Valhalla)\n#Ricochet і #LoganPaul — промо на ринзі, поява #LoganPaul та сутичка\n#ShaynaBaszler за лаштунками — інтерв'ю щодо #RondaRousey перед SummerSlam\n#LoganPaul за лаштунками — коментар щодо #Ricochet\n\n4️⃣ Singles Match: #DamianPriest vs. #ApolloCrews\n\n#BeckyLynch за лаштунками — інтерв'ю після перемоги над #ZoeyStark\n#AlphaAcademy (#ChadGable, #Otis, #MaxxineDupri) і #VikingRaiders (#Erik, #Ivar, #Valhalla) за лаштунками — прийняття викликів\n#Imperium (#Gunther, #LudwigKaiser, #GiovanniVinci) і #DrewMcIntyre на ринзі — перепалка щодо Інтерконтинентального титулу та призначення матчу\n\n5️⃣ Singles Match: #DrewMcIntyre vs. #LudwigKaiser (w/#Imperium (#Gunther & #GiovanniVinci))\n\nВтручання #Imperium (#Gunther, #GiovanniVinci) і #MattRiddle після матчу та сутичка біля столу коментаторів\n#RondaRousey за лаштунками — інтерв'ю щодо #ShaynaBaszler\n#FinnBalor і #SethRollins — підписання контракту на матч за Чемпіонство світу на SummerSlam та напад #JudgmentDay (#DamianPriest, #DominikMysterio, #RheaRipley) за участю #SamiZayn",
    "extraLinks": [
     {
      "label": "▶ 480p",
