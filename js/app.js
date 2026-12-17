@@ -305,9 +305,13 @@ function person(raw) {
   return PEOPLE[low];
 }
 for (const k in WRESTLERS) person(k);
+/* Посилання на файлообмінники в описи не потрапляють (і з каналу, і з адмінки): рядок прибирається разом із підписом */
+const FILE_RE = /(fex|fax)\.net|gofile\.io/i;
+const noFileLinks = s => String(s || '').split('\n').filter(l => !FILE_RE.test(l)).join('\n').trim();
 const cleanQuality = q => String(q || '').split(/\s*·\s*/).filter(x => x && !/реслінг_?гіг/i.test(x)).join(' · ');
 VIDEOS.forEach(v => {
   if (v.quality) v.quality = cleanQuality(v.quality);
+  if (v.description && FILE_RE.test(v.description)) v.description = noFileLinks(v.description) || undefined;
   v._id = v.id || ((v.date || 'x') + '-' + hash(v.title).toString(36));
   v._tags = new Set();
   for (const s of [...(v.segments || []), v.description || '']) {
@@ -1322,6 +1326,7 @@ const R_SORT = [
   ['short', '📏 Найнижчі', w => w && w.height, 1],
   ['heavy', '⚖️ Найважчі', w => w && w.weight, -1],
   ['light', '⚖️ Найлегші', w => w && w.weight, 1],
+  ['matches', '🤼 Найбільше матчів', (w, p) => countApps(p).matches || null, -1],   // матчі в наших випусках
 ];   // розширений пошук: усі умови разом (І)
 const placesOf = w => (w && w.from ? w.from.split(', ') : []);
 const ROSTER_CATS = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди', 'Інші', 'Команди', 'Персонал'];
@@ -1486,7 +1491,7 @@ function renderRoster() {
   const one = rTitles.size === 1 ? [...rTitles][0] : null;
   const cnt = w => one && w ? ((w.titles || {})[one] || (w.awards || {})[one] || 0) : 0;
   const srt = R_SORT.find(x => x[0] === rSort) || R_SORT[0];
-  const sv = srt[2] ? (p => srt[2](WRESTLERS[WKEY[p.low]]) || null) : null;
+  const sv = srt[2] ? (p => srt[2](WRESTLERS[WKEY[p.low]], p) || null) : null;
   list.sort((a, b) => {
     if (sv) {                                   // без даних — у кінець
       const x = sv(a.p), y = sv(b.p);
@@ -1818,6 +1823,7 @@ function openVideo(v) {
             </a>
             ${(v.extraLinks || []).filter(is480).map(l => `<a class="alt q480" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
           </div>
+          ${SITE.channel && v.category !== FREE_CAT ? `<a class="sub-hint" href="${esc(SITE.channel)}" target="_blank" rel="noopener" data-ext>Не відкривається? <b>Оформи підписку</b></a>` : ''}
           ${laterBtnHTML(v)}
         </div>
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-v-${esc(v._id)}">✏️ Редагувати випуск</a>` : ''}
@@ -1964,6 +1970,7 @@ function openWrestler(p) {
     const aw = Object.entries(w.awards || {});
     if (aw.length) info += `<div class="d-h">Досягнення</div>
         <div class="belts">${aw.map(([t, n]) => `<a class="belt aw" href="#t-${encodeURIComponent(t)}" title="Рейтинг">⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
+    info += youngProfileHTML(WKEY[p.low]);
     const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
     if (rec.length) {
       const cell = (wn, ls) => {
@@ -2496,7 +2503,7 @@ function openVideoEditor(id) {
     if (p.hosts) $('evHosts').value = p.hosts;
     if (p.quality) $('evQ').value = p.quality;
     if (p.age) $('evAge').value = p.age;
-    if (p.desc.length) $('evDesc').value = p.desc.join('\n');
+    if (p.desc.length) $('evDesc').value = noFileLinks(p.desc.join('\n'));
     if (p.segments.length) $('evSeg').value = p.segments.join('\n');
     $('evFillInfo').innerHTML = `<div class="imp-info">✅ Сегментів: <b>${p.segments.length}</b>${p.warn.map(w => `<div class="imp-warn">⚠️ ${esc(w)}</div>`).join('')}</div>`;
   };
@@ -2505,7 +2512,7 @@ function openVideoEditor(id) {
     if (!o.title || !o.date) return admMsg($('evMsg'), 'err', 'Потрібні щонайменше назва і дата.');
     const add = (k, val) => { if (val) o[k] = val; };
     add('subtitle', fval('evSub')); add('hosts', fval('evHosts')); add('quality', fval('evQ')); add('age', fval('evAge'));
-    add('ratingName', fval('evRName')); add('description', $('evDesc').value.trim());
+    add('ratingName', fval('evRName')); add('description', noFileLinks($('evDesc').value));
     if ($('evPick').checked) o.pick = fval('evPickNote') || true;
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
     // зберігаємо службові поля старого запису, яких немає у формі
@@ -2876,8 +2883,8 @@ const MAIN_TITLES = {
   AAA: ['AAA Mega Championship', 'AAA Latin American Championship', 'AAA World Tag Team Championship', 'AAA World Trios Championship',
         'AAA World Mixed Tag Team Championship', 'AAA World Cruiserweight Championship', 'AAA Fusion Championship'],
 };
-const K_SECTIONS = [['matches', '⚔ Матчі'], ['shows', '📺 Шоу'], ['titles', '🏆 Титули'], ['types', '⚔ Типи матчів'], ['ages', '🎂 Вік'], ['awards', '🎖 Нагороди']];
-let kSec = 'matches', kYear = 'Усі роки', kComp = 'WWE', kShow = 'PLE', kLimit = 30, kq = '', kAw = 'Лідери', kAgeOld = true, kAgeCat = 'Усі', kAgeHl = '';
+const K_SECTIONS = [['matches', '⚔ Матчі'], ['shows', '📺 Шоу'], ['titles', '🏆 Титули'], ['young', '👶 Наймолодші чемпіони'], ['types', '⚔ Типи матчів'], ['ages', '🎂 Вік'], ['awards', '🎖 Нагороди']];
+let kSec = 'matches', kYear = 'Усі роки', kComp = 'WWE', kShow = 'PLE', kLimit = 30, kq = '', kAw = 'Лідери', kAgeOld = true, kAgeCat = 'Усі', kAgeHl = '', kYOrg = 'WWE', kYT = 'wwe', kYHl = '';
 const MONTHS_UA = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
 // матч → випуск у каталозі (якщо є)
 const episodeFor = (date, match) => matchOwners(date, match)[0] || null;
@@ -2920,6 +2927,54 @@ function ageList(cat = 'Усі') {
     out.push({ k, w, p, age: yearsSince(w.born) });
   }
   return out.sort((a, b) => a.w.born.localeCompare(b.w.born));
+}
+/* ---------- Наймолодші чемпіони (дані — js/young-data.js, збирає bandershtat-notes/tools/young/build.js) ----------
+   Вік — на день першої перемоги. У профілі: місце в топ-15 (рекордсмен — золотом) і «може стати» для чинних рестлерів, які ще не тримали титул. */
+const YT = typeof YOUNG === 'object' ? YOUNG : {};
+const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+function ydBetween(a, b) {               // [років, днів] від a до b (дати 'YYYY-MM-DD')
+  const [ay, am, ad] = a.split('-').map(Number), [by, bm, bd] = b.split('-').map(Number);
+  let y = by - ay; if (bm < am || (bm === am && bd < ad)) y--;
+  return [y, Math.round((Date.UTC(by, bm - 1, bd) - Date.UTC(ay + y, am - 1, ad)) / 864e5)];
+}
+function addYD(d, y, n) { const [a, m, dd] = d.split('-').map(Number); const t = new Date(Date.UTC(a + y, m - 1, dd) + n * 864e5); return t.toISOString().slice(0, 10); }
+const ydTxt = (y, d) => [y ? `${y} ${pYears(y)}` : '', d || !y ? `${d} ${plural(d, 'день', 'дні', 'днів')}` : ''].filter(Boolean).join(' ');
+const ydShort = (y, d) => `${y} р. ${d} дн.`;
+// куди людина «належить»: WWE (Raw / SmackDown / NXT) чи AEW; інакше — підказок немає
+function youngOrg(k) {
+  const p = PEOPLE[k.toLowerCase()], w = WRESTLERS[k]; if (!w || w.died || /Помер/.test(w.brand || '')) return '';
+  const c = p ? personCats(p) : [w.brand];
+  return c.some(x => ['Raw', 'SmackDown', 'NXT'].includes(x)) ? 'WWE' : c.includes('AEW') ? 'AEW' : '';
+}
+// «може стати»: ще не тримав титул, вік дозволяє обігнати рекорд / топ-5 / топ-10
+function youngChances(k) {
+  const w = WRESTLERS[k], org = youngOrg(k); if (!org || !w.born || GENDER_UNSURE.has(k)) return [];
+  const fem = FEMALE.has(k), now = isoDay(today), out = [];
+  for (const id in YT) {
+    const t = YT[id]; if (t.org !== org || t.fem !== fem || t.held.includes(k) || t.top.some(r => r[1] === k)) continue;
+    for (const [n, lbl] of [[1, 'новий рекорд'], [5, 'топ-5'], [10, 'топ-10']]) {
+      const r = t.top[n - 1]; if (!r) continue;
+      const until = addYD(w.born, r[4], r[5]);                  // до цього дня треба виграти, щоб бути молодшим
+      if (until > now) { const [y, d] = ydBetween(now, until); out.push({ id, n, lbl, y, d }); break; }
+    }
+  }
+  return out.sort((a, b) => a.n - b.n || a.y - b.y || a.d - b.d).slice(0, 4);   // найближчі шанси, не більше 4
+}
+function youngProfileHTML(k) {
+  if (!k || !WRESTLERS[k]) return '';
+  const fem = FEMALE.has(k), rows = [];
+  for (const id in YT) { const i = YT[id].top.findIndex(r => r[1] === k); if (i >= 0) rows.push({ id, i, r: YT[id].top[i] }); }
+  rows.sort((a, b) => a.i - b.i);
+  const ch = youngChances(k);
+  if (!rows.length && !ch.length) return '';
+  let h = '';
+  if (rows.length) h += `<div class="d-h">Наймолодші чемпіони</div><div class="yg">${rows.map(({ id, i, r }) => `<a class="yg-i${i === 0 ? ' gold' : ''}" href="#ratings" data-goyoung="${id}~${esc(k)}" title="Рейтинг наймолодших">
+      <span class="yg-m">${i === 0 ? '👑' : medalOf(i + 1)}</span><div><b>${i === 0 ? `${fem ? 'Наймолодша' : 'Наймолодший'} в історії` : `№${i + 1} серед наймолодших`}</b><small>${esc(YT[id].label)}</small>
+      <span>${ydTxt(r[4], r[5])} · ${fmtDate(r[3])}${i === 0 ? ' · рекорд досі тримається' : ''}</span></div><i>›</i></a>`).join('')}</div>`;
+  if (ch.length) h += `<div class="d-h">Може стати одним із наймолодших</div><div class="yg">${ch.map(c => `<a class="yg-i chance" href="#ratings" data-goyoung="${c.id}~" title="Рейтинг наймолодших">
+      <span class="yg-m">⏳</span><div><b>${c.n === 1 ? (fem ? 'Може стати наймолодшою' : 'Може стати наймолодшим') : `Може потрапити в ${c.lbl}`}</b><small>${esc(YT[c.id].label)}</small>
+      <span>Є ще ${ydTxt(c.y, c.d)}</span></div><i>›</i></a>`).join('')}</div>`;
+  return h;
 }
 function renderRatings() {
   const q = kq.trim().toLowerCase();
@@ -2970,6 +3025,19 @@ function renderRatings() {
           <div class="k-who"><div class="k-av">${avatarHTML(x.p, x.w.name)}</div><div><div class="k-nm"><a class="name" href="#w-${esc(x.k)}">${esc(x.w.name)}</a></div><div class="k-sub">${fmtDate(x.w.born)}${x.w.brand ? ' · ' + esc(x.w.brand) : ''}</div></div></div>
           <span class="k-cnt">${x.age} ${pYears(x.age)}</span></li>`).join('')}</ul>
       ${shown.length > lim ? `<button class="tool k-more" data-kmore>Показати ще (${shown.length - lim})</button>` : ''}</section>`;
+  } else if (kSec === 'young') {
+    sub = ['WWE', 'AEW'].map(o => `<button class="chip ${o === kYOrg ? 'active' : ''}" data-kyorg="${o}">${o}</button>`);
+    const ids = Object.keys(YT).filter(id => YT[id].org === kYOrg);
+    if (!ids.includes(kYT)) kYT = ids[0];
+    const t = YT[kYT], list = t ? t.top.filter(r => !q || qMatch(normQ(r[0]), q)) : [];
+    html = `<section class="sec k-ages k-young"><div class="sec-h"><h2>Наймолодші чемпіони</h2></div>
+      <div class="chips yg-tabs">${ids.map(id => `<button class="chip ${id === kYT ? 'active' : ''}" data-kyt="${id}">${esc(YT[id].label)}</button>`).join('')}</div>
+      <div class="k-note">Вік у день першої перемоги, топ-15.${t && t.note ? ' ' + esc(t.note) : ''} Історія титулів — з Вікіпедії, дати народження — з нашої бази й Wikidata.</div>
+      <ul class="k-list">${list.map(r => { const i = t.top.indexOf(r), k = r[1], p = k && PEOPLE[k.toLowerCase()], hl = k && k === kYHl;
+        const nm = k && p ? `<a class="name" href="#w-${esc(k)}">${esc(r[0])}</a>` : esc(r[0]);
+        return `<li class="${i < 3 ? 'top' + (i + 1) : ''}${hl ? ' k-hl' : ''}" ${hl ? 'id="kYoungHl"' : ''}><span class="k-pos">${medalOf(i + 1)}</span>
+          <div class="k-who"><div class="k-av">${p ? avatarHTML(p, r[0]) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(r[0]))}</div>`}</div><div><div class="k-nm">${nm}</div><div class="k-sub">чемпіон${t.fem ? 'ка' : ''} з ${fmtDate(r[3])} · нар. ${fmtDate(r[2])}</div></div></div>
+          <span class="k-cnt">${ydShort(r[4], r[5])}</span></li>`; }).join('') || '<li class="k-empty">Нікого не знайдено</li>'}</ul></section>`;
   } else if (kSec === 'types') {
     const list = typesAll().filter(t => !q || qMatch(normQ(t.name + ' ' + t.about + ' ' + lat2cyr(t.name)), q)).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
     html = `<section class="sec"><div class="sec-h"><h2>Типи матчів <small>${list.length}</small></h2></div>
@@ -3045,7 +3113,7 @@ function renderRatings() {
   }
   $('kFilters2').innerHTML = sub.join('');
   $('kFilters2').hidden = !sub.length;
-  $('ratingsBody').className = ['matches', 'shows', 'ages'].includes(kSec) || kSec === 'awards' && kAw === 'Лідери' ? 'k-lists' : 'k-cards';   // розміри на ПК — у style.css
+  $('ratingsBody').className = ['matches', 'shows', 'ages', 'young'].includes(kSec) || kSec === 'awards' && kAw === 'Лідери' ? 'k-lists' : 'k-cards';   // розміри на ПК — у style.css
   $('ratingsBody').innerHTML = html;
 }
 $('headRatings').addEventListener('click', e => {
@@ -3057,10 +3125,12 @@ $('headRatings').addEventListener('click', e => {
   if (b.dataset.kaw) kAw = b.dataset.kaw;
   if (b.dataset.kage) { kAgeOld = b.dataset.kage === 'old'; kLimit = 30; kAgeHl = ''; }
   if (b.dataset.kagecat) { kAgeCat = b.dataset.kagecat; kLimit = 30; kAgeHl = ''; }
+  if (b.dataset.kyorg) { kYOrg = b.dataset.kyorg; kYHl = ''; }
   renderRatings();
 });
 $('ratingsBody').addEventListener('click', e => {
   if (e.target.closest('[data-kmore]')) { kLimit += 50; renderRatings(); }
+  const yt = e.target.closest('[data-kyt]'); if (yt) { kYT = yt.dataset.kyt; kYHl = ''; renderRatings(); }
 });
 
 /* ---------- Оверлей і навігація ---------- */
@@ -3181,6 +3251,7 @@ detail.addEventListener('click', e => {
   }
   if (e.target.closest('[data-goaw]')) { kSec = 'awards'; kAw = 'Лідери'; }
   const ga = e.target.closest('[data-goage]'); if (ga) { kSec = 'ages'; kAgeOld = true; kAgeCat = 'Усі'; kAgeHl = ga.dataset.goage; kLimit = 30; setTimeout(() => { const el = document.getElementById('kAgeHl'); if (el) el.scrollIntoView({ block: 'center' }); }, 350); }
+  const gy = e.target.closest('[data-goyoung]'); if (gy) { const [id, k] = gy.dataset.goyoung.split('~'); kSec = 'young'; kYT = id; kYOrg = YT[id].org; kYHl = k || ''; setTimeout(() => { const el = document.getElementById('kYoungHl'); if (el) el.scrollIntoView({ block: 'center' }); }, 350); }
   if (e.target.closest('[data-goaw-years]')) { kSec = 'awards'; kAw = 'По роках'; }
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; }
   const rt = e.target.closest('.rt-box.hid');
@@ -3198,6 +3269,7 @@ detail.addEventListener('click', e => {
   const nav = e.target.closest('[data-nav]');
   if (nav) { e.preventDefault(); goNeighbour(nav.classList.contains('next') ? 'next' : 'prev'); return; }
 
+  const sh = e.target.closest('a.sub-hint'); if (sh) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(sh.href); } return; }
   const watch = e.target.closest('a.watch, a.p-play');
   if (watch) {
     if (current) { markStarted(current); render(); }

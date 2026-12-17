@@ -981,3 +981,22 @@
   .card-h .d-h { margin: 0; } .card-h .tool { min-height: 38px; padding: 0 14px; color: var(--text); flex-shrink: 0; }
   .card-all { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 6px; padding: 4px 0; color: var(--muted); font-size: 13px; cursor: pointer; }
   .card-all input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+
+  /* «Не відкривається? Оформи підписку» — невелика, по центру, під кнопками перегляду */
+  .sub-hint { align-self: center; display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 16px; border-radius: 999px;
+    color: #c9ccd4; font-size: 14px; text-decoration: none; transition: .15s; }
+  .sub-hint b { color: #ffd34d; font-weight: 700; }
+  .sub-hint:hover { background: rgba(255,211,77,.1); color: #fff; }
+
+  /* Наймолодші чемпіони: рядки в профілі (рекорд — золотом) і вкладки титулів у рейтингу */
+  .yg { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; margin-top: 10px; }
+  .yg-i { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); text-decoration: none; transition: .15s; }
+  .yg-i:hover { border-color: var(--accent); }
+  .yg-i > div { flex: 1; min-width: 0; } .yg-i b { display: block; font-size: 14px; } .yg-i small { display: block; color: var(--text); opacity: .85; font-size: 13px; margin-top: 1px; }
+  .yg-i span:not(.yg-m) { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .yg-m { font-size: 22px; width: 30px; text-align: center; flex-shrink: 0; } .yg-i i { font-style: normal; color: var(--muted); font-size: 20px; }
+  .yg-i.gold { border-color: #d4a72c; background: linear-gradient(135deg, rgba(212,167,44,.20), rgba(212,167,44,.04)); }
+  .yg-i.gold b { color: #ffd34d; }
+  .yg-i.chance { border-style: dashed; }
+  .yg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+  .k-young .k-cnt { white-space: nowrap; }

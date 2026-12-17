@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797490979451,
+ "updatedAt": 1797549026847,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -844,7 +844,6 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров, Безлад",
    "quality": "1080p · 60fps",
    "age": "14+",
-   "description": "Для ПК 💻 : https://new.fex.net/uk/s/mtpaztt\nДля ТБ 💡 : https://fex.net/uk/s/mtpaztt",
    "segments": [
     "1️⃣ #FinnBalor & #JDMcDonagh (c) vs. #AJStyles & #DragonLee — World Tag Team Title Championship Match 👬",
     "2️⃣ #DominikMysterio (c) vs. #Rusev — Intercontinental Championship Match ☸️",
@@ -2290,7 +2289,7 @@ window.CAT_DATA = {
    "hosts": "Нікіфоров, Безлад",
    "quality": "1080p · 60fps",
    "age": "14+",
-   "description": "Для ПК 💻 : https://fex.net/uk/s/mxycv3v\nДля ТБ 💡 : https://fex.net/uk/s/mxycv3v\n#TheMiz vs. #JeyUso\n#ZackRyder vs. #LAKnight",
+   "description": "#TheMiz vs. #JeyUso\n#ZackRyder vs. #LAKnight",
    "segments": [
     "1️⃣ The Last Time Is Now Tournament — First Round Match",
     "2️⃣ The Last Time Is Now Tournament — First Round Match",
@@ -2313,7 +2312,7 @@ window.CAT_DATA = {
    "hosts": "Нікіфоров, Безлад",
    "quality": "1080p · 60fps",
    "age": "14+",
-   "description": "Для ПК 💻 : https://new.fex.net/uk/s/bokvobt\nДля ТБ 💡 : https://fex.net/uk/s/bokvobt\n#смактунов vs. #JohnnyGargano (w/ #CandiceLeRae)\n#CharlotteFlair (w/ #AlexaBliss) vs. #NiaJax\n#Giulia (w/ #KianaJames) (c) vs. #ChelseaGreen (w/ #AlbaFyre)\n#ReyFenix vs. #TallaTonga (w/ #SoloSikoa)\n#AleisterBlack (w/ #Zelina) vs. #CodyRhodes",
+   "description": "#смактунов vs. #JohnnyGargano (w/ #CandiceLeRae)\n#CharlotteFlair (w/ #AlexaBliss) vs. #NiaJax\n#Giulia (w/ #KianaJames) (c) vs. #ChelseaGreen (w/ #AlbaFyre)\n#ReyFenix vs. #TallaTonga (w/ #SoloSikoa)\n#AleisterBlack (w/ #Zelina) vs. #CodyRhodes",
    "segments": [
     "1️⃣ WWE United States Title Match",
     "2️⃣ Singles Match",
@@ -2560,7 +2559,6 @@ window.CAT_DATA = {
    "hosts": "Нікіфоров, Безлад",
    "quality": "1080p",
    "age": "14+",
-   "description": "Для ПК 💻 : https://fex.net/uk/s/ybtravt",
    "segments": [
     "00:03 — Інтро",
     "01:08 — #AJLee кидає виклик #BeckyLynch",

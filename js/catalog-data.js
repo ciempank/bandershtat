@@ -275,7 +275,7 @@ const WRESTLERS = {
   AdamPage: {
     name: "Adam Page",
     photo: "https://www.allelitewrestling.com/imgproxy/EpjzTjCFunQJ6q6eKQ149H3dXml0uGrV15guVe5N3tE/rs:fit:1200:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvZDRmOGNkMTgtMzQ4ZS00ZjQwLWFiOTQtMGQ3NWY2YThlYmYwLmpwZw.jpg",
-    born: "1991-07-21",
+    born: "1991-07-27",
     height: 182,
     weight: 97,
     from: "Aarons Creek, Virginia, USA",
@@ -442,7 +442,7 @@ const WRESTLERS = {
   AlexaBliss: {
     name: "Alexa Bliss",
     photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/10/Alexa_Bliss_profile.png",
-    born: "1991-09-08",
+    born: "1991-08-09",
     height: 155,
     weight: 46,
     from: "Columbus, Ohio, USA",
@@ -1856,7 +1856,7 @@ const WRESTLERS = {
   DLoBrown: {
     name: "D'Lo Brown",
     photo: "",
-    born: "1975-10-22",
+    born: "1970-10-22",
     height: 191,
     weight: 120,
     from: "Burlington, New Jersey, USA",
@@ -2974,7 +2974,7 @@ const WRESTLERS = {
   JackPerry: {
     name: "Jack Perry",
     photo: "https://www.allelitewrestling.com/imgproxy/nDFFFvoozhKT_b1GWwqV52Fy3TE3n5DZhDvSfdug4fM/rs:fit:1200:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvMWYxNmZiNjctOGM1MS00YWZmLTgyMjktZDI1MDhlNjIxZjA4LmpwZw.jpg",
-    born: "1997-06-16",
+    born: "1997-06-15",
     height: 178,
     weight: 76,
     from: "Los Angeles, California, USA",
@@ -5352,7 +5352,7 @@ const WRESTLERS = {
   RandyOrton: {
     name: "Randy Orton",
     photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/03/Randy_Orton_11272023rf_071_Profile--9f48e983c9e721c0a5659fc639f1c14a.png",
-    born: "1980-01-04",
+    born: "1980-04-01",
     height: 193,
     weight: 110,
     from: "St. Louis, Missouri, USA",
@@ -6690,7 +6690,7 @@ const WRESTLERS = {
   TheMiz: {
     name: "The Miz",
     photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2018/05/The_Miz_pro--f4e98cf4a7d4acc8e418ddf0f949e95e.png",
-    born: "1980-08-10",
+    born: "1980-10-08",
     height: 185,
     weight: 105,
     from: "Cleveland, Ohio, USA",
@@ -6814,7 +6814,7 @@ const WRESTLERS = {
   TommasoCiampa: {
     name: "Tommaso Ciampa",
     photo: "https://www.allelitewrestling.com/imgproxy/jWXDrckSzBRibBxtW7GcxliRL8bux1DVcab1IEJ-sTo/rs:fit:1200:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvYWI4NmUzODAtNTQ2NC00NzQ2LTgzNTAtYmY2MGJhNjI0YzExLmpwZw.jpg",
-    born: "1985-08-05",
+    born: "1985-05-08",
     height: 183,
     weight: 93,
     from: "Everett, Massachusetts, USA",
@@ -7192,7 +7192,7 @@ const WRESTLERS = {
   WendiRichter: {
     name: "Wendi Richter",
     photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Wendi_Richter_pro.png",
-    born: "1960-09-08",
+    born: "1961-09-06",
     height: 173,
     weight: 64,
     from: "Dallas, Texas, USA",
