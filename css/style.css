@@ -603,13 +603,7 @@
   .seg li .mr.hid { filter:blur(5px); }
   .rt-box.hid .rt-num, .seg li .mr.hid { background:#4a4a4a !important; color:transparent !important; }
   .rt-box.hid .rt-lbl { visibility:hidden; }
-  .spoil-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    margin-top: 8px; padding: 8px 12px; border-radius: 10px; font-size: 13px; color: var(--muted);
-    background: var(--bg); border: 1px dashed var(--line);
-  }
-  .spoil-bar .tool { padding: 6px 10px; color: var(--text); }
-  @media (max-width: 600px) { #spoilBtn span, #rateBtn span { display: none; } }
+  @media (max-width: 600px) { #rateBtn span { display: none; } }
 
 
   /* ---------- Порівняння ---------- */
@@ -981,3 +975,9 @@
     .topbar.compact .tb-nav .tab { padding: 9px 0; font-size: clamp(10px, 3.2vw, 14px); letter-spacing: 0; text-transform: none; }
     .topbar.compact.searching .tb-in { grid-template: "logo nav" auto / auto 1fr; } .topbar.compact.searching .tb-sbtn { display: none; }
   }
+
+  /* заголовок карду з кнопкою «Сховати / Показати кард» */
+  .card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .card-h .d-h { margin: 0; } .card-h .tool { min-height: 38px; padding: 0 14px; color: var(--text); flex-shrink: 0; }
+  .card-all { display: inline-flex; align-items: center; gap: 8px; margin: 8px 0 6px; padding: 4px 0; color: var(--muted); font-size: 13px; cursor: pointer; }
+  .card-all input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); cursor: pointer; }

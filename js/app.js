@@ -254,7 +254,7 @@ const NAME_ALIASES = {
   Mankind: 'MickFoley', CactusJack: 'MickFoley', DudeLove: 'MickFoley', JohnnyNitro: 'JohnMorrison', JBL: 'JohnBradshawLayfield', Faarooq: 'RonSimmons',
   'смактунов': 'IljaDragunov', Andrade: 'AndradeElIdolo', Goldust: 'DustinRhodes', Hawk: 'RoadWarriorHawk', Animal: 'RoadWarriorAnimal', MaxxineDupri: 'MaxxineDuprie', IlyaDragunov: 'IljaDragunov',
   Bradshaw: 'JohnBradshawLayfield', Cage: 'BrianCage', PrincePuma: 'Ricochet', BrutoCreedo: 'DrewKasper', JulioCreedo: 'JacobKasper', BigRyck: 'EzekielJackson',
-  ChainsawCharlie: 'TerryFunk', DeanAmbrose: 'JonMoxley', DustinRunnels: 'DustinRhodes', FlashFunk: '2ColdScorpio', Scorpio: '2ColdScorpio', JohnnyMundo: 'JohnMorrison',
+  ChainsawCharlie: 'TerryFunk', DeanAmbrose: 'JonMoxley', DustinRunnels: 'DustinRhodes', FlashFunk: '2ColdScorpio', Scorpio: '2ColdScorpio', JohnnyMundo: 'JohnMorrison', Fenix: 'ReyFenix',
   Juventud: 'JuventudGuerrera', KenShemrock: 'KenShamrock', KingCuerno: 'SantosEscobar', LeonSlather: 'LeonSlater', MalakaiBlack: 'AleisterBlack', ZackRyder: 'MattCardona',
   MattRiddle: 'Riddle', MiaYim: 'Michin', MikeRotundo: 'MikeRotunda', IRS: 'MikeRotunda', IrwinRSchyster: 'MikeRotunda', RandySavage: 'MachoManRandySavage', MachiManRandySavage: 'MachoManRandySavage', RazorRamon: 'ScottHall',
   RickyStarks: 'RickySaints', SashaBanks: 'MercedesMone', Stardust: 'CodyRhodes', StevenRegal: 'WilliamRegal', StevenRichards: 'StevieRichards',
@@ -271,13 +271,27 @@ function nameLabel(raw) {
   const w = WRESTLERS[WKEY[raw.toLowerCase()]];
   if (w && w.name) return w.name;
   raw = NAME_ALIASES[raw] || ALIAS_LOW[raw.toLowerCase()] || raw;   // псевдонім без профілю — теж під основним іменем
-  if (NAMES[raw]) return NAMES[raw];
+  return NAMES[raw] || splitTag(raw);
+}
+function splitTag(raw) {
   return raw.replace(/_/g, ' ')
     .replace(/(\p{Ll})(\p{Lu})/gu, '$1 $2')
     .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, '$1 $2')
     .replace(/(\p{L})(\p{N})/gu, '$1 $2');
 }
-const plainText = (s, v) => String(s || '').replace(TAG_RE, (_, r) => nameLabel(tagFor(r, v)));
+/* Ім'я в карді — те, під яким рестлер виступав тоді (як у хештезі): #PrincePuma → «Prince Puma», а посилання веде на профіль Ricochet.
+   SAME_NAME — псевдоніми, які є лише іншим написанням чи скороченням: їх показуємо як у профілі.
+   RING_LABEL — імена, які не розбиваються самі. RING_THEN — у хештезі сучасне ім'я, а тоді було інше: [категорія, до дати, профіль, ім'я]. */
+const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'ilyadragunov', 'kenshemrock', 'leonslather', 'randysavage', 'machimanrandysavage', 'malakaiblack', 'theroaddogg', 'theundertaker', 'zelina']);
+const RING_LABEL = { fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster' };
+const RING_THEN = [['Lucha Underground', '2016', 'penta', 'Pentagón Jr.'], ['Lucha Underground', '2016', 'reyfenix', 'Fénix']];
+const ALIAS_KEY = Object.fromEntries(Object.keys(NAME_ALIASES).map(a => [a.toLowerCase(), a]));
+function ringLabel(raw, v) {
+  const l = raw.toLowerCase(), who = aliasLow(raw), then = v && RING_THEN.find(x => x[0] === v.category && (v.date || '') < x[1] && x[2] === who);
+  if (then) return then[3];
+  return ALIAS_LOW[l] && !SAME_NAME.has(l) ? RING_LABEL[l] || splitTag(ALIAS_KEY[l]) : nameLabel(raw);
+}
+const plainText = (s, v) => String(s || '').replace(TAG_RE, (_, r) => ringLabel(r, v));
 const hostsOf = v => (v.hosts || '').split(',').map(h => h.replace(/#/g, '').trim()).filter(Boolean);
 const IS_MATCH = /[0-9]️?⃣/;
 const TIME_RE = /^(\d{1,2}:\d{2}(?::\d{2})?)\s*[—–-]?\s*/;
@@ -308,7 +322,7 @@ VIDEOS.forEach(v => {
     }
   }
   v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
-    .map(x => plainText(x, v)).join(' ').toLowerCase() + ' ' + (v.segments || []).join(' ').toLowerCase();
+    .map(x => plainText(x, v)).join(' ').toLowerCase() + ' ' + [...v._tags].map(nameLabel).join(' ').toLowerCase() + ' ' + (v.segments || []).join(' ').toLowerCase();
 });
 const byDate = (a, b) => (a.date || '').localeCompare(b.date || '');
 const PICK_CAT = '🔥 Вибір авторів';
@@ -506,8 +520,6 @@ function renderHeader() {
   $('hideBtn').title = saved.hideWatched ? 'Переглянуті сховано — показати' : 'Сховати переглянуті';
   $('hideBtn').setAttribute('aria-label', $('hideBtn').title);
   $('hideBtn').setAttribute('aria-pressed', saved.hideWatched);
-  $('spoilBtn').classList.toggle('on', saved.noSpoilers);
-  $('spoilBtn').innerHTML = `${saved.noSpoilers ? '🔐' : '🔓'} <span>Без спойлерів</span>`;
   $('rateBtn').classList.toggle('on', saved.showRatings);
   const keys = ['Усі', ...KEY_CATS], inMore = !keys.includes(activeCat);
   $('filters').innerHTML = keys.map(c => `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')
@@ -1272,7 +1284,6 @@ $('activeBar').addEventListener('click', e => {
 $('sortBtn').addEventListener('click', () => { saved.sortOld = !saved.sortOld; persist(); render(); });
 $('hideBtn').addEventListener('click', () => { saved.hideWatched = !saved.hideWatched; persist(); render(); });
 $('rateBtn').addEventListener('click', () => { saved.showRatings = !saved.showRatings; persist(); render(); if (current) openVideo(current); });
-$('spoilBtn').addEventListener('click', () => { saved.noSpoilers = !saved.noSpoilers; persist(); render(); });
 /* пошук-іконка: відкрити / закрити поле; червона крапка — якщо пошук активний */
 function sDot() { const b = document.getElementById('searchBtn'), i = document.getElementById('search'); if (b && i) b.classList.toggle('has-q', !!i.value); }
 const sOpen = () => { $('topbar').classList.add('searching'); setTimeout(() => search.focus(), 30); };
@@ -1668,12 +1679,20 @@ function withNames(text, v) {
   let out = '', last = 0;
   for (const m of String(text).matchAll(TAG_RE)) {
     if (/^\d+$/.test(m[1])) continue;
-    out += esc(text.slice(last, m.index)) + `<a class="name" href="#w-${esc(WKEY[tagFor(m[1], v).toLowerCase()] || m[1])}">${esc(nameLabel(tagFor(m[1], v)))}</a>`;
+    const who = tagFor(m[1], v), now = nameLabel(who), then = ringLabel(m[1], v);
+    out += esc(text.slice(last, m.index)) + `<a class="name" href="#w-${esc(WKEY[who.toLowerCase()] || m[1])}"${then !== now ? ` title="Профіль: ${esc(now)}"` : ''}>${esc(then)}</a>`;
     last = m.index + m[0].length;
   }
   return out + esc(String(text).slice(last));
 }
 const spoilOn = v => saved.noSpoilers && !isWatched(v);
+/* Кард на сторінці випуску: кнопка ховає / показує його лише тут (cardHid — до закриття сайту),
+   галочка «Завжди ховати…» (saved.noSpoilers) — у всіх непереглянутих */
+const cardHid = {};
+const cardHidden = v => cardHid[v._id] ?? spoilOn(v);
+const cardHeadHTML = (v, title) => `<div class="card-h"><div class="d-h">${title}</div>
+    <button class="tool" data-cardhide aria-pressed="${cardHidden(v)}">${cardHidden(v) ? '👁 Показати кард' : '🙈 Сховати кард'}</button></div>
+  <label class="card-all"><input type="checkbox" data-cardall${saved.noSpoilers ? ' checked' : ''}> Завжди ховати в непереглянутих випусках</label>`;
 /* «WWE Intercontinental Title Match» у рядку матчу → посилання на сторінку титулу з рейтингів */
 const TITLE_RULES = [
   [/\baaa\b.*tag/, 'AAA World Tag Team Championship'], [/\baaa\b.*cruiserweight/, 'AAA World Cruiserweight Championship'], [/\baaa\b.*mega/, 'AAA Mega Championship'],
@@ -1745,11 +1764,14 @@ const BRAND_BTN = { Raw: ['#d42a2a', '#fff'], SmackDown: ['#2460dc', '#fff'], NX
 const brandBtnHTML = c => { const [bg, fg] = BRAND_BTN[c] || ['#4a4e5a', '#fff'];
   return `<button class="tag br" data-gocat="${esc(c)}" style="--b:${bg};--f:${fg}" title="Усі випуски: ${esc(c)}">${esc(c)} <i>›</i></button>`; };
 // таймкодів ще немає — показуємо матчі цієї дати з бази оцінок
+const cardBoxHTML = v => !(v.segments && v.segments.length) ? autoMatchesHTML(v) : `${cardHeadHTML(v, 'Що у випуску')}
+    ${cardHidden(v) ? '<div class="d-hint">Кард сховано. Натисни на рядок, щоб відкрити лише його</div>' : v._tags.size ? '<div class="d-hint">Натисни на ім\'я, щоб відкрити сторінку рестлера</div>' : ''}
+    <ul class="seg">${segmentsHTML(v.segments, cardHidden(v), v)}</ul>`;
 function autoMatchesHTML(v) {
   const list = matchList(v); if (!list.length) return '';
-  const open = ratingsOpen(v), sp = spoilOn(v);
-  return `<div class="d-h">Матчі випуску</div>
-    <div class="d-hint">Таймкоди ще не додані — список з бази оцінок глядачів${sp ? ' · 🙈 натисни на рядок, щоб відкрити' : ''}</div>
+  const open = ratingsOpen(v), sp = cardHidden(v);
+  return `${cardHeadHTML(v, 'Матчі випуску')}
+    <div class="d-hint">Таймкоди ще не додані — список з бази оцінок глядачів${sp ? '. Натисни на рядок, щоб відкрити лише його' : ''}</div>
     <ul class="seg">${list.map((m, i) =>
       `<li class="match${sp ? ' spoil' : ''}"><span class="n">${i + 1}.</span><span class="txt">${linkUA(m[0])}<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span></span></li>`).join('')}</ul>`;
 }
@@ -1803,12 +1825,7 @@ function openVideo(v) {
         ${typeof v.pick === 'string' && v.pick ? `<div class="pick-note"><b>🔥 Автори радять:</b> ${withNames(v.pick, v)}</div>` : ''}
         ${ratingsHTML(v)}
         ${v.description ? `<div class="d-desc">${withNames(v.description, v)}</div>` : ''}
-        ${v.segments && v.segments.length ? `
-          <div class="d-h">Що у випуску</div>
-          ${spoilOn(v)
-            ? '<div class="spoil-bar">🙈 Спойлери сховано — натисни на рядок, щоб відкрити <button class="tool" data-unspoil>Показати все</button></div>'
-            : v._tags.size ? '<div class="d-hint">Натисни на ім\'я, щоб відкрити сторінку рестлера</div>' : ''}
-          <ul class="seg">${segmentsHTML(v.segments, spoilOn(v), v)}</ul>` : autoMatchesHTML(v)}
+        <div id="cardBox">${cardBoxHTML(v)}</div>
         ${(prev || next) ? `<div class="nav">
           ${prev ? `<a href="#v-${esc(prev._id)}" data-nav><small>← Попередній · ${vDate(prev)}</small><span>${esc(prev.title)}</span></a>` : ''}
           ${next ? `<a class="next" href="#v-${esc(next._id)}" data-nav><small>${vDate(next)} · Наступний →</small><span>${esc(next.title)}</span></a>` : ''}
@@ -3134,9 +3151,11 @@ detail.addEventListener('click', e => {
   // спойлери: перший клік по рядку лише відкриває його
   const sp = e.target.closest('.spoil:not(.shown)');
   if (sp) { e.preventDefault(); e.stopPropagation(); sp.classList.add('shown'); return; }
-  if (e.target.closest('[data-unspoil]')) {
-    detail.querySelectorAll('.spoil').forEach(el => el.classList.add('shown'));
-    e.target.closest('.spoil-bar').remove(); return;
+  if (current && e.target.closest('[data-cardhide]')) {
+    cardHid[current._id] = !cardHidden(current); $('cardBox').innerHTML = cardBoxHTML(current); return;
+  }
+  if (current && e.target.matches('[data-cardall]')) {
+    saved.noSpoilers = e.target.checked; persist(); delete cardHid[current._id]; $('cardBox').innerHTML = cardBoxHTML(current); return;
   }
 
   const gc = e.target.closest('[data-gocat]');
