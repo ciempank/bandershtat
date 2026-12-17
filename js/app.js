@@ -80,7 +80,7 @@ const CAT = (() => {
   let d = window.CAT_DATA || null;
   try { const loc = JSON.parse(localStorage.getItem(CAT_LS) || 'null'); if (loc && (!d || (loc.updatedAt || 0) > (d.updatedAt || 0))) d = loc; } catch (e) {}
   d = d || {};
-  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [], schedule: d.schedule, shows: d.shows || {} };
+  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [], schedule: d.schedule, shows: d.shows || {}, arenas: d.arenas || {}, cities: d.cities || {} };
 })();
 /* Випуски з videos.js: вбудовані вище мають пріоритет (там постери й оцінки), з імпорту до них дописуємо лише 480p і тривалість */
 const tgPost = l => ((String(l || '').match(/\/(\d+)\/?$/) || [])[1] || '');
@@ -992,10 +992,61 @@ function todayHTML() {
     <div class="td-list">${items.slice(0, 12).map(row).join('')}${soon.map(x => { const nm = nameLabel(x.p.raw);
       return `<a class="td-item td-soon" href="#w-${esc(x.p.raw)}"><div class="td-av">${avatarHTML(x.p, nm)}</div><div><b>🎂 ${esc(nm)}</b><small>${x.inDays === 1 ? 'завтра' : `через ${x.inDays} ${plural(x.inDays, 'день', 'дні', 'днів')}`} · ${x.nx.getDate()} ${MONTHS_GEN[x.nx.getMonth()]} · ${x.age} ${pYears(x.age)}</small></div></a>`; }).join('')}</div></section>`;
 }
+/* ---------- Де проходило шоу: арени й міста ----------
+   Довідник — js/places-data.js, правки з адмінки — data.js (arenas, cities). Шоу посилається на ключ арени, а не на назву,
+   тому перейменована арена лишається однією. base — назва, яку мають на увазі старі шоу без власної назви; to — «це дубль такої-то арени». */
+const ARENA = { ...ARENAS, ...CAT.arenas };
+const CITY = Object.fromEntries(Object.entries({ ...CITIES, ...CAT.cities }).map(([k, c]) => [k, Array.isArray(c) ? { ua: c[0], reg: c[1], en: c[2] } : c]));
+const arenaBase = a => a.base || a.name;
+const arenaId = id => { for (let i = 0; i < 5 && ARENA[id] && ARENA[id].to && ARENA[ARENA[id].to]; i++) id = ARENA[id].to; return id; };
+function parsePlace(s) {                     // 'арена=назва' | 'арена' | '@місто' → { arena, name, city }
+  if (!s) return null;
+  if (s[0] === '@') return CITY[s.slice(1)] ? { arena: null, name: '', city: s.slice(1) } : null;
+  const i = s.indexOf('='), k = i < 0 ? s : s.slice(0, i), a = ARENA[k]; if (!a) return null;
+  const id = arenaId(k); return { arena: id, name: i < 0 ? arenaBase(a) : s.slice(i + 1), city: ARENA[id].city };
+}
+const placeRaw = v => v.place != null ? v.place : EP_PLACES[v._id] || '';
+const placeOf = v => v._pl !== undefined ? v._pl : (v._pl = parsePlace(placeRaw(v)));
+const showPlace = s => parsePlace(s.loc) || (s.place ? parsePlace(Object.keys(ARENA).find(k => s.place.toLowerCase().startsWith(arenaBase(ARENA[k]).toLowerCase() + ','))) : null);
+const cityName = (id, full) => CITY[id] ? CITY[id].ua + (full && CITY[id].reg && CITY[id].reg !== CITY[id].ua ? ', ' + CITY[id].reg : '') : '';
+const arenaNames = a => [...new Set([a.name, ...(a.old || []), arenaBase(a)])];
+const placeHTML = p => `${p.arena ? `<a class="name" href="#a-${esc(p.arena)}" title="Усі шоу на цій арені">${esc(p.name)}</a>, ` : ''}<a class="name" href="#c-${esc(p.city)}" title="Усі шоу в цьому місті">${esc(cityName(p.city))}</a>${CITY[p.city].reg && CITY[p.city].reg !== CITY[p.city].ua ? `, ${esc(CITY[p.city].reg)}` : ''}`;
+const pShow = n => plural(n, 'шоу', 'шоу', 'шоу');
+let PLACE_CNT = null;                        // скільки шоу на кожній арені / в кожному місті
+function placeCounts() {
+  if (PLACE_CNT) return PLACE_CNT;
+  const c = { a: {}, c: {} };
+  for (const v of VIDEOS) { const p = placeOf(v); if (!p) continue; if (p.arena) c.a[p.arena] = (c.a[p.arena] || 0) + 1; c.c[p.city] = (c.c[p.city] || 0) + 1; }
+  return PLACE_CNT = c;
+}
+function openPlace(kind, id) {               // kind: 'a' — арена, 'c' — місто
+  current = null;
+  const isA = kind === 'a', a = isA && ARENA[id], city = isA ? a.city : id, hit = p => p && (isA ? p.arena === id : p.city === id);
+  const list = VIDEOS.filter(v => hit(placeOf(v))).sort((x, y) => byDate(y, x)), cnt = placeCounts().a, now = Date.now();
+  const soon = SHOWS.filter(s => showStart(s) > now && hit(showPlace(s)));
+  const others = isA ? arenaNames(a).filter(n => n !== a.name) : [];
+  const arenas = Object.keys(ARENA).filter(k => arenaId(k) === k && ARENA[k].city === city && cnt[k] && k !== id).sort((x, y) => cnt[y] - cnt[x]);
+  const years = [...new Set(list.map(yearOf))];
+  detail.innerHTML = `<div class="panel">
+      <div class="t-head"><div class="t-icon">${isA ? '🏟' : '📍'}</div>
+        <div class="t-name">${esc(isA ? a.name : cityName(id))}</div>
+        <div class="t-sub">${isA ? `<a class="name" href="#c-${esc(city)}">${esc(cityName(city))}</a>${CITY[city] && CITY[city].reg !== CITY[city].ua ? ', ' + esc(CITY[city].reg) : ''}` : CITY[id].reg && CITY[id].reg !== CITY[id].ua ? esc(CITY[id].reg) : ''}<br>${list.length} ${pShow(list.length)} у каталозі</div>
+        <button class="close" aria-label="Закрити">×</button></div>
+      <div class="body">
+        ${others.length ? `<div class="d-hint">Інші назви: ${others.map(esc).join(', ')}</div>` : ''}
+        ${isAdmin() ? `<a class="alt adm-edit" href="#edit-${kind}-${esc(id)}">✏️ Редагувати ${isA ? 'арену' : 'місто'}</a>` : ''}
+        ${arenas.length ? `<div class="d-h">${isA ? 'Інші арени міста' : 'Арени'}</div><div class="belts">${arenas.map(k => `<a class="belt aw" href="#a-${esc(k)}">${esc(ARENA[k].name)}<b>${cnt[k]}</b></a>`).join('')}</div>` : ''}
+        ${soon.length ? `<div class="d-h">Незабаром</div><ul class="apps">${soon.map(s => `<li><a class="ep" style="padding-bottom:10px" href="#s-${esc(s.id)}"><span>${esc(s.title)}</span><small>${kyivWhen(showStart(s))}</small></a></li>`).join('')}</ul>` : ''}
+        ${years.map(y => `<div class="d-h">${esc(y)}</div><div class="grid pl-grid">${list.filter(v => yearOf(v) === y).map(card).join('')}</div>`).join('')}
+        ${list.length ? '' : '<div class="muted-note">Шоу звідси в каталозі поки немає.</div>'}
+      </div></div>`;
+  showOverlay(); fillViews(detail);
+}
+
 /* ---------- Розклад і майбутні великі шоу ----------
    Редагується вручну в адмінці (#edit-sched, #edit-s-…) і зберігається в data.js:
      schedule: [{ name, cat, day: 1 (пн) … 7 (нд), time: 'ГГ:ХХ' за Києвом, link }]   — щотижневі, повторюються самі
-     shows: { id: { title, subtitle, cat, date, time, tz: 'ny' | 'kyiv', place, poster, link, desc, matches: [рядки], video } } — null = видалено
+     shows: { id: { title, subtitle, cat, date, time, tz: 'ny' | 'kyiv', loc: 'арена=назва' (або place — просто текст), poster, link, desc, matches: [рядки], video } } — null = видалено
    Нижче — початкові значення, поки в адмінці нічого не змінено. Час великих шоу за замовчуванням — 20:00 за Нью-Йорком. */
 const WEEKLY_DEFAULT = [
   { name: 'RAW', cat: 'Raw', day: 2, time: '20:00', link: 'https://t.me/TheWWELooks' },
@@ -1003,7 +1054,7 @@ const WEEKLY_DEFAULT = [
   { name: 'SmackDown', cat: 'SmackDown', day: 6, time: '12:00', link: 'https://t.me/TheWWELooks' },
 ];
 const SHOWS_DEFAULT = {
-  'aew-worlds-end-2026': { title: 'AEW Worlds End 2026', cat: 'AEW', date: '2026-12-19', time: '20:00', tz: 'ny', place: 'Target Center, Міннеаполіс, Міннесота' },
+  'aew-worlds-end-2026': { title: 'AEW Worlds End 2026', cat: 'AEW', date: '2026-12-19', time: '20:00', tz: 'ny', loc: 'target' },
 };
 const weeklyShows = () => CAT.schedule || WEEKLY_DEFAULT;
 const SHOWS = Object.entries({ ...SHOWS_DEFAULT, ...CAT.shows }).filter(([, s]) => s && s.date).map(([id, s]) => ({ ...s, id }));
@@ -1086,7 +1137,7 @@ function openShow(s) {
         <div class="d-meta">${s.cat ? (VIDEOS.some(x => x.category === s.cat) ? brandBtnHTML(s.cat) : `<span class="tag br" style="--b:${(BRAND_BTN[s.cat] || ['#4a4e5a'])[0]};--f:${(BRAND_BTN[s.cat] || [0, '#fff'])[1]};cursor:default">${esc(s.cat)}</span>`) : ''}<span>${t > now ? 'Майбутнє шоу' : 'Випуску ще немає'}</span></div>
         ${t > now ? `<div class="cd-h">До початку шоу</div><div class="cd" data-cd="${t}" data-big="1">${cdBoxes(t - now)}</div>`
           : `<div class="cd-now">${now < t + SHOW_LIVE ? '<b>Шоу вже йде</b>' : '<b>Шоу відбулося</b>'}<br>Щойно випуск вийде в каналі, він відкриється за цим самим посиланням.</div>`}
-        <dl class="info"><dt>Коли</dt><dd>${kyivWhen(t, now)} <small style="opacity:.7">за Києвом</small></dd>${s.place ? `<dt>Де</dt><dd>${esc(s.place)}</dd>` : ''}</dl>
+        <dl class="info"><dt>Коли</dt><dd>${kyivWhen(t, now)} <small style="opacity:.7">за Києвом</small></dd>${showPlace(s) ? `<dt>Де</dt><dd>${placeHTML(showPlace(s))}</dd>` : s.place ? `<dt>Де</dt><dd>${esc(s.place)}</dd>` : ''}</dl>
         ${s.link ? `<div class="actions"><a class="watch" href="${esc(s.link)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Дивитися в Telegram</a></div>` : ''}
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-s-${esc(s.id)}">✏️ Редагувати шоу</a>` : ''}
         ${s.desc ? `<div class="d-desc">${withNames(s.desc, fake)}</div>` : ''}
@@ -1731,7 +1782,8 @@ function openVideo(v) {
           ${GC ? `<span class="vw" data-views="/v/${esc(v._id)}" hidden></span>` : ''}
         </div>
         ${showAwardsHTML(v)}
-        ${(hosts.length || v.quality || v.age) ? `<dl class="info">
+        ${(hosts.length || v.quality || v.age || placeOf(v)) ? `<dl class="info">
+          ${placeOf(v) ? `<dt>Де</dt><dd>${placeHTML(placeOf(v))}</dd>` : ''}
           ${hosts.length ? `<dt>Ведучі</dt><dd>${hosts.map(h => esc(h)).join(', ')}</dd>` : ''}
           ${v.quality ? `<dt>Якість</dt><dd>${esc(v.quality)}</dd>` : ''}
           ${v.age ? `<dt>Вік</dt><dd>${esc(ageNorm(v.age))}${AGE_HINT[ageNorm(v.age)] ? ` <small style="opacity:.7">· ${AGE_HINT[ageNorm(v.age)]}</small>` : ''}</dd>` : ''}
@@ -2408,6 +2460,7 @@ function openVideoEditor(id) {
         <label>Вік<input id="evAge" value="${esc(v.age || '')}" placeholder="16+"></label>
         <label>Назва для оцінок (якщо не знаходить)<input id="evRName" value="${esc(v.ratingName || '')}"></label>
       </div>
+      ${placeFieldsHTML(isNew ? null : placeOf(v))}
       <label>Опис<textarea id="evDesc" rows="3">${esc(v.description || '')}</textarea></label>
       <label>Таймлайн — кожен сегмент з нового рядка (імена через #)<textarea id="evSeg" rows="10" placeholder="00:00:03 — Початок шоу&#10;00:04:53 — 1️⃣ #CMPunk vs. #DrewMcIntyre">${esc((v.segments || []).join('\n'))}</textarea></label>
       <div class="adm-btns"><button class="watch" id="evSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="evDel">🗑 Видалити</button>'}</div>
@@ -2416,6 +2469,7 @@ function openVideoEditor(id) {
   showOverlay();
   const prev = () => { const u = fval('evPoster'); $('evPrev').src = u || ''; $('evPrev').style.visibility = u ? 'visible' : 'hidden'; };
   $('evPoster').addEventListener('input', prev); prev();
+  bindPlace();
   $('evFill').onclick = () => {
     const p = parsePost($('evPost').value);
     if (p.title) $('evTitle').value = p.title;
@@ -2439,8 +2493,10 @@ function openVideoEditor(id) {
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
     // зберігаємо службові поля старого запису, яких немає у формі
     if (!isNew) for (const k of ['viewers', 'votes', 'authors', 'matchRatings', 'extraLinks']) if (v[k] != null) o[k] = v[k];
+    const pl = readPlace(); if (pl.err) return admMsg($('evMsg'), 'err', esc(pl.err));
+    if (pl.raw !== (isNew ? '' : placeRaw(v))) o.place = pl.raw; else if (v.place != null) o.place = v.place;      // не мінялось — лишається з довідника
     const vid = isNew ? (o.date + '-' + hash(o.title).toString(36)) : v._id;
-    runSave($('evSave'), $('evMsg'), d => { d.videos[vid] = o; d.videosDeleted = d.videosDeleted.filter(x => x !== vid); },
+    runSave($('evSave'), $('evMsg'), d => { savePlace(d, pl); d.videos[vid] = o; d.videosDeleted = d.videosDeleted.filter(x => x !== vid); },
       `Каталог: ${isNew ? 'новий випуск' : 'правка випуску'} «${o.title}»`, '#v-' + vid);
   };
   if (!isNew) $('evDel').onclick = () => {
@@ -2448,6 +2504,68 @@ function openVideoEditor(id) {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '⚠️ Точно видалити? Натисни ще раз'; return; }
     runSave(b, $('evMsg'), d => { delete d.videos[v._id]; if (!d.videosDeleted.includes(v._id)) d.videosDeleted.push(v._id); },
       `Каталог: видалено випуск «${v.title}»`, '');
+  };
+}
+/* ---------- Адмінка: арени й міста ----------
+   Поля «Арена» і «Місто» з підказками: відома арена (за будь-якою своєю назвою) — посилання на неї, нова — створюється одна на всіх */
+const plKey = t => String(t || '').toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}]+/gu, '');
+const plSlug = t => lat2cyr(t) && String(t).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'x' + hash(String(t)).toString(36);
+const findCity = t => { const q = plKey(t); return q ? Object.keys(CITY).filter(k => [cityName(k, true), CITY[k].ua, CITY[k].en].some(n => plKey(n) === q)) : []; };
+const findArena = t => { const q = plKey(t); return q ? [...new Set(Object.keys(ARENA).filter(k => arenaNames(ARENA[k]).some(n => plKey(n) === q)).map(arenaId))] : []; };
+const placeFieldsHTML = p => `<div class="imp-grid">
+    <label>Арена<input id="plA" list="plAL" value="${esc(p ? p.name : '')}" placeholder="почни писати — вибери зі списку"></label>
+    <label>Місто<input id="plC" list="plCL" value="${esc(p ? cityName(p.city, true) : '')}" placeholder="Місто, штат або країна"></label></div>
+  <datalist id="plAL">${Object.keys(ARENA).filter(k => arenaId(k) === k).flatMap(k => arenaNames(ARENA[k]).map(n => `<option value="${esc(n)}">${esc(cityName(ARENA[k].city, true))}</option>`)).join('')}</datalist>
+  <datalist id="plCL">${Object.keys(CITY).map(k => `<option value="${esc(cityName(k, true))}">`).join('')}</datalist>
+  <div class="d-hint" id="plInfo"></div>`;
+// → { raw: 'арена=назва' | '@місто' | '', arena?: [ключ, дані], city?: [ключ, дані], err? }
+function readPlace() {
+  const at = fval('plA'), ct = fval('plC'); if (!at && !ct) return { raw: '' };
+  let cs = findCity(ct), as = findArena(at); const out = {};
+  if (as.length > 1 && cs.length) as = as.filter(k => cs.includes(ARENA[k].city));
+  if (as.length > 1) return { err: `Арен з назвою «${at}» кілька — вкажи місто.` };
+  if (as.length === 1 && ct && !cs.includes(ARENA[as[0]].city)) as = [];           // та сама назва, але в іншому місті — інша арена
+  if (as.length === 1) { const a = ARENA[as[0]], n = arenaNames(a).find(x => plKey(x) === plKey(at)) || at; out.raw = as[0] + (n === arenaBase(a) ? '' : '=' + n); return out; }
+  if (!ct) return { err: 'Нова арена — вкажи ще й місто.' };
+  if (cs.length > 1) return { err: `Міст «${ct}» кілька — вибери зі списку зі штатом чи країною.` };
+  let c = cs[0];
+  if (!c) { const [ua, ...r] = ct.split(',').map(x => x.trim()); c = plSlug(ct); out.city = [c, { ua, reg: r.join(', '), en: '' }]; }
+  if (!at) { out.raw = '@' + c; return out; }
+  let k = plSlug(at); if (ARENA[k]) k += '-' + c;
+  out.arena = [k, { name: at, city: c }]; out.raw = k; return out;
+}
+function bindPlace() {
+  const info = () => { const r = readPlace(); $('plInfo').textContent = r.err || (r.arena ? `Нова арена «${r.arena[1].name}» додасться в довідник.` : r.city ? `Нове місто «${r.city[1].ua}» додасться в довідник.` : ''); };
+  $('plA').addEventListener('input', () => { const as = findArena(fval('plA')); if (as.length === 1 && !fval('plC')) $('plC').value = cityName(ARENA[as[0]].city, true); info(); });
+  $('plA').addEventListener('change', () => { const as = findArena(fval('plA')); if (as.length === 1) $('plC').value = cityName(ARENA[as[0]].city, true); info(); });
+  $('plC').addEventListener('input', info);
+}
+const savePlace = (d, r) => { if (r.city) (d.cities ||= {})[r.city[0]] = r.city[1]; if (r.arena) (d.arenas ||= {})[r.arena[0]] = r.arena[1]; };
+function openPlaceEditor(kind, id) {
+  current = null;
+  const isA = kind === 'a', x = isA ? ARENA[id] : CITY[id]; if (!x) { location.hash = '#admin'; return; }
+  detail.innerHTML = `<div class="panel"><div class="t-head"><div class="t-icon">✏️</div><div class="t-name">${isA ? 'Редагування арени' : 'Редагування міста'}</div><div class="t-sub">${esc(isA ? x.name : cityName(id, true))}</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body imp">${isA ? `
+      <label>Назва зараз<input id="pnName" value="${esc(x.name)}"></label>
+      <div class="d-hint">Якщо арену перейменували — просто впиши нову назву. Стара сама перейде в «Інші назви», а на минулих шоу лишиться та, що була тоді.</div>
+      <label>Інші назви — кожна з нового рядка<textarea id="pnOld" rows="4">${esc(arenaNames(x).filter(n => n !== x.name).join('\n'))}</textarea></label>
+      <label>Місто<input id="pnCity" list="pnCL" value="${esc(cityName(x.city, true))}"></label><datalist id="pnCL">${Object.keys(CITY).map(k => `<option value="${esc(cityName(k, true))}">`).join('')}</datalist>
+      <label>Це дубль іншої арени? Вибери її — і всі шоу об'єднаються<input id="pnTo" list="pnAL" placeholder="зазвичай порожньо"></label><datalist id="pnAL">${Object.keys(ARENA).filter(k => k !== id && arenaId(k) === k).map(k => `<option value="${esc(ARENA[k].name)} — ${esc(cityName(ARENA[k].city, true))}">`).join('')}</datalist>` : `
+      <label>Місто українською<input id="pnName" value="${esc(x.ua)}"></label>
+      <label>Штат або країна<input id="pnReg" value="${esc(x.reg || '')}"></label>
+      <label>Англійські назви (для пошуку)<input id="pnEn" value="${esc(x.en || '')}"></label>`}
+      <div class="adm-btns"><button class="watch" id="pnSave">💾 Зберегти</button></div><div id="pnMsg" hidden></div></div></div>`;
+  showOverlay();
+  $('pnSave').onclick = () => {
+    const name = fval('pnName'); if (!name) return admMsg($('pnMsg'), 'err', 'Потрібна назва.');
+    if (!isA) return runSave($('pnSave'), $('pnMsg'), d => { (d.cities ||= {})[id] = { ua: name, reg: fval('pnReg'), en: fval('pnEn') }; }, `Каталог: місто ${name}`, '#c-' + id);
+    const cs = findCity(fval('pnCity')); if (cs.length !== 1) return admMsg($('pnMsg'), 'err', 'Вибери місто зі списку.');
+    const o = { name, city: cs[0] }, old = $('pnOld').value.split('\n').map(t => t.trim()).filter(Boolean), to = fval('pnTo');
+    if (name !== x.name && !old.includes(x.name)) old.push(x.name);
+    if (old.filter(n => n !== name).length) o.old = [...new Set(old)].filter(n => n !== name);
+    if (arenaBase(x) !== name) o.base = arenaBase(x);
+    if (to) { const t = Object.keys(ARENA).find(k => k !== id && `${ARENA[k].name} — ${cityName(ARENA[k].city, true)}` === to); if (!t) return admMsg($('pnMsg'), 'err', 'Вибери арену зі списку.'); o.to = t; }
+    runSave($('pnSave'), $('pnMsg'), d => { (d.arenas ||= {})[id] = o; }, `Каталог: арена ${name}`, '#a-' + (o.to || id));
   };
 }
 /* ---------- Адмінка: розклад і великі шоу ---------- */
@@ -2497,7 +2615,8 @@ function openShowEditor(id) {
         <label>Дата й час вказані за<select id="esTz"><option value="ny"${s.tz !== 'kyiv' ? ' selected' : ''}>Нью-Йорком (ET)</option><option value="kyiv"${s.tz === 'kyiv' ? ' selected' : ''}>Києвом</option></select></label>
       </div>
       <div class="imp-info" id="esWhen"></div>
-      <label>Де (арена, місто)<input id="esPlace" value="${esc(s.place || '')}"></label>
+      ${placeFieldsHTML(showPlace(s))}
+      ${s.place && !showPlace(s) ? `<div class="d-hint">Було текстом: ${esc(s.place)}</div>` : ''}
       <label>Постер (пряме посилання, 16:9)<input id="esPoster" value="${esc(s.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
       <div class="adm-prev"><img id="esPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
       <label>Заявлені матчі — кожен з нового рядка (імена через # стануть посиланнями)<textarea id="esMatches" rows="8" placeholder="World Heavyweight Championship: #CMPunk vs. #Gunther">${esc((s.matches || []).join('\n'))}</textarea></label>
@@ -2511,14 +2630,17 @@ function openShowEditor(id) {
   showOverlay();
   const upd = () => { const d = fval('esDate'), t = fval('esTime'); $('esWhen').innerHTML = d && timeOk(t) ? `Глядачі побачать: <b>${kyivWhen(zonedMs(d, t, fval('esTz')))}</b> за Києвом` : 'Вкажи дату й час — тут буде київський час.';
     const u = fval('esPoster'); if ($('esPrev').getAttribute('src') !== u) $('esPrev').src = u; $('esPrev').style.visibility = u ? 'visible' : 'hidden'; };
+  bindPlace();
   ['esDate', 'esTime', 'esTz', 'esPoster'].forEach(i => $(i).addEventListener('input', upd)); upd();
   $('esSave').onclick = () => {
     const o = { title: fval('esTitle'), cat: fval('esCat'), date: fval('esDate'), time: fval('esTime'), tz: fval('esTz') };
     if (!o.title || !o.date || !timeOk(o.time)) return admMsg($('esMsg'), 'err', 'Потрібні щонайменше назва, дата й час.');
-    for (const [k, i] of [['subtitle', 'esSub'], ['place', 'esPlace'], ['poster', 'esPoster'], ['desc', 'esDesc'], ['link', 'esLink'], ['video', 'esVideo']]) if (fval(i)) o[k] = fval(i);
+    for (const [k, i] of [['subtitle', 'esSub'], ['poster', 'esPoster'], ['desc', 'esDesc'], ['link', 'esLink'], ['video', 'esVideo']]) if (fval(i)) o[k] = fval(i);
     const m = $('esMatches').value.split('\n').map(x => x.trim()).filter(Boolean); if (m.length) o.matches = m;
+    const pl = readPlace(); if (pl.err) return admMsg($('esMsg'), 'err', esc(pl.err));
+    if (pl.raw) o.loc = pl.raw; else if (s.place && !showPlace(s)) o.place = s.place;
     const sid = isNew ? o.date + '-' + hash(o.title).toString(36) : s.id;
-    runSave($('esSave'), $('esMsg'), d => { (d.shows ||= {})[sid] = o; }, `Каталог: ${isNew ? 'нове' : 'правка'} велике шоу «${o.title}»`, '#s-' + sid);
+    runSave($('esSave'), $('esMsg'), d => { savePlace(d, pl); (d.shows ||= {})[sid] = o; }, `Каталог: ${isNew ? 'нове' : 'правка'} велике шоу «${o.title}»`, '#s-' + sid);
   };
   if (!isNew) $('esDel').onclick = () => {
     const b = $('esDel');
@@ -2962,6 +3084,9 @@ function route() {
   if (h === '#admin') return openAdmin();
   if ((m = h.match(/^#edit-v-(.+)$/))) return isAdmin() ? openVideoEditor(m[1]) : openAdmin();
   if ((m = h.match(/^#s-(.+)$/))) { const s = SHOWS.find(x => x.id === m[1]); if (s) return openShow(s); }
+  if ((m = h.match(/^#a-(.+)$/)) && ARENA[m[1]]) return openPlace('a', arenaId(m[1]));
+  if ((m = h.match(/^#c-(.+)$/)) && CITY[m[1]]) return openPlace('c', m[1]);
+  if ((m = h.match(/^#edit-([ac])-(.+)$/))) return isAdmin() ? openPlaceEditor(m[1], m[2]) : openAdmin();
   if (h === '#edit-sched') return isAdmin() ? openScheduleEditor() : openAdmin();
   if ((m = h.match(/^#edit-s-(.+)$/))) return isAdmin() ? openShowEditor(m[1]) : openAdmin();
   if ((m = h.match(/^#edit-w-(.+)$/))) return isAdmin() ? openWrestlerEditor(m[1]) : openAdmin();
@@ -3121,6 +3246,9 @@ function sgBuild() {
     keys: [low(c), cy(c), ...normQ(SG_CAT_WORDS[c]).split(' ')], id: 'c:' + c, w: 2.5 });
   const pc = {}; for (const k in WRESTLERS) for (const pl of placesOf(WRESTLERS[k])) pc[pl] = (pc[pl] || 0) + 1;
   for (const [pl, n] of Object.entries(pc)) L.push({ kind: 'Місце', ic: 'pin', label: pl, sub: `${n} ${plural(n, 'рестлер', 'рестлери', 'рестлерів')} звідси`, place: pl, keys: [low(pl), cy(pl), ...(PLACE_UA[pl] ? [normQ(PLACE_UA[pl]), normQ(PLACE_UA[pl].replace(/-/g, ' '))] : [])], w: 1 });
+  const pn = placeCounts();
+  for (const k in pn.a) { const a = ARENA[k], ns = arenaNames(a); L.push({ kind: 'Арена', ic: 'stadium', label: a.name, sub: `${cityName(a.city)} · ${pn.a[k]} ${pShow(pn.a[k])}`, href: '#a-' + k, keys: [...ns.map(low), ...ns.map(cy)], w: 1 }); }
+  for (const k in pn.c) L.push({ kind: 'Місто', ic: 'pin', label: cityName(k), sub: `${CITY[k].reg ? CITY[k].reg + ' · ' : ''}${pn.c[k]} ${pShow(pn.c[k])} тут`, href: '#c-' + k, keys: [low(CITY[k].en), normQ(CITY[k].ua), normQ(CITY[k].ua.replace(/-/g, ' '))], w: 1.2 });
   for (const v of VIDEOS) L.push({ kind: 'Випуск', ic: 'play', label: v.title, sub: vDate(v), href: '#v-' + v._id, ep: 1,
     keys: [low(v.title), cy(v.title), normQ(showAliasHay(v.title || ''))], w: 0 });
   for (const it of L) it.words = it.keys.join(' ').split(/\s+/).filter(Boolean);
