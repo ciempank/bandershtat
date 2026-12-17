@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797488821889,
+ "updatedAt": 1797490266139,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3231,6 +3231,40 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/209"
+    }
+   ]
+  },
+  "p2017": {
+   "title": "RAW №630 — 20.06.2005",
+   "category": "Raw",
+   "date": "2005-06-20",
+   "poster": "posters/t/2017.webp",
+   "link": "https://t.me/c/2154937311/2017",
+   "hosts": "Нікіфоров",
+   "quality": "720p",
+   "age": "14+",
+   "segments": [
+    "00:01:57 — John Cena говорить про напад від Chris Jericho",
+    "00:07:28 — Muhammad Hassan перебиває John Cena",
+    "00:13:45 — Eric Bischoff анонсує третій драфт-пік",
+    "00:16:35 — 1️⃣ Intercontinental Title Match: #SheltonBenjamin (c) vs. #Carlito",
+    "00:26:49 — Carlito інтерв'ю",
+    "00:27:57 — 2️⃣ #SimonDean vs. #Viscera",
+    "00:32:24 — Чи повернувся інтерес до реслінгу у Chris Jericho",
+    "00:34:25 — Kurt Angle радий, що в нього такий крутий генеральний менеджер",
+    "00:36:03 — Весілля #Edge та #Lita",
+    "00:51:31 — #Kane повернувся",
+    "00:52:23 — #Victoria визнає слова #ChristyHemme, що Вікторія сука",
+    "00:57:31 — 3️⃣ WWE Heavyweight Title Match: #JohnCena (c) vs. #MuhammadHassan (w/#KhosrowDaivari)",
+    "01:01:18 — #ChrisJericho та #Christian напали на John Cena",
+    "01:01:21 — Christian тікає з арени",
+    "01:02:47 — 4️⃣ #KurtAngle vs. #Batista",
+    "01:08:38 — 5️⃣ Tag Team Match: #KurtAngle & #TripleH vs. #Batista & #ShawnMichaels"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2016"
     }
    ]
   }
