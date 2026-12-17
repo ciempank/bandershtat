@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797490393814,
+ "updatedAt": 1797490898742,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3107,6 +3107,7 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
    "age": "14+",
+   "description": "#CodyRhodes відкриває шоу — промо про виклик #BrockLesnar, привітання матері та атака #BrockLesnar зі стільцем\n\n1️⃣ Singles Match: #Gunther vs. #MattRiddle\n\n#RaquelRodriguez і #LivMorgan за лаштунками — інтерв'ю перед титульним матчем та напад #RheaRipley\n#JudgmentDay (#RheaRipley, #DominikMysterio, #DamianPriest, #FinnBalor) на ринзі — промо та виклик від #KevinOwens і #SamiZayn на командний титульний матч\n#RaquelRodriguez і #AdamPearce за лаштунками — медичний огляд та дозвіл на участь у матчі\n\n2️⃣ Women's Tag Team Championship Match: #RaquelRodriguez & #LivMorgan vs. #ChelseaGreen & #SonyaDeville\n\n#ChelseaGreen і #SonyaDeville за лаштунками — інтерв'ю нових чемпіонок\n#SethRollins і #FinnBalor за лаштунками — розмова про реванш за Чемпіонство світу та атака #FinnBalor зі стільцем\n\n3️⃣ Viking Rules Match: #AlphaAcademy (#ChadGable & #Otis) (w/#MaxxineDupri) vs. #VikingRaiders (#Erik & #Ivar) (w/#Valhalla)\n\n4️⃣ Singles Match: #ShaynaBaszler vs. #NikkiCross\n\n#RondaRousey і #ShaynaBaszler — перепалка та виклик на матч на SummerSlam\n#Ricochet за лаштунками — коментар щодо конфлікту з #LoganPaul та виклик на SummerSlam\n#TheMiz — сегмент Міз-ТВ за участю #BeckyLynch, #TrishStratus і #ZoeyStark та умови реваншу\n\n5️⃣ Singles Match: #BronsonReed vs. #ShinsukeNakamura — втручання #TommasoCiampa та атака #ShinsukeNakamura після матчу\n\n#ShinsukeNakamura за лаштунками — коментар після матчу та втручань\n\n6️⃣ Undisputed WWE Tag Team Championship Match: #KevinOwens & #SamiZayn vs. #JudgmentDay (#DamianPriest & #DominikMysterio) (w/#RheaRipley)",
    "extraLinks": [
     {
      "label": "▶ 480p",
