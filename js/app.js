@@ -80,7 +80,7 @@ const CAT = (() => {
   let d = window.CAT_DATA || null;
   try { const loc = JSON.parse(localStorage.getItem(CAT_LS) || 'null'); if (loc && (!d || (loc.updatedAt || 0) > (d.updatedAt || 0))) d = loc; } catch (e) {}
   d = d || {};
-  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [] };
+  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [], schedule: d.schedule, shows: d.shows || {} };
 })();
 /* Випуски з videos.js: вбудовані вище мають пріоритет (там постери й оцінки), з імпорту до них дописуємо лише 480p і тривалість */
 const tgPost = l => ((String(l || '').match(/\/(\d+)\/?$/) || [])[1] || '');
@@ -992,6 +992,112 @@ function todayHTML() {
     <div class="td-list">${items.slice(0, 12).map(row).join('')}${soon.map(x => { const nm = nameLabel(x.p.raw);
       return `<a class="td-item td-soon" href="#w-${esc(x.p.raw)}"><div class="td-av">${avatarHTML(x.p, nm)}</div><div><b>🎂 ${esc(nm)}</b><small>${x.inDays === 1 ? 'завтра' : `через ${x.inDays} ${plural(x.inDays, 'день', 'дні', 'днів')}`} · ${x.nx.getDate()} ${MONTHS_GEN[x.nx.getMonth()]} · ${x.age} ${pYears(x.age)}</small></div></a>`; }).join('')}</div></section>`;
 }
+/* ---------- Розклад і майбутні великі шоу ----------
+   Редагується вручну в адмінці (#edit-sched, #edit-s-…) і зберігається в data.js:
+     schedule: [{ name, cat, day: 1 (пн) … 7 (нд), time: 'ГГ:ХХ' за Києвом, link }]   — щотижневі, повторюються самі
+     shows: { id: { title, subtitle, cat, date, time, tz: 'ny' | 'kyiv', place, poster, link, desc, matches: [рядки], video } } — null = видалено
+   Нижче — початкові значення, поки в адмінці нічого не змінено. Час великих шоу за замовчуванням — 20:00 за Нью-Йорком. */
+const WEEKLY_DEFAULT = [
+  { name: 'RAW', cat: 'Raw', day: 2, time: '20:00', link: 'https://t.me/TheWWELooks' },
+  { name: 'AEW Dynamite', cat: 'AEW', day: 4, time: '21:00', link: 'https://t.me/aewlooks' },
+  { name: 'SmackDown', cat: 'SmackDown', day: 6, time: '12:00', link: 'https://t.me/TheWWELooks' },
+];
+const SHOWS_DEFAULT = {
+  'aew-worlds-end-2026': { title: 'AEW Worlds End 2026', cat: 'AEW', date: '2026-12-19', time: '20:00', tz: 'ny', place: 'Target Center, Міннеаполіс, Міннесота' },
+};
+const weeklyShows = () => CAT.schedule || WEEKLY_DEFAULT;
+const SHOWS = Object.entries({ ...SHOWS_DEFAULT, ...CAT.shows }).filter(([, s]) => s && s.date).map(([id, s]) => ({ ...s, id }));
+const TZ = { ny: 'America/New_York', kyiv: 'Europe/Kiev' }, TZ_FMT = {};
+function tzParts(ms, z) {                    // який час показує годинник у поясі z
+  const f = TZ_FMT[z] ||= new Intl.DateTimeFormat('en-US', { timeZone: TZ[z], hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const o = {}; for (const p of f.formatToParts(ms)) o[p.type] = +p.value;
+  return { date: `${o.year}-${String(o.month).padStart(2, '0')}-${String(o.day).padStart(2, '0')}`, h: o.hour, m: o.minute, utc: Date.UTC(o.year, o.month - 1, o.day, o.hour, o.minute, o.second) };
+}
+function zonedMs(date, time, z) {            // «дата + час у поясі z» → момент часу (літній / зимовий час враховано)
+  const [y, mo, d] = date.split('-').map(Number), [h, mi] = (time || '20:00').split(':').map(Number), want = Date.UTC(y, mo - 1, d, h, mi);
+  let t = want; for (let i = 0; i < 2; i++) t = want - (tzParts(t, z).utc - t);
+  return t;
+}
+const showStart = s => zonedMs(s.date, s.time, s.tz || 'ny');
+const addDays = (date, n) => new Date(Date.parse(date + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+const wdOf = date => new Date(date + 'T00:00:00Z').getUTCDay();      // 0 — неділя
+const WD = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'], WD_FULL = ['Неділя', 'Понеділок', 'Вівторок', 'Середа', 'Четвер', "П'ятниця", 'Субота'];
+const WEEKLY_LIVE = 2 * 36e5, SHOW_LIVE = 4 * 36e5, SHOW_WAIT = 4 * 864e5;   // скільки «в етері»; скільки чекаємо на випуск після шоу
+function kyivWhen(ms, now = Date.now()) {    // «сьогодні · 21:00», «в ніч на нд, 20 грудня · 03:00»
+  const p = tzParts(ms, 'kyiv'), today = tzParts(now, 'kyiv').date, hm = `${String(p.h).padStart(2, '0')}:${String(p.m).padStart(2, '0')}`;
+  const day = `${WD[wdOf(p.date)]}, ${+p.date.slice(8)} ${MONTHS_GEN[+p.date.slice(5, 7) - 1]}`;
+  return `${p.date === today ? 'сьогодні' : p.h < 6 ? 'в ніч на ' + day : p.date === addDays(today, 1) ? 'завтра' : day} · ${hm}`;
+}
+function nextWeekly(s, now = Date.now()) {   // найближчий етер (або той, що йде просто зараз)
+  const today = tzParts(now, 'kyiv').date;
+  for (let i = -1; i < 9; i++) { const d = addDays(today, i); if (wdOf(d) !== s.day % 7) continue;
+    const t = zonedMs(d, s.time, 'kyiv'); if (t + WEEKLY_LIVE > now) return t; }
+  return null;
+}
+/* Випуск великого шоу: вказаний в адмінці або знайдений за датою шоу (у США) і категорією чи назвою */
+function showVideo(s) {
+  if (s.video) return VIDEOS.find(v => v._id === s.video) || null;
+  const d = tzParts(showStart(s), 'ny').date, key = t => String(t || '').toLowerCase().replace(/\b(aew|wwe|nxt|19\d\d|20\d\d)\b/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const same = VIDEOS.filter(v => v.date === d), k = key(s.title);
+  return same.find(v => k && (key(v.title).includes(k) || key(v.subtitle).includes(k))) || (s.cat === 'PLE' && same.find(v => v.category === 'PLE')) || null;
+}
+function cdText(ms) {
+  const s = Math.max(0, Math.floor(ms / 1000)), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), p = n => String(n).padStart(2, '0');
+  return d ? `${d} ${plural(d, 'день', 'дні', 'днів')} ${h} год ${m} хв` : `${p(h)}:${p(m)}:${p(s % 60)}`;
+}
+const cdBoxes = ms => { const s = Math.max(0, Math.floor(ms / 1000)), v = [Math.floor(s / 86400), Math.floor(s % 86400 / 3600), Math.floor(s % 3600 / 60), s % 60];
+  return [['день', 'дні', 'днів'], ['година', 'години', 'годин'], ['хвилина', 'хвилини', 'хвилин'], ['секунда', 'секунди', 'секунд']].map((w, i) => `<div><b>${i ? String(v[i]).padStart(2, '0') : v[i]}</b><small>${plural(v[i], ...w)}</small></div>`).join(''); };
+setInterval(() => {                          // відлік; коли шоу почалося — перемальовуємо
+  let over = false; const now = Date.now();
+  document.querySelectorAll('[data-cd]').forEach(el => { const left = +el.dataset.cd - now; if (left <= 0) over = true; else if (el.dataset.big) el.innerHTML = cdBoxes(left); else el.textContent = cdText(left); });
+  if (over) { const m = location.hash.match(/^#s-(.+)$/), s = m && SHOWS.find(x => x.id === decodeURIComponent(m[1])); if (s) openShow(s); if (tab === 'home') renderHome(); }
+}, 1000);
+const schColor = c => c === 'AEW' ? '#aab0b8' : (BRAND_BTN[c] || ['#e23b3b'])[0];   // чорний AEW на темному фоні не видно
+function scheduleHTML(now = Date.now()) {
+  const L = [];
+  for (const s of weeklyShows()) { const t = nextWeekly(s, now); if (t) L.push({ t, live: t <= now, name: s.name, cat: s.cat, weekly: s }); }
+  for (const s of SHOWS) { const t = showStart(s); if (t + SHOW_WAIT < now) continue;
+    const v = showVideo(s); if (v && t <= now) continue;                       // випуск уже є — він у «Останніх випусках»
+    L.push({ t, live: t <= now && now < t + SHOW_LIVE, past: now >= t + SHOW_LIVE, name: s.title, cat: s.cat, show: s }); }
+  if (!L.length) return '';
+  L.sort((a, b) => a.t - b.t);
+  const row = x => {
+    const n = x.show && (x.show.matches || []).length, has = x.weekly && VIDEOS.some(v => v.category === x.cat);
+    const open = x.show ? `href="#s-${esc(x.show.id)}"` : has ? `href="#videos" data-brand="${esc(x.cat)}"` : x.weekly.link ? `href="${esc(x.weekly.link)}" target="_blank" rel="noopener" data-ext` : '';
+    return `<a class="sch-i${x.show ? ' big' : ''}" ${open} style="--c:${schColor(x.cat)}">
+      <div><b>${esc(x.name)}</b><small>${kyivWhen(x.t, now)}</small>${x.show ? `<small class="sch-k">Велике шоу · ${n ? `${n} ${plural(n, 'матч', 'матчі', 'матчів')}` : 'подробиці'} ›</small>` : ''}</div>
+      ${x.live ? '<span class="sch-live">Зараз в етері</span>' : x.past ? '<span class="sch-cd wait">Чекаємо на випуск</span>' : `<span class="sch-cd"><small>через</small><span data-cd="${x.t}">${cdText(x.t - now)}</span></span>`}</a>`; };
+  return `<section class="sec" id="schedule"><div class="sec-h"><h2>📅 Розклад шоу <small>час за Києвом</small></h2>${isAdmin() ? '<a class="sec-more" href="#edit-sched" style="text-decoration:none">✏️ Змінити</a>' : ''}</div>
+    <div class="sch">${L.map(row).join('')}</div></section>`;
+}
+/* Сторінка великого шоу до виходу випуску. Коли випуск є в каталозі — те саме посилання відкриває його */
+function openShow(s) {
+  const v = showVideo(s), t = showStart(s), now = Date.now();
+  if (v && t <= now) { replacing = true; location.replace('#v-' + v._id); return; }
+  current = null;
+  const ms = s.matches || [], fake = { date: s.date, _id: '' };
+  const line = m => /#/.test(m) ? linkTypes(withNames(m, fake), m) : linkUA(m);
+  detail.innerHTML = `
+    <div class="panel">
+      <div class="poster">${posterHTML({ title: s.title, poster: s.poster })}<button class="close" aria-label="Закрити">×</button></div>
+      <div class="body">
+        <div class="d-title">${esc(s.title)}</div>
+        ${s.subtitle ? `<div class="d-sub">${esc(s.subtitle)}</div>` : ''}
+        <div class="d-meta">${s.cat ? (VIDEOS.some(x => x.category === s.cat) ? brandBtnHTML(s.cat) : `<span class="tag br" style="--b:${(BRAND_BTN[s.cat] || ['#4a4e5a'])[0]};--f:${(BRAND_BTN[s.cat] || [0, '#fff'])[1]};cursor:default">${esc(s.cat)}</span>`) : ''}<span>${t > now ? 'Майбутнє шоу' : 'Випуску ще немає'}</span></div>
+        ${t > now ? `<div class="cd-h">До початку шоу</div><div class="cd" data-cd="${t}" data-big="1">${cdBoxes(t - now)}</div>`
+          : `<div class="cd-now">${now < t + SHOW_LIVE ? '<b>Шоу вже йде</b>' : '<b>Шоу відбулося</b>'}<br>Щойно випуск вийде в каналі, він відкриється за цим самим посиланням.</div>`}
+        <dl class="info"><dt>Коли</dt><dd>${kyivWhen(t, now)} <small style="opacity:.7">за Києвом</small></dd>${s.place ? `<dt>Де</dt><dd>${esc(s.place)}</dd>` : ''}</dl>
+        ${s.link ? `<div class="actions"><a class="watch" href="${esc(s.link)}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>Дивитися в Telegram</a></div>` : ''}
+        ${isAdmin() ? `<a class="alt adm-edit" href="#edit-s-${esc(s.id)}">✏️ Редагувати шоу</a>` : ''}
+        ${s.desc ? `<div class="d-desc">${withNames(s.desc, fake)}</div>` : ''}
+        <div class="d-h">Заявлений кард${ms.length ? ` · ${ms.length}` : ''}</div>
+        ${ms.length ? `<ul class="seg">${ms.map((m, i) => `<li class="match"><span class="n">${i + 1}.</span><span class="txt">${line(m)}</span></li>`).join('')}</ul><div class="d-hint" style="margin-top:8px">Кард може змінитися до початку шоу.</div>`
+          : '<div class="muted-note">Матчі ще не додані.</div>'}
+      </div>
+    </div>`;
+  showOverlay();
+}
+
 /* ---------- Вкладка «Головна» ---------- */
 /* Фони плиток: свої картинки клади в posters/ з такими назвами (brand-raw.webp …).
    Поки картинки немає — показується кольоровий градієнт. Затемнення знизу — щоб текст читався. */
@@ -1016,6 +1122,7 @@ function renderHome() {
   const later = laterList();
   $('homeBody').innerHTML = `
     <section class="sec"><div class="hb-grid">${tiles}</div></section>
+    ${scheduleHTML()}
     ${todayHTML()}
     ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
     ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}
@@ -1023,7 +1130,8 @@ function renderHome() {
   fillViews($('homeBody'));
 }
 $('homeBody').addEventListener('click', e => {
-  const b = e.target.closest('[data-brand]');
+  const ex = e.target.closest('a[data-ext]'); if (ex) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(ex.href); } return; }
+  const b = e.target.closest('[data-brand]'); if (b) e.preventDefault();
   if (b) { activeCat = b.dataset.brand; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; location.hash = '#videos'; window.scrollTo(0, 0); return; }
   const m = e.target.closest('[data-more]');
   if (m) { const all = m.dataset.more === 'all'; activeCat = all ? 'Усі' : m.dataset.more.slice(4); activeYear = ALL_YEARS; activeName = null; activeHost = null; vq = ''; showAll = all; location.hash = '#videos'; window.scrollTo(0, 0); return; }
@@ -1743,6 +1851,13 @@ function relationsHTML(key) {
       return p ? `<a class="rel" href="#w-${esc(p.raw)}">${body}</a>` : `<div class="rel">${body}</div>`; }).join('')}</div>`;
 }
 
+/* Остання поява в наших випусках: окремо матч і будь-яка згадка в таймлайні. apps — від новіших до старіших */
+function lastSeenHTML(apps) {
+  const any = apps[0], match = apps.find(a => a.match); if (!any) return '';
+  const row = (l, a) => `<a class="last-i" href="#v-${esc(a.v._id)}"><div class="last-p">${posterHTML(a.v)}</div><div><small>${l}</small><b>${esc(a.v.title)}</b><span>${vDate(a.v)}</span></div><i>›</i></a>`;
+  return `<div class="d-h">Востаннє у випусках</div><div class="last">${match && match.v === any.v ? row('Останній матч і поява', any) : (match ? row('Останній матч', match) : '') + row('Остання поява', any)}</div>`;
+}
+
 /* ---------- Сторінка рестлера ---------- */
 function openWrestler(p) {
   current = null;
@@ -1769,6 +1884,7 @@ function openWrestler(p) {
       : `<div class="stat"><small>${a}</small><b>${esc(b)}</b>${c2 ? `<span>${esc(c2)}</span>` : ''}</div>`).join('')}</div>` : '';
     if (w.from) info += `<dl class="info"><dt>Звідки</dt><dd>${placesOf(w).map(pl =>
       `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</dd></dl>`;
+    info += lastSeenHTML(apps);
     info += relationsHTML(WKEY[p.low]);
     const tl = Object.entries(w.titles || {});
     if (tl.length) {
@@ -1798,6 +1914,7 @@ function openWrestler(p) {
     info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
   }
 
+  if (!w) info += lastSeenHTML(apps);
   if (w) info += awardsHTML(WKEY[p.low] || p.raw);
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
   if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
@@ -2170,7 +2287,7 @@ const b64dec = b => decodeURIComponent(escape(atob(b.replace(/\s/g, ''))));
 const ghHead = A => ({ Authorization: 'Bearer ' + A.token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' });
 const DATA_PATH = 'data.js';
 function parseCat(txt) { const a = txt.indexOf('{'), b = txt.lastIndexOf('}'); const d = a >= 0 ? JSON.parse(txt.slice(a, b + 1)) : {};
-  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [] }; }
+  return { ...d, updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [] }; }
 const serializeCat = d => `/* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */\nwindow.CAT_DATA = ${JSON.stringify(d, null, 1)};\n`;
 async function saveCat(mutate, message) {
   const A = adminCfg(); if (!A || !A.token) throw new Error('Режим адміна не ввімкнено.');
@@ -2207,6 +2324,7 @@ function openAdmin() {
         <div class="adm-btns">
           <a class="watch" href="#edit-v-new">➕ Новий випуск</a>
           <a class="watch" href="#edit-w-new">➕ Новий рестлер</a>
+          <a class="watch" href="#edit-sched">📅 Розклад і великі шоу</a>
         </div>
         <div class="d-hint" style="margin-top:12px">Щоб змінити існуючий випуск чи профіль — відкрий його і натисни <b>✏️ Редагувати</b>.</div>
         <div class="adm-btns">
@@ -2330,6 +2448,82 @@ function openVideoEditor(id) {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '⚠️ Точно видалити? Натисни ще раз'; return; }
     runSave(b, $('evMsg'), d => { delete d.videos[v._id]; if (!d.videosDeleted.includes(v._id)) d.videosDeleted.push(v._id); },
       `Каталог: видалено випуск «${v.title}»`, '');
+  };
+}
+/* ---------- Адмінка: розклад і великі шоу ---------- */
+const timeOk = t => /^([01]?\d|2[0-3]):[0-5]\d$/.test(t), timePad = t => t.padStart(5, '0');
+function openScheduleEditor() {
+  current = null;
+  const cats = ['Raw', 'SmackDown', 'NXT', 'AEW', 'PLE'];
+  const row = s => `<div class="sch-row"><input class="sr-n" value="${esc(s.name || '')}" placeholder="Назва" aria-label="Назва">
+    <select class="sr-c" aria-label="Бренд">${cats.map(c => `<option${c === s.cat ? ' selected' : ''}>${c}</option>`).join('')}</select>
+    <select class="sr-d" aria-label="День">${[1, 2, 3, 4, 5, 6, 7].map(d => `<option value="${d}"${d === s.day ? ' selected' : ''}>${WD_FULL[d % 7]}</option>`).join('')}</select>
+    <input class="sr-t" type="time" value="${esc(s.time || '20:00')}" aria-label="Час за Києвом">
+    <input class="sr-l" value="${esc(s.link || '')}" placeholder="Посилання на канал (необов'язково)" aria-label="Посилання"><button type="button" class="adm-x" title="Прибрати">✕</button></div>`;
+  const big = [...SHOWS].sort((a, b) => showStart(b) - showStart(a));
+  detail.innerHTML = `<div class="panel"><div class="t-head"><div class="t-icon">📅</div><div class="t-name">Розклад шоу</div><div class="t-sub">Показується на головній, відлік рахується сам</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body imp">
+      <div class="d-h" style="margin-top:0">Щотижневі шоу · час за Києвом</div>
+      <div id="srRows">${weeklyShows().map(row).join('')}</div>
+      <button type="button" class="alt adm-add" id="srAdd">➕ Додати щотижневе шоу</button>
+      <div class="adm-btns"><button class="watch" id="srSave">💾 Зберегти розклад</button></div><div id="srMsg" hidden></div>
+      <div class="d-h">Великі шоу</div>
+      ${big.map(s => `<a class="alt" style="text-align:left" href="#edit-s-${esc(s.id)}">✏️ ${esc(s.title)} <small style="color:var(--muted)">· ${kyivWhen(showStart(s))}</small></a>`).join('') || '<div class="d-hint">Поки немає.</div>'}
+      <a class="alt" href="#edit-s-new">➕ Додати велике шоу</a>
+    </div></div>`;
+  showOverlay();
+  $('srAdd').onclick = () => $('srRows').insertAdjacentHTML('beforeend', row({ day: 1 }));
+  $('srRows').onclick = e => { const x = e.target.closest('.adm-x'); if (x) x.parentElement.remove(); };
+  $('srSave').onclick = () => {
+    const L = [...$('srRows').children].map(r => { const g = c => r.querySelector(c).value.trim(), o = { name: g('.sr-n'), cat: g('.sr-c'), day: +g('.sr-d'), time: g('.sr-t') }; if (g('.sr-l')) o.link = g('.sr-l'); return o; });
+    if (L.some(x => !x.name || !timeOk(x.time))) return admMsg($('srMsg'), 'err', 'У кожного шоу мають бути назва і час.');
+    runSave($('srSave'), $('srMsg'), d => { d.schedule = L; }, 'Каталог: розклад щотижневих шоу', '');
+  };
+}
+function openShowEditor(id) {
+  current = null;
+  const isNew = id === 'new', s = isNew ? { cat: 'PLE', time: '20:00', tz: 'ny' } : SHOWS.find(x => x.id === id);
+  if (!s) { location.hash = '#edit-sched'; return; }
+  const near = s.date ? VIDEOS.filter(v => Math.abs(Date.parse(v.date) - Date.parse(s.date)) <= 5 * 864e5) : [], linked = s.video && VIDEOS.find(v => v._id === s.video);
+  if (linked && !near.includes(linked)) near.push(linked);
+  detail.innerHTML = `<div class="panel"><div class="t-head"><div class="t-icon">${isNew ? '➕' : '✏️'}</div><div class="t-name">${isNew ? 'Нове велике шоу' : 'Редагування шоу'}</div><div class="t-sub">${isNew ? 'Обов\'язкові лише назва й дата, решту можна дописати потім' : esc(s.title)}</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body imp">
+      <label>Назва<input id="esTitle" value="${esc(s.title || '')}" placeholder="Royal Rumble 2027"></label>
+      <label>Українська назва (необов'язково)<input id="esSub" value="${esc(s.subtitle || '')}" placeholder="Королівська Битва"></label>
+      <div class="imp-grid">
+        <label>Бренд<select id="esCat">${['PLE', 'NXT', 'AEW'].map(c => `<option${c === s.cat ? ' selected' : ''}>${c}</option>`).join('')}</select></label>
+        <label>Дата шоу<input id="esDate" type="date" value="${esc(s.date || '')}"></label>
+        <label>Час початку<input id="esTime" type="time" value="${esc(s.time || '20:00')}"></label>
+        <label>Дата й час вказані за<select id="esTz"><option value="ny"${s.tz !== 'kyiv' ? ' selected' : ''}>Нью-Йорком (ET)</option><option value="kyiv"${s.tz === 'kyiv' ? ' selected' : ''}>Києвом</option></select></label>
+      </div>
+      <div class="imp-info" id="esWhen"></div>
+      <label>Де (арена, місто)<input id="esPlace" value="${esc(s.place || '')}"></label>
+      <label>Постер (пряме посилання, 16:9)<input id="esPoster" value="${esc(s.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
+      <div class="adm-prev"><img id="esPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
+      <label>Заявлені матчі — кожен з нового рядка (імена через # стануть посиланнями)<textarea id="esMatches" rows="8" placeholder="World Heavyweight Championship: #CMPunk vs. #Gunther">${esc((s.matches || []).join('\n'))}</textarea></label>
+      <label>Опис (необов'язково)<textarea id="esDesc" rows="3">${esc(s.desc || '')}</textarea></label>
+      <label>Посилання на показ / анонс у Telegram (необов'язково)<input id="esLink" value="${esc(s.link || '')}" placeholder="https://t.me/…"></label>
+      <label>Випуск у каталозі<select id="esVideo"><option value="">Знайти самому за датою</option>${near.map(v => `<option value="${esc(v._id)}"${v._id === s.video ? ' selected' : ''}>${esc(v.title)} · ${vDate(v)}</option>`).join('')}</select></label>
+      <div class="d-hint">Коли випуск з'явиться, сторінка шоу сама почне відкривати його. Якщо не знайшла — вибери тут.</div>
+      <div class="adm-btns"><button class="watch" id="esSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="esDel">🗑 Видалити</button>'}</div>
+      <div id="esMsg" hidden></div>
+    </div></div>`;
+  showOverlay();
+  const upd = () => { const d = fval('esDate'), t = fval('esTime'); $('esWhen').innerHTML = d && timeOk(t) ? `Глядачі побачать: <b>${kyivWhen(zonedMs(d, t, fval('esTz')))}</b> за Києвом` : 'Вкажи дату й час — тут буде київський час.';
+    const u = fval('esPoster'); if ($('esPrev').getAttribute('src') !== u) $('esPrev').src = u; $('esPrev').style.visibility = u ? 'visible' : 'hidden'; };
+  ['esDate', 'esTime', 'esTz', 'esPoster'].forEach(i => $(i).addEventListener('input', upd)); upd();
+  $('esSave').onclick = () => {
+    const o = { title: fval('esTitle'), cat: fval('esCat'), date: fval('esDate'), time: fval('esTime'), tz: fval('esTz') };
+    if (!o.title || !o.date || !timeOk(o.time)) return admMsg($('esMsg'), 'err', 'Потрібні щонайменше назва, дата й час.');
+    for (const [k, i] of [['subtitle', 'esSub'], ['place', 'esPlace'], ['poster', 'esPoster'], ['desc', 'esDesc'], ['link', 'esLink'], ['video', 'esVideo']]) if (fval(i)) o[k] = fval(i);
+    const m = $('esMatches').value.split('\n').map(x => x.trim()).filter(Boolean); if (m.length) o.matches = m;
+    const sid = isNew ? o.date + '-' + hash(o.title).toString(36) : s.id;
+    runSave($('esSave'), $('esMsg'), d => { (d.shows ||= {})[sid] = o; }, `Каталог: ${isNew ? 'нове' : 'правка'} велике шоу «${o.title}»`, '#s-' + sid);
+  };
+  if (!isNew) $('esDel').onclick = () => {
+    const b = $('esDel');
+    if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = '⚠️ Точно видалити? Натисни ще раз'; return; }
+    runSave(b, $('esMsg'), d => { (d.shows ||= {})[s.id] = null; }, `Каталог: видалено велике шоу «${s.title}»`, '#edit-sched');
   };
 }
 function openWrestlerEditor(arg) {
@@ -2767,6 +2961,9 @@ function route() {
   if (h === '#import') return openImport();
   if (h === '#admin') return openAdmin();
   if ((m = h.match(/^#edit-v-(.+)$/))) return isAdmin() ? openVideoEditor(m[1]) : openAdmin();
+  if ((m = h.match(/^#s-(.+)$/))) { const s = SHOWS.find(x => x.id === m[1]); if (s) return openShow(s); }
+  if (h === '#edit-sched') return isAdmin() ? openScheduleEditor() : openAdmin();
+  if ((m = h.match(/^#edit-s-(.+)$/))) return isAdmin() ? openShowEditor(m[1]) : openAdmin();
   if ((m = h.match(/^#edit-w-(.+)$/))) return isAdmin() ? openWrestlerEditor(m[1]) : openAdmin();
   if ((m = h.match(/^#vs-([^~]*)~([^~]*)$/))) return openCompare(m[1], m[2]);
   if ((m = h.match(/^#t-(.+)$/))) {
@@ -2859,7 +3056,7 @@ detail.addEventListener('click', e => {
 
   const watch = e.target.closest('a.watch, a.p-play');
   if (watch) {
-    markStarted(current); render();
+    if (current) { markStarted(current); render(); }
     if (inTelegram) { e.preventDefault(); tg.openTelegramLink(watch.href); }
     return;
   }
