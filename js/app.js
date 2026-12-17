@@ -110,6 +110,7 @@ for (const old in KEY_FIX) {
   if (CAT.wrestlers[old]) { CAT.wrestlers[k] = { ...CAT.wrestlers[old], ...(CAT.wrestlers[k] || {}) }; delete CAT.wrestlers[old]; }
   for (const n in UA_NAMES) UA_NAMES[n] = Array.isArray(UA_NAMES[n]) ? UA_NAMES[n].map(x => x === old ? k : x) : UA_NAMES[n] === old ? k : UA_NAMES[n];
 }
+for (const k in WRESTLERS) { const r = RELATIONS[WRESTLERS[k].name]; if (r && !WRESTLERS[k].links) WRESTLERS[k].links = r; }   // «Родина та зв'язки»
 const BUILTIN_W = {};   // як було до правок — щоб у правці зберігати лише різницю
 (function applyCat(D) {
   for (const k in D.wrestlers) {
@@ -255,7 +256,7 @@ const NAME_ALIASES = {
   Bradshaw: 'JohnBradshawLayfield', Cage: 'BrianCage', PrincePuma: 'Ricochet', BrutoCreedo: 'DrewKasper', JulioCreedo: 'JacobKasper', BigRyck: 'EzekielJackson',
   ChainsawCharlie: 'TerryFunk', DeanAmbrose: 'JonMoxley', DustinRunnels: 'DustinRhodes', FlashFunk: '2ColdScorpio', Scorpio: '2ColdScorpio', JohnnyMundo: 'JohnMorrison',
   Juventud: 'JuventudGuerrera', KenShemrock: 'KenShamrock', KingCuerno: 'SantosEscobar', LeonSlather: 'LeonSlater', MalakaiBlack: 'AleisterBlack', ZackRyder: 'MattCardona',
-  MattRiddle: 'Riddle', MiaYim: 'Michin', MikeRotundo: 'IRS', RandySavage: 'MachoManRandySavage', MachiManRandySavage: 'MachoManRandySavage', RazorRamon: 'ScottHall',
+  MattRiddle: 'Riddle', MiaYim: 'Michin', MikeRotundo: 'MikeRotunda', IRS: 'MikeRotunda', IrwinRSchyster: 'MikeRotunda', RandySavage: 'MachoManRandySavage', MachiManRandySavage: 'MachoManRandySavage', RazorRamon: 'ScottHall',
   RickyStarks: 'RickySaints', SashaBanks: 'MercedesMone', Stardust: 'CodyRhodes', StevenRegal: 'WilliamRegal', StevenRichards: 'StevieRichards',
   TheRoadDogg: 'RoadDogg', TheUndertaker: 'Undertaker', Zelina: 'ZelinaVega',
 };
@@ -1284,17 +1285,39 @@ const MATCH_TYPES = [
   ['iron-survivor', 'Iron Survivor Challenge', 'П’ятеро, очки й штрафний бокс', 'iron survivor(?: challenge)?'],
   ['survivor-series', 'Survivor Series Elimination', 'Командний бій на вибування', 'survivor series (?:style )?(?:[\\w-]+ man tag team )?elimination'],
   ['street-fight', 'Street Fight', 'Бійка без правил', '(?:(?:sin city|boyle heights|long island|chicago|philadelphia|miracle on (?:\\S+ )?34th) )?street fight|вулична бійка'],
-  ['no-dq', 'No Disqualification', 'Без дискваліфікацій, зокрема No Holds Barred', 'no disqualification|no dq|no hold' + QT + 's?' + QT + ' barred'],
-  ['extreme-rules', 'Extreme / ECW Rules', 'Хардкорні правила', '(?:extreme|ecw|hardcore) rules(?= match)'],
+  ['no-dq', 'No Disqualification', 'Без дискваліфікацій', 'no disqualification|no dq'],
+  ['no-holds-barred', 'No Holds Barred', 'Дозволено все', 'no hold' + QT + 's?' + QT + ' barred'],
+  ['extreme-rules', 'Extreme Rules', 'Правил немає, предмети дозволено', 'extreme rules(?= match)'],
+  ['ecw-rules', 'ECW Rules', 'Хардкорні правила в стилі ECW', 'ecw rules(?= match)'],
   ['falls-count-anywhere', 'Falls Count Anywhere', 'Утримання зараховується будь-де', 'falls count anywhere'],
-  ['stages', 'Матчі до двох перемог', '2 out of 3 Falls і Three Stages of Hell', '(?:best )?(?:two|2) out of (?:three|3) falls|three stages of hell'],
-  ['submission', 'Submission / I Quit', 'Перемога лише здачею суперника', 'submission(?= match)|\\bi quit\\b'],
-  ['gauntlet', 'Gauntlet / Turmoil', 'Суперники виходять один за одним', 'gauntlet|tag team turmoil'],
+  ['2-out-of-3-falls', '2 out of 3 Falls', 'Бій до двох перемог', '(?:best )?(?:two|2) out of (?:three|3) falls'],
+  ['three-stages-of-hell', 'Three Stages of Hell', 'До двох перемог, кожен етап — за своїми правилами', 'three stages of hell'],
+  ['submission', 'Submission Match', 'Перемога лише больовим або удушливим прийомом', 'submission(?= match)'],
+  ['i-quit', 'I Quit', 'Програє той, хто скаже «Я здаюся»', '\\bi quit\\b'],
+  ['gauntlet', 'Gauntlet', 'Суперники виходять один за одним', 'gauntlet'],
+  ['tag-team-turmoil', 'Tag Team Turmoil', 'Команди виходять одна за одною', 'tag team turmoil'],
   ['battle-royal', 'Battle Royal', 'Вибування через верхній канат', 'battle ?royal|батл.?ро[яіє]\\S*'],
   ['handicap', 'Handicap Match', 'Нерівні сторони', '(?:\\w+ on \\w+ )?handicap'],
   ['aztec-warfare', 'Aztec Warfare', 'Королівська битва Lucha Underground', 'aztec warfare(?= match)'],
-  ['special', 'Інші незвичні матчі', 'Casket, Ambulance, Inferno, First Blood та інша екзотика',
-    'casket|ambulance|inferno|first blood|dumpster rules|buried alive|demon rules|donnybrook|on a pole|\\bchain\\b|kimono|evening gown|lingerie pillow fight|cat fight|mask vs\\.? mask|double jeopardy|lumberjack|\\bstrap\\b|brawl (?:4|for) all'],
+  ['casket', 'Casket Match', 'Суперника треба закрити в труні', 'casket'],
+  ['buried-alive', 'Buried Alive', 'Суперника треба поховати', 'buried alive'],
+  ['ambulance', 'Ambulance Match', 'Суперника треба закрити в швидкій', 'ambulance'],
+  ['inferno', 'Inferno Match', 'Ринг у вогні, програє той, хто загорівся', 'inferno'],
+  ['first-blood', 'First Blood', 'Програє той, у кого першого піде кров', 'first blood'],
+  ['lumberjack', 'Lumberjack Match', 'Навколо рингу — рестлери, які не дають утекти', 'lumberjack'],
+  ['mask-vs-mask', 'Mask vs. Mask', 'Переможений знімає маску', 'mask vs\\.? mask'],
+  ['chain', 'Chain Match', 'Суперники скуті ланцюгом', '\\bchain\\b'],
+  ['strap', 'Strap Match', 'Суперники зв’язані ременем', '\\bstrap\\b'],
+  ['pole', 'On a Pole', 'Предмет висить на жердині в кутку рингу', '(?:human monies )?on a pole'],
+  ['dumpster', 'Dumpster Match', 'Суперників треба закинути в сміттєвий контейнер', 'dumpster(?: rules)?'],
+  ['donnybrook', 'Donnybrook', 'Бійка в стилі ірландського пабу', '(?:good ol' + QT + ' fashioned )?donnybrook'],
+  ['demon-rules', 'Demon Rules', 'Бій за правилами Демона Фінна Балора', 'demon rules'],
+  ['double-jeopardy', 'Double Jeopardy', 'Один проти двох із подвійним ризиком', 'double jeopardy'],
+  ['brawl-for-all', 'Brawl for All', 'Турнір зі справжніх боїв 1998 року', 'brawl (?:4|for) all'],
+  ['evening-gown', 'Evening Gown Match', 'Зірвати із суперниці вечірню сукню', 'evening gown'],
+  ['kimono', 'Kimono Match', 'Зірвати із суперниці кімоно', 'kimono'],
+  ['lingerie-pillow-fight', 'Lingerie Pillow Fight', 'Бій подушками', 'lingerie pillow fight'],
+  ['cat-fight', 'Cat Fight', 'Жіноча бійка без рестлінгових правил', 'cat fight'],
 ].map(([id, name, about, re]) => ({ id, name, about, re: new RegExp(`(?:${re})(?:\\s+match\\b)?`, 'i') }));
 // «Money In The Bank Qualifying Match» — це ще не сам Money in the Bank
 const typesOf = raw => { let t = String(raw).replace(TAG_RE, '#');
@@ -1355,7 +1378,7 @@ function openMatchType(t) {
             </li>`).join('')}</ul>`).join('')}
         <div class="d-hint" style="margin-top:14px">Рахуються матчі, у яких тип підписано в таймлайні випуску.</div>
         <div class="d-h">Інші типи матчів</div>
-        <div class="belts">${typesAll().filter(x => x.id !== t.id).map(x => `<a class="belt aw" href="#m-${x.id}">${esc(x.name)}<b>${x.n}</b></a>`).join('')}</div>
+        <div class="belts">${typesAll().filter(x => x.id !== t.id).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map(x => `<a class="belt aw" href="#m-${x.id}">${esc(x.name)}<b>${x.n}</b></a>`).join('')}</div>
       </div>
     </div>`;
   showOverlay();
@@ -1561,6 +1584,41 @@ function goNeighbour(dir) {   // dir: 'next' | 'prev'
   });
 })();
 
+/* ---------- Родина та зв'язки ----------
+   Поле links: «Ім'я — хто; Ім'я — хто». Якщо зв'язок записано лише в одного, у другого він з'являється сам, у зворотному вигляді. */
+const parseLinks = t => String(t || '').split(/[;\n]/).map(x => x.trim().match(/^(.+?)\s+[—–-]\s+(.+)$/)).filter(Boolean).map(m => ({ name: m[1].trim(), role: m[2].trim() }));
+// роль → [зворотна, якщо друга людина чоловік; якщо жінка]
+const REL_BACK = { 'батько': ['син', 'дочка'], 'мати': ['син', 'дочка'], 'син': ['батько', 'мати'], 'дочка': ['батько', 'мати'], 'брат': ['брат', 'сестра'], 'сестра': ['брат', 'сестра'],
+  'брат-близнюк': ['брат-близнюк', 'сестра-близнючка'], 'сестра-близнючка': ['брат-близнюк', 'сестра-близнючка'], 'двоюрідний брат': ['двоюрідний брат', 'двоюрідна сестра'], 'двоюрідна сестра': ['двоюрідний брат', 'двоюрідна сестра'],
+  'дядько': ['племінник', 'племінниця'], 'тітка': ['племінник', 'племінниця'], 'племінник': ['дядько', 'тітка'], 'племінниця': ['дядько', 'тітка'],
+  'дід': ['онук', 'онука'], 'бабуся': ['онук', 'онука'], 'онук': ['дід', 'бабуся'], 'онука': ['дід', 'бабуся'], 'чоловік': ['чоловік', 'дружина'], 'дружина': ['чоловік', 'дружина'],
+  'колишній чоловік': ['колишній чоловік', 'колишня дружина'], 'колишня дружина': ['колишній чоловік', 'колишня дружина'], 'колишній наречений': ['колишній наречений', 'колишня наречена'], 'колишня наречена': ['колишній наречений', 'колишня наречена'],
+  'наречений': ['наречений', 'наречена'], 'наречена': ['наречений', 'наречена'], 'свояк': ['свояк', 'своячка'], 'своячка': ['свояк', 'своячка'],
+  'тесть': ['зять', 'невістка'], 'теща': ['зять', 'невістка'], 'свекор': ['зять', 'невістка'], 'свекруха': ['зять', 'невістка'], 'зять': ['тесть', 'теща'], 'невістка': ['свекор', 'свекруха'] };
+const REL_FEM = /(^|\s)(мати|дочка|сестра|тітка|племінниця|бабуся|онука|дружина|наречена|своячка|теща|свекруха|невістка|подруга)(?!\p{L})/iu;
+let REL = null;                            // ключ → [{k, name, role}]
+function relationsOf(key) {
+  if (!REL) {
+    REL = {}; const byName = {}, fem = new Set();
+    for (const k in WRESTLERS) { byName[WRESTLERS[k].name.toLowerCase()] = k; if (/women|divas|knockouts/i.test(Object.keys({ ...WRESTLERS[k].titles, ...WRESTLERS[k].awards }).join())) fem.add(k); }
+    const find = n => byName[n.toLowerCase()] || (x => WRESTLERS[x] ? x : null)(WKEY[aliasLow(n.replace(/[^\p{L}\p{N}]/gu, ''))]);
+    for (const k in WRESTLERS) if (WRESTLERS[k].links) REL[k] = parseLinks(WRESTLERS[k].links).map(x => { const to = find(x.name); if (to && REL_FEM.test(x.role)) fem.add(to); return { ...x, k: to }; }).filter(x => x.k !== k);
+    for (const k of Object.keys(REL)) for (const x of [...REL[k]]) {
+      if (!x.k || (REL[x.k] || []).some(y => y.k === k)) continue;
+      const m = x.role.match(/^([^(,]+?)(\s*[(,].*)?$/), b = m && REL_BACK[m[1].toLowerCase()];
+      (REL[x.k] ||= []).push({ k, name: WRESTLERS[k].name, role: b ? b[fem.has(k) ? 1 : 0] + (m[2] || '') : x.role });
+    }
+  }
+  return REL[key] || [];
+}
+function relationsHTML(key) {
+  const l = relationsOf(key); if (!l.length) return '';
+  return `<div class="d-h">Родина та зв'язки</div>
+    <div class="rels">${l.map(x => { const p = x.k && PEOPLE[x.k.toLowerCase()], nm = p ? nameLabel(p.raw) : x.name;
+      const body = `<div class="td-av">${p ? avatarHTML(p, nm) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(nm))}</div>`}</div><div><b>${esc(nm)}</b><small>${esc(x.role)}</small></div>`;
+      return p ? `<a class="rel" href="#w-${esc(p.raw)}">${body}</a>` : `<div class="rel">${body}</div>`; }).join('')}</div>`;
+}
+
 /* ---------- Сторінка рестлера ---------- */
 function openWrestler(p) {
   current = null;
@@ -1587,6 +1645,7 @@ function openWrestler(p) {
       : `<div class="stat"><small>${a}</small><b>${esc(b)}</b>${c2 ? `<span>${esc(c2)}</span>` : ''}</div>`).join('')}</div>` : '';
     if (w.from) info += `<dl class="info"><dt>Звідки</dt><dd>${placesOf(w).map(pl =>
       `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</dd></dl>`;
+    info += relationsHTML(WKEY[p.low]);
     const tl = Object.entries(w.titles || {});
     if (tl.length) {
       const total = tl.reduce((s, [, n]) => s + n, 0);
@@ -2177,6 +2236,8 @@ function openWrestlerEditor(arg) {
         <label>Вага, кг<input id="ewW" type="number" value="${esc(w.weight || '')}"></label>
       </div>
       <label>Cagematch<input id="ewCage" value="${esc(w.cagematch || '')}" placeholder="https://www.cagematch.net/…"></label>
+      <label>Родина та зв'язки (кожен з нового рядка: Ім'я — хто)<textarea id="ewLinks" rows="4" placeholder="Rey Mysterio — батько">${esc(parseLinks(w.links).map(x => `${x.name} — ${x.role}`).join('\n'))}</textarea></label>
+      <div class="d-hint">У другої людини зв'язок з'явиться сам. Щоб прибрати зовсім — прибери в обох профілях.</div>
       <label>Титули (назва · скільки разів)</label>
       <div class="adm-rows" id="ewTitles">${rowsHTML(w.titles, 'ewTList')}</div>
       <button type="button" class="alt adm-add" data-add="ewTitles" data-list="ewTList">➕ Додати титул</button>
@@ -2204,7 +2265,9 @@ function openWrestlerEditor(arg) {
     if (isNew && WRESTLERS[k]) return admMsg($('ewMsg'), 'err', 'Профіль з таким ім\'ям уже є — відкрий його і натисни «Редагувати».');
     const num = id => { const n = parseInt(fval(id), 10); return n > 0 ? n : ''; };
     const f = { name, photo: fval('ewPhoto'), brand: fval('ewBrand'), from: fval('ewFrom'), born: fval('ewBorn'), debut: fval('ewDebut'), died: fval('ewDied'),
-      height: num('ewH'), weight: num('ewW'), cagematch: fval('ewCage'), titles: readRows('ewTitles'), awards: readRows('ewAwards') };
+      height: num('ewH'), weight: num('ewW'), cagematch: fval('ewCage'), links: parseLinks($('ewLinks').value).map(x => `${x.name} — ${x.role}`).join('; '), titles: readRows('ewTitles'), awards: readRows('ewAwards') };
+    const badLink = $('ewLinks').value.split(/[;\n]/).find(x => x.trim() && !parseLinks(x).length);
+    if (badLink) return admMsg($('ewMsg'), 'err', `Не зрозумів зв'язок «${esc(badLink.trim())}». Потрібно: Ім'я — хто.`);
     // різниця з поточними даними: змінене → значення, очищене → null
     const patch = {};
     for (const [fk, val] of Object.entries(f)) {
@@ -2450,7 +2513,7 @@ function renderRatings() {
           <span class="k-cnt">${x.age} ${pYears(x.age)}</span></li>`).join('')}</ul>
       ${shown.length > lim ? `<button class="tool k-more" data-kmore>Показати ще (${shown.length - lim})</button>` : ''}</section>`;
   } else if (kSec === 'types') {
-    const list = typesAll().filter(t => !q || qMatch(normQ(t.name + ' ' + t.about + ' ' + lat2cyr(t.name)), q)).sort((a, b) => (a.id === 'special') - (b.id === 'special') || b.n - a.n);
+    const list = typesAll().filter(t => !q || qMatch(normQ(t.name + ' ' + t.about + ' ' + lat2cyr(t.name)), q)).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
     html = `<section class="sec"><div class="sec-h"><h2>Типи матчів <small>${list.length}</small></h2></div>
       <div class="k-note">Натисни на тип — відкриються всі такі матчі з каталогу. Під назвою — хто бився в них найчастіше.</div>
       <div class="k-titles">${list.map(t => `<a class="k-title" href="#m-${t.id}">
