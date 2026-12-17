@@ -2712,6 +2712,7 @@ function renderRatings() {
   }
   $('kFilters2').innerHTML = sub.join('');
   $('kFilters2').hidden = !sub.length;
+  $('ratingsBody').className = ['matches', 'shows', 'ages'].includes(kSec) || kSec === 'awards' && kAw === 'Лідери' ? 'k-lists' : 'k-cards';   // розміри на ПК — у style.css
   $('ratingsBody').innerHTML = html;
 }
 $('headRatings').addEventListener('click', e => {

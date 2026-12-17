@@ -880,16 +880,37 @@
   .adv-none { align-self: center; color: var(--muted); font-size: 12px; padding: 0 4px; }
   @media (max-width: 600px) { .adv-q { max-width: none; } .adv-chips .chip { padding: 8px 12px; font-size: 13px; } }
 
-  /* Рейтинги → Вік: на ПК список вужчий, по центру й більший (~11 рядків на екран замість 16) */
+  /* Рейтинги на ПК: списки — більші, вужчі й по центру; картки — на всю ширину сайту й більші. Телефон — без змін */
   .k-who { display: flex; align-items: center; gap: 10px; }
   @media (min-width: 901px) {
-    .k-ages { max-width: 720px; margin-left: auto; margin-right: auto; }
-    .k-ages .k-list li { grid-template-columns: 52px 1fr auto; gap: 16px; padding: 12px 14px; }
+    #ratingsBody .k-note { font-size: 15px; }
+    #ratingsBody .d-h { font-size: 15px; } #ratingsBody .d-hint { font-size: 14px; }
+    .k-lists > .sec { max-width: 820px; margin-left: auto; margin-right: auto; }
+    .k-lists > .k-ages { max-width: 720px; }
+    .k-lists .k-list li { grid-template-columns: 52px 1fr auto; gap: 16px; padding: 17px 14px; }
+    .k-lists .k-nm { font-size: 19px; }
+    .k-lists .k-sub { font-size: 14px; margin-top: 5px; }
+    .k-lists .k-pos { font-size: 20px; } .k-lists .k-list li[class*="top"] .k-pos { font-size: 28px; }
+    .k-lists .k-cnt { font-size: 20px; }
+    .k-lists .k-list .rt-chip { font-size: 19px; padding: 6px 12px; border-radius: 9px; }
+    .k-lists .k-more { padding: 12px 22px; font-size: 15px; }
+    .k-ages .k-list li { padding: 12px 14px; }
     .k-ages .k-who { gap: 18px; }
     .k-ages .k-av { width: 64px; height: 64px; }
     .k-ages .k-av .photo-bg, .k-ages .k-av .initials { font-size: 22px !important; }
-    .k-ages .k-nm { font-size: 19px; }
-    .k-ages .k-sub { font-size: 14px; }
-    .k-ages .k-pos { font-size: 20px; } .k-ages .k-list li[class*="top"] .k-pos { font-size: 28px; }
-    .k-ages .k-cnt { font-size: 20px; }
+
+    #ratingsBody.k-cards { max-width: none; }
+    .k-cards .k-titles, .k-cards .aw-grid { gap: 18px; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); }
+    .k-cards .k-title, .k-cards .aw-card { padding: 18px 20px; }
+    .k-cards .k-th { min-height: 54px; gap: 14px; } .k-cards .k-th b { font-size: 18px; }
+    .k-cards .k-th .bimg { width: 92px; height: 54px; }
+    .k-cards .k-ty small { font-size: 14px; }
+    .k-cards .k-row { font-size: 16px; padding: 6px 0; gap: 10px; } .k-cards .k-row .m { width: 26px; font-size: 18px; }
+    .k-cards .k-all { font-size: 14px; margin-top: 10px; }
+    .k-cards .aw-m { font-size: 18px; margin-bottom: 8px; }
+    .k-cards .aw-row { font-size: 16px; padding: 10px 0; gap: 12px; line-height: 1.4; } .k-cards .aw-row small { font-size: 13px; margin-bottom: 2px; }
+    .k-cards .aw-ic { width: 26px; font-size: 18px; }
+    .k-cards .aw-woty { font-size: 16px; }
+    .k-cards .lk-g { font-size: 14px; } .k-cards .lk-two span { font-size: 14px; } .k-cards .lk-badge { font-size: 13px; }
+    .k-cards .looks-grid { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); column-gap: 24px; }
   }
