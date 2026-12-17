@@ -1,0 +1,8 @@
+# ключі й сесії Telegram — ніколи не в репозиторій
+*.session
+*.session-journal
+# робочі файли імпорту
+tools/channel-import/work/
+result.json
+notion*.json
+__pycache__/
