@@ -954,3 +954,30 @@
   .panel .pl-grid .poster { border-radius: 10px; }
   .t-sub a.name { color: #ff8a8a; }
   @media (max-width: 600px) { .pl-grid { grid-template-columns: 1fr 1fr; gap: 12px 10px; } .pl-grid .title { font-size: 13px; } .pl-grid .badge, .pl-grid .state, .pl-grid .pickb, .pl-grid .new { font-size: 10px; padding: 2px 6px; } }
+
+  /* ---------- Верхня плашка на телефоні ----------
+     Нагорі: плашка притиснута до самого верху, великий логотип по центру, кнопки симетрично обабіч, вкладки під ним.
+     При гортанні (.compact): один рядок — маленький логотип, вкладки, пошук */
+  @media (max-width: 900px) {
+    .topbar::before, .topbar.compact::before { top: 0; border-top: none; transition: none; }
+    .tb-in, .topbar.compact .tb-in { display: grid; height: auto; align-items: center; justify-items: center; transition: none; }
+    .tb-in { grid-template: "s c logo t d" auto "nav nav nav nav nav" auto / 38px 38px minmax(0, 1fr) 38px 38px; gap: 2px 8px; padding: 8px 14px 4px; }
+    .tb-right, .topbar.searching .tb-right { display: contents; }
+    .tb-logo { grid-area: logo; } .tb-sbtn { grid-area: s; } #newsBtn { grid-area: c; } #chanBtn { grid-area: t; } .tb-don { grid-area: d; } .tb-fs { grid-area: c; }
+    .tb-nav, .tb-search { grid-area: nav; width: 100%; }
+    .tb-in:has(.tb-fs:not([hidden])) #newsBtn { display: none; }        /* у Telegram на цьому місці «На весь екран»; «Канал» є внизу сторінки */
+    .tb-logo img { height: 84px; max-width: min(46vw, calc(100vw - 212px)); margin: 0; }
+    .tb-link, .tb-don, .tb-sbtn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 16px; }
+    .tb-link { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+    .tb-link[hidden] { display: none; }
+    .tb-nav { justify-content: space-between; gap: 4px; max-width: 440px; min-width: 0; }
+    .tb-nav .tab { padding: 10px 2px; font-size: clamp(10px, 3.35vw, 14px); letter-spacing: .4px; }
+    .tb-nav .tab.active::after { bottom: 3px; }
+
+    .topbar.compact .tb-in { grid-template: "logo nav s" auto / auto minmax(0, 1fr) 34px; gap: 0 clamp(7px, 2.4vw, 14px); padding: 5px 12px; }
+    .topbar.compact .tb-logo img { height: clamp(25px, 7.7vw, 34px); max-width: none; margin: 0; }
+    .topbar.compact .tb-link, .topbar.compact .tb-don { display: none; }
+    .topbar.compact .tb-sbtn { width: 34px; height: 34px; }
+    .topbar.compact .tb-nav .tab { padding: 9px 0; font-size: clamp(10px, 3.2vw, 14px); letter-spacing: 0; text-transform: none; }
+    .topbar.compact.searching .tb-in { grid-template: "logo nav" auto / auto 1fr; } .topbar.compact.searching .tb-sbtn { display: none; }
+  }
