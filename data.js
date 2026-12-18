@@ -3330,15 +3330,6 @@ window.CAT_DATA = {
      "url": "https://t.me/c/2154937311/1199"
     }
    ]
-  },
-  "2022-12-05-freeraw": {
-   "title": "RAW — 05.12.2022",
-   "category": "Безкоштовно",
-   "date": "2022-12-05",
-   "link": "https://t.me/FreeWWELooks/2",
-   "hosts": "Андрєєв, Нікіфоров",
-   "quality": "1080p · 60fps",
-   "age": "14+"
   }
  },
  "videosDeleted": [

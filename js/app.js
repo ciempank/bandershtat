@@ -486,7 +486,16 @@ let vq = '', showAll = false;      // пошук по випусках; «Усі
 
 /* Одразу видно лише ключові категорії, решта — у списку «Ще» */
 const KEY_CATS = ['PLE', 'Raw', 'SmackDown'];
-const inCat = (v, c) => c === 'Усі' ? true : c === LATER_CAT ? isLater(v) : c === PICK_CAT ? !!v.pick : c === CLASSIC_CAT ? isClassic(v) : v.category === c;
+/* Безкоштовне відео з назвою шоу (RAW — …, SmackDown …, #NXT в описі) показується і в категорії цього шоу */
+const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const freeShowCat = v => {
+  if (v.category !== FREE_CAT) return '';
+  if (v._fsc !== undefined) return v._fsc;
+  const shows = cats.filter(c => c !== 'Усі' && c !== FREE_CAT && c !== CLASSIC_CAT && c !== 'PLE' && c !== 'Спецвипуски');
+  const hit = re => shows.find(c => re(c).test(v.title || '')) || shows.find(c => new RegExp('#' + reEsc(c).replace(/ /g, '_?') + '(?![\\wА-яІіЇїЄєҐґ])', 'i').test(v.description || ''));
+  return (v._fsc = hit(c => new RegExp('^\\W*' + reEsc(c) + '(?![\\wА-яІіЇїЄєҐґ])', 'i')) || '');
+};
+const inCat = (v, c) => c === 'Усі' ? true : c === LATER_CAT ? isLater(v) : c === PICK_CAT ? !!v.pick : c === CLASSIC_CAT ? isClassic(v) : v.category === c || freeShowCat(v) === c;
 const moreCats = () => [...(laterList().length || activeCat === LATER_CAT ? [LATER_CAT] : []), ...(cats.includes(PICK_CAT) ? [PICK_CAT] : []),
   ...cats.filter(c => c !== 'Усі' && c !== PICK_CAT && c !== FREE_CAT && !KEY_CATS.includes(c)), FREE_CAT];
 const catIcon = c => c === LATER_CAT ? '🔖 ' : c === FREE_CAT ? '🆓 ' : c === CLASSIC_CAT ? '📼 ' : '';
@@ -1784,7 +1793,8 @@ const laterBtnHTML = v => `<button class="mark later ${isLater(v) ? 'on' : ''}" 
 const is480 = l => /480p/i.test(l.label);
 /* Вбудований плеєр Telegram — тільки для постів ПУБЛІЧНОГО каналу (t.me/назва/123); приватні t.me/c/… вбудувати не можна */
 const tgPostId = s => { const m = String(s || '').trim().match(/^(?:https?:\/\/)?(?:t\.me\/|telegram\.me\/)?(?!c\/)([A-Za-z][A-Za-z0-9_]{3,})\/(\d+)\/?(?:\?.*)?$/); return m ? m[1] + '/' + m[2] : ''; };
-const tgEmbedOf = v => tgPostId(v.embed) || tgPostId(v.link);
+const EMBED_ON = false;   // вимкнено: Telegram не програє у віджеті великі відео («Media is too big») — лише для коротких кліпів
+const tgEmbedOf = v => EMBED_ON ? (tgPostId(v.embed) || tgPostId(v.link)) : '';
 function mountTgEmbed(box, post) {
   box.innerHTML = '<div class="tg-load">Завантажуємо плеєр…</div>';
   const sc = document.createElement('script');
@@ -2486,7 +2496,7 @@ function openVideoEditor(id) {
         <label>Дата<input id="evDate" type="date" value="${esc(v.date || '')}"></label>
       </div>
       <label>Посилання на пост у Telegram<input id="evLink" value="${esc(v.link || '')}" placeholder="https://t.me/c/…/1234"></label>
-      <label>Плеєр на сайті — пост з публічного каналу (необов'язково)<input id="evEmbed" value="${esc(v.embed || '')}" placeholder="https://t.me/назва_каналу/123"></label>
+      ${EMBED_ON ? `<label>Плеєр на сайті — пост з публічного каналу (необов'язково)<input id="evEmbed" value="${esc(v.embed || '')}" placeholder="https://t.me/назва_каналу/123"></label>` : ''}
       <label>Постер (пряме посилання, 16:9)<input id="evPoster" value="${esc(v.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
       <div class="adm-prev"><img id="evPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
       <label class="imp-chk"><input type="checkbox" id="evPick" ${v.pick ? 'checked' : ''}> 🔥 Вибір авторів</label>
@@ -2526,11 +2536,11 @@ function openVideoEditor(id) {
     const add = (k, val) => { if (val) o[k] = val; };
     add('subtitle', fval('evSub')); add('hosts', fval('evHosts')); add('quality', fval('evQ')); add('age', fval('evAge'));
     add('ratingName', fval('evRName'));
-    if (fval('evEmbed')) { const pe = tgPostId(fval('evEmbed')); if (!pe) return admMsg($('evMsg'), 'err', 'Плеєр: потрібне посилання на пост публічного каналу, напр. https://t.me/назва/123 (приватні t.me/c/… не вбудовуються).'); o.embed = pe; } add('description', noFileLinks($('evDesc').value));
+    if (EMBED_ON && fval('evEmbed')) { const pe = tgPostId(fval('evEmbed')); if (!pe) return admMsg($('evMsg'), 'err', 'Плеєр: потрібне посилання на пост публічного каналу, напр. https://t.me/назва/123 (приватні t.me/c/… не вбудовуються).'); o.embed = pe; } add('description', noFileLinks($('evDesc').value));
     if ($('evPick').checked) o.pick = fval('evPickNote') || true;
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
     // зберігаємо службові поля старого запису, яких немає у формі
-    if (!isNew) for (const k of ['viewers', 'votes', 'authors', 'matchRatings', 'extraLinks']) if (v[k] != null) o[k] = v[k];
+    if (!isNew) for (const k of ['viewers', 'votes', 'authors', 'matchRatings', 'extraLinks', ...(EMBED_ON ? [] : ['embed'])]) if (v[k] != null) o[k] = v[k];
     const pl = readPlace(); if (pl.err) return admMsg($('evMsg'), 'err', esc(pl.err));
     if (pl.raw !== (isNew ? '' : placeRaw(v))) o.place = pl.raw; else if (v.place != null) o.place = v.place;      // не мінялось — лишається з довідника
     const vid = isNew ? (o.date + '-' + hash(o.title).toString(36)) : v._id;
