@@ -1226,7 +1226,7 @@ const HOME_BRANDS = [
   { c: 'Raw', bg: 'linear-gradient(135deg,#b3121b,#4a0508)', sub: 'щовівторка', img: 'posters/brand-raw.webp' },
   { c: 'SmackDown', bg: 'linear-gradient(135deg,#1747c9,#0a1a4d)', sub: 'щосуботи', img: 'posters/brand-smackdown.webp' },
   { c: 'AEW', bg: 'linear-gradient(135deg,#2a2a2a,#000)', sub: 'All Elite Wrestling', img: 'posters/brand-aew.webp' },
-  { c: 'Класика', label: '📼 Класика', bg: 'linear-gradient(135deg,#8a5a2b,#2a1808)', sub: 'шоу до 2010 року', img: 'posters/brand-classic.webp' },
+  { c: 'Класика', label: 'Класика', bg: 'linear-gradient(135deg,#8a5a2b,#2a1808)', sub: 'шоу до 2010 року', img: 'posters/brand-classic.webp' },
   { c: 'PLE', label: 'PLE / Супершоу', bg: 'linear-gradient(135deg,#7a2bd1,#250b45)', sub: 'преміальні шоу', wide: true, img: 'posters/brand-ple.webp' },
   { c: 'Безкоштовно', label: '🆓 Безкоштовно', bg: 'linear-gradient(135deg,#1f9d5c,#0a3320)', sub: 'відкритий доступ для всіх', wide: true, img: 'posters/brand-free.webp' },
   { c: 'Спецвипуски', label: '🎞 Спецвипуски', bg: 'linear-gradient(135deg,#c2410c,#3b1204)', sub: 'документалки, найкраще', third: true, img: 'posters/brand-special.webp' },
