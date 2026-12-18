@@ -489,10 +489,10 @@
   .hb-tile.empty { opacity: .55; }
   .hb-name { font-size: 30px; font-weight: 900; letter-spacing: -.5px; line-height: 1; text-transform: uppercase; font-style: italic; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
   .hb-sub { font-size: 12px; opacity: .85; margin-top: 6px; font-weight: 600; }
-  @media (min-width: 601px) {          /* ПК: ряд 1 — RAW, SmackDown + банер PLE; ряд 2 — AEW, NXT + банер «Безкоштовно»; ряд 3 — три плитки */
+  @media (min-width: 601px) {          /* ПК: по центру 4 квадрати, під ними 2 банери рівно по краях верхнього ряду */
     .hb-grid { grid-template-columns: repeat(12, 1fr); gap: 14px; }      /* на всю ширину — рівно з розкладом і рештою блоків */
     .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 4 / 3; padding: 16px 18px; }
-    .hb-tile.wide { grid-column: span 6; aspect-ratio: auto; min-height: 0; }      /* висота — як у квадратів поруч */
+    .hb-tile.wide { grid-column: span 6; aspect-ratio: 3 / 1; min-height: 0; }
     .hb-tile.third { grid-column: span 4; aspect-ratio: auto; height: 130px; }
     .hb-tile.third .hb-name { font-size: clamp(15px, 1.9vw, 22px); }
     .hb-name { font-size: clamp(15px, 2.2vw, 24px); }
