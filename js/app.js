@@ -1782,6 +1782,17 @@ function autoMatchesHTML(v) {
 }
 const laterBtnHTML = v => `<button class="mark later ${isLater(v) ? 'on' : ''}" id="laterBtn">🔖 ${isLater(v) ? 'У списку' : 'Подивитися потім'}</button>`;
 const is480 = l => /480p/i.test(l.label);
+/* Вбудований плеєр Telegram — тільки для постів ПУБЛІЧНОГО каналу (t.me/назва/123); приватні t.me/c/… вбудувати не можна */
+const tgPostId = s => { const m = String(s || '').trim().match(/^(?:https?:\/\/)?(?:t\.me\/|telegram\.me\/)?(?!c\/)([A-Za-z][A-Za-z0-9_]{3,})\/(\d+)\/?(?:\?.*)?$/); return m ? m[1] + '/' + m[2] : ''; };
+const tgEmbedOf = v => tgPostId(v.embed) || tgPostId(v.link);
+function mountTgEmbed(box, post) {
+  box.innerHTML = '<div class="tg-load">Завантажуємо плеєр…</div>';
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://telegram.org/js/telegram-widget.js?22';
+  sc.dataset.telegramPost = post; sc.dataset.width = '100%'; sc.dataset.dark = '1'; sc.dataset.userpic = 'false';
+  sc.onload = () => setTimeout(() => box.querySelector('.tg-load')?.remove(), 1500);
+  box.appendChild(sc);
+}
 function openVideo(v) {
   current = v;
   gcHit('/v/' + v._id, v.title);
@@ -1792,7 +1803,8 @@ function openVideo(v) {
     <div class="panel">
       <div class="poster">
         ${posterHTML(v)}
-        <a class="p-play" href="${esc(v.link)}" target="_blank" rel="noopener" aria-label="Дивитися в Telegram"><span>▶</span></a>
+        ${tgEmbedOf(v) ? `<button class="p-play p-embed" data-embed="${esc(tgEmbedOf(v))}" aria-label="Дивитися тут"><span>▶</span><small>Дивитися тут</small></button>`
+          : `<a class="p-play" href="${esc(v.link)}" target="_blank" rel="noopener" aria-label="Дивитися в Telegram"><span>▶</span></a>`}
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">
@@ -2474,6 +2486,7 @@ function openVideoEditor(id) {
         <label>Дата<input id="evDate" type="date" value="${esc(v.date || '')}"></label>
       </div>
       <label>Посилання на пост у Telegram<input id="evLink" value="${esc(v.link || '')}" placeholder="https://t.me/c/…/1234"></label>
+      <label>Плеєр на сайті — пост з публічного каналу (необов'язково)<input id="evEmbed" value="${esc(v.embed || '')}" placeholder="https://t.me/назва_каналу/123"></label>
       <label>Постер (пряме посилання, 16:9)<input id="evPoster" value="${esc(v.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
       <div class="adm-prev"><img id="evPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
       <label class="imp-chk"><input type="checkbox" id="evPick" ${v.pick ? 'checked' : ''}> 🔥 Вибір авторів</label>
@@ -2512,7 +2525,8 @@ function openVideoEditor(id) {
     if (!o.title || !o.date) return admMsg($('evMsg'), 'err', 'Потрібні щонайменше назва і дата.');
     const add = (k, val) => { if (val) o[k] = val; };
     add('subtitle', fval('evSub')); add('hosts', fval('evHosts')); add('quality', fval('evQ')); add('age', fval('evAge'));
-    add('ratingName', fval('evRName')); add('description', noFileLinks($('evDesc').value));
+    add('ratingName', fval('evRName'));
+    if (fval('evEmbed')) { const pe = tgPostId(fval('evEmbed')); if (!pe) return admMsg($('evMsg'), 'err', 'Плеєр: потрібне посилання на пост публічного каналу, напр. https://t.me/назва/123 (приватні t.me/c/… не вбудовуються).'); o.embed = pe; } add('description', noFileLinks($('evDesc').value));
     if ($('evPick').checked) o.pick = fval('evPickNote') || true;
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
     // зберігаємо службові поля старого запису, яких немає у формі
@@ -3270,6 +3284,14 @@ detail.addEventListener('click', e => {
   if (nav) { e.preventDefault(); goNeighbour(nav.classList.contains('next') ? 'next' : 'prev'); return; }
 
   const sh = e.target.closest('a.sub-hint'); if (sh) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(sh.href); } return; }
+  const emb = e.target.closest('.p-embed');
+  if (emb) {
+    if (current) { markStarted(current); render(); }
+    const box = document.createElement('div'); box.className = 'tg-embed';
+    const close = emb.parentElement.querySelector('.close');
+    emb.parentElement.replaceWith(box); if (close) box.appendChild(close);
+    mountTgEmbed(box, emb.dataset.embed); return;
+  }
   const watch = e.target.closest('a.watch, a.p-play');
   if (watch) {
     if (current) { markStarted(current); render(); }

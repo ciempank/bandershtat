@@ -861,6 +861,12 @@
   .p-play { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; text-decoration: none; }
   .p-play span { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: rgba(10,10,12,.62); border: 2px solid rgba(255,255,255,.85); color: #fff; font-size: 32px; transition: .15s; }
   .p-play .ic { margin-left: 3px; vertical-align: 0; }
+  button.p-play { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; color: #fff; }
+  .p-embed { grid-auto-flow: row; align-content: center; gap: 8px; }
+  .p-embed small { font-size: 13px; font-weight: 600; text-shadow: 0 1px 4px rgba(0,0,0,.8); }
+  .tg-embed { position: relative; min-height: 220px; background: #0b0b0d; padding: 44px 0 0; }
+  .tg-embed iframe { display: block; width: 100% !important; min-width: 0 !important; }
+  .tg-load { position: absolute; inset: 0; display: grid; place-items: center; color: #aaa; font-size: 14px; pointer-events: none; }
   .p-play:hover span, .p-play:focus-visible span { background: var(--accent); transform: scale(1.06); }
   .d-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
   .d-top .eye { flex-shrink: 0; }
