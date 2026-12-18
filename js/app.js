@@ -584,10 +584,29 @@ function posterFit(img) {
   box.classList.toggle('pfit', fit);
   if (fit) box.style.setProperty('--pbg', `url("${img.currentSrc || img.src}")`);
 }
+/* Обкладинка за датою: posters/by-date/РРРРММДД.webp (досить завантажити файл у теку — скрипти не потрібні).
+   Має перевагу над автообкладинкою posters/t/, але не над постером, вказаним вручну.
+   Якщо в одну дату кілька випусків — posters/by-date/РРРРММДД-<категорія>.webp (20221007-smackdown.webp); RAW і SmackDown беруть і просту назву. */
+const POSTER_DATE_DIR = 'posters/by-date/';
+let DATE_EPS = null;
+function datePosters(v) {
+  if (!v.date || !v.category) return [];
+  if (!DATE_EPS) { DATE_EPS = {}; for (const x of VIDEOS) if (x.date) DATE_EPS[x.date] = (DATE_EPS[x.date] || 0) + 1; }
+  const d = POSTER_DATE_DIR + v.date.replace(/-/g, '');
+  if ((DATE_EPS[v.date] || 0) < 2) return [d + '.webp'];
+  const cat = String(v.category).toLowerCase().replace(/[^a-z0-9]/g, '');
+  return /^(raw|smackdown)$/.test(cat) ? [`${d}-${cat}.webp`, d + '.webp'] : [`${d}-${cat}.webp`];
+}
 function posterHTML(v) {
   const ph = `<div class="ph" style="background:${grad(v.title)}">${esc(v.title)}</div>`;
-  if (v.poster) return `<img src="${esc(v.poster)}" alt="" loading="lazy" data-fb="${esc(ph)}" onload="posterFit(this)" onerror="this.outerHTML=this.dataset.fb">`;
-  return ph;
+  const auto = !v.poster || v.poster.startsWith(POSTER_AUTO_DIR);
+  const srcs = [...(auto ? datePosters(v) : []), v.poster].filter(Boolean);
+  if (!srcs.length) return ph;
+  return `<img src="${esc(srcs[0])}" alt="" loading="lazy" data-alt="${esc(srcs.slice(1).join('|'))}" data-fb="${esc(ph)}" onload="posterFit(this)" onerror="posterNext(this)">`;
+}
+function posterNext(img) {   // наступна обкладинка зі списку, а коли їх нема — заглушка
+  const rest = img.dataset.alt ? img.dataset.alt.split('|') : [];
+  if (rest.length) { img.dataset.alt = rest.slice(1).join('|'); img.src = rest[0]; } else img.outerHTML = img.dataset.fb;
 }
 /* ---------- ОЦІНКИ ----------
    VIEWER_RATINGS — оцінки підписників з таблиць каналу.
