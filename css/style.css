@@ -957,7 +957,7 @@
     .tb-in, .topbar.compact .tb-in { display: grid; height: auto; align-items: center; justify-items: center; transition: none; }
     .tb-in { grid-template: "s c logo t d" auto "nav nav nav nav nav" auto / 38px 38px minmax(0, 1fr) 38px 38px; gap: 2px 8px; padding: 8px 14px 4px; }
     .tb-right, .topbar.searching .tb-right { display: contents; }
-    .tb-logo { grid-area: logo; } .tb-sbtn { grid-area: s; } #newsBtn { grid-area: c; } #chanBtn { grid-area: t; } .tb-don { grid-area: d; } .tb-fs { grid-area: c; }
+    .tb-logo { grid-area: logo; } .tb-sbtn { grid-area: s; } #newsBtn { grid-area: c; } #donBtn { grid-area: t; } #chanBtn { grid-area: d; } .tb-fs { grid-area: c; }
     .tb-nav, .tb-search { grid-area: nav; width: 100%; }
     .tb-in:has(.tb-fs:not([hidden])) #newsBtn { display: none; }        /* у Telegram на цьому місці «На весь екран»; «Канал» є внизу сторінки */
     .tb-logo img { height: 84px; max-width: min(46vw, calc(100vw - 212px)); margin: 0; }

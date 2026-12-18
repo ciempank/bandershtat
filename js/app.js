@@ -7,7 +7,7 @@ const SITE = {
   logo: 'https://raw.githubusercontent.com/ciempank/bandershtat/main/posters/wwelookslogo.png',             // логотип (пряме посилання)
   channel: 'https://t.me/CCOLooksBot',                 // кнопка «Підписка»
   news: 'https://t.me/TheWWELooks',                    // кнопка «Канал»
-  donate: 'https://base.monobank.ua/wwelooks',         // кнопка «Підтримати»
+  donate: 'https://monobase.com.ua/@wwelooks/donate',  // кнопка «Задонатити»
   newDays: 7,  // скільки днів випуск вважається «НОВЕ»
   goatcounter: '',  // лічильник переглядів: код з GoatCounter, напр. 'wwelooks' (порожньо — вимкнено)
   repo: 'ciempank/bandershtat',  // репозиторій GitHub, де лежить сайт (для режиму адміна)
@@ -182,8 +182,8 @@ $('footer').innerHTML = `
     <div><b>${esc(SITE.name)}</b><br><span>Переклад і озвучення · ${new Date().getFullYear()}</span></div>
     <div class="f-links">
       ${SITE.news ? `<a href="${esc(SITE.news)}" target="_blank" rel="noopener">📢 Канал</a>` : ''}
-      ${SITE.channel ? `<a href="${esc(SITE.channel)}" target="_blank" rel="noopener">⭐ Підписка</a>` : ''}
       ${SITE.donate ? `<a href="${esc(SITE.donate)}" target="_blank" rel="noopener">💛 Підтримати проєкт</a>` : ''}
+      ${SITE.channel ? `<a href="${esc(SITE.channel)}" target="_blank" rel="noopener">⭐ Підписка</a>` : ''}
       <a href="#admin" class="f-admin" title="Для авторів">🛠</a>
     </div>
   </div>`;
