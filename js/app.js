@@ -156,7 +156,12 @@ if (inTelegram) {
     }
   } catch (e) {}
   // відкрили за посиланням «Поділитися» (…?startapp=v-…) — одразу на ту сторінку
-  try { const sp = tg.initDataUnsafe && tg.initDataUnsafe.start_param; if (sp && !location.hash) history.replaceState(null, '', '#' + sp); } catch (e) {}
+  // (Telegram кладе в адресу свої параметри «#tgWebAppData=…», тож порожньою вона не буває — їх замінюємо)
+  try {
+    const raw = location.hash + '&' + location.search, m = raw.match(/tgWebAppStartParam=([A-Za-z0-9_-]+)/);
+    const sp = (tg.initDataUnsafe && tg.initDataUnsafe.start_param) || (m && m[1]);
+    if (sp && (!location.hash || /^#tgWebApp/.test(location.hash))) history.replaceState(null, '', location.pathname + location.search.replace(/[?&]tgWebApp[^&]*/g, '') + '#' + sp);
+  } catch (e) {}
   // щоб свайп по списку не згортав застосунок (Telegram 7.7+)
   try { if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7') && tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
 }
