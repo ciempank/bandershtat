@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797549026847,
+ "updatedAt": 1797557398005,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3302,6 +3302,32 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/86"
+    }
+   ]
+  },
+  "p1200": {
+   "title": "Night of Champions 2012",
+   "category": "PLE",
+   "date": "2012-09-16",
+   "poster": "posters/t/1200.webp",
+   "link": "https://t.me/c/2154937311/1200",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "14+",
+   "pick": true,
+   "segments": [
+    "7:33 — 1️⃣ #TheMiz (c) vs. #ReyMysterio vs. #SinCara vs. #CodyRhodes — WWE Intercontinental Title Fatal Four Way Match",
+    "29:46 — 2️⃣ #KofiKingston & #RTruth (c) vs. #DanielBryan & #Kane — WWE Tag Team Title Match",
+    "44:33 — 3️⃣ #Cesaro (c) vs. #ZackRyder — WWE United States Title Match",
+    "57:38 — 4️⃣ #RandyOrton vs. #DolphZiggler",
+    "1:20:33 — 5️⃣ #Layla (c) vs. #EveTorres — WWE Divas Title Match",
+    "1:38:46 — 6️⃣ #Sheamus (c) vs. #AlbertoDelRio — World Heavyweight Title Match",
+    "2:08:33 — 7️⃣ #CMPunk (c) vs. #JohnCena — WWE Heavyweight Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1199"
     }
    ]
   }
