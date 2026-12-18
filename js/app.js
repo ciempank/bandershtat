@@ -12,7 +12,7 @@ const SITE = {
   goatcounter: '',  // лічильник переглядів: код з GoatCounter, напр. 'wwelooks' (порожньо — вимкнено)
   repo: 'ciempank/bandershtat',  // репозиторій GitHub, де лежить сайт (для режиму адміна)
   branch: 'main',
-  miniApp: '',  // посилання на Mini App, напр. 'https://t.me/CCOLooksBot/catalog' — тоді «Поділитися» відкриває сторінку прямо в Telegram (порожньо — посилання на сайт)
+  miniApp: 'https://t.me/BazaLooksBot/based',  // посилання на Mini App — тоді «Поділитися» відкриває сторінку прямо в Telegram (порожньо — посилання на сайт)
 };
 
 /* Як правильно писати імена, які не вийде розбити автоматично.
