@@ -1428,7 +1428,8 @@ const R_SORT = [
   ['light', '⚖️ Найлегші', w => w && w.weight, 1],
   ['matches', '🤼 Найбільше матчів', (w, p) => countApps(p).matches || null, -1],   // матчі в наших випусках
 ];   // розширений пошук: усі умови разом (І)
-const placesOf = w => (w && w.from ? w.from.split(', ') : []);
+// «Washington, D.C.» / «Washington, District Of Columbia» — одне місце (столиця США), а не місто + штат Вашингтон
+const placesOf = w => (w && w.from ? w.from.replace(/\bWashington,\s*(?:D\.?\s?C\.?|District of Columbia)(?=,|$)/i, 'Washington D.C.').split(', ') : []);
 const ROSTER_CATS = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди', 'Інші', 'Команди', 'Персонал'];
 function personCats(p) {             // рестлер може бути одразу в кількох (Raw + Легенди)
   if (GROUP_SET.has(p.low)) return ['Команди'];
@@ -1491,7 +1492,7 @@ const PLACE_UA = { USA: 'США', Canada: 'Канада', UK: 'Велика Бр
   Russia: 'Росія', Moldova: 'Молдова', Bulgaria: 'Болгарія', Croatia: 'Хорватія', Israel: 'Ізраїль', Egypt: 'Єгипет', Iran: 'Іран', India: 'Індія', Samoa: 'Самоа', Fiji: 'Фіджі', Cuba: 'Куба', 'Puerto Rico': 'Пуерто-Рико',
   Nigeria: 'Нігерія', Ghana: 'Гана', Guinea: 'Гвінея', Guyana: 'Гаяна', Chile: 'Чилі', Malta: 'Мальта',
   California: 'Каліфорнія', 'New York': 'Нью-Йорк', 'New York City': 'Нью-Йорк (місто)', Texas: 'Техас', Florida: 'Флорида', Minnesota: 'Міннесота', Georgia: 'Джорджія', Michigan: 'Мічиган', 'North Carolina': 'Північна Кароліна',
-  'South Carolina': 'Південна Кароліна', Pennsylvania: 'Пенсильванія', 'New Jersey': 'Нью-Джерсі', Ohio: 'Огайо', Illinois: 'Іллінойс', Washington: 'Вашингтон', Tennessee: 'Теннессі', Massachusetts: 'Массачусетс', Indiana: 'Індіана',
+  'South Carolina': 'Південна Кароліна', Pennsylvania: 'Пенсильванія', 'New Jersey': 'Нью-Джерсі', Ohio: 'Огайо', Illinois: 'Іллінойс', Washington: 'Вашингтон', 'Washington D.C.': 'Вашингтон (округ Колумбія)', Tennessee: 'Теннессі', Massachusetts: 'Массачусетс', Indiana: 'Індіана',
   Oklahoma: 'Оклахома', Hawaii: 'Гаваї', Virginia: 'Вірджинія', Alabama: 'Алабама', Missouri: 'Міссурі', Connecticut: 'Коннектикут', Iowa: 'Айова', Nebraska: 'Небраска', Maryland: 'Меріленд', Nevada: 'Невада', Louisiana: 'Луїзіана',
   Arizona: 'Аризона', Arkansas: 'Арканзас', Kansas: 'Канзас', Kentucky: 'Кентуккі', Colorado: 'Колорадо', Mississippi: 'Міссісіпі', Oregon: 'Орегон', Wisconsin: 'Вісконсин', Utah: 'Юта', Idaho: 'Айдахо', 'New Mexico': 'Нью-Мексико',
   'New Hampshire': 'Нью-Гемпшир', 'South Dakota': 'Південна Дакота', Ontario: 'Онтаріо', Quebec: 'Квебек', Alberta: 'Альберта', 'British Columbia': 'Британська Колумбія', Manitoba: 'Манітоба', 'Nova Scotia': 'Нова Шотландія',
