@@ -1464,7 +1464,7 @@ function countApps(p) {
 function holds(w, t) { return !!w && (((w.titles || {})[t] || 0) + ((w.awards || {})[t] || 0)) > 0; }
 /* Фільтри рестлерів: одразу видно лише 5 головних титулів і 5 найчастіших місць, решта — через пошук у самому фільтрі */
 const ADV_TOP = 5, ADV_MAX = 8;
-const TOP_TITLES = ['WWE Championship', 'World Heavyweight Championship', 'Intercontinental Championship', 'United States Championship', "Women's Championship"];
+const TOP_TITLES = ['WWE Championship', 'World Heavyweight Championship', 'Intercontinental Championship', 'United States Championship', "WWE Women's Championship"];
 const advQ = { t: '', p: '' };
 // українські назви місць (у базі — англійською): для пошуку й підказки
 const PLACE_UA = { USA: 'США', Canada: 'Канада', UK: 'Велика Британія', England: 'Англія', Scotland: 'Шотландія', Ireland: 'Ірландія', 'Northern Ireland': 'Північна Ірландія', Japan: 'Японія', Mexico: 'Мексика',
@@ -1785,7 +1785,7 @@ const TITLE_RULES = [
   [/\bnwa\b.*tag/, 'NWA World Tag Team Championship'], [/\btna\b.*tag/, 'TNA World Tag Team Championship'], [/\btna\b.*knockouts/, 'TNA Knockouts World Championship'], [/\btna\b/, 'TNA World Championship'],
   [/lucha underground/, 'Lucha Underground Championship'],
   [/північноамерикан\S* чемпіонк/, "NXT Women's North American Championship"], [/північноамерикан/, 'NXT North American Championship'],
-  [/інтерконтинентальн\S* чемпіонк/, "Women's Intercontinental Championship"], [/командн/, 'Tag Team Championship'], [/чемпіонки світу|чемпіонк\S* wwe/, "Women's Championship"], [/чемпіонк\S* сша/, "United States Women's Championship"], [/сша/, 'United States Championship'],
+  [/інтерконтинентальн\S* чемпіонк/, "Women's Intercontinental Championship"], [/командн/, 'World Tag Team Championship'], [/чемпіонки світу/, "Women's World Championship"], [/чемпіонк\S* wwe/, "WWE Women's Championship"], [/чемпіонк\S* сша/, "United States Women's Championship"], [/сша/, 'United States Championship'],
   [/nxt women'?s tag/, "NXT Women's Tag Team Championship"], [/nxt women'?s north american/, "NXT Women's North American Championship"],
   [/nxt north american/, 'NXT North American Championship'], [/nxt tag/, 'NXT Tag Team Championship'], [/nxt women'?s/, "NXT Women's Championship"],
   [/nxt cruiserweight/, 'NXT Cruiserweight Championship'], [/heritage cup/, 'NXT Heritage Cup'], [/nxt (united kingdom|uk) title|nxt uk championship/, 'NXT United Kingdom Championship'], [/\bnxt\b/, 'NXT Championship'],
@@ -1796,16 +1796,16 @@ const TITLE_RULES = [
   [/ecw.*tag/, 'ECW World Tag Team Championship'], [/ecw.*(television|\btv\b)/, 'ECW World Television Championship'], [/\becw\b/, 'ECW Heavyweight Championship'],
   [/women'?s intercontinental|жіноч\S* інтерконтинент/, "Women's Intercontinental Championship"], [/intercontinental|інтерконтинент/, 'Intercontinental Championship'],
   [/women'?s united states|united states women'?s|жіноч\S* .*сша/, "United States Women's Championship"], [/united states|\bu\.?s\.? title|\bсша\b/, 'United States Championship'],
-  [/women'?s tag/, "Women's Tag Team Championship"], [/tag team|tag title/, 'Tag Team Championship'],
+  [/women'?s tag/, "Women's Tag Team Championship"], [/smackdown tag|wwe tag/, 'WWE Tag Team Championship'], [/tag team|tag title/, 'World Tag Team Championship'],
   [/women'?s speed/, "WWE Women's Speed Championship"], [/\bspeed\b/, 'WWE Speed Championship'],
-  [/women'?s (world )?(title|championship)|raw women|smackdown women|wwe women/, "Women's Championship"],
+  [/divas/, 'Divas Championship'], [/women'?s world|smackdown women/, "Women's World Championship"], [/women'?s (title|championship)|raw women|wwe women/, "WWE Women's Championship"],
   [/universal/, 'Universal Championship'], [/world heavyweight|у важкій вазі/, 'World Heavyweight Championship'],
   [/european/, 'European Championship'], [/hardcore/, 'Hardcore Championship'], [/light heavyweight/, 'Light Heavyweight Championship'], [/cruiserweight/, 'Cruiserweight Championship'],
   [/24\/7/, '24/7 Championship'], [/million dollar/, 'Million Dollar Championship'],
   [/undisputed|wwe (heavyweight |world )?(title|championship)|wwf (title|championship)|титул wwe|чемпіона wwe/, 'WWE Championship'],
 ];
 const titleKey = phrase => { const p = phrase.toLowerCase().replace(/&#39;|’/g, "'");
-  if (/divas|money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualifying\b|eliminator|tournament|non[- ]title/.test(p)) return null;
+  if (/money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualifying\b|eliminator|tournament|non[- ]title/.test(p)) return null;
   for (const [re, t] of TITLE_RULES) if (re.test(p)) return ALL_TITLES[t] ? t : null; return null; };
 const TITLE_PHRASE = /([^<>:—–()]*?\b(?:Title|Championship)\b[^<>:—–()]*?\bMatch\b|матч\s+за\s+(?:титул|пояс)[^<>:—–()]*)/i;
 function linkTitle(html) {
@@ -2066,12 +2066,7 @@ function openWrestler(p) {
       `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</dd></dl>`;
     info += lastSeenHTML(apps);
     info += relationsHTML(WKEY[p.low]);
-    const tl = Object.entries(w.titles || {});
-    if (tl.length) {
-      const total = tl.reduce((s, [, n]) => s + n, 0);
-      info += `<div class="d-h">Чемпіонства · ${total}</div><div class="d-hint">Натисни на титул — побачиш, у кого їх найбільше</div>
-        <div class="belts">${tl.map(([t, n]) => `<a class="belt ${TITLE_IMAGES[t] ? 'has-img' : ''}" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">${TITLE_IMAGES[t] ? beltImg(t, 'bimg') : '🏆 '}${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
-    }
+    info += titleFamiliesHTML(w.titles);
     const aw = Object.entries(w.awards || {});
     if (aw.length) info += `<div class="d-h">Досягнення</div>
         <div class="belts">${aw.map(([t, n]) => `<a class="belt aw" href="#t-${encodeURIComponent(t)}" title="Рейтинг">⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
@@ -2140,6 +2135,27 @@ function openWrestler(p) {
 
 
 /* ---------- Рейтинг за титулом ---------- */
+/* Родини титулів (TITLE_FAMILIES у catalog-data.js): у профілі — сума чемпіонств у кожній родині, розгортається в усі титули */
+const TITLE_FAM_OF = {}, TITLE_ORDER = {};
+TITLE_FAMILIES.forEach(f => f.titles.forEach((t, i) => { TITLE_FAM_OF[t] = f.id; TITLE_ORDER[t] = i; }));
+const famOf = t => TITLE_FAM_OF[t] || 'other';
+function titleFamilies(titles) {
+  const tl = Object.entries(titles || {}).filter(([, n]) => n > 0);
+  return TITLE_FAMILIES.map(f => {
+    const list = tl.filter(([t]) => famOf(t) === f.id).sort((a, b) => (TITLE_ORDER[a[0]] ?? 99) - (TITLE_ORDER[b[0]] ?? 99) || b[1] - a[1]);
+    return { f, list, n: list.reduce((s, [, x]) => s + x, 0) };
+  }).filter(g => g.n);
+}
+function titleFamiliesHTML(titles) {
+  const groups = titleFamilies(titles);
+  if (!groups.length) return '';
+  const total = groups.reduce((s, g) => s + g.n, 0), one = groups.length === 1;
+  const belt = ([t, n]) => `<a class="belt ${TITLE_IMAGES[t] ? 'has-img' : ''}" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">${TITLE_IMAGES[t] ? beltImg(t, 'bimg') : '🏆 '}${esc(t)}<b>×${n}</b></a>`;
+  return `<div class="d-h">Чемпіонства · ${total}</div>
+    <div class="d-hint">${one ? 'Натисни на титул — побачиш, у кого їх найбільше' : 'Натисни на групу — побачиш усі титули в ній'}</div>
+    <div class="tfams">${groups.map(g => `<details class="tfam"${one ? ' open' : ''}><summary><span>${esc(g.f.name)}</span><b>${g.n}</b></summary>
+      <div class="belts">${g.list.map(belt).join('')}</div></details>`).join('')}</div>`;
+}
 const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
 for (const k in WRESTLERS) {
   const w = WRESTLERS[k];
@@ -2218,11 +2234,11 @@ function openCompare(a, b) {
   } else {
     let sa = 0, sb = 0;
     // row: значення зліва/справа; better: 1 — більше краще, -1 — менше краще, 0 — без переможця
-    const row = (label, va, vb, na, nb, better = 1) => {
+    const row = (label, va, vb, na, nb, better = 1, score = true) => {   // score: false — лише підсвітка, без бала (родини титулів)
       let ca = '', cb = '';
       if (better && na != null && nb != null && na !== nb) {
         const aWins = better > 0 ? na > nb : na < nb;
-        if (aWins) { ca = 'win'; sa++; } else { cb = 'win'; sb++; }
+        if (aWins) { ca = 'win'; if (score) sa++; } else { cb = 'win'; if (score) sb++; }
       }
       return `<div class="cmp-row"><div class="cv l ${ca}">${va ?? '—'}</div><div class="cl">${label}</div><div class="cv r ${cb}">${vb ?? '—'}</div></div>`;
     };
@@ -2241,6 +2257,9 @@ function openCompare(a, b) {
 
     rows += `<div class="cmp-sec">🏆 Чемпіонства</div>`;
     rows += row('<b>Усього</b>', `<b>${sum(A.titles)}</b>`, `<b>${sum(B.titles)}</b>`, sum(A.titles), sum(B.titles));
+    const fa = Object.fromEntries(titleFamilies(A.titles).map(g => [g.f.id, g.n])), fb = Object.fromEntries(titleFamilies(B.titles).map(g => [g.f.id, g.n]));
+    for (const f of TITLE_FAMILIES) { const x = fa[f.id] || 0, y = fb[f.id] || 0;
+      if (x || y) rows += row(`<b>${esc(f.name)}</b>`, x ? `<b>${x}</b>` : '—', y ? `<b>${y}</b>` : '—', x, y, 1, false); }
     const tnames = [...new Set([...Object.keys(A.titles || {}), ...Object.keys(B.titles || {})])]
       .sort((x, y) => (ALL_TITLES[y].holders - ALL_TITLES[x].holders) || x.localeCompare(y));
     for (const t of tnames) {
@@ -2975,9 +2994,10 @@ function bestMatchesHTML(key) {
 /* ---------- Вкладка «Рейтинги» ---------- */
 // 10 головних титулів кожної компанії (назви як у базі Notion)
 const MAIN_TITLES = {
-  WWE: ['WWE Championship', 'World Heavyweight Championship', 'Universal Championship', "Women's Championship",
-        'Intercontinental Championship', 'United States Championship', 'Tag Team Championship',
-        "Women's Tag Team Championship", "Women's Intercontinental Championship", "United States Women's Championship"],
+  WWE: ['WWE Championship', 'World Heavyweight Championship', 'Universal Championship', "WWE Women's Championship", "Women's World Championship",
+        'Intercontinental Championship', 'United States Championship', 'World Tag Team Championship', 'WWE Tag Team Championship',
+        "Women's Tag Team Championship", "Women's Intercontinental Championship", "United States Women's Championship",
+        'World Heavyweight Championship 2002–2013', "Women's Championship 1956–2010", 'Divas Championship', 'World Tag Team Championship 1971–2010'],
   AEW: ['AEW World Championship', "AEW Women's Championship", 'AEW International Championship', 'AEW TNT Championship',
         'AEW TBS Championship', 'AEW Tag Team Championship', 'AEW Trios Championship', "AEW Women's Tag Team Championship",
         'AEW National Championship', 'AEW Continental Championship'],
@@ -3423,7 +3443,7 @@ loadCloud(() => { renderTab(); if (current) openVideo(current); });
 const SG_ABBR = {
   us: ['t:United States Championship'], ic: ['t:Intercontinental Championship'], whc: ['t:World Heavyweight Championship'], wh: ['t:World Heavyweight Championship'],
   'ік': ['t:Intercontinental Championship'], 'юс': ['t:United States Championship'],
-  na: ['t:NXT North American Championship'], tt: ['t:Tag Team Championship'], wwe: ['t:WWE Championship', 'c:Raw', 'c:SmackDown'], uni: ['t:Universal Championship'],
+  na: ['t:NXT North American Championship'], tt: ['t:World Tag Team Championship', 't:WWE Tag Team Championship'], wwe: ['t:WWE Championship', 'c:Raw', 'c:SmackDown'], uni: ['t:Universal Championship'],
   wm: ['s:wrestlemania'], rr: ['s:royal rumble'], ss: ['s:summerslam', 's:survivor series'], mitb: ['s:money in the bank'], ec: ['s:elimination chamber'],
   kotr: ['s:king of the ring', 's:king & queen of the ring'], noc: ['s:night of champions'], snme: ["s:saturday night's main event"], cj: ['s:crown jewel'],
   hiac: ['s:hell in a cell'], er: ['s:extreme rules'], iyh: ['s:in your house'], sd: ['c:SmackDown'], lu: ['c:Lucha Underground'],
@@ -3431,7 +3451,7 @@ const SG_ABBR = {
 const SG_CAT_WORDS = { Raw: 'ро рав роу', SmackDown: 'смекдаун смакдаун смэкдаун', NXT: 'нхт некст нікст', AEW: 'аев ей и дабл ю', PLE: 'пле суперш ппв супершоу',
   'Класика': 'класика классика олдскул', 'Спецвипуски': 'спецвипуски документалки спецвыпуски', 'Lucha Underground': 'луча андеграунд', 'Безкоштовно': 'безкоштовно бесплатно free' };
 const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
-  [/women/i, 'жіночий женский'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/king of the ring/i, 'король рингу'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
+  [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/king of the ring/i, 'король рингу'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
 let SG = null;
 function sgBuild() {
   const L = [], low = t => String(t || '').toLowerCase(), cy = t => normQ(lat2cyr(t));

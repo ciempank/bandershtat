@@ -412,6 +412,15 @@
   .belt b { color: #f0c05a; margin-left: 4px; }
   .belt.aw { background: rgba(138,59,226,.12); border-color: rgba(138,59,226,.5); }
   .belt.aw b { color: #c49bff; }
+  .tfams { display: grid; gap: 6px; margin-top: 10px; }
+  .tfam { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; }
+  .tfam summary { display: flex; align-items: center; gap: 10px; padding: 10px 12px; cursor: pointer; list-style: none; font-weight: 700; }
+  .tfam summary::-webkit-details-marker { display: none; }
+  .tfam summary::after { content: ''; width: 7px; height: 7px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: -4px 2px 0 0; transition: .15s; }
+  .tfam[open] summary::after { transform: rotate(-135deg); margin-top: 3px; }
+  .tfam summary span { flex: 1; min-width: 0; }
+  .tfam summary b { color: #f0c05a; font-size: 18px; font-variant-numeric: tabular-nums; }
+  .tfam .belts { margin: 0; padding: 0 12px 12px; }
   table.rec { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
   .rec th { text-align: left; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; padding: 6px 4px; }
   .rec td { padding: 9px 4px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
