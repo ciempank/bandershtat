@@ -12,6 +12,7 @@ const SITE = {
   goatcounter: '',  // лічильник переглядів: код з GoatCounter, напр. 'wwelooks' (порожньо — вимкнено)
   repo: 'ciempank/bandershtat',  // репозиторій GitHub, де лежить сайт (для режиму адміна)
   branch: 'main',
+  miniApp: '',  // посилання на Mini App, напр. 'https://t.me/CCOLooksBot/catalog' — тоді «Поділитися» відкриває сторінку прямо в Telegram (порожньо — посилання на сайт)
 };
 
 /* Як правильно писати імена, які не вийде розбити автоматично.
@@ -66,7 +67,7 @@ const beltImg = (t, cls) => TITLE_IMAGES[t] ? `<img class="${cls}" src="${esc(TI
    pick        — «Вибір авторів» 🔥: pick: true або pick: 'чому варто глянути'
                  (випуск з'явиться в розділі «Вибір авторів» на головній)
    segments    — таймлайн. Можна вставляти прямо з каналу, з хештегами:
-                 '00:04:53 — Матч: #CMPunk vs. #SethRollins'
+                 '00:04:53 — Матч: #CMPunk vs #SethRollins'
                  Хештеги стануть клікабельними іменами.
    ===================================================================== */
 /* VIDEOS → js/catalog-data.js */
@@ -154,6 +155,8 @@ if (inTelegram) {
       tg.onEvent('fullscreenChanged', upd); tg.onEvent('contentSafeAreaChanged', upd); tg.onEvent('safeAreaChanged', upd); upd();
     }
   } catch (e) {}
+  // відкрили за посиланням «Поділитися» (…?startapp=v-…) — одразу на ту сторінку
+  try { const sp = tg.initDataUnsafe && tg.initDataUnsafe.start_param; if (sp && !location.hash) history.replaceState(null, '', '#' + sp); } catch (e) {}
   // щоб свайп по списку не згортав застосунок (Telegram 7.7+)
   try { if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7') && tg.disableVerticalSwipes) tg.disableVerticalSwipes(); } catch (e) {}
 }
@@ -309,7 +312,20 @@ for (const k in WRESTLERS) person(k);
 const FILE_RE = /(fex|fax)\.net|gofile\.io/i;
 const noFileLinks = s => String(s || '').split('\n').filter(l => !FILE_RE.test(l)).join('\n').trim();
 const cleanQuality = q => String(q || '').split(/\s*·\s*/).filter(x => x && !/реслінг_?гіг/i.test(x)).join(' · ');
+/* «vs.» → «vs» скрізь; «#StoneCold #SteveAustin» — два хештеги однієї людини підряд → один */
+const vsFix = s => String(s).replace(/\b(vs|VS|Vs)\.(?=\s|$)/g, 'vs');
+const tidyText = s => vsFix(s).replace(/#([\p{L}\p{N}_]+)(\s+)#([\p{L}\p{N}_]+)/gu, (m, x, sp, y) => aliasLow(x) === aliasLow(y) ? '#' + x : m);
+for (const d in MATCH_LIST) MATCH_LIST[d].forEach(r => { r[0] = vsFix(r[0]); });
+/* Назви з каналу з помилками: [було → стало]; правка з адмінки (інша назва) важливіша */
+const TITLE_FIX = {
+  "NXT GraysonWaller не очікувано з'явився на шоу НХТ та жорстко пройшовся по всіх — 28.07.2026": "Grayson Waller несподівано з'явився на NXT і жорстко пройшовся по всіх",
+};
+/* «Інтерв'ю CodyRhodes…» — хештег без # у назві → ім'я рестлера */
+const camelNames = s => String(s).replace(/\b\p{Lu}\p{Ll}+(?:\p{Lu}\p{Ll}*)+\b/gu, w => WKEY[w.toLowerCase()] ? nameLabel(w) : w);
 VIDEOS.forEach(v => {
+  if (v.title) v.title = camelNames(TITLE_FIX[v.title] || v.title);
+  if (v.segments) v.segments = v.segments.map(tidyText);
+  for (const f of ['title', 'subtitle', 'description']) if (v[f]) v[f] = tidyText(v[f]);
   if (v.quality) v.quality = cleanQuality(v.quality);
   if (v.description && FILE_RE.test(v.description)) v.description = noFileLinks(v.description) || undefined;
   v._id = v.id || ((v.date || 'x') + '-' + hash(v.title).toString(36));
@@ -526,7 +542,8 @@ function baseFilter(v, ignoreYear) {
   return true;
 }
 function renderHeader() {
-  $('sortBtn').innerHTML = `↕ ${saved.sortOld ? 'Старі' : 'Нові'}<span> спочатку</span>`;
+  $('sortDd').innerHTML = ddHTML('↕ ' + V_SORT.find(x => x[0] === sortMode())[1], V_SORT.map(([id, l]) =>
+    `<button class="dd-i ${sortMode() === id ? 'active' : ''}" data-vs="${id}">${l}</button>`).join(''), '', 'sort-b');
   $('sortBox').hidden = isBlocks();            // у блоках порядок сталий — сортувати нічого
   $('hideBtn').classList.toggle('on', saved.hideWatched);
   $('hideBtn').innerHTML = saved.hideWatched ? '🙈' : '👁';
@@ -939,6 +956,28 @@ function ratingChip(v) {
 
 // колір підсвітки картки при наведенні — за брендом (r,g,b)
 const CAT_GLOW = { Raw: '226,59,59', SmackDown: '58,160,255', PLE: '155,77,255', NXT: '242,194,48', AEW: '170,176,184', 'Безкоштовно': '47,191,113', 'Спецвипуски': '234,120,40', 'Lucha Underground': '200,40,40' };
+/* Найкращий матч випуску за оцінкою глядачів (з 5). Своя назва з адмінки (bestMatch) — важливіша.
+   На картці — лише коли спойлери не ховаються: випуск переглянуто або увімкнено «Оцінки». */
+const segShort = s => plainText(String(s).replace(TIME_RE, '').replace(/^[^\p{L}#]*/u, '').replace(/^\(\d[\d:]*\)\s*/, '')
+  .replace(/^[^:#]{0,60}\bMatch:\s*/i, '').split(' — ')[0].replace(/\s*\((w\/|[^)]*[,&])[^)]*\)/g, '').trim());   // без «(w/…)» і складу команд у дужках
+const BEST_M = new Map();
+function bestMatch(v) {
+  if (BEST_M.has(v)) return BEST_M.get(v);
+  let best = null;
+  if (v.bestMatch) best = { n: plainText(v.bestMatch, v), r: null };
+  else {
+    const mr = v.matchRatings || byDateR(v).matches;
+    if (mr && mr.length) { let mi = 0; for (const s of v.segments || []) if (IS_MATCH.test(s)) { const x = mr[mi++]; if (x != null && (!best || x > best.r)) best = { n: segShort(s), r: +x }; } }
+    else for (const [n, x] of matchList(v)) if (!best || x > best.r) best = { n, r: +x };
+  }
+  BEST_M.set(v, best);
+  return best;
+}
+function bestMatchHTML(v) {
+  if (!(saved.showRatings || isWatched(v))) return '';
+  const b = bestMatch(v); if (!b || !b.n) return '';
+  return `<div class="bm" title="Найкращий матч за оцінками глядачів">Найкращий матч: <b>${esc(b.n)}</b>${b.r != null ? ` · ★ ${fmtR(b.r)}/5` : ''}</div>`;
+}
 function card(v) {
   const w = isWatched(v), s = isStarted(v);
   return `
@@ -954,6 +993,7 @@ function card(v) {
       </div>
       <div class="title">${esc(v.title)}</div>
       <div class="meta">${vDate(v)}${ratingChip(v)}${GC ? ` <span class="vw" data-views="/v/${esc(v._id)}" hidden></span>` : ''}</div>
+      ${bestMatchHTML(v)}
     </a>`;
 }
 function section(title, items, more, sub) {
@@ -1151,7 +1191,7 @@ function openShow(s) {
   const v = showVideo(s), t = showStart(s), now = Date.now();
   if (v && t <= now) { replacing = true; location.replace('#v-' + v._id); return; }
   current = null;
-  const ms = s.matches || [], fake = { date: s.date, _id: '' };
+  const ms = (s.matches || []).map(vsFix), fake = { date: s.date, _id: '' };
   const line = m => /#/.test(m) ? linkTypes(withNames(m, fake), m) : linkUA(m);
   detail.innerHTML = `
     <div class="panel">
@@ -1189,10 +1229,13 @@ const HOME_BRANDS = [
   { c: 'Класика', label: '📼 Класика', bg: 'linear-gradient(135deg,#8a5a2b,#2a1808)', sub: 'шоу до 2010 року', third: true, img: 'posters/brand-classic.webp' },
 ];
 function renderHome() {
-  const counts = {}; VIDEOS.forEach(v => { counts[v.category] = (counts[v.category] || 0) + 1; if (isClassic(v)) counts[CLASSIC_CAT] = (counts[CLASSIC_CAT] || 0) + 1; });
+  const counts = {}, seen = {};   // seen — скільки з них глядач уже переглянув
+  VIDEOS.forEach(v => { const w = isWatched(v) ? 1 : 0;
+    counts[v.category] = (counts[v.category] || 0) + 1; seen[v.category] = (seen[v.category] || 0) + w;
+    if (isClassic(v)) { counts[CLASSIC_CAT] = (counts[CLASSIC_CAT] || 0) + 1; seen[CLASSIC_CAT] = (seen[CLASSIC_CAT] || 0) + w; } });
   const extra = Object.keys(counts).filter(c => !HOME_BRANDS.some(b => b.c === c)).map(c => ({ c, bg: 'linear-gradient(135deg,#3a3a3a,#141414)', sub: '' }));
   const tiles = [...HOME_BRANDS, ...extra].map(b => `<button class="hb-tile${counts[b.c] ? '' : ' empty'}${b.wide ? ' wide' : ''}${b.third ? ' third' : ''}" data-brand="${esc(b.c)}" style="background:linear-gradient(to top, rgba(0,0,0,.65), rgba(0,0,0,.05) 60%)${b.img ? `, url('${esc(b.img)}') center / cover no-repeat` : ''}, ${b.bg}">
-      <span class="hb-name">${esc(b.label || b.c)}</span><span class="hb-sub">${counts[b.c] ? `${counts[b.c]} ${pEp(counts[b.c])}` : 'скоро'}${b.sub ? ' · ' + esc(b.sub) : ''}</span></button>`).join('');
+      <span class="hb-name">${esc(b.label || b.c)}</span><span class="hb-sub">${counts[b.c] ? `${counts[b.c]} ${pEp(counts[b.c])}` : 'скоро'}${seen[b.c] ? ` · <span class="prog">переглянуто ${seen[b.c]}</span>` : b.sub ? ' · ' + esc(b.sub) : ''}</span></button>`).join('');
   const newest = [...VIDEOS].sort((a, b) => byDate(b, a));
   const cont = VIDEOS.filter(isStarted).sort((a, b) => saved.started[b._id] - saved.started[a._id]);
   const later = laterList();
@@ -1235,6 +1278,19 @@ function monthsHTML(items) {
   }
   return ms.map(m => `<div class="mg${m.items.length < 3 ? ' m' + m.items.length : ''}"><div class="mon"><span>${MONTHS_UA[+m.x - 1] || 'Без дати'}</span></div>${m.items.map(card).join('')}</div>`).join('');
 }
+/* Сортування випусків: нові / старі / найкращі за рік (топ за оцінкою глядачів, з 10) */
+const V_SORT = [['new', 'Нові спочатку'], ['old', 'Старі спочатку'], ['best', 'Найкращі за рік']];
+const BEST_N = 10;
+const sortMode = () => saved.sortMode || (saved.sortOld ? 'old' : 'new');
+function setSort(m) { saved.sortMode = m; saved.sortOld = m === 'old'; persist(); }
+// найкращі випуски року: лише ті, що мають оцінку глядачів, від вищої до нижчої
+const bestOf = items => items.map(v => [v, viewerRating(v)]).filter(x => x[1] != null)
+  .sort((a, b) => b[1] - a[1] || byDate(b[0], a[0])).slice(0, BEST_N).map(x => x[0]);
+// для головної «Випусків»: найсвіжіший рік, де оцінено хоча б 5 випусків
+function bestYear(list) {
+  const ys = [...new Set(list.map(yearOf))].sort().reverse();
+  return ys.find(y => list.filter(v => yearOf(v) === y && viewerRating(v) != null).length >= 5) || null;
+}
 function render() {
   renderHeader();
   const q = vq.trim().toLowerCase();
@@ -1252,10 +1308,19 @@ function render() {
     html += section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '');
     html += section('Останні випуски', newest.slice(0, 4), 'all', '');
     html += section('🔥 Вибір авторів', newest.filter(v => v.pick).slice(0, 4), newest.filter(v => v.pick).length > 4 ? 'cat:' + PICK_CAT : '', 'маст вотч');
+    const by = bestYear(newest);
+    if (by) html += section(`⭐ Найкраще за ${by}`, bestOf(newest.filter(v => yearOf(v) === by)).slice(0, 4), 'best:' + by, 'за оцінками глядачів');
     for (const c of [...KEY_CATS, ...moreCats().filter(c => c !== LATER_CAT && c !== PICK_CAT)]) {
       const items = newest.filter(v => inCat(v, c));
-      html += section(esc(c), items.slice(0, 4), 'cat:' + c, `${items.length} ${pEp(items.length)}`);
+      const sn = items.filter(isWatched).length;
+      html += section(esc(c), items.slice(0, 4), 'cat:' + c, `${items.length} ${pEp(items.length)}${sn ? ` · <span class="prog">переглянуто ${sn} з ${items.length}</span>` : ''}`);
     }
+  } else if (sortMode() === 'best') {
+    const ys = [...new Set(list.map(yearOf))].sort().reverse();
+    html += ys.map(y => { const top = bestOf(list.filter(v => yearOf(v) === y)); return top.length ? `
+      <div class="section-h">${esc(y)} <small>найкращі ${top.length} за оцінками глядачів</small></div>
+      <div class="grid">${top.map(card).join('')}</div>` : ''; }).join('')
+      || '<div class="section-h"><small>Для цих випусків ще немає оцінок глядачів</small></div>';
   } else {
     const groups = [];
     for (const v of list) {
@@ -1276,7 +1341,9 @@ grid.addEventListener('click', e => {
   const gy = e.target.closest('[data-goyear]'); if (gy) { activeYear = gy.dataset.goyear; render(); window.scrollTo(0, 0); return; }
   const m = e.target.closest('[data-more]'); if (!m) return;
   const v = m.dataset.more;
-  if (v === 'all') showAll = true; else activeCat = v.slice(4);
+  if (v === 'all') showAll = true;
+  else if (v.startsWith('best:')) { showAll = true; activeYear = v.slice(5); setSort('best'); }
+  else activeCat = v.slice(4);
   render(); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 $('filters').addEventListener('click', e => {
@@ -1294,7 +1361,7 @@ $('activeBar').addEventListener('click', e => {
   if (b.dataset.clear === 'all') showAll = false;
   render();
 });
-$('sortBtn').addEventListener('click', () => { saved.sortOld = !saved.sortOld; persist(); render(); });
+$('sortDd').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (b) { setSort(b.dataset.vs); render(); window.scrollTo(0, 0); } });
 $('hideBtn').addEventListener('click', () => { saved.hideWatched = !saved.hideWatched; persist(); render(); });
 $('rateBtn').addEventListener('click', () => { saved.showRatings = !saved.showRatings; persist(); render(); if (current) openVideo(current); });
 /* пошук-іконка: відкрити / закрити поле; червона крапка — якщо пошук активний */
@@ -1608,7 +1675,7 @@ const MATCH_TYPES = [
   ['inferno', 'Inferno Match', 'Ринг у вогні, програє той, хто загорівся', 'inferno'],
   ['first-blood', 'First Blood', 'Програє той, у кого першого піде кров', 'first blood'],
   ['lumberjack', 'Lumberjack Match', 'Навколо рингу — рестлери, які не дають утекти', 'lumberjack'],
-  ['mask-vs-mask', 'Mask vs. Mask', 'Переможений знімає маску', 'mask vs\\.? mask'],
+  ['mask-vs-mask', 'Mask vs Mask', 'Переможений знімає маску', 'mask vs\\.? mask'],
   ['chain', 'Chain Match', 'Суперники скуті ланцюгом', '\\bchain\\b'],
   ['strap', 'Strap Match', 'Суперники зв’язані ременем', '\\bstrap\\b'],
   ['pole', 'On a Pole', 'Предмет висить на жердині в кутку рингу', '(?:human monies )?on a pole'],
@@ -1789,6 +1856,16 @@ function autoMatchesHTML(v) {
     <ul class="seg">${list.map((m, i) =>
       `<li class="match${sp ? ' spoil' : ''}"><span class="n">${i + 1}.</span><span class="txt">${linkUA(m[0])}<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span></span></li>`).join('')}</ul>`;
 }
+/* «Поділитися»: у Telegram — вікно вибору чату, у браузері — системне «Поділитися» або копія посилання */
+const shareURL = h => SITE.miniApp ? SITE.miniApp + '?startapp=' + h.slice(1).replace(/[^A-Za-z0-9_-]/g, '_') : location.origin + location.pathname + h;
+const shareBtnHTML = (h, text, cls = 'mark share') => `<button class="${cls}" data-share="${esc(h)}" data-stext="${esc(text)}">↗ Поділитися</button>`;
+async function doShare(b) {
+  const url = shareURL(b.dataset.share), text = b.dataset.stext || SITE.name;
+  if (inTelegram) { tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text)); return; }
+  if (navigator.share) { try { await navigator.share({ title: text, url }); } catch (e) {} return; }
+  try { await navigator.clipboard.writeText(url); b.textContent = '✓ Посилання скопійовано'; setTimeout(() => { b.textContent = '↗ Поділитися'; }, 2500); }
+  catch (e) { window.prompt('Посилання', url); }
+}
 const laterBtnHTML = v => `<button class="mark later ${isLater(v) ? 'on' : ''}" id="laterBtn">🔖 ${isLater(v) ? 'У списку' : 'Подивитися потім'}</button>`;
 const is480 = l => /480p/i.test(l.label);
 /* Вбудований плеєр Telegram — тільки для постів ПУБЛІЧНОГО каналу (t.me/назва/123); приватні t.me/c/… вбудувати не можна */
@@ -1847,6 +1924,7 @@ function openVideo(v) {
           </div>
           ${SITE.channel && v.category !== FREE_CAT ? `<a class="sub-hint" href="${esc(SITE.channel)}" target="_blank" rel="noopener" data-ext>Не відкривається? <b>Оформи підписку</b></a>` : ''}
           ${laterBtnHTML(v)}
+          ${shareBtnHTML('#v-' + v._id, v.title)}
         </div>
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-v-${esc(v._id)}">✏️ Редагувати випуск</a>` : ''}
         ${(v.extraLinks || []).filter(l => !is480(l)).map(l => `<a class="alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
@@ -1952,7 +2030,7 @@ function relationsHTML(key) {
 function lastSeenHTML(apps) {
   const any = apps[0], match = apps.find(a => a.match); if (!any) return '';
   const row = (l, a) => `<a class="last-i" href="#v-${esc(a.v._id)}"><div class="last-p">${posterHTML(a.v)}</div><div><small>${l}</small><b>${esc(a.v.title)}</b><span>${vDate(a.v)}</span></div><i>›</i></a>`;
-  return `<div class="d-h">Востаннє у випусках</div><div class="last">${match && match.v === any.v ? row('Останній матч і поява', any) : (match ? row('Останній матч', match) : '') + row('Остання поява', any)}</div>`;
+  return `<div class="d-h">Востаннє в нашому каталозі</div><div class="last">${match && match.v === any.v ? row('Останній матч і поява в каталозі', any) : (match ? row('Останній матч у каталозі', match) : '') + row('Остання поява в каталозі', any)}</div>`;
 }
 
 /* ---------- Сторінка рестлера ---------- */
@@ -2017,6 +2095,7 @@ function openWrestler(p) {
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
   if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
   if (w) info += `<a class="alt cmp-btn" href="#vs-${esc(WKEY[p.low])}~">⚔ Порівняти з іншим рестлером</a>`;
+  info += shareBtnHTML('#w-' + (WKEY[p.low] || p.raw), nameLabel(p.raw) + ' — ' + SITE.name, 'alt share-btn');
   if (w && w.cagematch) info += `<a class="alt" href="${esc(w.cagematch)}" target="_blank" rel="noopener">📖 Повний профіль на Cagematch ↗</a>`;
   if (w && w.updated) info += `<div class="d-hint" style="margin-top:8px;text-align:center">Дані оновлено ${fmtDate(w.updated)}</div>`;
   const appsHTML = apps.length ? `
@@ -2257,7 +2336,7 @@ function parsePost(text) {
   let mn = 0;
   const asMatch = b0 => {                 // «🤩 …», «🟥 …», «2️⃣#…» → «N️⃣ …»
     let body = /\bvs\.?|проти/i.test(b0) ? b0.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : b0;
-    body = body.replace(/\bvs,\s*/gi, 'vs. ');   // (тіло вже без смайлика в кінці)
+    body = body.replace(/\bvs,\s*/gi, 'vs ');   // (тіло вже без смайлика в кінці)
     const k = body.match(/^\s*((?:[0-9]️?⃣)+|🔟)\s*/u);
     if (k) return `${keycap(++mn)} ${body.slice(k[0].length)}`;
     const e = body.match(/^\s*[\p{Extended_Pictographic}️‍]+\s*/u);
@@ -2507,9 +2586,10 @@ function openVideoEditor(id) {
         <label>Вік<input id="evAge" value="${esc(v.age || '')}" placeholder="16+"></label>
         <label>Назва для оцінок (якщо не знаходить)<input id="evRName" value="${esc(v.ratingName || '')}"></label>
       </div>
+      <label>Найкращий матч на картці (необов'язково — інакше сам за оцінками глядачів)<input id="evBest" value="${esc(v.bestMatch || '')}" placeholder="#CodyRhodes vs #DrewMcIntyre"></label>
       ${placeFieldsHTML(isNew ? null : placeOf(v))}
       <label>Опис<textarea id="evDesc" rows="3">${esc(v.description || '')}</textarea></label>
-      <label>Таймлайн — кожен сегмент з нового рядка (імена через #)<textarea id="evSeg" rows="10" placeholder="00:00:03 — Початок шоу&#10;00:04:53 — 1️⃣ #CMPunk vs. #DrewMcIntyre">${esc((v.segments || []).join('\n'))}</textarea></label>
+      <label>Таймлайн — кожен сегмент з нового рядка (імена через #)<textarea id="evSeg" rows="10" placeholder="00:00:03 — Початок шоу&#10;00:04:53 — 1️⃣ #CMPunk vs #DrewMcIntyre">${esc((v.segments || []).join('\n'))}</textarea></label>
       <div class="adm-btns"><button class="watch" id="evSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="evDel">🗑 Видалити</button>'}</div>
       <div id="evMsg" hidden></div>
     </div></div>`;
@@ -2535,7 +2615,7 @@ function openVideoEditor(id) {
     if (!o.title || !o.date) return admMsg($('evMsg'), 'err', 'Потрібні щонайменше назва і дата.');
     const add = (k, val) => { if (val) o[k] = val; };
     add('subtitle', fval('evSub')); add('hosts', fval('evHosts')); add('quality', fval('evQ')); add('age', fval('evAge'));
-    add('ratingName', fval('evRName'));
+    add('ratingName', fval('evRName')); add('bestMatch', fval('evBest'));
     if (EMBED_ON && fval('evEmbed')) { const pe = tgPostId(fval('evEmbed')); if (!pe) return admMsg($('evMsg'), 'err', 'Плеєр: потрібне посилання на пост публічного каналу, напр. https://t.me/назва/123 (приватні t.me/c/… не вбудовуються).'); o.embed = pe; } add('description', noFileLinks($('evDesc').value));
     if ($('evPick').checked) o.pick = fval('evPickNote') || true;
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
@@ -2667,7 +2747,7 @@ function openShowEditor(id) {
       ${s.place && !showPlace(s) ? `<div class="d-hint">Було текстом: ${esc(s.place)}</div>` : ''}
       <label>Постер (пряме посилання, 16:9)<input id="esPoster" value="${esc(s.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
       <div class="adm-prev"><img id="esPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
-      <label>Заявлені матчі — кожен з нового рядка (імена через # стануть посиланнями)<textarea id="esMatches" rows="8" placeholder="World Heavyweight Championship: #CMPunk vs. #Gunther">${esc((s.matches || []).join('\n'))}</textarea></label>
+      <label>Заявлені матчі — кожен з нового рядка (імена через # стануть посиланнями)<textarea id="esMatches" rows="8" placeholder="World Heavyweight Championship: #CMPunk vs #Gunther">${esc((s.matches || []).join('\n'))}</textarea></label>
       <label>Опис (необов'язково)<textarea id="esDesc" rows="3">${esc(s.desc || '')}</textarea></label>
       <label>Посилання на показ / анонс у Telegram (необов'язково)<input id="esLink" value="${esc(s.link || '')}" placeholder="https://t.me/…"></label>
       <label>Випуск у каталозі<select id="esVideo"><option value="">Знайти самому за датою</option>${near.map(v => `<option value="${esc(v._id)}"${v._id === s.video ? ' selected' : ''}>${esc(v.title)} · ${vDate(v)}</option>`).join('')}</select></label>
@@ -3162,7 +3242,8 @@ $('ratingsBody').addEventListener('click', e => {
 function updateBack() {
   const can = detail.classList.contains('open') || tab !== 'home';
   if (inTelegram) can ? tg.BackButton.show() : tg.BackButton.hide();
-  const f = document.getElementById('backFab'); if (f) f.hidden = !can;
+  // маленька кнопка внизу — лише на відкритій сторінці (випуск, рестлер…), на вкладках вона не потрібна
+  const f = document.getElementById('backFab'); if (f) f.hidden = !detail.classList.contains('open');
 }
 function showOverlay() {
   detail.classList.add('open');
@@ -3288,6 +3369,7 @@ detail.addEventListener('click', e => {
   if (e.target.closest('#markBtn')) {
     setWatched(current, !isWatched(current)); openVideo(current); render(); return;
   }
+  const shb = e.target.closest('[data-share]'); if (shb) { doShare(shb); return; }
   const lb = e.target.closest('#laterBtn');
   if (lb) { setLater(current, !isLater(current)); lb.outerHTML = laterBtnHTML(current); render(); return; }
   const nav = e.target.closest('[data-nav]');

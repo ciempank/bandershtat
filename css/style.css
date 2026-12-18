@@ -490,9 +490,9 @@
   .hb-name { font-size: 30px; font-weight: 900; letter-spacing: -.5px; line-height: 1; text-transform: uppercase; font-style: italic; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
   .hb-sub { font-size: 12px; opacity: .85; margin-top: 6px; font-weight: 600; }
   @media (min-width: 601px) {          /* ПК: по центру 4 квадрати, під ними 2 банери рівно по краях верхнього ряду */
-    .hb-grid { grid-template-columns: repeat(12, 1fr); gap: 14px; max-width: 920px; margin: 0 auto; }
-    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 1 / 1; padding: 16px 18px; }
-    .hb-tile.wide { grid-column: span 6; aspect-ratio: 8 / 3; min-height: 0; }
+    .hb-grid { grid-template-columns: repeat(12, 1fr); gap: 14px; }      /* на всю ширину — рівно з розкладом і рештою блоків */
+    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 4 / 3; padding: 16px 18px; }
+    .hb-tile.wide { grid-column: span 6; aspect-ratio: 3 / 1; min-height: 0; }
     .hb-tile.third { grid-column: span 4; aspect-ratio: auto; height: 130px; }
     .hb-tile.third .hb-name { font-size: clamp(15px, 1.9vw, 22px); }
     .hb-name { font-size: clamp(15px, 2.2vw, 24px); }
@@ -502,9 +502,9 @@
     .hb-grid { grid-template-columns: repeat(6, 1fr); gap: 10px; }
     .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 1 / 1; padding: 12px 14px; }
     .hb-tile.wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: 96px; }
-    .hb-tile.third { grid-column: span 2; aspect-ratio: auto; min-height: 0; height: 92px; padding: 10px 8px; }
+    .hb-tile.third { grid-column: span 2; aspect-ratio: auto; min-height: 104px; height: auto; padding: 10px 8px; }
     .hb-tile.third .hb-name { font-size: clamp(11px, 3.1vw, 14px); letter-spacing: -.5px; }
-    .hb-tile.third .hb-sub { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hb-tile.third .hb-sub { font-size: 10.5px; line-height: 1.25; margin-top: 4px; }       /* підпис повністю, у кілька рядків */
     .hb-name { font-size: clamp(17px, 5.4vw, 22px); }
     .hb-tile.wide .hb-name { font-size: 24px; }
   }
@@ -675,6 +675,7 @@
       padding: 7px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(16,16,20,.72); color: #fff;
       font: 700 13px/1 inherit; font-family: inherit; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 4px 16px rgba(0,0,0,.45); opacity: .9; }
     .back-fab:active { transform: scale(.95); }
+    .detail.open { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }   /* щоб «Назад» не закривав низ сторінки */
   }
   .adm-bar a { background: #f6cf4f; color: #111; font-weight: 900; font-size: 12px; padding: 7px 11px; border-radius: 999px; text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
   .adm-msg { margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.45; }
@@ -961,13 +962,16 @@
   @media (max-width: 900px) {
     .topbar::before, .topbar.compact::before { top: 0; border-top: none; transition: none; }
     .tb-in, .topbar.compact .tb-in { display: grid; height: auto; align-items: center; justify-items: center; transition: none; }
-    .tb-in { grid-template: "s c logo t d" auto "nav nav nav nav nav" auto / 38px 38px minmax(0, 1fr) 38px 38px; gap: 2px 8px; padding: 8px 14px 4px; }
+    /* зліва пошук (і «На весь екран» у Telegram), справа «Підписка»; «Канал» і «Задонатити» — лише внизу сторінки */
+    .tb-in { grid-template: "s c logo d d" auto "nav nav nav nav nav" auto / 44px 44px minmax(0, 1fr) 44px 44px; gap: 2px 8px; padding: 8px 14px 4px; }
     .tb-right, .topbar.searching .tb-right { display: contents; }
-    .tb-logo { grid-area: logo; } .tb-sbtn { grid-area: s; } #newsBtn { grid-area: c; } #donBtn { grid-area: t; } #chanBtn { grid-area: d; } .tb-fs { grid-area: c; }
+    .tb-logo { grid-area: logo; } .tb-sbtn { grid-area: s; justify-self: start; } #chanBtn { grid-area: d; justify-self: end; } .tb-fs { grid-area: c; }
+    #newsBtn, #donBtn { display: none !important; }
     .tb-nav, .tb-search { grid-area: nav; width: 100%; }
-    .tb-in:has(.tb-fs:not([hidden])) #newsBtn { display: none; }        /* у Telegram на цьому місці «На весь екран»; «Канал» є внизу сторінки */
-    .tb-logo img { height: 84px; max-width: min(46vw, calc(100vw - 212px)); margin: 0; }
-    .tb-link, .tb-don, .tb-sbtn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 16px; }
+    .tb-logo img { height: 84px; max-width: min(46vw, calc(100vw - 240px)); margin: 0; }
+    .tb-link, .tb-sbtn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 16px; }
+    .tb-don { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px; border-radius: 999px; font-size: 11px; letter-spacing: .3px; white-space: nowrap; }
+    .tb-don span { display: inline; }
     .tb-link { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
     .tb-link[hidden] { display: none; }
     .tb-nav { justify-content: space-between; gap: 4px; max-width: 440px; min-width: 0; }
@@ -1006,3 +1010,9 @@
   .yg-i.chance { border-style: dashed; }
   .yg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
   .k-young .k-cnt { white-space: nowrap; }
+
+  /* «Найкращий матч» на картці випуску — один рядок під датою */
+  .item .bm { margin-top: 3px; font-size: 12px; line-height: 1.3; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item .bm b { color: var(--text); font-weight: 600; }
+  .share-btn { margin-top: 8px; }
+  .prog { color: #7fd99a; font-weight: 700; }

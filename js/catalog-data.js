@@ -7453,9 +7453,11 @@ const VIDEOS = [
     ],
   },
   {
-    title: 'SmackDown — Епізод 1',
+    id: '2026-12-05-lwgvql',            // стара адреса й позначки глядачів лишаються
+    title: 'SMACKDOWN — 04.12.2026',
+    subtitle: 'Епізод 1',
     category: 'SmackDown',
-    date: '2026-12-05',
+    date: '2026-12-04',
     poster: 'https://i.ibb.co/ymkYL2Wc/WWE-Smack-Down-2026-1.jpg',
     link: 'https://t.me/c/2154937311/2264',
 	segments: [
