@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797649903766,
+ "updatedAt": 1797650138115,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3211,6 +3211,17 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
    "age": "14+",
+   "segments": [
+    "00:04:01 — #JohnCena — відкриття шоу, правила турніру та презентація учасників",
+    "00:07:01 — 1️⃣ Singles Match: #LivMorgan vs. #KelaniJordan",
+    "00:24:00 — 2️⃣ Tag Team Match: #JeVonEvans & #Penta vs. #UltraNueva (#NoamDar & #RomeoMoreno)",
+    "00:35:00 — 3️⃣ Singles Match: #CharlotteFlair vs. #IzziDame",
+    "00:50:00 — 4️⃣ Singles Match: #KevinOwens vs. #ShilohHill",
+    "01:04:55 — #JohnCena — промо та оголошення дат WrestleMania 43",
+    "01:08:01 — 5️⃣ Tag Team Match: #KendalGrey & #WrenSinclair vs. #FatalInfluence (#FallonHenley & #LaineyReid) (w/#JacyJayne)",
+    "01:21:01 — 6️⃣ Singles Match: #CodyRhodes vs. #ZillaFatu — втручання #TheVanityProject (#JacksonDrake, #BradBaylor, #RickySmokes, #MykaLockwood) після матчу",
+    "01:36:01 — #JohnCena — оголошення результатів голосування та вручення титулів переможцям"
+   ],
    "extraLinks": [
     {
      "label": "▶ 480p",
