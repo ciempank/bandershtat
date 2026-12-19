@@ -85,10 +85,12 @@ const CAT = (() => {
 })();
 /* Випуски з videos.js: вбудовані вище мають пріоритет (там постери й оцінки), з імпорту до них дописуємо лише 480p і тривалість */
 const tgPost = l => ((String(l || '').match(/\/(\d+)\/?$/) || [])[1] || '');
-const sameShow = (a, b) => (a.link && tgPost(a.link) === tgPost(b.link)) || (a.category === b.category && a.date === b.date && a.date);
+// пост = канал + номер: однакові номери в різних каналах (приватний і FreeWWELooks) — різні пости
+const tgKey = l => (String(l || '').match(/t\.me\/(?:c\/)?([^/?#]+)\/(\d+)\/?$/) || []).slice(1).join('/');
+const sameShow = (a, b) => (a.link && tgKey(a.link) && tgKey(a.link) === tgKey(b.link)) || (a.category === b.category && a.date === b.date && a.date);
 // автообкладинка: posters/t/<номер поста>.webp (якщо файлу нема — показується кольорова заглушка)
 const POSTER_AUTO_DIR = 'posters/t/';
-const autoPoster = x => POSTER_AUTO_DIR + tgPost(x.link) + '.webp';
+const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR + tgPost(x.link) + '.webp' : '';   // лише для постів приватного каналу
 (function mergeImported(list) {
   if (!Array.isArray(list)) return;
   const own = VIDEOS.slice();
@@ -594,7 +596,7 @@ function datePosters(v) {
   if (!DATE_EPS) { DATE_EPS = {}; for (const x of VIDEOS) if (x.date) DATE_EPS[x.date] = (DATE_EPS[x.date] || 0) + 1; }
   const d = POSTER_DATE_DIR + v.date.replace(/-/g, '');
   if ((DATE_EPS[v.date] || 0) < 2) return [d + '.webp'];
-  const cat = String(v.category).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const cat = String((v.category === FREE_CAT && freeShowCat(v)) || v.category).toLowerCase().replace(/[^a-z0-9]/g, '');   // безкоштовний RAW — як RAW
   return /^(raw|smackdown)$/.test(cat) ? [`${d}-${cat}.webp`, d + '.webp'] : [`${d}-${cat}.webp`];
 }
 function posterHTML(v) {
@@ -2378,15 +2380,25 @@ function parsePost(text) {
   out.category = /smack/.test(T) ? 'SmackDown' : /\braw\b|raw is war/.test(T) ? 'Raw' : /\bnxt\b/.test(T) ? 'NXT' : 'PLE';
 
   let mn = 0;
+  const body0 = lines.slice(1);
+  // таймкоди є хоч у якомусь рядку — тоді все як раніше
+  const hasTime = body0.some(l => TIME_RE.test(l) || /^[\p{Extended_Pictographic}️‍]+\s*\(\d{1,2}(?::\d{2}){1,2}\)/u.test(l));
+  // є матчі з номерами (1️⃣, 2️⃣…) — матч лише рядок з номером
+  const numbered = body0.some(l => /^(?:[0-9]️?⃣)+|^🔟/u.test(l.replace(TIME_RE, '').replace(/^[—–-]\s*/, '')));
+  // пост без таймкодів, але з кардом — рядки після полів ідуть у таймлайн у порядку поста
+  const seqPost = !hasTime && (numbered || body0.some(l => /^#[\p{L}\p{N}_]+.{0,80}?(\bvs\.?|\sпроти)\s+#/u.test(l)));
+  const ANCHOR_RE = /^WWE\b.*#\d+\s*\(\d{2}\.\d{2}\.\d{4}\)\s*$/;   // «WWE SmackDown #1199 (12.08.2022)» — в опис
+  const LABEL_RE = /^[\p{L}][\p{L}'’]*(?:\s+[\p{L}'’]+){0,2}\s*[\p{Extended_Pictographic}️‍\s]*:\s/u;   // «Озвучка ⚡️: …» — поле, не сегмент
+  let fieldsSeen = false, seqEnd = false;   // після розділювача «———» — підпис каналу, в опис
   const asMatch = b0 => {                 // «🤩 …», «🟥 …», «2️⃣#…» → «N️⃣ …»
     let body = /\bvs\.?|проти/i.test(b0) ? b0.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : b0;
     body = body.replace(/\bvs,\s*/gi, 'vs ');   // (тіло вже без смайлика в кінці)
     const k = body.match(/^\s*((?:[0-9]️?⃣)+|🔟)\s*/u);
     if (k) return `${keycap(++mn)} ${body.slice(k[0].length)}`;
     const e = body.match(/^\s*[\p{Extended_Pictographic}️‍]+\s*/u);
-    if (e && VS_RE.test(body)) return `${keycap(++mn)} ${body.slice(e[0].length)}`;
+    if (!numbered && e && VS_RE.test(body)) return `${keycap(++mn)} ${body.slice(e[0].length)}`;
     // без позначки, але «#А vs/проти #Б» на початку рядка — теж матч
-    if (/^#[\p{L}\p{N}_]+.{0,80}?(\bvs\.?|\sпроти)\s+#/u.test(body)) return `${keycap(++mn)} ${body}`;
+    if (!numbered && /^#[\p{L}\p{N}_]+.{0,80}?(\bvs\.?|\sпроти)\s+#/u.test(body)) return `${keycap(++mn)} ${body}`;
     return body;
   };
   for (const l of lines.slice(1)) {
@@ -2396,7 +2408,7 @@ function parsePost(text) {
     const pt = l.match(/^([\p{Extended_Pictographic}️‍]+)\s*\((\d{1,2}(?::\d{2}){1,2})\)\s*(.+)$/u);
     if (pt) { const t = pt[2].split(':'); while (t.length < 3) t.unshift('0');
       out.segments.push(`${t.map(x => x.padStart(2, '0')).join(':')} — ${asMatch(pt[1] + ' ' + pt[3])}`); continue; }
-    if (/^(?:[0-9]️?⃣)+|^🔟/u.test(l) || (/^[\p{Extended_Pictographic}️‍]+\s*\S/u.test(l) && VS_RE.test(l) && !JUNK_RE.test(l))) { out.segments.push(asMatch(l)); continue; }   // матчі без таймкодів
+    if (/^(?:[0-9]️?⃣)+|^🔟/u.test(l) || (!numbered && /^[\p{Extended_Pictographic}️‍]+\s*\S/u.test(l) && VS_RE.test(l) && !JUNK_RE.test(l))) { out.segments.push(asMatch(l)); continue; }   // матчі без таймкодів
     // «(Royal Rumble Qualifying Match)» одразу після матчу — дописуємо до нього
     const par = l.match(/^\((.+)\)[\s\p{Extended_Pictographic}\p{Emoji_Component}️‍;.,]*$/u);
     if (par && out.segments.length && IS_MATCH.test(out.segments[out.segments.length - 1]) && !/ — [^—]*\bMatch\b[^—]*$/.test(out.segments[out.segments.length - 1])) {
@@ -2409,7 +2421,10 @@ function parsePost(text) {
     const rawVal = lm ? l.slice(lm[0].length).replace(/^[\s:]+/, '').trim() : '';
     const val = rawVal.replace(/^[\s\p{Extended_Pictographic}️‍:]+/u, '').trim() || rawVal;
     const isField = /^(дата|ведуч|коментатор|якість|дивит|завантаж|одним файлом|рейтинг)/.test(label) && val;
-    if (!isField) { out.desc.push(l); continue; }
+    if (!isField) {
+      if (/^[—–\-_=~·.\s]{3,}$/.test(l)) seqEnd = true;
+      if (seqPost && fieldsSeen && !seqEnd && /#[\p{L}\p{N}_]/u.test(l) && !ANCHOR_RE.test(l) && !LABEL_RE.test(l)) out.segments.push(asMatch(l)); else out.desc.push(l); continue; }
+    fieldsSeen = true;
     if (label.startsWith('дата')) {
       const iso = val.match(/(\d{4})[.\-/](\d{2})[.\-/](\d{2})/), eu = val.match(/(\d{2})[.\-/](\d{2})[.\-/](\d{4})/);
       if (iso) out.date = `${iso[1]}-${iso[2]}-${iso[3]}`;
