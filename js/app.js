@@ -131,6 +131,8 @@ const BUILTIN_W = {};   // як було до правок — щоб у пра�
   }
   const have = new Set(VIDEOS.map(vidOf));
   for (const id in D.videos) if (!have.has(id) && !del.has(id)) VIDEOS.unshift({ ...D.videos[id], id });
+  // чернетка (draft) — випуск, який ще не виклали: бачать лише адміни; глядачам її немає ніде (списки, профілі, рейтинги, пошук)
+  if (!(adminCfg() || {}).token) for (let i = VIDEOS.length - 1; i >= 0; i--) if (VIDEOS[i].draft) VIDEOS.splice(i, 1);
   // випуск, доданий вручну через адмінку, важливіший за автоматично перенесений
   for (let i = VIDEOS.length - 1; i >= 0; i--) { const x = VIDEOS[i];
     if (x._imp && VIDEOS.some(v => !v._imp && v !== x && sameShow(v, x))) {
@@ -1058,7 +1060,7 @@ function card(v) {
       <div class="poster">
         ${posterHTML(v)}
         ${bc ? `<div class="badge"${CAT_GLOW[bc] ? ` style="--bc:${CAT_GLOW[bc]}"` : ''}>${esc(bc)}</div>` : ''}
-        ${isNew(v) && !w ? '<div class="new">НОВЕ</div>' : ''}
+        ${v.draft ? '<div class="new draftb">ЧЕРНЕТКА</div>' : isNew(v) && !w ? '<div class="new">НОВЕ</div>' : ''}
         ${v.pick ? '<div class="pickb" title="Вибір авторів">🔥 Вибір авторів</div>' : ''}
         ${isFree(v) ? `<div class="freeb${st ? ' up' : ''}">FREE</div>` : ''}
         ${w ? '<div class="state w">✓ Переглянуто</div>' : s ? '<div class="state s">▶ Почато</div><div class="bar"></div>' : isLater(v) ? '<div class="state s">🔖 Потім</div>' : ''}
@@ -1980,7 +1982,7 @@ function openVideo(v) {
         ${v.subtitle ? `<div class="d-sub">${esc(v.subtitle)}</div>` : ''}
         <div class="d-meta">
           ${v.category === FREE_CAT && freeShowCat(v) ? brandBtnHTML(freeShowCat(v)) : ''}${v.category ? brandBtnHTML(v.category) : ''}${(v.freeLink || v.free480) && v.category !== FREE_CAT ? brandBtnHTML(FREE_CAT) : ''}
-          ${isNew(v) ? '<span class="tag">НОВЕ</span>' : ''}
+          ${v.draft ? '<span class="tag draftt" title="Бачать лише адміни">ЧЕРНЕТКА · лише для адмінів</span>' : isNew(v) ? '<span class="tag">НОВЕ</span>' : ''}
           ${v.pick ? '<span class="tag pick">🔥 Вибір авторів</span>' : ''}
           ${w ? '<span class="tag ok">✓ Переглянуто</span>' : ''}
           <span>${vDate(v)}</span>
@@ -2730,6 +2732,7 @@ function openVideoEditor(id) {
       ${EMBED_ON ? `<label>Плеєр на сайті — пост з публічного каналу (необов'язково)<input id="evEmbed" value="${esc(v.embed || '')}" placeholder="https://t.me/назва_каналу/123"></label>` : ''}
       <label>Постер (пряме посилання, 16:9)<input id="evPoster" value="${esc(v.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
       <div class="adm-prev"><img id="evPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
+      <label class="imp-chk"><input type="checkbox" id="evDraft" ${v.draft ? 'checked' : ''}> Чернетка — бачать лише адміни (шоу ще не викладене; зняти галочку, коли викладете)</label>
       <label class="imp-chk"><input type="checkbox" id="evPick" ${v.pick ? 'checked' : ''}> 🔥 Вибір авторів</label>
       <label>Чому радимо (необов'язково)<input id="evPickNote" value="${esc(typeof v.pick === 'string' ? v.pick : '')}"></label>
       <div class="imp-grid">
@@ -2772,6 +2775,7 @@ function openVideoEditor(id) {
     if (fval('evFree480')) { if (!/^https:\/\/t\.me\/[A-Za-z0-9_]+\/\d+\/?$/.test(fval('evFree480'))) return admMsg($('evMsg'), 'err', 'Безкоштовно 480p: потрібне посилання на пост відкритого каналу, напр. https://t.me/FreeWWELooks/124.'); o.free480 = fval('evFree480'); }
     if (EMBED_ON && fval('evEmbed')) { const pe = tgPostId(fval('evEmbed')); if (!pe) return admMsg($('evMsg'), 'err', 'Плеєр: потрібне посилання на пост публічного каналу, напр. https://t.me/назва/123 (приватні t.me/c/… не вбудовуються).'); o.embed = pe; } add('description', noFileLinks($('evDesc').value));
     if ($('evPick').checked) o.pick = fval('evPickNote') || true;
+    if ($('evDraft').checked) o.draft = true;
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
     // зберігаємо службові поля старого запису, яких немає у формі
     if (!isNew) for (const k of ['viewers', 'votes', 'authors', 'matchRatings', 'extraLinks', ...(EMBED_ON ? [] : ['embed'])]) if (v[k] != null) o[k] = v[k];

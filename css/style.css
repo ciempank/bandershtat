@@ -1040,3 +1040,7 @@
 @media (max-width: 560px) { .watch.split a { font-size: 14px; padding: 13px 6px; } .watch.split svg { display: none; } }
 /* 480p безкоштовно (free480) */
 .alt.q480.free480 { color: #2fbf71; border-color: rgba(47,191,113,.5); font-weight: 700; }
+/* чернетка — випуск, який бачать лише адміни */
+.new.draftb { background: #6b5bd6; }
+.tag.draftt { background: #6b5bd6; color: #fff; }
+.item:has(.draftb) .poster { outline: 2px dashed #6b5bd6; outline-offset: -2px; }
