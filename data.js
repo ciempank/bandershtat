@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797674212110,
+ "updatedAt": 1797674334945,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3660,6 +3660,33 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1654"
+    }
+   ]
+  },
+  "p1221": {
+   "title": "Night of Champions 2025",
+   "category": "PLE",
+   "date": "2025-06-28",
+   "poster": "posters/t/1221.webp",
+   "link": "https://t.me/c/2154937311/1221",
+   "subtitle": "Ніч Чемпіонів 2025",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "freeLink": "https://t.me/FreeWWELooks/128",
+   "description": "ОНОВЛЕНО на 60фпс, та вирізана реклама плюс новий переклад деяких сегментів",
+   "segments": [
+    "13:38 — 1️⃣ #RandyOrton vs #CodyRhodes — King Of The Ring 2025 Final Match",
+    "45:46 — 2️⃣ #RheaRipley vs #RaquelRodriguez — Street Fight",
+    "1:07:50 — 3️⃣ #SamiZayn vs #KarrionKross",
+    "1:30:38 — 4️⃣ #JacobFatu (c) vs #SoloSikoa — WWE United States Title Match",
+    "1:53:05 — 5️⃣ #Asuka vs #JadeCargill — Queen Of The Ring 2025 Final Match",
+    "2:17:54 — 6️⃣ #JohnCena (c) vs #CMPunk — Undisputed WWE Title Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1220"
     }
    ]
   }
