@@ -102,8 +102,8 @@ const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR
     VIDEOS.push(x);
   }
 })(window.CAT_VIDEOS);
-/* Описки в іменах у базі Notion: старий ключ → [правильний ключ, правильне ім'я].
-   Коли в Notion виправлять, рядок просто перестане спрацьовувати — правки з data.js під старим ключем не загубляться. */
+/* Колишні описки в іменах (у Notion виправлено 19.12.2026): старий ключ → [правильний ключ, правильне ім'я].
+   WRESTLERS уже під новими ключами, але правки з адмінки в data.js (фото) лежать під старими — цей блок переносить їх на нові. */
 const KEY_FIX = {
   KenShemrock: ['KenShamrock', 'Ken Shamrock'], LeonSlather: ['LeonSlater', 'Leon Slater'], MachiManRandySavage: ['MachoManRandySavage', 'Macho Man Randy Savage'],
 };
