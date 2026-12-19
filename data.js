@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797653737630,
+ "updatedAt": 1797664523579,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3489,6 +3489,33 @@ window.CAT_DATA = {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1905"
     }
+   ]
+  },
+  "f81": {
+   "title": "RAW — 23.01.2023",
+   "category": "Безкоштовно",
+   "date": "2023-01-23",
+   "poster": "",
+   "link": "https://t.me/FreeWWELooks/81",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "WWE Monday Night RAW #1548 (23.01.2023 — RAW Is XXX)",
+    "#HulkHogan і #JimmyHart — відкривальне промо до 30-річчя RAW",
+    "#TheBloodline (#RomanReigns, #PaulHeyman, #TheUsos, #SoloSikoa, #SamiZayn) на ринзі — \"суд\" над #SamiZayn та рішення щодо #RoyalRumble",
+    "1️⃣ RAW Tag Team Championship Match: #TheUsos (#JimmyUso & #JeyUso) vs #TheJudgmentDay (#DamianPriest & #DominikMysterio) (w/#RheaRipley & #FinnBalor) — заміна #SamiZayn замість травмованого #JimmyUso",
+    "#JBL і #BaronCorbin за лаштунками — покерний турнір та зустріч із легендами (#APA, #TheGodfather)",
+    "#LAKnight на ринзі — промо, поява #TheUndertaker та #BrayWyatt",
+    "#DamageCTRL (#Bayley, #DakotaKai & #IyoSky) і #BeckyLynch — зрив матчу в клітці та бійка",
+    "#DX (#TripleH, #ShawnMichaels, #RoadDogg, #XPac) і #KurtAngle на ринзі — конфронтація з #Imperium (#Gunther, #LudwigKaiser, #GiovanniVinci) та призначення матчу",
+    "2️⃣ Six-Man Tag Team Match: #Imperium (#Gunther, #LudwigKaiser & #GiovanniVinci) vs #TheStreetProfits (#MontezFord & #AngeloDawkins) & #SethRollins (special guest referee: #KurtAngle)",
+    "#BaronCorbin за лаштунками — покерний турнір та сегмент із легендами (#TedDiBiase, #IRS, #Faarooq)",
+    "#BobbyLashley за лаштунками — інтерв'ю та розмова з #MVP",
+    "#RicFlair і #CharlotteFlair на ринзі — промо та поява #BiancaBelair і #SonyaDeville",
+    "3️⃣ Non-Title Singles Match: #BiancaBelair vs #SonyaDeville — поява #AlexaBliss після матчу",
+    "#TheMiz на ринзі — атака #KevinOwens та промо щодо #RomanReigns",
+    "4️⃣ No Disqualification United States Championship Match: #AustinTheory vs #BobbyLashley — втручання #BrockLesnar"
    ]
   }
  },
