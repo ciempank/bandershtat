@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797673949315,
+ "updatedAt": 1797674093247,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3626,6 +3626,39 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1709"
+    }
+   ]
+  },
+  "p1655": {
+   "title": "No Way Out 2005",
+   "category": "PLE",
+   "date": "2005-02-20",
+   "poster": "posters/t/1655.webp",
+   "link": "https://t.me/c/2154937311/1655",
+   "subtitle": "Безвихідь",
+   "hosts": "Нікіфоров, Андрєєв",
+   "quality": "1080p",
+   "age": "14+",
+   "freeLink": "https://t.me/FreeWWELooks/124",
+   "segments": [
+    "00:03 — Інтро",
+    "03:05 — 1️⃣ #DannyBasham & #DougBasham (c) vs #EddieGuerrero & #ReyMysterio — WWE Tag Team Title Match",
+    "23:30 — #Carlito не терпеться звільнити Тедді Лонга",
+    "25:35 — Конкурс дів раунд 1",
+    "29:59 — 2️⃣ #Heidenreich vs #BookerT",
+    "42:10 — Едді закликає Джона Сіну не здаватися Курту Енглу",
+    "45:00 — 3️⃣ #Funaki (c) vs #SpikeDudley vs #Akio vs #ChavoGuerrero vs #ShannonMoore vs #PaulLondon — WWE Cruiserweight Title Six Way Elimination Match",
+    "01:03:00 — Конкурс дів таланти",
+    "01:08:59 — Думки Джей Бі Еля перед матчем",
+    "01:11:02 — 4️⃣ #Undertaker vs #LutherReigns (w/#MarkJindrak)",
+    "01:30:56 — Конкурс дів бікіні та переможниця",
+    "01:37:28 — 5️⃣ #KurtAngle vs #JohnCena — WWE Heavyweight Title #1 Contendership Tournament Final Match",
+    "02:05:25 — 6️⃣ #JBL (c) vs #BigShow — WWE Heavyweight Title Barbed Wire Steel Cage Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1654"
     }
    ]
   }
