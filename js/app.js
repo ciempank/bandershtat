@@ -808,23 +808,40 @@ function showDate(v) {                          // якщо в каталозі 
   if (d.getUTCDay() === (SHOW_DAY[v.category] + 1) % 7) d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 }
-/* Номер епізоду Raw / SmackDown («№ 1528»): від найближчого перевіреного якоря + різниця тижнів (за датою шоу в США).
-   Якорі звірені з постами каналу, thetvdb, prowrestling.net (у постах FreeWWELooks з 02.06.2023 у SmackDown номер на 1 менший — помилка підпису).
-   Лише з 2022 року: раніше шоу переносили / пропускали, і тижні з номерами не сходяться. */
+/* Номер епізоду Raw / SmackDown («№ 1528») рахується сам: від найближчого якоря + різниця тижнів (за датою шоу в США).
+   Якорі — EP_ANCHORS (звірені з постами каналу, thetvdb, prowrestling.net) і поле «Номер епізоду» в адмінці (epNo у випуску).
+   Кілька випусків одного шоу в один день (14.12.2026: Raw з Перта і John Cena Classic) — кожен має свій номер,
+   порядок — за номером поста в каналі; наступні тижні зсуваються на кількість «зайвих» випусків.
+   Лише з 2022 року і лише в день ефіру (пн / пт): раніше шоу переносили / пропускали, і тижні з номерами не сходяться. */
 const EP_ANCHORS = {
   Raw: [['2022-07-25', 1522], ['2025-01-06', 1650], ['2026-01-05', 1702], ['2026-03-23', 1713]],
   SmackDown: [['2022-08-12', 1199], ['2023-06-02', 1241], ['2025-12-19', 1374], ['2026-04-24', 1392]],
 };
-const EP_UNTIL = { Raw: '2026-12-13' };   // 14.12.2026 — два Raw за день (Перт і John Cena Classic): далі не рахуємо, поки нема нового якоря
-function epNo(v) {
-  if (v._epn !== undefined) return v._epn;
-  const show = v.category === FREE_CAT ? freeShowCat(v) : v.category, A = EP_ANCHORS[show];
-  if (!A || !v.date) return (v._epn = 0);
-  const d = showDate({ ...v, category: show });
-  if (new Date(d + 'T12:00:00Z').getUTCDay() !== SHOW_DAY[show] || d < A[0][0] || (EP_UNTIL[show] && d > EP_UNTIL[show])) return (v._epn = 0);
-  const t = Date.parse(d), [a, n] = A.reduce((b, x) => Math.abs(Date.parse(x[0]) - t) < Math.abs(Date.parse(b[0]) - t) ? x : b);
-  return (v._epn = n + Math.round((t - Date.parse(a)) / 6048e5));
+let EP_MAP = null;
+function epMap() {
+  if (EP_MAP) return EP_MAP;
+  EP_MAP = new Map();
+  for (const show in EP_ANCHORS) {
+    const byDay = {};
+    for (const v of VIDEOS) {
+      if (!v.date || !(v.category === show || (v.category === FREE_CAT && freeShowCat(v) === show))) continue;
+      const d = showDate({ ...v, category: show });
+      if (new Date(d + 'T12:00:00Z').getUTCDay() !== SHOW_DAY[show] || d < EP_ANCHORS[show][0][0]) continue;
+      (byDay[d] ||= []).push(v);
+    }
+    const days = Object.keys(byDay).sort();
+    for (const d of days) byDay[d].sort((a, b) => (+tgPost(a.link) || 0) - (+tgPost(b.link) || 0));
+    const extra = d => days.reduce((s, x) => x < d ? s + byDay[x].length - 1 : s, 0);   // «зайві» випуски до цієї дати
+    const anchors = EP_ANCHORS[show].map(([d, n]) => ({ d, n, i: 0 }));
+    for (const d of days) byDay[d].forEach((v, i) => { if (+v.epNo > 0) anchors.push({ d, n: +v.epNo, i }); });
+    for (const d of days) {
+      const t = Date.parse(d), a = anchors.reduce((b, y) => Math.abs(Date.parse(y.d) - t) < Math.abs(Date.parse(b.d) - t) ? y : b);
+      byDay[d].forEach((v, i) => EP_MAP.set(v, a.n + Math.round((t - Date.parse(a.d)) / 6048e5) + extra(d) - extra(a.d) + i - a.i));
+    }
+  }
+  return EP_MAP;
 }
+const epNo = v => (VIDEOS.includes(v) && epMap().get(v)) || 0;
 const epLabel = v => epNo(v) ? `№ ${epNo(v)}` : '';
 const titleHTML = v => esc(v.title) + (epNo(v) ? ` <span class="epn">${epLabel(v)}</span>` : '');
 const rTokens = t => String(t).toLowerCase().replace(/night/g, 'ніч').replace(/judgement/g, 'judgment')
@@ -2695,6 +2712,7 @@ function openVideoEditor(id) {
         <label>Категорія<input id="evCat" list="evCats" value="${esc(v.category || '')}"><datalist id="evCats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
         <label>Дата<input id="evDate" type="date" value="${esc(v.date || '')}"></label>
       </div>
+      <label>Номер епізоду Raw / SmackDown (необов'язково — інакше рахується сам; вписаний номер стає точкою відліку для сусідніх тижнів)<input id="evEpNo" type="number" min="1" value="${esc(v.epNo || '')}" placeholder="${esc(epNo(v) || '')}"></label>
       <label>Посилання на пост у Telegram<input id="evLink" value="${esc(v.link || '')}" placeholder="https://t.me/c/…/1234"></label>
       ${EMBED_ON ? `<label>Плеєр на сайті — пост з публічного каналу (необов'язково)<input id="evEmbed" value="${esc(v.embed || '')}" placeholder="https://t.me/назва_каналу/123"></label>` : ''}
       <label>Постер (пряме посилання, 16:9)<input id="evPoster" value="${esc(v.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
@@ -2736,7 +2754,7 @@ function openVideoEditor(id) {
     if (!o.title || !o.date) return admMsg($('evMsg'), 'err', 'Потрібні щонайменше назва і дата.');
     const add = (k, val) => { if (val) o[k] = val; };
     add('subtitle', fval('evSub')); add('hosts', fval('evHosts')); add('quality', fval('evQ')); add('age', fval('evAge'));
-    add('ratingName', fval('evRName')); add('bestMatch', fval('evBest'));
+    add('ratingName', fval('evRName')); add('bestMatch', fval('evBest')); if (+fval('evEpNo') > 0) o.epNo = +fval('evEpNo');
     if (EMBED_ON && fval('evEmbed')) { const pe = tgPostId(fval('evEmbed')); if (!pe) return admMsg($('evMsg'), 'err', 'Плеєр: потрібне посилання на пост публічного каналу, напр. https://t.me/назва/123 (приватні t.me/c/… не вбудовуються).'); o.embed = pe; } add('description', noFileLinks($('evDesc').value));
     if ($('evPick').checked) o.pick = fval('evPickNote') || true;
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
