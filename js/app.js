@@ -1351,14 +1351,17 @@ function monthsHTML(items) {
   }
   return ms.map(m => `<div class="mg${m.items.length < 3 ? ' m' + m.items.length : ''}"><div class="mon"><span>${MONTHS_UA[+m.x - 1] || 'Без дати'}</span></div>${m.items.map(card).join('')}</div>`).join('');
 }
-/* Сортування випусків: нові / старі / найкращі за рік (топ за оцінкою глядачів, з 10) */
-const V_SORT = [['new', 'Нові спочатку'], ['old', 'Старі спочатку'], ['best', 'Найкращі за рік']];
+/* Сортування випусків: нові / старі / найкращі й найгірші за рік (топ за оцінкою глядачів, з 10) */
+const V_SORT = [['new', 'Нові спочатку'], ['old', 'Старі спочатку'], ['best', 'Найкращі за рік'], ['worst', 'Найгірші за рік']];
 const BEST_N = 10;
 const sortMode = () => saved.sortMode || (saved.sortOld ? 'old' : 'new');
 function setSort(m) { saved.sortMode = m; saved.sortOld = m === 'old'; persist(); }
 // найкращі випуски року: лише ті, що мають оцінку глядачів, від вищої до нижчої
 const bestOf = items => items.map(v => [v, viewerRating(v)]).filter(x => x[1] != null)
   .sort((a, b) => b[1] - a[1] || byDate(b[0], a[0])).slice(0, BEST_N).map(x => x[0]);
+// найгірші випуски року: від нижчої оцінки глядачів до вищої
+const worstOf = items => items.map(v => [v, viewerRating(v)]).filter(x => x[1] != null)
+  .sort((a, b) => a[1] - b[1] || byDate(b[0], a[0])).slice(0, BEST_N).map(x => x[0]);
 // для головної «Випусків»: найсвіжіший рік, де оцінено хоча б 5 випусків
 function bestYear(list) {
   const ys = [...new Set(list.map(yearOf))].sort().reverse();
@@ -1388,10 +1391,11 @@ function render() {
       const sn = items.filter(isWatched).length;
       html += section(esc(c), items.slice(0, 4), 'cat:' + c, `${items.length} ${pEp(items.length)}${sn ? ` · <span class="prog">переглянуто ${sn} з ${items.length}</span>` : ''}`);
     }
-  } else if (sortMode() === 'best') {
+  } else if (sortMode() === 'best' || sortMode() === 'worst') {
+    const worst = sortMode() === 'worst', pick = worst ? worstOf : bestOf;
     const ys = [...new Set(list.map(yearOf))].sort().reverse();
-    html += ys.map(y => { const top = bestOf(list.filter(v => yearOf(v) === y)); return top.length ? `
-      <div class="section-h">${esc(y)} <small>найкращі ${top.length} за оцінками глядачів</small></div>
+    html += ys.map(y => { const top = pick(list.filter(v => yearOf(v) === y)); return top.length ? `
+      <div class="section-h">${esc(y)} <small>${worst ? 'найгірші' : 'найкращі'} ${top.length} за оцінками глядачів</small></div>
       <div class="grid">${top.map(card).join('')}</div>` : ''; }).join('')
       || '<div class="section-h"><small>Для цих випусків ще немає оцінок глядачів</small></div>';
   } else {
