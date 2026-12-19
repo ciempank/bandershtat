@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797651824849,
+ "updatedAt": 1797652972039,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3466,5 +3466,17 @@ window.CAT_DATA = {
   "p394",
   "p390",
   "p388"
- ]
+ ],
+ "shows": {
+  "aew-worlds-end-2026": {
+   "title": "AEW Worlds End 2026",
+   "cat": "AEW",
+   "date": "2026-12-19",
+   "time": "20:00",
+   "tz": "ny",
+   "subtitle": "Кінець Світу",
+   "poster": "https://i.redd.it/zmj1qe6e2k7i1.jpeg",
+   "loc": "target"
+  }
+ }
 };
