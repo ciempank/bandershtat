@@ -89,6 +89,17 @@
   .tb-right { margin-left: auto; display: flex; align-items: center; gap: 18px; }
   .tb-link { color: #9a9ca5; text-decoration: none; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; transition: .15s; white-space: nowrap; }
   .tb-link:hover { color: var(--text); }
+  /* Telegram Desktop: широка невисока кнопка «на весь екран» внизу поверх сайту */
+  .fs-bar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 60; display: flex; align-items: stretch;
+    width: min(620px, calc(100% - 32px)); height: 42px; border-radius: 12px; overflow: hidden;
+    background: linear-gradient(90deg, #c92f2f, var(--accent) 50%, #c92f2f); box-shadow: 0 8px 26px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.12) inset; }
+  .fs-bar[hidden] { display: none; }
+  .fs-bar button { background: none; border: none; color: #fff; font: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .fs-go { flex: 1; gap: 10px; font-size: 14px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; }
+  .fs-go:hover, .fs-x:hover { background: rgba(255,255,255,.12); }
+  .fs-x { width: 44px; border-left: 1px solid rgba(255,255,255,.22) !important; opacity: .85; }
+  body.has-fsbar { padding-bottom: 66px; }
+  body.has-fsbar .adm-bar { bottom: 66px; }
   .tb-fs { background: none; border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 4px 9px; font-size: 18px; cursor: pointer; color: var(--text); }
   .topbar { padding-top: var(--tg-top, 0px); }
   .tb-don {

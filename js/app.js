@@ -21,6 +21,7 @@ const NAMES = {
   JeVonEvans: "Je'Von Evans",
   BFab: 'B-Fab',
   '2ColdScorpio': '2 Cold Scorpio',
+  Mace: 'Ma.ce',   // у постах #Ma.ce — крапка обриває хештег, tidyText робить з нього #Mace
 };
 
 /* Команди / угруповання — у них теж буде сторінка з матчами,
@@ -152,10 +153,23 @@ if (inTelegram) {
     const desk = ['tdesktop', 'macos', 'weba', 'webk', 'web', 'unigram'].includes(tg.platform);
     if (desk && tg.requestFullscreen && tg.isVersionAtLeast && tg.isVersionAtLeast('8.0')) {
       const b = document.getElementById('fsBtn'); b.hidden = false;
-      const upd = () => { b.textContent = tg.isFullscreen ? '🗗' : '⛶'; b.title = tg.isFullscreen ? 'Звичайне вікно' : 'На весь екран';
+      let upd = () => { b.textContent = tg.isFullscreen ? '🗗' : '⛶'; b.title = tg.isFullscreen ? 'Звичайне вікно' : 'На весь екран';
         const t = ((tg.safeAreaInset || {}).top || 0) + ((tg.contentSafeAreaInset || {}).top || 0);
         document.documentElement.style.setProperty('--tg-top', (tg.isFullscreen ? t : 0) + 'px'); };
       b.addEventListener('click', () => { tg.isFullscreen ? tg.exitFullscreen() : tg.requestFullscreen(); });
+      /* Telegram Desktop (Windows / Linux / macOS): широка невисока кнопка внизу поверх сайту, поки вікно не на весь екран.
+         Розмір вікна сайт задати не може (у Mini App API такого методу нема) — лише справжній fullscreen. Хрестик ховає її до кінця сесії. */
+      let bar = null;
+      if (['tdesktop', 'macos'].includes(tg.platform)) {
+        bar = document.createElement('div'); bar.className = 'fs-bar';
+        bar.innerHTML = `<button class="fs-go" type="button"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Відкрити на весь екран</button><button class="fs-x" type="button" title="Сховати" aria-label="Сховати"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+        document.body.appendChild(bar);
+        bar.querySelector('.fs-go').addEventListener('click', () => tg.requestFullscreen());
+        bar.querySelector('.fs-x').addEventListener('click', () => { try { sessionStorage.setItem('fsBarOff', '1'); } catch (e) {} upd(); });
+      }
+      const upd0 = upd;
+      upd = () => { upd0(); if (!bar) return; let off = false; try { off = sessionStorage.getItem('fsBarOff') === '1'; } catch (e) {}
+        const show = !tg.isFullscreen && !off; bar.hidden = !show; document.body.classList.toggle('has-fsbar', show); };
       tg.onEvent('fullscreenChanged', upd); tg.onEvent('contentSafeAreaChanged', upd); tg.onEvent('safeAreaChanged', upd); upd();
     }
   } catch (e) {}
@@ -271,7 +285,29 @@ const NAME_ALIASES = {
   MattRiddle: 'Riddle', MiaYim: 'Michin', MikeRotundo: 'MikeRotunda', IRS: 'MikeRotunda', IrwinRSchyster: 'MikeRotunda', RandySavage: 'MachoManRandySavage', MachiManRandySavage: 'MachoManRandySavage', RazorRamon: 'ScottHall',
   RickyStarks: 'RickySaints', SashaBanks: 'MercedesMone', Stardust: 'CodyRhodes', StevenRegal: 'WilliamRegal', StevenRichards: 'StevieRichards',
   TheRoadDogg: 'RoadDogg', TheUndertaker: 'Undertaker', Zelina: 'ZelinaVega',
+  // чистка імен 19.12.2026: гімміки й описки
+  AngelGarza: 'Angel', BombasticBob: 'HardcoreHolly', BodaciousBart: 'BartGunn',
+  CathyKelly: 'CathyKelley', MohamedHassan: 'MuhammadHassan', Nattie: 'Natalya',
+  // одна команда / людина з «The» і без — під одним ключем (частіше написання)
+  JudgmentDay: 'TheJudgmentDay', JudgementDay: 'TheJudgmentDay', TheVikingRaiders: 'VikingRaiders', TheDudleyBoyz: 'DudleyBoyz',
+  BashamBrothers: 'TheBashamBrothers', StreetProfits: 'TheStreetProfits', NewDay: 'TheNewDay', WarRaiders: 'TheWarRaiders',
+  WyattSicks: 'TheWyattSicks', TheDisciplesOfApocalypse: 'DisciplesOfApocalypse', Vision: 'TheVision', MFTs: 'TheMFTs',
+  IrresistibleForces: 'TheIrresistibleForces', Usos: 'TheUsos', TheKabukiWarriors: 'KabukiWarriors', TheVanityProject: 'VanityProject',
+  TheJunkyardDog: 'JunkyardDog', HonkyTonkMan: 'TheHonkyTonkMan', Sandman: 'TheSandman',
 };
+/* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
+   Учасник — ключ профілю або [ключ, з дати, до дати] (порожньо — без межі). Команди зі складом, що часто мінявся, сюди не вносимо. */
+const TEAMS = {
+  TheUsos: ['JeyUso', 'JimmyUso'], TheStreetProfits: ['AngeloDawkins', 'MontezFord'], TheNewDay: ['KofiKingston', 'XavierWoods', ['BigE', '', '2022-03-12']],
+  DudleyBoyz: ['BubbaRayDudley', 'DVonDudley'], LosGarza: ['Angel', 'Berto'], TheBashamBrothers: ['DannyBasham', 'DougBasham'],
+  LaResistance: ['RobertConway', 'SylvainGrenier'], VikingRaiders: ['Erik', 'Ivar'], TheWarRaiders: ['Erik', 'Ivar'],
+  MotorCityMachineGuns: ['AlexShelley', 'ChrisSabin'], Headbangers: ['Mosh', 'Thrasher'], AlphaAcademy: ['ChadGable', 'Otis'],
+  BellaTwins: ['BrieBella', 'NikkiBella'], TheIrresistibleForces: ['LashLegend', 'NiaJax'], KabukiWarriors: ['Asuka', 'KairiSane'],
+  PrettyDeadly: ['EltonPrince', 'KitWilson'], TheBrawlingBrutes: ['Butch', 'RidgeHolland'], NewAgeOutlaws: ['RoadDogg', 'BillyGunn'],
+  IndusSher: ['Sanga', 'VeerMahaan'],
+};
+const TEAM_LOW = {}; for (const t in TEAMS) TEAM_LOW[t.toLowerCase()] = TEAMS[t];
+const teamOn = (low, date) => (TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? m[0] : m);
 /* Під одним іменем у різні роки виступали різні люди: [ім'я, основний профіль, лише випуски до цієї дати]. */
 const DATED_ALIASES = { sincara: ['Mistico', '2014-01-01'] };   // пізніший Sin Cara — це Hunico
 const tagFor = (raw, v) => { const a = DATED_ALIASES[String(raw).toLowerCase()]; return a && v && v.date && v.date < a[1] ? a[0] : raw; };
@@ -294,7 +330,10 @@ function splitTag(raw) {
 /* Ім'я в карді — те, під яким рестлер виступав тоді (як у хештезі): #PrincePuma → «Prince Puma», а посилання веде на профіль Ricochet.
    SAME_NAME — псевдоніми, які є лише іншим написанням чи скороченням: їх показуємо як у профілі.
    RING_LABEL — імена, які не розбиваються самі. RING_THEN — у хештезі сучасне ім'я, а тоді було інше: [категорія, до дати, профіль, ім'я]. */
-const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'ilyadragunov', 'kenshemrock', 'leonslather', 'randysavage', 'machimanrandysavage', 'malakaiblack', 'theroaddogg', 'theundertaker', 'zelina']);
+const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'ilyadragunov', 'kenshemrock', 'leonslather', 'randysavage', 'machimanrandysavage', 'malakaiblack', 'theroaddogg', 'theundertaker', 'zelina',
+  'cathykelly', 'mohamedhassan', 'nattie', 'judgmentday', 'judgementday', 'thevikingraiders', 'thedudleyboyz', 'bashambrothers', 'streetprofits', 'newday',
+  'warraiders', 'wyattsicks', 'thedisciplesofapocalypse', 'vision', 'mfts', 'irresistibleforces', 'usos', 'thekabukiwarriors', 'thevanityproject',
+  'thejunkyarddog', 'honkytonkman', 'sandman']);
 const RING_LABEL = { fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster' };
 const RING_THEN = [['Lucha Underground', '2016', 'penta', 'Pentagón Jr.'], ['Lucha Underground', '2016', 'reyfenix', 'Fénix']];
 const ALIAS_KEY = Object.fromEntries(Object.keys(NAME_ALIASES).map(a => [a.toLowerCase(), a]));
@@ -323,7 +362,7 @@ const noFileLinks = s => String(s || '').split('\n').filter(l => !FILE_RE.test(l
 const cleanQuality = q => String(q || '').split(/\s*·\s*/).filter(x => x && !/реслінг_?гіг/i.test(x)).join(' · ');
 /* «vs.» → «vs» скрізь; «#StoneCold #SteveAustin» — два хештеги однієї людини підряд → один */
 const vsFix = s => String(s).replace(/\b(vs|VS|Vs)\.(?=\s|$)/g, 'vs');
-const tidyText = s => vsFix(s).replace(/#([\p{L}\p{N}_]+)(\s+)#([\p{L}\p{N}_]+)/gu, (m, x, sp, y) => aliasLow(x) === aliasLow(y) ? '#' + x : m);
+const tidyText = s => vsFix(s).replace(/#Ma\.ce\b/g, '#Mace').replace(/#([\p{L}\p{N}_]+)(\s+)#([\p{L}\p{N}_]+)/gu, (m, x, sp, y) => aliasLow(x) === aliasLow(y) ? '#' + x : m);
 for (const d in MATCH_LIST) MATCH_LIST[d].forEach(r => { r[0] = vsFix(r[0]); });
 /* Назви з каналу з помилками: [було → стало]; правка з адмінки (інша назва) важливіша */
 const TITLE_FIX = {
@@ -348,6 +387,13 @@ VIDEOS.forEach(v => {
       if (seen.has(low)) continue; seen.add(low);
       const tm = String(s).match(TIME_RE);
       person(raw).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', match: IS_MATCH.test(s), tags: seen });
+    }
+    // команда без складу в рядку → учасникам (TEAMS)
+    for (const t of [...seen]) for (const m of teamOn(t, v.date)) {
+      const ml = aliasLow(m); if (seen.has(ml)) continue;
+      seen.add(ml); v._tags.add(ml);
+      const tm = String(s).match(TIME_RE);
+      person(m).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', match: IS_MATCH.test(s), tags: seen });
     }
   }
   v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
