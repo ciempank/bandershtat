@@ -288,8 +288,12 @@ const NAME_ALIASES = {
   // чистка імен 19.12.2026: гімміки й описки
   AngelGarza: 'Angel', BombasticBob: 'HardcoreHolly', BodaciousBart: 'BartGunn',
   CathyKelly: 'CathyKelley', MohamedHassan: 'MuhammadHassan', Nattie: 'Natalya',
+  // підтверджено власником 19.12.2026 (tools/names/report.md)
+  LANight: 'LAKnight', LAJNight: 'LAKnight', Butch: 'RayoAmericano', TricWilliams: 'TrickWilliams', MollyMolly: 'MollyHolly', Trasher: 'Thrasher',
+  ShoFunaki: 'Funaki', YoshihiroTajiri: 'Tajiri', HumbertoCarrillo: 'Humberto', TheOriginalElGrandeAmericano: 'ChadGable',
+  Price: 'LucienPrice', Nima: 'BroncoNima', VikingRaiders: 'TheWarRaiders',
   // одна команда / людина з «The» і без — під одним ключем (частіше написання)
-  JudgmentDay: 'TheJudgmentDay', JudgementDay: 'TheJudgmentDay', TheVikingRaiders: 'VikingRaiders', TheDudleyBoyz: 'DudleyBoyz',
+  JudgmentDay: 'TheJudgmentDay', JudgementDay: 'TheJudgmentDay', TheVikingRaiders: 'TheWarRaiders', TheDudleyBoyz: 'DudleyBoyz',
   BashamBrothers: 'TheBashamBrothers', StreetProfits: 'TheStreetProfits', NewDay: 'TheNewDay', WarRaiders: 'TheWarRaiders',
   WyattSicks: 'TheWyattSicks', TheDisciplesOfApocalypse: 'DisciplesOfApocalypse', Vision: 'TheVision', MFTs: 'TheMFTs',
   IrresistibleForces: 'TheIrresistibleForces', Usos: 'TheUsos', TheKabukiWarriors: 'KabukiWarriors', TheVanityProject: 'VanityProject',
@@ -300,7 +304,7 @@ const NAME_ALIASES = {
 const TEAMS = {
   TheUsos: ['JeyUso', 'JimmyUso'], TheStreetProfits: ['AngeloDawkins', 'MontezFord'], TheNewDay: ['KofiKingston', 'XavierWoods', ['BigE', '', '2022-03-12']],
   DudleyBoyz: ['BubbaRayDudley', 'DVonDudley'], LosGarza: ['Angel', 'Berto'], TheBashamBrothers: ['DannyBasham', 'DougBasham'],
-  LaResistance: ['RobertConway', 'SylvainGrenier'], VikingRaiders: ['Erik', 'Ivar'], TheWarRaiders: ['Erik', 'Ivar'],
+  LaResistance: ['RobertConway', 'SylvainGrenier'], TheWarRaiders: ['Erik', 'Ivar'],   // і Viking Raiders (псевдонім)
   MotorCityMachineGuns: ['AlexShelley', 'ChrisSabin'], Headbangers: ['Mosh', 'Thrasher'], AlphaAcademy: ['ChadGable', 'Otis'],
   BellaTwins: ['BrieBella', 'NikkiBella'], TheIrresistibleForces: ['LashLegend', 'NiaJax'], KabukiWarriors: ['Asuka', 'KairiSane'],
   PrettyDeadly: ['EltonPrince', 'KitWilson'], TheBrawlingBrutes: ['Butch', 'RidgeHolland'], NewAgeOutlaws: ['RoadDogg', 'BillyGunn'],
@@ -331,7 +335,8 @@ function splitTag(raw) {
    SAME_NAME — псевдоніми, які є лише іншим написанням чи скороченням: їх показуємо як у профілі.
    RING_LABEL — імена, які не розбиваються самі. RING_THEN — у хештезі сучасне ім'я, а тоді було інше: [категорія, до дати, профіль, ім'я]. */
 const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'ilyadragunov', 'kenshemrock', 'leonslather', 'randysavage', 'machimanrandysavage', 'malakaiblack', 'theroaddogg', 'theundertaker', 'zelina',
-  'cathykelly', 'mohamedhassan', 'nattie', 'judgmentday', 'judgementday', 'thevikingraiders', 'thedudleyboyz', 'bashambrothers', 'streetprofits', 'newday',
+  'cathykelly', 'mohamedhassan', 'nattie', 'judgmentday', 'judgementday', 'thedudleyboyz', 'lanight', 'lajnight', 'tricwilliams', 'mollymolly', 'trasher',
+  'shofunaki', 'yoshihirotajiri', 'humbertocarrillo', 'price', 'nima', 'bashambrothers', 'streetprofits', 'newday',
   'warraiders', 'wyattsicks', 'thedisciplesofapocalypse', 'vision', 'mfts', 'irresistibleforces', 'usos', 'thekabukiwarriors', 'thevanityproject',
   'thejunkyarddog', 'honkytonkman', 'sandman']);
 const RING_LABEL = { fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster' };
