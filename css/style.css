@@ -57,6 +57,7 @@
   .tb-sbtn { position: relative; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
     background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); color: var(--text); transition: .15s; flex-shrink: 0; }
   .tb-sbtn:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.25); }
+  .tb-sbtn > span { display: none; }   /* підпис «Пошук» — лише на телефоні нагорі сторінки */
   .tb-sbtn.has-q::after { content: ''; position: absolute; top: 3px; right: 3px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
   .tb-search {
     position: relative; display: none; align-items: center; flex: 1; min-width: 0;
@@ -972,7 +973,7 @@
     .topbar::before, .topbar.compact::before { top: 0; border-top: none; transition: none; }
     .tb-in, .topbar.compact .tb-in { display: grid; height: auto; align-items: center; justify-items: center; transition: none; }
     /* зліва пошук (і «На весь екран» у Telegram), справа «Підписка»; «Канал» і «Задонатити» — лише внизу сторінки */
-    .tb-in { grid-template: "s c logo d d" auto "nav nav nav nav nav" auto / 44px 44px minmax(0, 1fr) 44px 44px; gap: 2px 8px; padding: 8px 14px 4px; }
+    .tb-in { grid-template: "s c logo d" auto "nav nav nav nav" auto / auto auto minmax(0, 1fr) auto; gap: 2px 8px; padding: 8px 14px 4px; }
     .tb-right, .topbar.searching .tb-right { display: contents; }
     .tb-logo { grid-area: logo; } .tb-sbtn { grid-area: s; justify-self: start; } #chanBtn { grid-area: d; justify-self: end; } .tb-fs { grid-area: c; }
     #newsBtn, #donBtn { display: none !important; }
@@ -980,6 +981,12 @@
     .tb-logo img { height: 84px; max-width: min(46vw, calc(100vw - 240px)); margin: 0; }
     .tb-link, .tb-sbtn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 50%; font-size: 16px; }
     .tb-don { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 10px; border-radius: 999px; font-size: 11px; letter-spacing: .3px; white-space: nowrap; }
+    /* пошук нагорі — широка «таблетка» в тон до «Підписки»; при гортанні знову кругла іконка */
+    .topbar:not(.compact) .tb-sbtn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: auto; min-width: 96px; height: 36px; padding: 0 14px 0 12px; border-radius: 999px;
+      background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); color: #e9e9ef; font-size: 11px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; }
+    .topbar:not(.compact) .tb-sbtn > span { display: inline; }
+    .topbar:not(.compact) .tb-sbtn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .topbar:not(.compact) .tb-sbtn.has-q::after { top: -2px; right: -2px; }
     .tb-don span { display: inline; }
     .tb-link { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
     .tb-link[hidden] { display: none; }
