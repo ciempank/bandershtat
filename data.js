@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797650700124,
+ "updatedAt": 1797650714532,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3421,6 +3421,36 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2272"
+    }
+   ]
+  },
+  "2026-12-05-lwgvql": {
+   "title": "SMACKDOWN — 04.12.2026",
+   "category": "SmackDown",
+   "date": "2026-12-04",
+   "poster": "posters/by-date/20261204.webp",
+   "link": "https://t.me/c/2154937311/2264",
+   "subtitle": "Епізод 1",
+   "segments": [
+    "00:00:37 — #CodyRhodes, #CMPunk та #Penta відкривають шоу",
+    "00:16:01 — #Gunther напав на #FinnBalor",
+    "00:16:45 — #TiffanyStratton та #BlakeMonroe інтерв'ю",
+    "00:17:59 — 1️⃣ Tag Team Match: #TiffanyStratton & #BlakeMonroe vs #ChelseaGreen & #Paige",
+    "00:22:08 — #ReyFenix та #DamianPriest сутичка",
+    "00:23:51 — #SamiZayn та #KevinOwens на мікро",
+    "00:33:54 — Інтерв'ю #CharlotteFlair та #TatumPaxley",
+    "00:35:04 — #SamiZayn та #JohnnyGargano зустрілись з #CodyRhodes та #Penta",
+    "00:36:45 — 2️⃣ WWE Women's United States Title Match: #TatumPaxley vs #JacyJayne",
+    "00:41:50 — #NiaJax та #LashLegend повернулися",
+    "00:42:34 — #NickAldis говорить з #Gunther",
+    "00:44:14 — #FinnBalor має натяк",
+    "00:44:53 — 3️⃣ Singles Match: #ReyFenix vs #DamianPriest",
+    "00:53:52 — 4️⃣ Tag Team Match: #CodyRhodes & #Penta vs #SamiZayn & #JohnnyGargano"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2263"
     }
    ]
   }
