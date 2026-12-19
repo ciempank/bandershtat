@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797673404920,
+ "updatedAt": 1797673949315,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3584,6 +3584,50 @@ window.CAT_DATA = {
     "4️⃣ United States Championship Match: #TrickWilliams (w/#LilYachty) vs. #DamianPriest — атака #TrickWilliams після матчу"
    ],
    "place": "xl"
+  },
+  "p1707": {
+   "title": "SMACKDOWN — 13.03.2026",
+   "category": "SmackDown",
+   "date": "2026-03-13",
+   "poster": "posters/t/1707.webp",
+   "link": "https://t.me/c/2154937311/1707",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "freeLink": "https://t.me/FreeWWELooks/122",
+   "segments": [
+    "00:42 — #DrewMcIntyre заманала вся ця хня",
+    "09:16 — #JacobFatu і #TrickWilliams бекстейдж",
+    "10:54 — #SoloSikoa доручає лампу #TamaTonga, до якого прийшов поговорити #ShinsukeNakamura",
+    "12:31 — 1️⃣ Non Title Tag Team Match: #TheWyattSicks (#ErickRowan & #UncleHowdy) vs #TheMFTs (#SoloSikoa & #TamaTonga)",
+    "20:56 — #RTruth і #DamianPriest бекстейдж",
+    "22:22 — 2️⃣ Non Title Match: #Michin vs #JadeCargill",
+    "23:32 — #Giulia і #KianaJames звернення",
+    "27:09 — #RheaRipley вийшла сказати дещо #JadeCargill",
+    "30:20 — #CodyRhodes питає в #SamiZayn чого він такий, а потім ще й #MalakaiBlack прийшов натупити рудого",
+    "33:48 — #Michin, #RheaRipley та #BFab",
+    "34:20 — #TheBellaTwins вийшли до #CharlotteFlair",
+    "36:46 — 3️⃣ WWE Women's Tag Team Title Match: #TheIrresistibleForces (#LashLegend & #NiaJax) (c) vs #AlexaBliss & #CharlotteFlair",
+    "41:04 — #SethRollins, #RTruth та #RandyOrton",
+    "42:01 — 4️⃣ Tag Team Match: #DamianPriest & #RTruth vs #LosGarza (#Angel & #Berto)",
+    "43:40 — #TheBellaTwins знову домахались до #AlexaBliss і #CharlotteFlair",
+    "49:18 — Черговий сегмент з #JohnnyGargano та #MotorCityMachineGuns",
+    "50:29 — #Danhausen прокляв #TheMiz",
+    "51:26 — Miz TV з #JellyRoll і #KitWilson",
+    "59:36 — #ApolloCrews та #CarmeloHayes обговорюють мамашу смактунова",
+    "01:01:01 — #TiffanyStratton промо",
+    "01:02:47 — #Danhausen, #KitWilson та #TheMiz бекстейдж",
+    "01:03:20 — 5️⃣ Singles Match: #TiffanyStratton vs #KianaJames (w/#Giulia)",
+    "01:07:08 — #SamiZayn доколупався до #TrickWilliams",
+    "01:08:51 — 6️⃣ Singles Match: #JacobFatu vs #TrickWilliams",
+    "01:21:43 — #RandyOrton та #CodyRhodes підпис контракту"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1709"
+    }
+   ]
   }
  },
  "videosDeleted": [
