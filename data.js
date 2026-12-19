@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797650138115,
+ "updatedAt": 1797650653264,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3374,6 +3374,40 @@ window.CAT_DATA = {
     }
    ],
    "place": "rac"
+  },
+  "2026-12-07-agvous": {
+   "title": "RAW — 07.12.2026",
+   "category": "Raw",
+   "date": "2026-12-07",
+   "poster": "posters/by-date/20261207.webp",
+   "link": "https://t.me/c/2154937311/2267",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "⚠️",
+   "segments": [
+    "00:00:03 — Інтро",
+    "00:01:45 — #The946 чекають #AdamPearce в його кабінеті",
+    "00:02:57 — #The946 нападають на #SethRollins — #RoyceKeys: «Тут заправляємо ми»",
+    "00:10:00 — 1️⃣ Tag Team Match: #Bayley & #StephanieVaquer vs #RaquelRodriguez & #RoxannePerez",
+    "00:13:35 — #RoyceKeys в #AdamPearce — #The946 нападають на оператора",
+    "00:14:04 — #JackieRedmond з #ReyMysterio — #JaidaParker і #The946, #AdamPearce ставить командний матч 5 на 5",
+    "00:18:47 — #VicJoseph з #LAKnight — #DominikMysterio і #JDMcDonagh, #LAKnight кидає виклик #JDMcDonagh",
+    "00:20:34 — 2️⃣ Singles Match: #LyraValkyria vs #SolRuca",
+    "00:24:21 — #The946 напали на #DragonLee",
+    "00:25:20 — #AdamPearce, #ChadGable і #EthanPage підписують контракт — #EthanPage зачіпає родину #ChadGable",
+    "00:35:58 — #ReyMysterio, #Penta і #JeVonEvans — #DragonLee вибув, #JeVonEvans стає в команду",
+    "00:37:59 — 3️⃣ Singles Match: #LAKnight vs #DominikMysterio",
+    "00:43:35 — #JackieRedmond з #AdamPearce — #SethRollins отримає шанс на розплату з #The946",
+    "00:45:05 — #JackieRedmond зі #StephanieVaquer — #Bayley просить хвилинку",
+    "00:46:30 — #LivMorgan і #RoxannePerez — #BeckyLynch сіє сумніви",
+    "00:48:05 — 4️⃣ Ten Man Tag Team Match: #The946 (#BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice & #RoyceKeys) (w/#JaidaParker) vs #ElGrandeAmericano, #Penta, #JeVonEvans, #ReyFenix & #ReyMysterio"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2266"
+    }
+   ]
   }
  },
  "videosDeleted": [
