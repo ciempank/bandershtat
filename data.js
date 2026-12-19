@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797664715653,
+ "updatedAt": 1797664737043,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3533,7 +3533,7 @@ window.CAT_DATA = {
     "00:00:06 — Відкриваюче промо РеслМанії 42 🏙",
     "00:04:05 — #JohnCena відкриває шоу",
     "00:07:48 — 1️⃣ #LAKnight & #Usos vs  #IShowSpeed & #Vision;",
-    "00:28:59 — 2️⃣ #DrewMcIntyre vs #JacobFatu — Unsanctioned Match;",
+    "00:28:59 — 2️⃣ #DrewMcIntyre vs #JacobFatu — Unsanctioned Match",
     "00:54:37 — 3️⃣ #IrresistibleForces (ч) vs #BrieBella & #Paige vs #AlexaBliss & #CharlotteFlair vs #Bayley & #LyraValkyria — фатальна четвірка за титули чемпіонок у командних змаганнях",
     "01:17:21 — Мандалорець на Реслманії",
     "01:17:31 — 4️⃣ #AJLee (ч) vs #BeckyLynch — матч за титул Інтерконтинентальної чемпіонки",
