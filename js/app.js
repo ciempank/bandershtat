@@ -291,7 +291,7 @@ const NAME_ALIASES = {
   // підтверджено власником 19.12.2026 (tools/names/report.md)
   LANight: 'LAKnight', LAJNight: 'LAKnight', Butch: 'RayoAmericano', TricWilliams: 'TrickWilliams', MollyMolly: 'MollyHolly', Trasher: 'Thrasher',
   ShoFunaki: 'Funaki', YoshihiroTajiri: 'Tajiri', HumbertoCarrillo: 'Humberto', TheOriginalElGrandeAmericano: 'ChadGable',
-  Price: 'LucienPrice', Nima: 'BroncoNima', VikingRaiders: 'TheWarRaiders',
+  Price: 'LucienPrice', Nima: 'BroncoNima', VikingRaiders: 'TheWarRaiders', MaxDupri: 'LAKnight',   // Max Dupri — гіммік LA Knight 2022
   // одна команда / людина з «The» і без — під одним ключем (частіше написання)
   JudgmentDay: 'TheJudgmentDay', JudgementDay: 'TheJudgmentDay', TheVikingRaiders: 'TheWarRaiders', TheDudleyBoyz: 'DudleyBoyz',
   BashamBrothers: 'TheBashamBrothers', StreetProfits: 'TheStreetProfits', NewDay: 'TheNewDay', WarRaiders: 'TheWarRaiders',
