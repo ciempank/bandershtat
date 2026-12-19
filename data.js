@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797653240692,
+ "updatedAt": 1797653737630,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3451,6 +3451,43 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2263"
+    }
+   ]
+  },
+  "p1906": {
+   "title": "RAW — 18.05.2026",
+   "category": "Raw",
+   "date": "2026-05-18",
+   "poster": "posters/t/1906.webp",
+   "link": "https://t.me/c/2154937311/1906",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "freeLink": "https://t.me/FreeWWELooks/120",
+   "segments": [
+    "00:01:07 — #RomanReigns приїхав на арену",
+    "00:03:44 — #JeyUso, #JimmyUso та Roman Reigns напали на #JacobFatu",
+    "00:12:36 — Finn Balor промо",
+    "00:13:42 — 1️⃣ Street Fight: #FinnBalor vs #JDMcDonagh",
+    "00:27:34 — #SethRollins інтерв'ю",
+    "00:30:41 — #SolRuca та #BeckyLynch виклик на матч",
+    "00:38:13 — The Vision бекстейдж",
+    "00:40:34 — 2️⃣ Six Man Tornado Tag Team Match: #LosAmericanosHermanos (#BrutoCreedo & #JulioCreedo) & #TheOriginalElGrandeAmericano vs #LosAmericanos (#BravoAmericano, #ElGrandeAmericano & #RayoAmericano)",
+    "00:48:59 — #JoeHendry співає під час реклами",
+    "00:51:47 — Jey Uso, Jimmy Uso та #LAKnight бекстейдж",
+    "00:53:19 — #EthanPage інтерв'ю",
+    "00:56:34 — 3️⃣ WWE Women's Tag Team Title Match: #BrieBella & #Paige (c) vs #TheJudgmentDay (#RaquelRodriguez & #RoxannePerez) (w/#LivMorgan)",
+    "01:01:29 — Seth Rollins та LA Knight бекстейдж",
+    "01:02:58 — На #ObaFemi напав колишній чемпіон WWE #BrockLesnar",
+    "01:07:24 — Paul Heyman та Adam Pearce бекстейдж",
+    "01:10:31 — The Street Profits (#AngeloDawkins & #MontezFord) інтер'ю",
+    "01:13:30 — 4️⃣ Singles Match: #SethRollins vs #AustinTheory (w/#LoganPaul)",
+    "01:26:29 — #BronBreakker, Logan Paul та Austin Theory побили Seth Rollins"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1905"
     }
    ]
   }
