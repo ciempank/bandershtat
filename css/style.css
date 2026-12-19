@@ -1038,3 +1038,5 @@
 .watch.split a:hover { filter: brightness(1.12); background: rgba(255,255,255,.06); }
 .watch.split .w-sl { align-self: stretch; display: flex; align-items: center; padding: 0 2px; font-weight: 900; opacity: .75; }
 @media (max-width: 560px) { .watch.split a { font-size: 14px; padding: 13px 6px; } .watch.split svg { display: none; } }
+/* 480p безкоштовно (free480) */
+.alt.q480.free480 { color: #2fbf71; border-color: rgba(47,191,113,.5); font-weight: 700; }

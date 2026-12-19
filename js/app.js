@@ -519,7 +519,7 @@ const freeShowCat = v => {
   return (v._fsc = hit(c => new RegExp('^\\W*' + reEsc(c) + '(?![\\wА-яІіЇїЄєҐґ])', 'i')) || '');
 };
 // безкоштовний: з категорії «Безкоштовно» або платний випуск, якому в адмінці дали безкоштовне посилання (freeLink)
-const isFree = v => v.category === FREE_CAT || !!v.freeLink;
+const isFree = v => v.category === FREE_CAT || !!v.freeLink || !!v.free480;   // free480 — безкоштовна лише 480p
 const inCat = (v, c) => c === 'Усі' ? true : c === LATER_CAT ? isLater(v) : c === PICK_CAT ? !!v.pick : c === CLASSIC_CAT ? isClassic(v) : c === FREE_CAT ? isFree(v) : v.category === c || freeShowCat(v) === c;
 const moreCats = () => [...(laterList().length || activeCat === LATER_CAT ? [LATER_CAT] : []), ...(cats.includes(PICK_CAT) ? [PICK_CAT] : []),
   ...cats.filter(c => c !== 'Усі' && c !== PICK_CAT && c !== FREE_CAT && !KEY_CATS.includes(c)), FREE_CAT];
@@ -1979,7 +1979,7 @@ function openVideo(v) {
           <button class="tool eye ${w ? 'seen' : ''}" id="markBtn" aria-pressed="${w}" aria-label="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}" title="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}">👁</button></div>
         ${v.subtitle ? `<div class="d-sub">${esc(v.subtitle)}</div>` : ''}
         <div class="d-meta">
-          ${v.category === FREE_CAT && freeShowCat(v) ? brandBtnHTML(freeShowCat(v)) : ''}${v.category ? brandBtnHTML(v.category) : ''}${v.freeLink && v.category !== FREE_CAT ? brandBtnHTML(FREE_CAT) : ''}
+          ${v.category === FREE_CAT && freeShowCat(v) ? brandBtnHTML(freeShowCat(v)) : ''}${v.category ? brandBtnHTML(v.category) : ''}${(v.freeLink || v.free480) && v.category !== FREE_CAT ? brandBtnHTML(FREE_CAT) : ''}
           ${isNew(v) ? '<span class="tag">НОВЕ</span>' : ''}
           ${v.pick ? '<span class="tag pick">🔥 Вибір авторів</span>' : ''}
           ${w ? '<span class="tag ok">✓ Переглянуто</span>' : ''}
@@ -2004,9 +2004,10 @@ function openVideo(v) {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
               Дивитися в Telegram
             </a>`}
-            ${(v.extraLinks || []).filter(is480).map(l => `<a class="alt q480" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
+            ${v.free480 ? `<a class="alt q480 free480" href="${esc(v.free480)}" target="_blank" rel="noopener">▶ 480p · безкоштовно</a>`
+              : (v.extraLinks || []).filter(is480).map(l => `<a class="alt q480" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
           </div>
-          ${SITE.channel && !isFree(v) ? `<a class="sub-hint" href="${esc(SITE.channel)}" target="_blank" rel="noopener" data-ext>Не відкривається? <b>Оформи підписку</b></a>` : ''}
+          ${SITE.channel && (v.category !== FREE_CAT && !v.freeLink) ? `<a class="sub-hint" href="${esc(SITE.channel)}" target="_blank" rel="noopener" data-ext>Не відкривається? <b>Оформи підписку</b></a>` : ''}
           ${laterBtnHTML(v)}
           ${shareBtnHTML('#v-' + v._id, v.title)}
         </div>
@@ -2725,6 +2726,7 @@ function openVideoEditor(id) {
       <label>Номер епізоду Raw / SmackDown (необов'язково — інакше рахується сам; вписаний номер стає точкою відліку для сусідніх тижнів)<input id="evEpNo" type="number" min="1" value="${esc(v.epNo || '')}" placeholder="${esc(epNo(v) || '')}"></label>
       <label>Посилання на пост у Telegram<input id="evLink" value="${esc(v.link || '')}" placeholder="https://t.me/c/…/1234"></label>
       <label>Безкоштовно — пост у відкритому каналі (необов'язково: випуск з'явиться і в «Безкоштовно», з плашкою FREE, а кнопка поділиться на «Дивитися безкоштовно / Дивитися в Бандерштаті»)<input id="evFree" value="${esc(v.freeLink || '')}" placeholder="https://t.me/FreeWWELooks/123"></label>
+      <label>Безкоштовно — лише 480p (необов'язково: головна кнопка лишається платною, а кнопка 480p веде сюди з підписом «480p · безкоштовно»)<input id="evFree480" value="${esc(v.free480 || '')}" placeholder="https://t.me/FreeWWELooks/124"></label>
       ${EMBED_ON ? `<label>Плеєр на сайті — пост з публічного каналу (необов'язково)<input id="evEmbed" value="${esc(v.embed || '')}" placeholder="https://t.me/назва_каналу/123"></label>` : ''}
       <label>Постер (пряме посилання, 16:9)<input id="evPoster" value="${esc(v.poster || '')}" placeholder="posters/назва.webp або https://…"></label>
       <div class="adm-prev"><img id="evPrev" class="wide" alt=""><span class="d-hint">прев'ю постера</span></div>
@@ -2767,6 +2769,7 @@ function openVideoEditor(id) {
     add('subtitle', fval('evSub')); add('hosts', fval('evHosts')); add('quality', fval('evQ')); add('age', fval('evAge'));
     add('ratingName', fval('evRName')); add('bestMatch', fval('evBest')); if (+fval('evEpNo') > 0) o.epNo = +fval('evEpNo');
     if (fval('evFree')) { if (!/^https:\/\/t\.me\/[A-Za-z0-9_]+\/\d+\/?$/.test(fval('evFree'))) return admMsg($('evMsg'), 'err', 'Безкоштовно: потрібне посилання на пост відкритого каналу, напр. https://t.me/FreeWWELooks/123.'); o.freeLink = fval('evFree'); }
+    if (fval('evFree480')) { if (!/^https:\/\/t\.me\/[A-Za-z0-9_]+\/\d+\/?$/.test(fval('evFree480'))) return admMsg($('evMsg'), 'err', 'Безкоштовно 480p: потрібне посилання на пост відкритого каналу, напр. https://t.me/FreeWWELooks/124.'); o.free480 = fval('evFree480'); }
     if (EMBED_ON && fval('evEmbed')) { const pe = tgPostId(fval('evEmbed')); if (!pe) return admMsg($('evMsg'), 'err', 'Плеєр: потрібне посилання на пост публічного каналу, напр. https://t.me/назва/123 (приватні t.me/c/… не вбудовуються).'); o.embed = pe; } add('description', noFileLinks($('evDesc').value));
     if ($('evPick').checked) o.pick = fval('evPickNote') || true;
     const seg = $('evSeg').value.split('\n').map(x => x.trim()).filter(Boolean); if (seg.length) o.segments = seg;
