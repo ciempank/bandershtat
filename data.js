@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797681627154,
+ "updatedAt": 1797681986669,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3676,7 +3676,6 @@ window.CAT_DATA = {
    "quality": "1080p · 60fps",
    "age": "10+",
    "freeLink": "https://t.me/FreeWWELooks/128",
-   "description": "ОНОВЛЕНО на 60фпс, та вирізана реклама плюс новий переклад деяких сегментів",
    "segments": [
     "13:38 — 1️⃣ #RandyOrton vs #CodyRhodes — King Of The Ring 2025 Final Match",
     "45:46 — 2️⃣ #RheaRipley vs #RaquelRodriguez — Street Fight",
