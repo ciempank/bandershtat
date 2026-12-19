@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797650653264,
+ "updatedAt": 1797650700124,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3406,6 +3406,21 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2266"
+    }
+   ]
+  },
+  "2026-12-11-xij938": {
+   "title": "SMACKDOWN — 11.12.2026",
+   "category": "SmackDown",
+   "date": "2026-12-11",
+   "poster": "posters/by-date/20261211.webp",
+   "link": "https://t.me/c/2154937311/2270",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2272"
     }
    ]
   }
