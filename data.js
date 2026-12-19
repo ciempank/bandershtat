@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797664523579,
+ "updatedAt": 1797664715653,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3516,6 +3516,38 @@ window.CAT_DATA = {
     "3️⃣ Non-Title Singles Match: #BiancaBelair vs #SonyaDeville — поява #AlexaBliss після матчу",
     "#TheMiz на ринзі — атака #KevinOwens та промо щодо #RomanReigns",
     "4️⃣ No Disqualification United States Championship Match: #AustinTheory vs #BobbyLashley — втручання #BrockLesnar"
+   ]
+  },
+  "p1833": {
+   "title": "WrestleMania 42 — Ніч 1",
+   "category": "PLE",
+   "date": "2026-04-18",
+   "poster": "posters/t/1833.webp",
+   "link": "https://t.me/c/2154937311/1833",
+   "subtitle": "Реслманія 42",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся, Лєра",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "description": "Оновлено на 60 кадрів",
+   "segments": [
+    "00:00:06 — Відкриваюче промо РеслМанії 42 🏙",
+    "00:04:05 — #JohnCena відкриває шоу",
+    "00:07:48 — 1️⃣ #LAKnight & #Usos vs  #IShowSpeed & #Vision;",
+    "00:28:59 — 2️⃣ #DrewMcIntyre vs #JacobFatu — Unsanctioned Match;",
+    "00:54:37 — 3️⃣ #IrresistibleForces (ч) vs #BrieBella & #Paige vs #AlexaBliss & #CharlotteFlair vs #Bayley & #LyraValkyria — фатальна четвірка за титули чемпіонок у командних змаганнях",
+    "01:17:21 — Мандалорець на Реслманії",
+    "01:17:31 — 4️⃣ #AJLee (ч) vs #BeckyLynch — матч за титул Інтерконтинентальної чемпіонки",
+    "01:35:20 — 5️⃣ #SethRollins vs #Gunther;",
+    "02:05:03 — члени Зала Слави 2026 🪨;",
+    "02:07:12 — 6️⃣ #StephanieVaquer (ч) vs #LivMorgan — матч за титул чемпіонки світу",
+    "02:25:13 — #JohnCena оголошує відвідуваність + сюрприз;",
+    "02:31:32 — 7️⃣ #CodyRhodes (ч) vs #RandyOrton (w/ #PatMcAfee) — матч за титул беззаперечного чемпіона WWE"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1832"
+    }
    ]
   }
  },
