@@ -660,6 +660,7 @@ const VIEWER_RATINGS = {
       9:  [6.00, 8.01, 6.70, 7.00],
       10: [6.31, 6.38, 6.10, 6.00],
       11: [7.90, 6.45, 7.00, 6.38, 4.85],
+      12: [6.50],
     },
   },
   SmackDown: {
@@ -703,6 +704,7 @@ const VIEWER_RATINGS = {
       9:  [6.70, 6.82, 5.43, 6.55],
       10: [6.82, 6.90, 5.00, 5.53, 6.90],
       11: [6.50, 5.60, 6.00, 6.33],
+      12: [5.00],
     },
   },
 };
@@ -761,7 +763,7 @@ const NAMED_RATINGS = [
 ];
 /* Google-таблиця «Оцінки» (вкладки «Народний Рейтинг PLE WWE», «Оцінки 2024/2025/2026»).
    PLE_VIEWERS: дата → [оцінка глядачів, назва, бренд]. MATCH_LIST: дата → [[матч, оцінка з 5], …]. */
-const PLE_VIEWERS = {"2023-01-28":[7.39,"Королівська Битва","WWE"],"2023-02-18":[6.92,"Шарага Знищення","WWE"],"2023-04-01":[7.93,"РеслМанія 39","WWE"],"2023-05-06":[7.25,"Насол","WWE"],"2023-05-27":[7.26,"Ніч Чемпіонів","WWE"],"2023-07-01":[8.27,"Гривня в Банці","WWE"],"2023-08-05":[6.72,"Літня Бавовна","WWE"],"2023-09-02":[7.39,"Габела","WWE"],"2023-10-07":[5.79,"Шмаровоз","WWE"],"2023-11-04":[6.62,"Арабський Руднічок","WWE"],"2023-11-25":[8.52,"Козацькі Серії","WWE"],"2024-01-27":[6.5,"Королівська Битва","WWE"],"2024-02-04":[6.63,"День Помсти","NXT"],"2024-02-24":[6.64,"Шарага Знищення","WWE"],"2024-04-06":[7.56,"Сало & Лівер","NXT"],"2024-05-04":[8.11,"Насол","WWE"],"2024-05-25":[6.16,"Король і Королева Рингу","WWE"],"2024-06-09":[7.0,"Поле Битви","NXT"],"2024-06-15":[7.07,"Забив на Січі","WWE"],"2024-07-06":[5.97,"Гривня в Банці","WWE"],"2024-07-07":[9.17,"Кип'яток","NXT"],"2024-08-03":[8.49,"Літня Бавовна","WWE"],"2024-08-31":[7.19,"Дебош у Берліні","WWE"],"2024-09-01":[7.7,"Без Жалю","NXT"],"2024-10-05":[8.2,"Кровні Чвари","WWE"],"2024-10-27":[7.62,"Гарбузова Хавка","NXT"],"2024-11-02":[6.08,"Арабський Руднічок","WWE"],"2024-11-30":[7.55,"Козацькі Серії","WWE"],"2024-12-07":[8.5,"Ля Фініта","NXT"],"2025-02-01":[8.5,"Королівська Битва","WWE"],"2025-02-15":[8.78,"День Помсти","NXT"],"2025-03-01":[9.15,"Шарага Знищення","WWE"],"2025-04-19":[7.47,"РеслМанія 41","WWE"],"2025-05-10":[7.56,"Насол","WWE"],"2025-05-25":[8.43,"Поле Битви","NXT"],"2025-06-07":[6.79,"Гривня в Банці","WWE"],"2025-06-28":[7.56,"Ніч Чемпіонів","WWE"],"2025-07-12":[8.4,"Великий Український Дебош","NXT"],"2025-07-13":[8.61,"Еволюція","WWE"],"2025-08-03":[7.49,"Літня Бавовна","WWE"],"2025-08-31":[8.17,"Забив у Парижі","WWE"],"2025-09-20":[6.16,"Респалуза","WWE"],"2025-10-11":[8.36,"Австралійський Руднічок","WWE"],"2025-11-29":[6.35,"Козацькі Серії","WWE"],"2025-12-06":[8.06,"Ля Фініта","NXT"],"2026-01-31":[6.07,"Королівська Битва","WWE"],"2026-02-28":[6.87,"Шарага Знищення","WWE"],"2026-04-18":[6.09,"РеслМанія 42","WWE"],"2026-05-09":[6.65,"Насол: Тампа","WWE"],"2026-05-31":[7.0,"Забив у Італії","WWE"],"2026-06-27":[7.53,"Ніч Чемпіонів","WWE"],"2026-08-01":[7.24,"Літня Бавовна","WWE"],"2026-10-10":[6.54,"Гривня в Банці","WWE"],"2026-11-07":[6.15,"Арабський Руднічок","WWE"],"2026-11-28":[5.57,"Козацькі Серії","WWE"]};
+const PLE_VIEWERS = {"2023-01-28":[7.39,"Королівська Битва","WWE"],"2023-02-18":[6.92,"Шарага Знищення","WWE"],"2023-04-01":[7.93,"РеслМанія 39","WWE"],"2023-05-06":[7.25,"Насол","WWE"],"2023-05-27":[7.26,"Ніч Чемпіонів","WWE"],"2023-07-01":[8.27,"Гривня в Банці","WWE"],"2023-08-05":[6.72,"Літня Бавовна","WWE"],"2023-09-02":[7.39,"Габела","WWE"],"2023-10-07":[5.79,"Шмаровоз","WWE"],"2023-11-04":[6.62,"Арабський Руднічок","WWE"],"2023-11-25":[8.52,"Козацькі Серії","WWE"],"2024-01-27":[6.5,"Королівська Битва","WWE"],"2024-02-04":[6.63,"День Помсти","NXT"],"2024-02-24":[6.64,"Шарага Знищення","WWE"],"2024-04-06":[7.56,"Сало & Лівер","NXT"],"2024-04-06~2":[8.91,"РеслМанія 40","WWE"],"2024-05-04":[8.11,"Насол","WWE"],"2024-05-25":[6.16,"Король і Королева Рингу","WWE"],"2024-06-09":[7.0,"Поле Битви","NXT"],"2024-06-15":[7.07,"Забив на Січі","WWE"],"2024-07-06":[5.97,"Гривня в Банці","WWE"],"2024-07-07":[9.17,"Кип'яток","NXT"],"2024-08-03":[8.49,"Літня Бавовна","WWE"],"2024-08-31":[7.19,"Дебош у Берліні","WWE"],"2024-09-01":[7.7,"Без Жалю","NXT"],"2024-10-05":[8.2,"Кровні Чвари","WWE"],"2024-10-27":[7.62,"Гарбузова Хавка","NXT"],"2024-11-02":[6.08,"Арабський Руднічок","WWE"],"2024-11-30":[7.55,"Козацькі Серії","WWE"],"2024-12-07":[8.5,"Ля Фініта","NXT"],"2025-02-01":[8.5,"Королівська Битва","WWE"],"2025-02-15":[8.78,"День Помсти","NXT"],"2025-03-01":[9.15,"Шарага Знищення","WWE"],"2025-04-19":[7.47,"РеслМанія 41","WWE"],"2025-04-19~2":[8.7,"Сало & Лівер","NXT"],"2025-05-10":[7.56,"Насол","WWE"],"2025-05-25":[8.43,"Поле Битви","NXT"],"2025-06-07":[6.79,"Гривня в Банці","WWE"],"2025-06-28":[7.56,"Ніч Чемпіонів","WWE"],"2025-07-12":[8.4,"Великий Український Дебош","NXT"],"2025-07-13":[8.61,"Еволюція","WWE"],"2025-08-03":[7.49,"Літня Бавовна","WWE"],"2025-08-31":[8.17,"Забив у Парижі","WWE"],"2025-09-20":[6.16,"Респалуза","WWE"],"2025-10-11":[8.36,"Австралійський Руднічок","WWE"],"2025-11-29":[6.35,"Козацькі Серії","WWE"],"2025-12-06":[8.06,"Ля Фініта","NXT"],"2026-01-31":[6.07,"Королівська Битва","WWE"],"2026-02-28":[6.87,"Шарага Знищення","WWE"],"2026-04-18":[6.09,"РеслМанія 42","WWE"],"2026-05-09":[6.65,"Насол: Тампа","WWE"],"2026-05-31":[7.0,"Забив у Італії","WWE"],"2026-06-27":[7.53,"Ніч Чемпіонів","WWE"],"2026-08-01":[7.24,"Літня Бавовна","WWE"],"2026-10-10":[6.54,"Гривня в Банці","WWE"],"2026-11-07":[6.15,"Арабський Руднічок","WWE"],"2026-11-28":[5.57,"Козацькі Серії","WWE"],"2026-12-12":[7.27,"Реслпалуза","WWE"]};
 /* MATCH_LIST → js/catalog-data.js */
 /* Українські імена з таблиці оцінок → профілі рестлерів (ключі WRESTLERS). Команда → масив учасників.
    Нове ім'я з таблиці, якого тут немає, просто не стане посиланням — допиши його сюди. */
@@ -806,6 +808,25 @@ function showDate(v) {                          // якщо в каталозі 
   if (d.getUTCDay() === (SHOW_DAY[v.category] + 1) % 7) d.setUTCDate(d.getUTCDate() - 1);
   return d.toISOString().slice(0, 10);
 }
+/* Номер епізоду Raw / SmackDown («№ 1528»): від найближчого перевіреного якоря + різниця тижнів (за датою шоу в США).
+   Якорі звірені з постами каналу, thetvdb, prowrestling.net (у постах FreeWWELooks з 02.06.2023 у SmackDown номер на 1 менший — помилка підпису).
+   Лише з 2022 року: раніше шоу переносили / пропускали, і тижні з номерами не сходяться. */
+const EP_ANCHORS = {
+  Raw: [['2022-07-25', 1522], ['2025-01-06', 1650], ['2026-01-05', 1702], ['2026-03-23', 1713]],
+  SmackDown: [['2022-08-12', 1199], ['2023-06-02', 1241], ['2025-12-19', 1374], ['2026-04-24', 1392]],
+};
+const EP_UNTIL = { Raw: '2026-12-13' };   // 14.12.2026 — два Raw за день (Перт і John Cena Classic): далі не рахуємо, поки нема нового якоря
+function epNo(v) {
+  if (v._epn !== undefined) return v._epn;
+  const show = v.category === FREE_CAT ? freeShowCat(v) : v.category, A = EP_ANCHORS[show];
+  if (!A || !v.date) return (v._epn = 0);
+  const d = showDate({ ...v, category: show });
+  if (new Date(d + 'T12:00:00Z').getUTCDay() !== SHOW_DAY[show] || d < A[0][0] || (EP_UNTIL[show] && d > EP_UNTIL[show])) return (v._epn = 0);
+  const t = Date.parse(d), [a, n] = A.reduce((b, x) => Math.abs(Date.parse(x[0]) - t) < Math.abs(Date.parse(b[0]) - t) ? x : b);
+  return (v._epn = n + Math.round((t - Date.parse(a)) / 6048e5));
+}
+const epLabel = v => epNo(v) ? `№ ${epNo(v)}` : '';
+const titleHTML = v => esc(v.title) + (epNo(v) ? ` <span class="epn">${epLabel(v)}</span>` : '');
 const rTokens = t => String(t).toLowerCase().replace(/night/g, 'ніч').replace(/judgement/g, 'judgment')
   .split(/[^a-z0-9а-яіїєґ']+/i).filter(Boolean);
 function byNameR(v) {
@@ -828,12 +849,17 @@ function nearDate(v, table) {
 }
 // Загальна оцінка шоу: якщо поруч у календарі кілька випусків — вона належить тому, чий бренд вказано в таблиці (WWE → PLE, NXT → NXT)
 let PLE_OWN = null;
+// два PLE в один день (WrestleMania і NXT Stand & Deliver): другий — з ключем «РРРР-ММ-ДД~2»
+const pleAt = d => Object.keys(PLE_VIEWERS).filter(k => k === d || k.startsWith(d + '~')).map(k => PLE_VIEWERS[k]);
+function pleCands(v) { if (!v.date) return []; for (const n of [0, -1, 1]) { const c = pleAt(shiftD(v.date, n)); if (c.length) return c; } return []; }
 function pleViewers(v) {
   if (SHOW_DAY[v.category] != null) return null;
-  const hit = nearDate(v, PLE_VIEWERS); if (!hit) return null;
-  const fits = x => x.category === (hit[2] === 'NXT' || hit[2] === 'AEW' ? hit[2] : 'PLE');
-  if (!PLE_OWN) { PLE_OWN = new Map(); for (const x of VIDEOS) if (SHOW_DAY[x.category] == null) { const h = nearDate(x, PLE_VIEWERS); if (h) PLE_OWN.set(h, [...(PLE_OWN.get(h) || []), x]); } }
-  return fits(v) || !PLE_OWN.get(hit).some(fits) ? hit : null;
+  const c = pleCands(v); if (!c.length) return null;
+  const fits = (x, h) => x.category === (h[2] === 'NXT' || h[2] === 'AEW' ? h[2] : 'PLE');
+  const own = c.find(h => fits(v, h)); if (own) return own;
+  const hit = c[0];
+  if (!PLE_OWN) { PLE_OWN = new Map(); for (const x of VIDEOS) if (SHOW_DAY[x.category] == null) for (const h of pleCands(x)) PLE_OWN.set(h, [...(PLE_OWN.get(h) || []), x]); }
+  return !(PLE_OWN.get(hit) || []).some(x => fits(x, hit)) ? hit : null;
 }
 /* Оцінки матчів у таблиці записані на дату, а не на шоу. Якщо на дату припадає кілька випусків (NXT Stand & Deliver і WrestleMania),
    матч дістається тому, де в карді є його учасники; якщо це не видно з карду — важливішому: PLE, потім щотижневе, NXT, AEW. */
@@ -1017,7 +1043,7 @@ function card(v) {
         ${w ? '<div class="state w">✓ Переглянуто</div>' : s ? '<div class="state s">▶ Почато</div><div class="bar"></div>' : isLater(v) ? '<div class="state s">🔖 Потім</div>' : ''}
         <div class="hover">Дивитися</div>
       </div>
-      <div class="title">${esc(v.title)}</div>
+      <div class="title">${titleHTML(v)}</div>
       <div class="meta">${vDate(v)}${ratingChip(v)}${GC ? ` <span class="vw" data-views="/v/${esc(v._id)}" hidden></span>` : ''}</div>
       ${bestMatchHTML(v)}
     </a>`;
@@ -1046,7 +1072,7 @@ function todayItems(d = new Date()) {
   }
   const seen = new Set();
   for (const v of VIDEOS) if (hit(v.date) && +v.date.slice(0, 4) < Y) { seen.add(v.date); out.push({ ord: 4, ic: '📺', v, n: Y - +v.date.slice(0, 4) }); }
-  for (const dt in PLE_VIEWERS) if (hit(dt) && +dt.slice(0, 4) < Y && !seen.has(dt)) out.push({ ord: 5, ic: '🏟', ple: PLE_VIEWERS[dt], n: Y - +dt.slice(0, 4) });
+  for (const dt in PLE_VIEWERS) if (hit(dt.slice(0, 10)) && +dt.slice(0, 4) < Y && !seen.has(dt.slice(0, 10))) out.push({ ord: 5, ic: '🏟', ple: PLE_VIEWERS[dt], n: Y - +dt.slice(0, 4) });
   for (const dt in MATCH_LIST) if (hit(dt) && +dt.slice(0, 4) < Y) {
     const top = [...MATCH_LIST[dt]].sort((a, b) => b[1] - a[1])[0];   // найкращий матч дня, без показу оцінки
     if (top) out.push({ ord: 6, ic: '⚔', match: top[0], d: dt, n: Y - +dt.slice(0, 4) });
@@ -1127,6 +1153,7 @@ function openPlace(kind, id) {               // kind: 'a' — арена, 'c' �
         ${others.length ? `<div class="d-hint">Інші назви: ${others.map(esc).join(', ')}</div>` : ''}
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-${kind}-${esc(id)}">✏️ Редагувати ${isA ? 'арену' : 'місто'}</a>` : ''}
         ${arenas.length ? `<div class="d-h">${isA ? 'Інші арени міста' : 'Арени'}</div><div class="belts">${arenas.map(k => `<a class="belt aw" href="#a-${esc(k)}">${esc(ARENA[k].name)}<b>${cnt[k]}</b></a>`).join('')}</div>` : ''}
+        ${isA ? '' : countrymenHTML(id).replace('Родом з міста, де проходить шоу', 'Рестлери, родом звідси')}
         ${soon.length ? `<div class="d-h">Незабаром</div><ul class="apps">${soon.map(s => `<li><a class="ep" style="padding-bottom:10px" href="#s-${esc(s.id)}"><span>${esc(s.title)}</span><small>${kyivWhen(showStart(s))}</small></a></li>`).join('')}</ul>` : ''}
         ${years.map(y => `<div class="d-h">${esc(y)}</div><div class="grid pl-grid">${list.filter(v => yearOf(v) === y).map(card).join('')}</div>`).join('')}
         ${list.length ? '' : '<div class="muted-note">Шоу звідси в каталозі поки немає.</div>'}
@@ -1235,6 +1262,7 @@ function openShow(s) {
         <div class="d-h">Заявлений кард${ms.length ? ` · ${ms.length}` : ''}</div>
         ${ms.length ? `<ul class="seg">${ms.map((m, i) => `<li class="match"><span class="n">${i + 1}.</span><span class="txt">${line(m)}</span></li>`).join('')}</ul><div class="d-hint" style="margin-top:8px">Кард може змінитися до початку шоу.</div>`
           : '<div class="muted-note">Матчі ще не додані.</div>'}
+        ${showPlace(s) ? countrymenHTML(showPlace(s).city) : ''}
       </div>
     </div>`;
   showOverlay();
@@ -1922,7 +1950,7 @@ function openVideo(v) {
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">
-        <div class="d-top"><div class="d-title">${esc(v.title)}</div>
+        <div class="d-top"><div class="d-title">${titleHTML(v)}</div>
           <button class="tool eye ${w ? 'seen' : ''}" id="markBtn" aria-pressed="${w}" aria-label="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}" title="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}">👁</button></div>
         ${v.subtitle ? `<div class="d-sub">${esc(v.subtitle)}</div>` : ''}
         <div class="d-meta">
@@ -1959,9 +1987,10 @@ function openVideo(v) {
         ${ratingsHTML(v)}
         ${v.description ? `<div class="d-desc">${withNames(v.description, v)}</div>` : ''}
         <div id="cardBox">${cardBoxHTML(v)}</div>
+        ${placeOf(v) ? countrymenHTML(placeOf(v).city) : ''}
         ${(prev || next) ? `<div class="nav">
-          ${prev ? `<a href="#v-${esc(prev._id)}" data-nav><small>← Попередній · ${vDate(prev)}</small><span>${esc(prev.title)}</span></a>` : ''}
-          ${next ? `<a class="next" href="#v-${esc(next._id)}" data-nav><small>${vDate(next)} · Наступний →</small><span>${esc(next.title)}</span></a>` : ''}
+          ${prev ? `<a href="#v-${esc(prev._id)}" data-nav><small>← Попередній · ${vDate(prev)}</small><span>${titleHTML(prev)}</span></a>` : ''}
+          ${next ? `<a class="next" href="#v-${esc(next._id)}" data-nav><small>${vDate(next)} · Наступний →</small><span>${titleHTML(next)}</span></a>` : ''}
         </div>
         <div class="swipe-hint">← гортай пальцем між випусками →</div>` : ''}
       </div>
@@ -2053,10 +2082,41 @@ function relationsHTML(key) {
       return p ? `<a class="rel" href="#w-${esc(p.raw)}">${body}</a>` : `<div class="rel">${body}</div>`; }).join('')}</div>`;
 }
 
+/* «Земляки»: рестлери, родом з міста шоу (поле «Звідки»). Місто шоу — CITY (українською, en — англійські назви для пошуку),
+   «Звідки» — англійською («Minneapolis, Minnesota, USA»): місто має бути серед en-назв, а штат / країна — збігатися з CITY.reg через PLACE_UA. */
+let HOME_REG = null;                        // штати / країни — те, що в «Звідки» стоїть не першим
+function wHome(w) {                         // { city, rest }: «Minneapolis, Minnesota, USA» → Minneapolis; «Scotland, Glasgow, UK» → Glasgow
+  if (!HOME_REG) { HOME_REG = new Set(); for (const k in WRESTLERS) placesOf(WRESTLERS[k]).slice(1).forEach(x => HOME_REG.add(x)); }
+  const c = placesOf(w), i = c.length > 2 && HOME_REG.has(c[0]) && !HOME_REG.has(c[1]) ? 1 : 0;
+  return { city: c[i] || '', rest: c.filter((_, j) => j !== i) };
+}
+function fromCity(cid, w) {
+  const C = CITY[cid]; if (!C || !w || !w.from) return false;
+  const { city, rest } = wHome(w); if (!city) return false;
+  const en = String(C.en || '').toLowerCase().trim(), c = city.toLowerCase();
+  if (en === c && rest.length <= 1) return true;              // «Washington D.C., USA», «Dublin, Ireland» — штату нема, звіряти нічого
+  if (!(' ' + en + ' ').includes(' ' + c + ' ')) return false;
+  return rest.some(r => PLACE_UA[r] === C.reg);               // Columbus, Ohio ≠ Columbus, Georgia; York, PA ≠ New York City
+}
+const HOME_CACHE = {};
+function countrymen(cid) {
+  if (HOME_CACHE[cid]) return HOME_CACHE[cid];
+  const apps = k => { const p = PEOPLE[k.toLowerCase()]; return p ? countApps(p).eps : 0; };
+  return HOME_CACHE[cid] = Object.keys(WRESTLERS).filter(k => fromCity(cid, WRESTLERS[k]))
+    .sort((a, b) => apps(b) - apps(a) || WRESTLERS[a].name.localeCompare(WRESTLERS[b].name));
+}
+function countrymenHTML(cid) {
+  const l = cid ? countrymen(cid) : []; if (!l.length) return '';
+  return `<div class="d-h">Земляки · ${l.length}</div>
+    <div class="d-hint">Родом з міста, де проходить шоу${CITY[cid] ? ` (${esc(cityName(cid))})` : ''}</div>
+    <div class="rels">${l.map(k => { const w = WRESTLERS[k], p = PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] };
+      return `<a class="rel" href="#w-${esc(k)}"><div class="td-av">${avatarHTML(p, w.name)}</div><div><b>${esc(w.name)}</b><small>${esc(w.brand || placesOf(w).map(x => PLACE_UA[x] || x).join(', '))}</small></div></a>`; }).join('')}</div>`;
+}
+
 /* Остання поява в наших випусках: окремо матч і будь-яка згадка в таймлайні. apps — від новіших до старіших */
 function lastSeenHTML(apps) {
   const any = apps[0], match = apps.find(a => a.match); if (!any) return '';
-  const row = (l, a) => `<a class="last-i" href="#v-${esc(a.v._id)}"><div class="last-p">${posterHTML(a.v)}</div><div><small>${l}</small><b>${esc(a.v.title)}</b><span>${vDate(a.v)}</span></div><i>›</i></a>`;
+  const row = (l, a) => `<a class="last-i" href="#v-${esc(a.v._id)}"><div class="last-p">${posterHTML(a.v)}</div><div><small>${l}</small><b>${titleHTML(a.v)}</b><span>${vDate(a.v)}</span></div><i>›</i></a>`;
   return `<div class="d-h">Востаннє в нашому каталозі</div><div class="last">${match && match.v === any.v ? row('Останній матч і поява в каталозі', any) : (match ? row('Останній матч у каталозі', match) : '') + row('Остання поява в каталозі', any)}</div>`;
 }
 
@@ -2171,11 +2231,11 @@ function titleFamilies(titles) {
 function titleFamiliesHTML(titles) {
   const groups = titleFamilies(titles);
   if (!groups.length) return '';
-  const total = groups.reduce((s, g) => s + g.n, 0), one = groups.length === 1;
+  const total = groups.reduce((s, g) => s + g.n, 0);   // усі родини одразу розгорнуті, згорнути можна вручну
   const belt = ([t, n]) => `<a class="belt ${TITLE_IMAGES[t] ? 'has-img' : ''}" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">${TITLE_IMAGES[t] ? beltImg(t, 'bimg') : '🏆 '}${esc(t)}<b>×${n}</b></a>`;
   return `<div class="d-h">Чемпіонства · ${total}</div>
-    <div class="d-hint">${one ? 'Натисни на титул — побачиш, у кого їх найбільше' : 'Натисни на групу — побачиш усі титули в ній'}</div>
-    <div class="tfams">${groups.map(g => `<details class="tfam"${one ? ' open' : ''}><summary><span>${esc(g.f.name)}</span><b>${g.n}</b></summary>
+    <div class="d-hint">Натисни на титул — побачиш, у кого їх найбільше</div>
+    <div class="tfams">${groups.map(g => `<details class="tfam" open><summary><span>${esc(g.f.name)}</span><b>${g.n}</b></summary>
       <div class="belts">${g.list.map(belt).join('')}</div></details>`).join('')}</div>`;
 }
 const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
@@ -2965,7 +3025,7 @@ function personHay(low) {
 }
 const V_HAY = new Map();
 function videoHay(v) {
-  if (!V_HAY.has(v._id)) V_HAY.set(v._id, normQ(v._hay + ' ' + [...(v._tags || [])].map(personHay).join(' ') + ' ' + lat2cyr(v.title) + ' ' + showAliasHay((v.title || '') + ' ' + (v.subtitle || ''))));
+  if (!V_HAY.has(v._id)) V_HAY.set(v._id, normQ(v._hay + ' ' + [...(v._tags || [])].map(personHay).join(' ') + ' ' + lat2cyr(v.title) + ' ' + showAliasHay((v.title || '') + ' ' + (v.subtitle || '')) + (epNo(v) ? ' ' + epNo(v) : '')));
   return V_HAY.get(v._id);
 }
 // пошук «панк» → CM Punk; кілька слів — усі мають знайтися
@@ -3163,7 +3223,7 @@ function renderRatings() {
   } else if (kSec === 'shows') {
     sub = ['PLE', 'Щотижневі', 'Raw', 'SmackDown'].map(x => `<button class="chip ${x === kShow ? 'active' : ''}" data-kshow="${x}">${x}</button>`);
     let list = [];
-    if (kShow === 'PLE') list = Object.entries(PLE_VIEWERS).map(([d, [r, n, b]]) => ({ d, r, n: n.replace(/\s+/g, ' '), b }));
+    if (kShow === 'PLE') list = Object.entries(PLE_VIEWERS).map(([k, [r, n, b]]) => ({ k, d: k.slice(0, 10), r, n: n.replace(/\s+/g, ' '), b }));
     else if (kShow === 'Щотижневі') list = [...weeklyList('Raw'), ...weeklyList('SmackDown')];
     else list = weeklyList(kShow);
     if (q) list = list.filter(x => qMatch(normQ(x.n + ' ' + showAliasHay(x.n)), q));
@@ -3171,7 +3231,7 @@ function renderRatings() {
     html = `<section class="sec"><div class="sec-h"><h2>Рейтинг шоу <small>${kShow}</small></h2></div>
       <div class="k-note">Оцінки підписників каналу, з 10.</div>
       <ul class="k-list">${rankRows(list, x => x.r, (x, p) => {
-        const ep = VIDEOS.find(v => (kShow === 'PLE' ? pleViewers(v) === PLE_VIEWERS[x.d] : v.category === x.show && showDate(v) === x.d));
+        const ep = VIDEOS.find(v => (kShow === 'PLE' ? pleViewers(v) === PLE_VIEWERS[x.k] : v.category === x.show && showDate(v) === x.d));
         return `<li class="${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>
           <div><div class="k-nm">${ep ? `<a href="#v-${esc(ep._id)}" style="color:inherit">${esc(x.n)}</a>` : esc(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${x.b ? ' · ' + esc(x.b) : ''}${ep ? ' · є в каталозі' : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul></section>`;
@@ -3514,8 +3574,8 @@ function sgBuild() {
   const pn = placeCounts();
   for (const k in pn.a) { const a = ARENA[k], ns = arenaNames(a); L.push({ kind: 'Арена', ic: 'stadium', label: a.name, sub: `${cityName(a.city)} · ${pn.a[k]} ${pShow(pn.a[k])}`, href: '#a-' + k, keys: [...ns.map(low), ...ns.map(cy)], w: 1 }); }
   for (const k in pn.c) L.push({ kind: 'Місто', ic: 'pin', label: cityName(k), sub: `${CITY[k].reg ? CITY[k].reg + ' · ' : ''}${pn.c[k]} ${pShow(pn.c[k])} тут`, href: '#c-' + k, keys: [low(CITY[k].en), normQ(CITY[k].ua), normQ(CITY[k].ua.replace(/-/g, ' '))], w: 1.2 });
-  for (const v of VIDEOS) L.push({ kind: 'Випуск', ic: 'play', label: v.title, sub: vDate(v), href: '#v-' + v._id, ep: 1,
-    keys: [low(v.title), cy(v.title), normQ(showAliasHay(v.title || ''))], w: 0 });
+  for (const v of VIDEOS) L.push({ kind: 'Випуск', ic: 'play', label: v.title + (epNo(v) ? ' · ' + epLabel(v) : ''), sub: vDate(v), href: '#v-' + v._id, ep: 1,
+    keys: [low(v.title), cy(v.title), normQ(showAliasHay(v.title || '')), ...(epNo(v) ? [String(epNo(v))] : [])], w: 0 });
   for (const it of L) it.words = it.keys.join(' ').split(/\s+/).filter(Boolean);
   return SG = L;
 }

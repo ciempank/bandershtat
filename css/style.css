@@ -1025,3 +1025,6 @@
   .item .bm b { color: var(--text); font-weight: 600; }
   .share-btn { margin-top: 8px; }
   .prog { color: #7fd99a; font-weight: 700; }
+
+/* номер епізоду Raw / SmackDown біля назви */
+.epn { font-size: .78em; font-weight: 600; opacity: .62; white-space: nowrap; letter-spacing: .01em; }
