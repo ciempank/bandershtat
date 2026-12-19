@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797650714532,
+ "updatedAt": 1797650745523,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2513,7 +2513,7 @@ window.CAT_DATA = {
    "title": "SMACKDOWN — 26.06.2026",
    "category": "SmackDown",
    "date": "2026-06-26",
-   "poster": "posters/t/1989.webp",
+   "poster": "posters/by-date/20260626.webp",
    "link": "https://t.me/c/2154937311/1990",
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
@@ -2522,24 +2522,24 @@ window.CAT_DATA = {
    "segments": [
     "00:00:09 — Ricky Saints та Trick Williams зустріч перед матчем",
     "00:02:41 — Інтерв'ю з Alexa Bliss",
-    "00:04:48 — 1️⃣ Tag Team Match: #AlexaBliss & #TiffanyStratton vs. #BFab & #Michin",
+    "00:04:48 — 1️⃣ Tag Team Match: #AlexaBliss & #TiffanyStratton vs #BFab & #Michin",
     "00:09:12 — Tonga Loa та Tama Tonga розмовляють з Solo Sikoa",
     "00:10:34 — Jade Cargill вимагає матчу проти Chelsea Green",
-    "00:10:49 — 2️⃣ Singles Match: #ReyFenix (c) vs. #NathanFrazer",
+    "00:10:49 — 2️⃣ Singles Match: #ReyFenix (c) vs #NathanFrazer",
     "00:21:45 — R-Truth, Damian Priest, Erik та Ivar бекстейдж",
     "00:24:39 — LA Knight та Solo Sikoa промо",
     "00:35:18 — Sami Zayn та Johnny Gargano бекстейдж",
-    "00:37:04 — 3️⃣ Singles Match: #Paige (w/#BrieBella) vs. #JacyJayne (w/#FallonHenley & #LaineyReid)",
+    "00:37:04 — 3️⃣ Singles Match: #Paige (w/#BrieBella) vs #JacyJayne (w/#FallonHenley & #LaineyReid)",
     "00:42:36 — Danhausen експериментує над The Miz та Kit Wilson",
     "00:43:33 — Finn Balor зустрів MFT (Jacob Fatu)",
     "00:44:25 — Danhausen представляє Kit Wilson та The Miz",
-    "00:48:38 — 4️⃣ Tag Team Match: #Danhausen & #MattCardona (w/#KitWilson & #TheMiz) vs. #LosGarza (#Angel & #Berto)",
+    "00:48:38 — 4️⃣ Tag Team Match: #Danhausen & #MattCardona (w/#KitWilson & #TheMiz) vs #LosGarza (#Angel & #Berto)",
     "00:54:14 — Gunther інтерв'ю",
-    "00:55:32 — 5️⃣ Singles Match: #ChelseaGreen vs. #JadeCargill",
+    "00:55:32 — 5️⃣ Singles Match: #ChelseaGreen vs #JadeCargill",
     "01:02:33 — Solo Sikoa та Royce Keys бекстейдж",
     "01:03:15 — Матчі супершоу",
     "01:04:41 — Trick Williams інтерв'ю",
-    "01:05:43 — 6️⃣ Singles Match: #Giulia vs. #KianaJames",
+    "01:05:43 — 6️⃣ Singles Match: #Giulia vs #KianaJames",
     "01:11:49 — Дебют Blake Monroe",
     "01:13:06 — Cody Rhodes, Sami Zayn, Gunther, Jey Uso та Oba Femi на ринзі"
    ],
