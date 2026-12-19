@@ -1032,14 +1032,16 @@ function bestMatchHTML(v) {
 }
 function card(v) {
   const w = isWatched(v), s = isStarted(v);
+  const bc = (v.category === FREE_CAT && freeShowCat(v)) || v.category;   // безкоштовний RAW — плашка «Raw», а FREE внизу
+  const st = w || s || isLater(v);
   return `
     <a class="item ${w ? 'watched' : ''}" href="#v-${esc(v._id)}"${CAT_GLOW[v.category] ? ` style="--glow:${CAT_GLOW[v.category]}"` : ''}>
       <div class="poster">
         ${posterHTML(v)}
-        ${v.category ? `<div class="badge"${CAT_GLOW[v.category] ? ` style="--bc:${CAT_GLOW[v.category]}"` : ''}>${esc(v.category)}</div>` : ''}
+        ${bc ? `<div class="badge"${CAT_GLOW[bc] ? ` style="--bc:${CAT_GLOW[bc]}"` : ''}>${esc(bc)}</div>` : ''}
         ${isNew(v) && !w ? '<div class="new">НОВЕ</div>' : ''}
         ${v.pick ? '<div class="pickb" title="Вибір авторів">🔥 Вибір авторів</div>' : ''}
-        ${v.category === FREE_CAT ? '<div class="freeb">FREE</div>' : ''}
+        ${v.category === FREE_CAT ? `<div class="freeb${st ? ' up' : ''}">FREE</div>` : ''}
         ${w ? '<div class="state w">✓ Переглянуто</div>' : s ? '<div class="state s">▶ Почато</div><div class="bar"></div>' : isLater(v) ? '<div class="state s">🔖 Потім</div>' : ''}
         <div class="hover">Дивитися</div>
       </div>
@@ -1954,7 +1956,7 @@ function openVideo(v) {
           <button class="tool eye ${w ? 'seen' : ''}" id="markBtn" aria-pressed="${w}" aria-label="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}" title="${w ? 'Переглянуто — зняти позначку' : 'Позначити переглянутим'}">👁</button></div>
         ${v.subtitle ? `<div class="d-sub">${esc(v.subtitle)}</div>` : ''}
         <div class="d-meta">
-          ${v.category ? brandBtnHTML(v.category) : ''}
+          ${v.category === FREE_CAT && freeShowCat(v) ? brandBtnHTML(freeShowCat(v)) : ''}${v.category ? brandBtnHTML(v.category) : ''}
           ${isNew(v) ? '<span class="tag">НОВЕ</span>' : ''}
           ${v.pick ? '<span class="tag pick">🔥 Вибір авторів</span>' : ''}
           ${w ? '<span class="tag ok">✓ Переглянуто</span>' : ''}
