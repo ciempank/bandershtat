@@ -1001,6 +1001,12 @@
     .tb-don span { display: inline; }
     .tb-link { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
     .tb-link[hidden] { display: none; }
+    /* логотип ліворуч, праворуч стовпчиком «Підписка» над «Пошуком» однакової ширини (19.12.2026) */
+    .topbar:not(.compact) .tb-in { grid-template: "logo d d" auto "logo s c" auto "nav nav nav" auto / minmax(0, 1fr) auto auto; gap: 8px 0; padding: 10px 16px 4px; }
+    .topbar:not(.compact) .tb-logo img { height: 96px; max-width: min(58vw, calc(100vw - 190px)); }
+    .topbar:not(.compact) #chanBtn, .topbar:not(.compact) .tb-sbtn { justify-self: stretch; justify-content: center; min-width: 132px; height: 40px; font-size: 12px; }
+    .topbar:not(.compact) #chanBtn { align-self: end; } .topbar:not(.compact) .tb-sbtn { align-self: start; }
+    .topbar:not(.compact) .tb-fs { margin-left: 8px; align-self: start; }
     .tb-nav { justify-content: space-between; gap: 4px; max-width: 440px; min-width: 0; }
     .tb-nav .tab { padding: 10px 2px; font-size: clamp(10px, 3.35vw, 14px); letter-spacing: .4px; }
     .tb-nav .tab.active::after { bottom: 3px; }
