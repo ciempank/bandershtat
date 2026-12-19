@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797653076301,
+ "updatedAt": 1797653179343,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3477,15 +3477,17 @@ window.CAT_DATA = {
    "subtitle": "Кінець Світу",
    "poster": "https://m.media-amazon.com/images/S/le-target-images-prod/amzn1.dv.gti.93f6e3ab-ae3b-4d51-aa2a-bad247635985/6/BOXART-16X9/en-US._UR1920,1080_.jpg",
    "matches": [
-    "1\\. **Continental Classic 2026 Semi Final Match** — Orange Cassidy vs. Hangman Page",
-    "2\\. **Continental Classic 2026 Semi Final Match** — Jon Moxley vs. Jay White",
-    "3\\. **AEW Continental Title – Continental Classic 2026 Final Match** — ??? vs. ???",
-    "4\\. **AEW Women's World Tag Team Title Match** — Wrathlander (Harley Cameron & Kris Statlander) (c) vs. The Brawling Birds (Alex Windsor & Jamie Hayter)",
-    "5\\. **AEW TNT Title – Three Way Match** — Darby Allin (c) vs. Mike Bailey vs. Kevin Knight",
-    "6\\. **AEW World Trios Title Match** — The Dangerous New Level (Austin Creed, Kofi & Swerve Strickland) (c) vs. Don Callis Family (Brian Cage, Jake Doyle & Mark Davis)",
-    "7\\. **AEW World Tag Team Title Match** — The Young Bucks (Matt Jackson & Nick Jackson) (c) vs. The Motor City Machine Guns (Alex Shelley & Chris Sabin)",
-    "8\\. **AEW Women's World Title Match** — Mercedes Moné (c) vs. Starlight Kid",
-    "9\\. **AEW World Title – Ladder Match (vacant)** — MJF vs. Kyle Fletcher"
+    "<ol>",
+    "<li><strong>Continental Classic 2026 Semi Final Match</strong> — Orange Cassidy vs. Hangman Page</li>",
+    "<li><strong>Continental Classic 2026 Semi Final Match</strong> — Jon Moxley vs. Jay White</li>",
+    "<li><strong>AEW Continental Title Match – Continental Classic 2026 Final</strong> — ??? vs. ???</li>",
+    "<li><strong>AEW Women's World Tag Team Title Match</strong> — Wrathlander (c) vs. The Brawling Birds</li>",
+    "<li><strong>AEW TNT Title Match – Three Way Match</strong> — Darby Allin (c) vs. Mike Bailey vs. Kevin Knight</li>",
+    "<li><strong>AEW World Trios Title Match</strong> — The Dangerous New Level (c) vs. Don Callis Family</li>",
+    "<li><strong>AEW World Tag Team Title Match</strong> — The Young Bucks (c) vs. The Motor City Machine Guns</li>",
+    "<li><strong>AEW Women's World Title Match</strong> — Mercedes Moné (c) vs. Starlight Kid</li>",
+    "<li><strong>AEW World Title Match – Ladder Match (vacant)</strong> — MJF vs. Kyle Fletcher</li>",
+    "</ol>"
    ],
    "loc": "target"
   }
