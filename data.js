@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797681986669,
+ "updatedAt": 1797686138163,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3569,6 +3569,7 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
    "age": "14+",
+   "bestMatch": "Семі Зейн був готовий дати матч за титул Джонні",
    "segments": [
     "#SamiZayn і #JohnnyGargano на ринзі — промо, переривання від #CodyRhodes та атака #BaronCorbin",
     "#Gunther за лаштунками — розмова з #NickAldis, #Axiom та #NathanFrazer",
