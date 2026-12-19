@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797674334945,
+ "updatedAt": 1797681627154,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3565,24 +3565,26 @@ window.CAT_DATA = {
    "category": "SmackDown",
    "date": "2026-12-18",
    "poster": "",
-   "link": "",
-   "draft": true,
+   "link": "https://t.me/c/2154937311/2295",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
    "segments": [
     "#SamiZayn і #JohnnyGargano на ринзі — промо, переривання від #CodyRhodes та атака #BaronCorbin",
     "#Gunther за лаштунками — розмова з #NickAldis, #Axiom та #NathanFrazer",
     "#BaronCorbin за лаштунками — інтерв'ю з #CathyKelley",
-    "1️⃣ Singles Match: #ChelseaGreen vs. #BlakeMonroe — атака #BlakeMonroe після матчу та поява #Paige",
+    "1️⃣ Singles Match: #ChelseaGreen vs #BlakeMonroe — атака #BlakeMonroe після матчу та поява #Paige",
     "#DamianPriest — промо-відео перед титульним матчем",
     "#Paige за лаштунками — розмова з #NickAldis щодо #BlakeMonroe",
-    "2️⃣ Singles Match: #Gunther vs. #NathanFrazer (w/#Axiom) — атака #Gunther після матчу та втручання #Axiom",
+    "2️⃣ Singles Match: #Gunther vs #NathanFrazer (w/#Axiom) — атака #Gunther після матчу та втручання #Axiom",
     "#SamiZayn і #JohnnyGargano за лаштунками — розмова з #NickAldis та поява #FinnBalor",
     "#CharlotteFlair і #TatumPaxley за лаштунками — інтерв'ю з #CathyKelley та перепалка з #FatalInfluence (#FallonHenley, #LaineyReid, #JacyJayne)",
-    "3️⃣ WWE Women's Tag Team Championship Match: #CharlotteFlair & #TatumPaxley vs. #IrresistibleForces (#NiaJax & #LashLegend)",
+    "3️⃣ WWE Women's Tag Team Championship Match: #CharlotteFlair & #TatumPaxley vs #IrresistibleForces (#NiaJax & #LashLegend)",
     "#Danhausen і #Giulia за лаштунками — сегмент за участю #RickySaints",
     "#DamianPriest за лаштунками — конфронтація з #ReyFenix",
     "#TheStreetProfits (#MontezFord & #AngeloDawkins) за лаштунками — інтерв'ю з #CathyKelley та поява #WarRaiders",
     "#CodyRhodes і #KevinOwens за лаштунками — розмови з #NickAldis",
-    "4️⃣ United States Championship Match: #TrickWilliams (w/#LilYachty) vs. #DamianPriest — атака #TrickWilliams після матчу"
+    "4️⃣ United States Championship Match: #TrickWilliams (w/#LilYachty) vs #DamianPriest — атака #TrickWilliams після матчу"
    ],
    "place": "xl"
   },
