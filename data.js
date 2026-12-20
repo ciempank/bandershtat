@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774443662,
+ "updatedAt": 1797774475627,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4164,6 +4164,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/31"
+    }
+   ]
+  },
+  "a23": {
+   "title": "All Out 2025",
+   "category": "AEW",
+   "date": "2025-09-20",
+   "poster": "https://image.tmdb.org/t/p/original/7Vml2qsPJYyGYjHiVScXYYfu998.jpg",
+   "link": "https://t.me/c/3010870480/23",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/22"
     }
    ]
   }
