@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797773598836,
+ "updatedAt": 1797773643282,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3947,6 +3947,24 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/551"
+    }
+   ]
+  },
+  "a523": {
+   "title": "Rampage — 08.12.2023",
+   "category": "AEW",
+   "date": "2023-12-08",
+   "poster": "https://wrestlingrepublic.com/wp-content/uploads/2023/12/Rampage-September-8th.png",
+   "link": "https://t.me/c/3010870480/523",
+   "subtitle": "Запис стріму",
+   "hosts": "Андрєєв Влад, Олеже",
+   "quality": "1080p",
+   "age": "🔺➕",
+   "description": "Дивились 🕰 : AEW Rampage 2023.12.08\n———————————\nAEW Looks 💎 Поділитися з друзями",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/524"
     }
    ]
   }
