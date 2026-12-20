@@ -3122,6 +3122,9 @@ function videoHay(v) {
 const qMatch = (hay, q) => normQ(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
 
 /* ---------- Зв'язок матчів з таблиці з рестлерами ---------- */
+// англійські імена з профілів — щоб карди анонсів («Orange Cassidy vs. Hangman Page») вели на профілі; короткі (до 3 літер) — лише великими (MJF)
+{ const WORDS = new Set(['Test', 'Smash', 'Sunny', 'Earthquake', 'Typhoon', 'Victoria']);   // імена-слова («New Year's Smash») не чіпаємо
+  for (const k in WRESTLERS) { const n = WRESTLERS[k].name; if (n && !(n in UA_NAMES) && !WORDS.has(n) && (n.length >= 4 || /^[A-Z0-9]+$/.test(n))) UA_NAMES[n] = k; } }
 const UA_RE = new RegExp('(?<![\\p{L}\'’])(' + Object.keys(UA_NAMES).sort((a, b) => b.length - a.length)
   .map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\'’])', 'gu');
 const uaKeys = n => { const out = new Set(); for (const m of n.matchAll(UA_RE)) [].concat(UA_NAMES[m[1]]).forEach(k => out.add(k)); return [...out]; };
