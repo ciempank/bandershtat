@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797772937414,
+ "updatedAt": 1797772964593,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3721,6 +3721,23 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/448"
+    }
+   ]
+  },
+  "a424": {
+   "title": "Dynamite — 06.10.2026",
+   "category": "AEW",
+   "date": "2026-10-06",
+   "poster": "https://d1fcaprh3kb5t7.cloudfront.net/wp-content/uploads/2026/10/05190521/HToJu8gWEAAMoGu-scaled.jpeg",
+   "link": "https://t.me/c/3010870480/424",
+   "subtitle": "Grand Slam Paris",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/426"
     }
    ]
   }
