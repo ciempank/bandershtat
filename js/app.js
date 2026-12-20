@@ -91,7 +91,8 @@ const tgKey = l => (String(l || '').match(/t\.me\/(?:c\/)?([^/?#]+)\/(\d+)\/?$/)
 const sameShow = (a, b) => (a.link && tgKey(a.link) && tgKey(a.link) === tgKey(b.link)) || (a.category === b.category && a.date === b.date && a.date);
 // автообкладинка: posters/t/<номер поста>.webp (якщо файлу нема — показується кольорова заглушка)
 const POSTER_AUTO_DIR = 'posters/t/';
-const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR + tgPost(x.link) + '.webp' : '';   // лише для постів приватного каналу
+const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR + tgPost(x.link) + '.webp'   // приватний канал
+  : /\/c\/3010870480\//.test(x.link || '') ? 'posters/aew/' + tgPost(x.link) + '.webp' : '';                   // AEW «Елітняк»: posters/aew/<номер поста>.webp
 (function mergeImported(list) {
   if (!Array.isArray(list)) return;
   const own = VIDEOS.slice();
