@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774570744,
+ "updatedAt": 1797774615421,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4217,6 +4217,36 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/205"
+    }
+   ]
+  },
+  "a228": {
+   "title": "Grand Slam Australia 2026",
+   "category": "AEW",
+   "date": "2026-02-14",
+   "poster": "https://wrestlebr.com/wp-content/uploads/2026/02/aew-grand-slam-australia.webp",
+   "link": "https://t.me/c/3010870480/228",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "00:00 — 1️⃣ #JonMoxley (c) vs #KonosukeTakeshita — AEW Continental Championship Match",
+    "00:22:44 — Анонси на шоу",
+    "00:23:34 — промо до матчу Кайла Флетчера і Марка Бріско",
+    "00:24:16 — промо Кріс Стетлендер і Текли після Динаміту",
+    "00:25:30 — 2️⃣ #BabesofWrath (#HarleyCameron and #WillowNightingale) (c) vs #MegaBad (#MeganBayne and #PenelopeFord) — AEW Women's World Tag Team Championship Match",
+    "00:37:18 — промо-звернення Рікошета до Джека Перрі",
+    "00:37:42 — промо до матчу \"Шибенника\" Адама Пейджа і Андраде Ель Ідоло",
+    "00:38:15 — 3️⃣ #AndradeElIdolo vs #AdamPage — The winner received an AEW World Championship match at Revolution 🎶",
+    "00:55:17 — 4️⃣ #OrangeCassidy and #ToniStorm vs #DeathRiders (#WheelerYuta and #MarinaShafir) — Loser lose hair",
+    "01:10:57 — 5️⃣ #KyleFletcher (c) vs #MarkBriscoe — Ladder match for the TNT Championship",
+    "01:29:04 — промо до матчу Ем Джей Ефа та Броді Кінга",
+    "01:29:37 — 6️⃣ #MJF (c) vs #BrodyKing — AEW World Championship Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/227"
     }
    ]
   }
