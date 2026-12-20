@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774212166,
+ "updatedAt": 1797774309080,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4092,6 +4092,16 @@ window.CAT_DATA = {
      "url": "https://t.me/c/3010870480/577"
     }
    ]
+  },
+  "a65": {
+   "title": "Full Gear 2024",
+   "category": "AEW",
+   "date": "2024-11-23",
+   "poster": "https://www.trillertv.com/thumbs/va/2pfya/countdown_aew_fullgear2024_1080x1080/aew-full-gear-2024-countdown-1280x720top.jpg",
+   "link": "https://t.me/c/3010870480/65",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "16+"
   }
  },
  "videosDeleted": [
