@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797772869887,
+ "updatedAt": 1797772937414,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3705,6 +3705,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/476"
+    }
+   ]
+  },
+  "a445": {
+   "title": "Dynamite — 28.10.2026",
+   "category": "AEW",
+   "date": "2026-10-28",
+   "poster": "https://images.tbs.com/tbs/$dyna_params/https%3A%2F%2Fi.cdn.tbs.com%2Fassets%2Fimages%2F2026%2F10%2FAllinAlexander-1600x900.jpg",
+   "link": "https://t.me/c/3010870480/445",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/448"
     }
    ]
   }
