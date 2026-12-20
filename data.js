@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797773298046,
+ "updatedAt": 1797773361470,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3867,6 +3867,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/174"
+    }
+   ]
+  },
+  "a46": {
+   "title": "Double or Nothing 2025",
+   "category": "AEW",
+   "date": "2025-05-25",
+   "poster": "https://image.tmdb.org/t/p/original/hSGUJDdTRd9haQLpnz3yinASmyR.jpg",
+   "link": "https://t.me/c/3010870480/46",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/45"
     }
    ]
   }
