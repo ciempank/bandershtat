@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774539937,
+ "updatedAt": 1797774570744,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4201,6 +4201,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/145"
+    }
+   ]
+  },
+  "a200": {
+   "title": "Worlds End 2025",
+   "category": "AEW",
+   "date": "2025-12-27",
+   "poster": "https://image.tmdb.org/t/p/original/f89ss2kkDwodEADU4Ns3hizdYPw.jpg",
+   "link": "https://t.me/c/3010870480/200",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/205"
     }
    ]
   }
