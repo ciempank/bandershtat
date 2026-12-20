@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774309080,
+ "updatedAt": 1797774326945,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4102,6 +4102,22 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров, Безлад",
    "quality": "1080p",
    "age": "16+"
+  },
+  "a713": {
+   "title": "Wrestle Dynasty 2025",
+   "category": "AEW",
+   "date": "2025-01-05",
+   "poster": "https://m.media-amazon.com/images/M/MV5BZWYwNjY3NzEtMzJiYy00OWU2LTgzYzEtNDAwZGYzMzg5MTc2XkEyXkFqcGc@._V1_.jpg",
+   "link": "https://t.me/c/3010870480/713",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/714"
+    }
+   ]
   }
  },
  "videosDeleted": [
