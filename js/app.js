@@ -91,6 +91,9 @@ const tgKey = l => (String(l || '').match(/t\.me\/(?:c\/)?([^/?#]+)\/(\d+)\/?$/)
 const sameShow = (a, b) => (a.link && tgKey(a.link) && tgKey(a.link) === tgKey(b.link)) || (a.category === b.category && a.date === b.date && a.date);
 // автообкладинка: posters/t/<номер поста>.webp (якщо файлу нема — показується кольорова заглушка)
 const POSTER_AUTO_DIR = 'posters/t/';
+// PPV AEW — за назвою (правка з адмінки замінює випуск цілком, тож поле ppv з імпорту може зникнути). Grand Slam — ТВ-спецвипуск, не PPV.
+const AEW_PPV_RE = /^(Double or Nothing|All In|All Out|WrestleDream|Full Gear|Worlds End|Revolution|Dynasty|Wrestle Dynasty|Forbidden Door|Redemption)\b/;
+const isPPV = v => !!v.ppv || (v.category === 'AEW' && AEW_PPV_RE.test(v.title || ''));
 const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR + tgPost(x.link) + '.webp'   // приватний канал
   : /\/c\/3010870480\//.test(x.link || '') ? 'posters/aew/' + tgPost(x.link) + '.webp' : '';                   // AEW «Елітняк»: posters/aew/<номер поста>.webp
 (function mergeImported(list) {
@@ -1111,7 +1114,7 @@ function card(v) {
     <a class="item ${w ? 'watched' : ''}" href="#v-${esc(v._id)}"${CAT_GLOW[v.category] ? ` style="--glow:${CAT_GLOW[v.category]}"` : ''}>
       <div class="poster">
         ${posterHTML(v)}
-        ${bc ? `<div class="badge"${CAT_GLOW[bc] ? ` style="--bc:${CAT_GLOW[bc]}"` : ''}>${esc(bc)}</div>` : ''}
+        ${bc ? `<div class="badge"${CAT_GLOW[bc] ? ` style="--bc:${CAT_GLOW[bc]}"` : ''}>${esc(bc)}${isPPV(v) ? '<b class="ppvb">PPV</b>' : ''}</div>` : ''}
         ${v.draft ? '<div class="new draftb">ЧЕРНЕТКА</div>' : isNew(v) && !w ? '<div class="new">НОВЕ</div>' : ''}
         ${v.pick ? '<div class="pickb" title="Вибір авторів">🔥 Вибір авторів</div>' : ''}
         ${isFree(v) ? `<div class="freeb${st ? ' up' : ''}">FREE</div>` : ''}
@@ -2035,6 +2038,7 @@ function openVideo(v) {
         <div class="d-meta">
           ${v.category === FREE_CAT && freeShowCat(v) ? brandBtnHTML(freeShowCat(v)) : ''}${v.category ? brandBtnHTML(v.category) : ''}${(v.freeLink || v.free480) && v.category !== FREE_CAT ? brandBtnHTML(FREE_CAT) : ''}
           ${v.draft ? '<span class="tag draftt" title="Бачать лише адміни">ЧЕРНЕТКА · лише для адмінів</span>' : isNew(v) ? '<span class="tag">НОВЕ</span>' : ''}
+          ${isPPV(v) ? '<span class="tag ppvt" title="Pay-per-view">PPV</span>' : ''}
           ${v.pick ? '<span class="tag pick">🔥 Вибір авторів</span>' : ''}
           ${w ? '<span class="tag ok">✓ Переглянуто</span>' : ''}
           <span>${vDate(v)}</span>

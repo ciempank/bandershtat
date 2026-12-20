@@ -279,6 +279,8 @@
     border: 1px solid rgba(var(--bc),.6); padding: 3px 8px; border-radius: 6px; color: #fff;
     font-size: 11px; font-weight: 700; letter-spacing: .3px; text-shadow: 0 1px 2px rgba(0,0,0,.4);
   }
+  .badge .ppvb { margin-left: 6px; padding: 0 5px; border-radius: 4px; background: linear-gradient(135deg, #f5c84b, #c9921a); color: #1a1205; text-shadow: none; font-weight: 900; }
+  .tag.ppvt { background: linear-gradient(135deg, #f5c84b, #c9921a); color: #1a1205; border-color: transparent; font-weight: 900; }
   .new {
     position: absolute; top: 8px; right: 8px;
     background: var(--accent); color: #fff; padding: 3px 8px; border-radius: 6px;
