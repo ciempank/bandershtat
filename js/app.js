@@ -562,6 +562,7 @@ document.querySelector('.tb-nav').addEventListener('click', e => {
 /* ---------- Каталог випусків ---------- */
 const ALL_YEARS = 'Усі роки';
 let activeCat = 'Усі', activeYear = ALL_YEARS, activeHost = null, activeName = null;
+let ppvOnly = false;   // у вкладці AEW — лише PPV (кнопка «PPV»)
 let vq = '', showAll = false;      // пошук по випусках; «Усі →» на головній
 
 /* Одразу видно лише ключові категорії, решта — у списку «Ще» */
@@ -604,6 +605,7 @@ function baseFilter(v, ignoreYear) {
   if (!ignoreYear && activeYear !== ALL_YEARS && yearOf(v) !== activeYear) return false;
   if (activeHost && !hostsOf(v).includes(activeHost)) return false;
   if (activeName && !v._tags.has(activeName)) return false;
+  if (ppvOnly && activeCat === 'AEW' && !isPPV(v)) return false;
   if (saved.hideWatched && isWatched(v)) return false;
   return true;
 }
@@ -617,6 +619,7 @@ function renderHeader() {
   $('hideBtn').setAttribute('aria-label', $('hideBtn').title);
   $('hideBtn').setAttribute('aria-pressed', saved.hideWatched);
   $('rateBtn').classList.toggle('on', saved.showRatings);
+  $('ppvBtn').hidden = activeCat !== 'AEW'; $('ppvBtn').classList.toggle('on', ppvOnly); $('ppvBtn').setAttribute('aria-pressed', ppvOnly);
   const keys = ['Усі', ...KEY_CATS], inMore = !keys.includes(activeCat);
   $('filters').innerHTML = keys.map(c => `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')
     + `<div class="dd" id="moreBox">${ddHTML(inMore ? catIcon(activeCat) + esc(activeCat) : 'Ще', moreCats().map(c => { const n = VIDEOS.filter(v => inCat(v, c)).length;
@@ -1499,6 +1502,7 @@ $('activeBar').addEventListener('click', e => {
 });
 $('sortDd').addEventListener('click', e => { const b = e.target.closest('[data-vs]'); if (b) { setSort(b.dataset.vs); render(); window.scrollTo(0, 0); } });
 $('hideBtn').addEventListener('click', () => { saved.hideWatched = !saved.hideWatched; persist(); render(); });
+$('ppvBtn').addEventListener('click', () => { ppvOnly = !ppvOnly; render(); });
 $('rateBtn').addEventListener('click', () => { saved.showRatings = !saved.showRatings; persist(); render(); if (current) openVideo(current); });
 /* пошук-іконка: відкрити / закрити поле; червона крапка — якщо пошук активний */
 function sDot() { const b = document.getElementById('searchBtn'), i = document.getElementById('search'); if (b && i) b.classList.toggle('has-q', !!i.value); }

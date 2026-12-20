@@ -626,7 +626,7 @@
   .seg li .mr.hid { filter:blur(5px); }
   .rt-box.hid .rt-num, .seg li .mr.hid { background:#4a4a4a !important; color:transparent !important; }
   .rt-box.hid .rt-lbl { visibility:hidden; }
-  @media (max-width: 600px) { #rateBtn span { display: none; } }
+  @media (max-width: 600px) { #rateBtn span, #ppvBtn span { display: none; } }
 
 
   /* ---------- Порівняння ---------- */
@@ -1070,3 +1070,6 @@
 .new.draftb { background: #6b5bd6; }
 .tag.draftt { background: #6b5bd6; color: #fff; }
 .item:has(.draftb) .poster { outline: 2px dashed #6b5bd6; outline-offset: -2px; }
+/* кнопка «лише PPV» у вкладці AEW */
+.tool.ppvf { font-weight: 900; letter-spacing: .4px; }
+.tool.ppvf.on { background: linear-gradient(135deg, #f5c84b, #c9921a); color: #1a1205; border-color: transparent; }
