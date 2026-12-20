@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774475627,
+ "updatedAt": 1797774539937,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4180,6 +4180,27 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/22"
+    }
+   ]
+  },
+  "a141": {
+   "title": "WrestleDream 2025",
+   "category": "AEW",
+   "date": "2025-10-18",
+   "poster": "https://image.tmdb.org/t/p/original/6lK984afEY9jnLCTbKZGK4DoSZL.jpg",
+   "link": "https://t.me/c/3010870480/141",
+   "subtitle": "Вологі Мрії",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ FTR vs JetSpeed",
+     "url": "https://t.me/c/3010870480/137"
+    },
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/145"
     }
    ]
   }
