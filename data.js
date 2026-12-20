@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774891790,
+ "updatedAt": 1797797459876,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4371,6 +4371,16 @@ window.CAT_DATA = {
      "url": "https://t.me/c/3010870480/415"
     }
    ]
+  },
+  "2026-12-19-gn481m": {
+   "title": "Worlds End 2026",
+   "category": "AEW",
+   "date": "2026-12-19",
+   "poster": "https://image.tmdb.org/t/p/original/mUq0oynXNBm8Yi0ymvhF7t1UBDH.jpg",
+   "link": "https://t.me/c/3010870480/723",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 50fps",
+   "age": "16+"
   }
  },
  "videosDeleted": [
