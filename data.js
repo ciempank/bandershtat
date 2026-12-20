@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797773361470,
+ "updatedAt": 1797773456053,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3883,6 +3883,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/45"
+    }
+   ]
+  },
+  "a708": {
+   "title": "Rampage — 27.12.2024",
+   "category": "AEW",
+   "date": "2024-12-27",
+   "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHG21Nc4sYRzgkHczQzqD90lyyZPf-FzsogXd_EeVdQh5_bWIlIloedJs&s=10",
+   "link": "https://t.me/c/3010870480/708",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/709"
     }
    ]
   }
