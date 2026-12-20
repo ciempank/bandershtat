@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774133744,
+ "updatedAt": 1797774173587,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4059,6 +4059,23 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров, Олеже, Безлад",
    "quality": "1080p",
    "age": "16+"
+  },
+  "a566": {
+   "title": "Dynamite — 30.10.2024",
+   "category": "AEW",
+   "date": "2024-10-30",
+   "poster": "https://lastwordonsports.com/prowrestling/wp-content/uploads/sites/15/2024/10/GaoWUwTXQAAWNCX-1200x800.jpeg",
+   "link": "https://t.me/c/3010870480/566",
+   "subtitle": "Страшна Ніч",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/568"
+    }
+   ]
   }
  },
  "videosDeleted": [
