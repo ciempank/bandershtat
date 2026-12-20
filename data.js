@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774742459,
+ "updatedAt": 1797774772667,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4312,6 +4312,23 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/303"
+    }
+   ]
+  },
+  "a353": {
+   "title": "Redemption 2026",
+   "category": "AEW",
+   "date": "2026-07-26",
+   "poster": "https://image.tmdb.org/t/p/original/jlAW2S6duwIIp4NqO9sx5afCMvb.jpg",
+   "link": "https://t.me/c/3010870480/353",
+   "subtitle": "AEW Спокуха",
+   "hosts": "Андрєєв, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/352"
     }
    ]
   }
