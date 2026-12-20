@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774648901,
+ "updatedAt": 1797774702498,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4264,6 +4264,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/248"
+    }
+   ]
+  },
+  "a270": {
+   "title": "Dynasty 2026",
+   "category": "AEW",
+   "date": "2026-04-12",
+   "poster": "https://image.tmdb.org/t/p/original/3UmggEgxMsZuBnZYAFW1pajpUqD.jpg",
+   "link": "https://t.me/c/3010870480/270",
+   "subtitle": "Де Настя",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "00:00:00 — Інтро",
+    "00:00:06 — Промо відкриття",
+    "00:03:23 — 1️⃣ #YoungBucks vs #KonosukeTakeshita & #KazuchikaOkada",
+    "00:29:37 — 2️⃣ #ChrisJericho vs #Ricochet",
+    "00:54:41 — 3️⃣ #DarbyAllin vs #AndradeElIdolo",
+    "01:18:24 — 4️⃣ #FTR (ч) vs #CageNCope — матч за титули чемпіонів світу у командних змаганнях 5️⃣;",
+    "01:48:34 — 5️⃣ Казіно-Рояль за титул чемпіона TNT 4️⃣;",
+    "02:17:12 — 6️⃣ #Thekla (ч) vs #JamieHayter — матч за титул чемпіонки світу AEW 1️⃣;",
+    "02:40:54 — 7️⃣ #JonMoxley (ч) vs #WillOspreay — матч за титул Континентального чемпіона",
+    "03:07:33 — #DarbyAllin інтерв'ю",
+    "03:08:23 — 8️⃣ #Dogs (ч) vs #Conglomeration — матч за титули чемпіонів тріо 6️⃣;",
+    "03:26:29 — 9️⃣ #MJF (ч) vs #KennyOmega — матч за титул чемпіона світу AEW 0️⃣;"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/269"
     }
    ]
   }
