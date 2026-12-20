@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797773184670,
+ "updatedAt": 1797773226530,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3818,6 +3818,39 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/223"
+    }
+   ]
+  },
+  "a217": {
+   "title": "Dynamite — 28.01.2026",
+   "category": "AEW",
+   "date": "2026-01-28",
+   "poster": "https://d1fcaprh3kb5t7.cloudfront.net/wp-content/uploads/2026/01/27170404/G_s0cE2WYAAp41v.jpeg",
+   "link": "https://t.me/c/3010870480/217",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "1️⃣ (00:00) — #KennyOmega vs #RockyRomero",
+    "05:46 — #KennyOmega про матч за титул",
+    "15:13 — #KrisStatlander & #BabesOfWraith про свої плани на #TriangleOfMadness",
+    "2️⃣ (16:03) — #JonMoxley (c) vs #AceAustin — Eliminator Match 🌇",
+    "3️⃣ (28:18) — #MarkBriscoe (c) vs #ElClon — TNT Championship Match 4️⃣",
+    "39:37 — #MarkBriscoe кидає відкритий виклик на свій титул",
+    "44:42 — #KazuchikaOkada просить пробачення у #KyleFletcher",
+    "45:54 — #MJF звертається до народу Остін, Техас",
+    "54:03 — #YoungBucks з повідомленням до командного дивізіону",
+    "4️⃣ (54:54) —  #KrisStatlander (c) vs #Thekla — AEW Women's Championship Match 1️⃣",
+    "01:05:04 — #DonCallis вимагає у своєї родини принести золото додому",
+    "01:06:50 — Відео-промо #JackPerry та дії від #Ricochet",
+    "5️⃣ (01:09:00) — #FTR (c) vs #DavisnDoyle — AEW World Tag Team Championships Match 5️⃣",
+    "01:19:17 — #OrangeCassidy дає інтерв'ю",
+    "6️⃣ (01:20:55) — #SwerveStrickland vs #AndradeElIdolo"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/219"
     }
    ]
   }
