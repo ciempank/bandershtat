@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774326945,
+ "updatedAt": 1797774353226,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4116,6 +4116,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/714"
+    }
+   ]
+  },
+  "a602": {
+   "title": "Dynamite — 29.01.2025",
+   "category": "AEW",
+   "date": "2025-01-29",
+   "poster": "https://www.pwtorch.com/site/wp-content/uploads/post/2025/01/GiM2lDfXIAAI1Qz-678x381.jpg",
+   "link": "https://t.me/c/3010870480/602",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/605"
     }
    ]
   }
