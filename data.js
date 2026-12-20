@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774173587,
+ "updatedAt": 1797774212166,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4074,6 +4074,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/568"
+    }
+   ]
+  },
+  "a575": {
+   "title": "Dynamite — 20.11.2024",
+   "category": "AEW",
+   "date": "2024-11-20",
+   "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXK4uAYOqnuMgvRkDiANc8f78N8mI0v4kk44NMHJ-LxNcNvnvfJQBMtpM7&s=10",
+   "link": "https://t.me/c/3010870480/575",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/577"
     }
    ]
   }
