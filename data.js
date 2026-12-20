@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797763200959,
+ "updatedAt": 1797772869887,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3689,6 +3689,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1220"
+    }
+   ]
+  },
+  "a473": {
+   "title": "Dynamite — 25.11.2026",
+   "category": "AEW",
+   "date": "2026-11-25",
+   "poster": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6bzUWDr4dWmHQEClPlIrNOgLdIIKZ0pRT0PrxHZfDPzTpWMrH7r3OBGwn&s=10",
+   "link": "https://t.me/c/3010870480/473",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/476"
     }
    ]
   }
