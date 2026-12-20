@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797773093096,
+ "updatedAt": 1797773184670,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3802,6 +3802,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/282"
+    }
+   ]
+  },
+  "a220": {
+   "title": "Dynamite — 04.02.2026",
+   "category": "AEW",
+   "date": "2026-02-04",
+   "poster": "https://aiptcomics.com/wp-content/uploads/2026/02/HASIqygXsAAqA4p.jpeg",
+   "link": "https://t.me/c/3010870480/220",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/223"
     }
    ]
   }
