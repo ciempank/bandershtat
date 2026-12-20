@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774395372,
+ "updatedAt": 1797774443662,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4148,6 +4148,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/38"
+    }
+   ]
+  },
+  "a32": {
+   "title": "Forbidden Door 2025",
+   "category": "AEW",
+   "date": "2025-08-24",
+   "poster": "https://image.tmdb.org/t/p/original/nbRtVuGJ1EUjP0M1vKRBg1VcTNV.jpg",
+   "link": "https://t.me/c/3010870480/32",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/31"
     }
    ]
   }
