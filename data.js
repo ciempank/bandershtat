@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797797602465,
+ "updatedAt": 1797797645964,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4382,14 +4382,15 @@ window.CAT_DATA = {
    "quality": "1080p · 50fps",
    "age": "16+",
    "segments": [
-    "1️⃣ AEW World Title #1 Contendership Casino Battle Royale Match: #ClaudioCastagnoli vs. #SheltonBenjamin vs. #MattSydal vs. #Mistico vs. #Ricochet vs. #AriyaDaivari vs. #JoshAlexander vs. #TheBeastMortos vs. #ElClon vs. #DavidFinlay vs. #KonosukeTakeshita vs. #Wardlow vs. #AceAustin vs. #JackPerry vs. #BrodyKing vs. #WheelerYuta vs. #DariusMartin vs. #ClarkConnors vs. #Komander vs. #NickWayne vs. #MascaraDorada",
-    "2️⃣ Continental Classic 2026 Semi Final Match: #JonMoxley vs. #JayWhite",
-    "3️⃣ Continental Classic 2026 Semi Final Match: #OrangeCassidy vs. #AdamPage",
-    "4️⃣ AEW Women's World Tag Team Title Falls Count Anywhere Match: #Wrathlander (#HarleyCameron & #KrisStatlander) (c) vs. #TheBrawlingBirds (#AlexWindsor & #JamieHayter)",
-    "6️⃣ AEW TNT Title Three Way Match: #DarbyAllin (c) vs. #MikeBailey vs. #KevinKnight",
-    "6️⃣ AEW Continental Title Continental Classic 2026 Final Match: #JonMoxley (c) vs. #AdamPage",
-    "7️⃣ AEW World Title Ladder Match (vakant): #MJF vs. #KyleFletcher"
-   ]
+    "1️⃣ AEW World Title #1 Contendership Casino Battle Royale Match: #ClaudioCastagnoli vs #SheltonBenjamin vs #MattSydal vs #Mistico vs #Ricochet vs #AriyaDaivari vs #JoshAlexander vs #TheBeastMortos vs #ElClon vs #DavidFinlay vs #KonosukeTakeshita vs #Wardlow vs #AceAustin vs #JackPerry vs #BrodyKing vs #WheelerYuta vs #DariusMartin vs #ClarkConnors vs #Komander vs #NickWayne vs #MascaraDorada",
+    "2️⃣ Continental Classic 2026 Semi Final Match: #JonMoxley vs #JayWhite",
+    "3️⃣ Continental Classic 2026 Semi Final Match: #OrangeCassidy vs #AdamPage",
+    "4️⃣ AEW Women's World Tag Team Title Falls Count Anywhere Match: #Wrathlander (#HarleyCameron & #KrisStatlander) (c) vs #TheBrawlingBirds (#AlexWindsor & #JamieHayter)",
+    "6️⃣ AEW TNT Title Three Way Match: #DarbyAllin (c) vs #MikeBailey vs #KevinKnight",
+    "6️⃣ AEW Continental Title Continental Classic 2026 Final Match: #JonMoxley (c) vs #AdamPage",
+    "7️⃣ AEW World Title Ladder Match (vakant): #MJF vs #KyleFletcher"
+   ],
+   "place": "target"
   }
  },
  "videosDeleted": [
