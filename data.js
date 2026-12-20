@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797773671940,
+ "updatedAt": 1797773719899,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3982,6 +3982,23 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/501"
+    }
+   ]
+  },
+  "a487": {
+   "title": "Fyter Fest 2019",
+   "category": "AEW",
+   "date": "2019-06-29",
+   "poster": "https://image.tmdb.org/t/p/original/rk4hdSUtH4QRh6KAmfC4h2JvlW8.jpg",
+   "link": "https://t.me/c/3010870480/487",
+   "subtitle": "Запис стріму · Молодецька молотьба",
+   "hosts": "Андрєєв Влад",
+   "quality": "1080p",
+   "description": "Дивились 🤑 : AEW Молодецька Молотьба 2019 (Fyter Fest)\n———————————\nAEW Looks 💎 WWE Looks",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/489"
     }
    ]
   }
