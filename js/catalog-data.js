@@ -3823,7 +3823,7 @@ const WRESTLERS = {
     from: "Cincinnati, Ohio, USA",
     brand: "AEW",
     debut: "2012-11-18",
-    titles: {"WWE Championship": 1, "World Tag Team Championship": 2, "Intercontinental Championship": 3, "United States Championship": 1, "AEW World Championship": 3, "IWGP Heavyweight Championship": 1, "AEW International Championship": 1, "AEW Continental Championship": 1, "IWGP Intercontinental Championship": 1, "IWGP United States Heavyweight Championship": 2},
+    titles: {"WWE Championship": 1, "World Tag Team Championship": 2, "Intercontinental Championship": 3, "United States Championship": 1, "AEW World Championship": 4, "IWGP Heavyweight Championship": 1, "AEW International Championship": 1, "AEW Continental Championship": 1, "IWGP Intercontinental Championship": 1, "IWGP United States Heavyweight Championship": 2},
     awards: {"Money in the Bank": 1, "Triple Crown": 1, "Grand Slam Champion": 1},
     record: { 2026: [52, 16, 29, 3] },
     cagematch: "https://www.cagematch.net/?id=2&nr=3940",
