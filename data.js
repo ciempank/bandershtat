@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797774353226,
+ "updatedAt": 1797774395372,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4132,6 +4132,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/605"
+    }
+   ]
+  },
+  "a39": {
+   "title": "All In Texas 2025",
+   "category": "AEW",
+   "date": "2025-07-12",
+   "poster": "https://image.tmdb.org/t/p/original/qagiCJmOP2QtGgzJjihStI7PCCA.jpg",
+   "link": "https://t.me/c/3010870480/39",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/38"
     }
    ]
   }
