@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797773032166,
+ "updatedAt": 1797773064726,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3770,6 +3770,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/370"
+    }
+   ]
+  },
+  "a305": {
+   "title": "Dynamite — 27.05.2026",
+   "category": "AEW",
+   "date": "2026-05-27",
+   "poster": "https://www.pwmania.com/wp-content/uploads/2026/05/ResizedImage_2026-05-27_19-01-44_9077.jpg",
+   "link": "https://t.me/c/3010870480/305",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/307"
     }
    ]
   }
