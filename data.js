@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797772964593,
+ "updatedAt": 1797772994598,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3738,6 +3738,22 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/426"
+    }
+   ]
+  },
+  "a420": {
+   "title": "Dynamite — 30.09.2026",
+   "category": "AEW",
+   "date": "2026-09-30",
+   "poster": "https://d1fcaprh3kb5t7.cloudfront.net/wp-content/uploads/2026/09/28172126/HTVU0_YbsAAKOKt.jpeg",
+   "link": "https://t.me/c/3010870480/420",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/423"
     }
    ]
   }
