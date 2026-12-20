@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797763186684,
+ "updatedAt": 1797763200959,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3691,13 +3691,6 @@ window.CAT_DATA = {
      "url": "https://t.me/c/2154937311/1220"
     }
    ]
-  },
-  "1998-07-01-83mwnh": {
-   "title": "Raw is War — Епізод 0",
-   "category": "Raw",
-   "date": "1998-07-01",
-   "poster": "https://i.ibb.co/MDs5hKJR/WWE-RAW-is-War-1998-4-3-ratio-13-07-1998-1.jpg",
-   "link": "https://t.me/c/2154937311/2262"
   }
  },
  "videosDeleted": [
@@ -3710,7 +3703,8 @@ window.CAT_DATA = {
   "p396",
   "p394",
   "p390",
-  "p388"
+  "p388",
+  "1998-07-01-83mwnh"
  ],
  "shows": {
   "aew-worlds-end-2026": {
