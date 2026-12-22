@@ -1174,3 +1174,27 @@
 .t-big { text-align: center; padding-top: 30px; } .t-big .t-name { padding: 0 20px; margin-top: 10px; } .t-big .t-icon { font-size: 72px; line-height: 1.1; }
 .t-big .t-belt { margin: 0; } .t-big .t-belt img { display: block; width: min(100%, 580px); height: auto; max-height: 270px; margin: 0 auto; }
 @media (max-width: 600px) { .t-big { padding-top: 52px; } .t-big .t-belt img { max-height: 220px; } .t-big .t-name { padding: 0; } }
+
+/* Стрічка випусків: кадри пірамідкою (reelSection / initReels) */
+.reel { position: relative; --w: 340px; margin-top: -20px; }
+.reel-s { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; } .reel-s::-webkit-scrollbar { display: none; }
+.reel-s.free { scroll-snap-type: none; user-select: none; }
+.reel-t { position: relative; } .reel-p { position: absolute; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+.reel-v { position: sticky; left: 0; }
+.fr { position: absolute; left: 0; top: 34px; width: var(--w); will-change: transform; transform-origin: 50% 0; }
+.fr .item, .fr .item:hover, .fr .item:active { transform: none; transition: none; }
+/* тінь від кадру падає на ті, що під ним */
+.fr .poster, .fr .item:hover .poster, .fr-all { box-shadow: 0 0 30px 6px rgba(0,0,0,.65), 0 14px 26px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.1); }
+.fr-d { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius); pointer-events: none; z-index: 3;
+  background: linear-gradient(var(--dir, to right), rgba(0,0,0,.82), rgba(0,0,0,.3) 38%, rgba(0,0,0,.05) 80%); opacity: var(--dim, 0); }
+.fr-d::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: #000; opacity: var(--far, 0); }
+.fr .title, .fr .meta, .fr .bm { position: relative; z-index: 1; opacity: var(--cap, 1); }
+.fr-all { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: var(--radius); background: linear-gradient(135deg, #3a1216, #15161c); color: var(--text); font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
+.reel-a { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .reel-a { display: block; position: absolute; top: calc(34px + var(--w) * .28); margin-top: -25px; z-index: 5; width: 50px; height: 50px; padding: 0 0 5px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(14,15,19,.92); color: #fff; font-family: inherit; font-size: 30px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.6); transition: opacity .2s, background .15s; }
+  .reel-a.l { left: -14px; } .reel-a.r { right: -14px; } .reel-a:hover { background: var(--accent); } .reel-a[disabled] { opacity: 0; pointer-events: none; }
+}
+.reel-b { width: 120px; height: 4px; margin: 2px auto 0; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; } .reel-b i { display: block; width: 34%; height: 100%; border-radius: 4px; background: var(--accent); }
+@media (max-width: 600px) { .reel { margin: -20px -14px 0; } }
+@media (max-width: 1240px) { .reel-a.l { left: 6px; } .reel-a.r { right: 6px; } }

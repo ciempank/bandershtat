@@ -1150,6 +1150,87 @@ function section(title, items, more, sub) {
     <div class="row4">${items.map(card).join('')}</div>
   </section>`;
 }
+/* ---------- Стрічка випусків (блоки у «Випусках») ----------
+   Кадри лежать пірамідкою: передній найбільший, решта під ним — менші й темніші. Прокрутка справжня (свайп, стрілки, мишка),
+   а .reel-v приклеєна до екрана: положення кожного кадру рахує draw() за scrollLeft; дальні наздоганяють із запізненням — «хвиля». */
+const REEL_N = 14;
+function reelSection(title, items, more, sub) {
+  if (items.length <= 4) return section(title, items, more, sub);
+  return `<section class="sec">
+    <div class="sec-h"><h2>${title}${sub ? ` <small>${sub}</small>` : ''}</h2>${more ? `<button class="sec-more" data-more="${esc(more)}">Усі →</button>` : ''}</div>
+    <div class="reel" data-reel="${esc(more || title)}"><button class="reel-a l" aria-label="Назад" disabled>‹</button><button class="reel-a r" aria-label="Далі">›</button>
+      <div class="reel-s"><div class="reel-t"><div class="reel-v">${items.slice(0, REEL_N).map(v => `<div class="fr">${card(v)}<i class="fr-d"></i></div>`).join('')}${more ? `<div class="fr"><button class="fr-all" data-more="${esc(more)}">Усі випуски →</button><i class="fr-d"></i></div>` : ''}</div></div></div>
+      <div class="reel-b"><i></i></div></div>
+  </section>`;
+}
+const REEL_POS = {}, reelSizer = new ResizeObserver(es => es.forEach(e => e.target._size && e.target._size()));
+const CALM = matchMedia('(prefers-reduced-motion: reduce)'), MOUSE = matchMedia('(hover: hover) and (pointer: fine)');
+function initReels(root) {
+  reelSizer.disconnect();
+  root.querySelectorAll('.reel').forEach(el => {
+    const S = el.querySelector('.reel-s'), T = el.querySelector('.reel-t'), V = el.querySelector('.reel-v'), [L, R] = el.querySelectorAll('.reel-a'), B = el.querySelector('.reel-b i'), key = el.dataset.reel;
+    const cards = [...V.children].map(a => ({ a, f: -1, h: 0 })), n = cards.length;
+    let W = 0, w = 0, step = 1, raf = 0, hov = -1, an = 0, drag = null;
+    const K = .08, MIN = .68, M = (1 - MIN) / K;
+    const dist = u => w * .76 * (u < M ? u - K * u * u / 2 : M - K * M * M / 2 + (u - M) * MIN);   // що далі від переднього, то щільніше
+    const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    function draw() {
+      raf = 0; if (!el.isConnected || !W) return;
+      const f = Math.max(0, Math.min(n - 1, S.scrollLeft / step)), calm = CALM.matches, pad = W <= 600 ? 14 : 0; let busy = false;
+      REEL_POS[key] = f;
+      cards.forEach((c, i) => {
+        if (c.f < 0) c.f = f;
+        c.f += (f - c.f) * (calm ? 1 : Math.max(.1, .42 - .055 * Math.abs(i - f)));
+        if (Math.abs(f - c.f) > .002) busy = true; else c.f = f;
+        const ht = hov < 0 || calm ? 0 : i === hov ? 1 : -1; c.h += (ht - c.h) * .2;
+        if (Math.abs(ht - c.h) > .01) busy = true; else c.h = ht;
+        const d = i - c.f, u = Math.abs(d), up = Math.max(0, c.h), st = c.a.style;
+        const k = Math.max(MIN, 1 - K * u) * (1 + (c.h > 0 ? .09 : .035) * c.h);
+        const x = pad + (W - w - 2 * pad) * (c.f / (n - 1)) + Math.sign(d) * dist(u), y = u * u * 1.2 - 6 * up + (1 - k) * w * .28;
+        const off = x > W + w * .2 || x < -w * 1.2;
+        st.visibility = off ? 'hidden' : ''; if (off) return;
+        st.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${k.toFixed(4)})`;
+        st.zIndex = i === hov ? 200 : 100 - Math.round(u * 10);
+        st.setProperty('--dir', d > 0 ? 'to right' : 'to left');                                   // тінь — з того боку, де передній кадр
+        st.setProperty('--dim', (Math.min(1, u * 1.2) * (1 - up)).toFixed(3));
+        st.setProperty('--far', (Math.min(.5, Math.max(0, u - .6) * .11) * (1 - up)).toFixed(3));
+        st.setProperty('--cap', Math.max(up, 1 - u * 1.6).toFixed(3));
+      });
+      B.style.transform = `translateX(${(f / (n - 1) * 194).toFixed(1)}%)`; L.disabled = f < .2; R.disabled = f > n - 1.2;
+      if (busy) kick();
+    }
+    el._size = () => {
+      const nw = el.clientWidth; if (!nw || nw === W) return; W = nw;
+      const at = REEL_POS[key] || 0, ph = W <= 600;
+      w = Math.round(ph ? W * .74 : Math.min(380, W * .3)); step = Math.round(w * (ph ? .62 : .5));
+      el.style.setProperty('--w', w + 'px'); V.style.width = W + 'px'; T.style.width = W + step * (n - 1) + 'px';
+      V.style.height = Math.max(...cards.map(c => c.a.offsetHeight)) + 52 + 'px';
+      T.querySelectorAll('.reel-p').forEach(x => x.remove());
+      T.insertAdjacentHTML('beforeend', cards.map((_, i) => `<i class="reel-p" style="left:${i * step}px"></i>`).join(''));
+      S.scrollLeft = at * step; cards.forEach(c => { c.f = -1; }); kick();
+    };
+    const go = i => {
+      i = Math.max(0, Math.min(n - 1, i)); cancelAnimationFrame(an);
+      const a = S.scrollLeft, b = i * step, t0 = performance.now(), D = CALM.matches ? 1 : 650; S.classList.add('free');
+      an = requestAnimationFrame(function k(t) { const p = Math.max(0, Math.min(1, (t - t0) / D)); S.scrollLeft = a + (b - a) * (1 - Math.pow(1 - p, 3)); if (p < 1) an = requestAnimationFrame(k); else S.classList.remove('free'); });
+    };
+    const cur = () => Math.round(S.scrollLeft / step), page = () => W > 900 ? 4 : 3;
+    L.onclick = () => go(cur() - page()); R.onclick = () => go(cur() + page());
+    S.addEventListener('scroll', kick, { passive: true });
+    cards.forEach((c, i) => { c.a.addEventListener('mouseenter', () => { if (MOUSE.matches && !drag) { hov = i; kick(); } }); c.a.addEventListener('focusin', () => { if (!drag && c.a.querySelector(':focus-visible')) go(i); }); });
+    V.addEventListener('mouseleave', () => { hov = -1; kick(); });
+    // перетягування мишкою
+    S.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button) return;
+      cancelAnimationFrame(an); drag = { x: e.clientX, l: S.scrollLeft, on: false };
+      const mv = e => { const dx = e.clientX - drag.x; if (!drag.on && Math.abs(dx) > 5) { drag.on = true; hov = -1; S.classList.add('free'); } if (drag.on) S.scrollLeft = drag.l - dx * .7; };
+      const end = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); const on = drag.on; drag = null; if (on) { window._hsMoved = Date.now(); go(cur()); } };
+      addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+    });
+    V.addEventListener('dragstart', e => e.preventDefault());
+    reelSizer.observe(el); el._size();
+  });
+}
 /* ---------- Цей день в історії ---------- */
 const MONTHS_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
 const agoTxt = n => n === 0 ? 'сьогодні' : `${n} ${pYears(n)} тому`;
@@ -1468,14 +1549,14 @@ function render() {
     html += section('Продовжити дивитися', cont.slice(0, 4), '', '');
     const later = laterList();
     html += section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '');
-    html += section('Останні випуски', newest.slice(0, 4), 'all', '');
-    html += section('🔥 Вибір авторів', newest.filter(v => v.pick).slice(0, 4), newest.filter(v => v.pick).length > 4 ? 'cat:' + PICK_CAT : '', 'маст вотч');
+    html += reelSection('Останні випуски', newest, 'all', '');
+    html += reelSection('🔥 Вибір авторів', newest.filter(v => v.pick), newest.filter(v => v.pick).length > 4 ? 'cat:' + PICK_CAT : '', 'маст вотч');
     const by = bestYear(newest);
-    if (by) html += section(`⭐ Найкраще за ${by}`, bestOf(newest.filter(v => yearOf(v) === by)).slice(0, 4), 'best:' + by, 'за оцінками глядачів');
+    if (by) html += reelSection(`⭐ Найкраще за ${by}`, bestOf(newest.filter(v => yearOf(v) === by)), 'best:' + by, 'за оцінками глядачів');
     for (const c of [...KEY_CATS, ...moreCats().filter(c => c !== LATER_CAT && c !== PICK_CAT)]) {
       const items = newest.filter(v => inCat(v, c));
       const sn = items.filter(isWatched).length;
-      html += section(esc(c), items.slice(0, 4), 'cat:' + c, `${items.length} ${pEp(items.length)}${sn ? ` · <span class="prog">переглянуто ${sn} з ${items.length}</span>` : ''}`);
+      html += reelSection(esc(c), items, 'cat:' + c, `${items.length} ${pEp(items.length)}${sn ? ` · <span class="prog">переглянуто ${sn} з ${items.length}</span>` : ''}`);
     }
   } else if (sortMode() === 'best' || sortMode() === 'worst') {
     const worst = sortMode() === 'worst', pick = worst ? worstOf : bestOf;
@@ -1496,6 +1577,7 @@ function render() {
       <div class="grid">${activeYear !== ALL_YEARS ? monthsHTML(g.items) : g.items.map(card).join('')}</div>`).join('') + yearNavHTML();
   }
   grid.innerHTML = html;
+  initReels(grid);
   fillViews(grid);
   empty.style.display = list.length ? 'none' : 'block';
 }
