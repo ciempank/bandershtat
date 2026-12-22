@@ -111,12 +111,14 @@ const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR
    WRESTLERS уже під новими ключами, але правки з адмінки в data.js (фото) лежать під старими — цей блок переносить їх на нові. */
 const KEY_FIX = {
   KenShemrock: ['KenShamrock', 'Ken Shamrock'], LeonSlather: ['LeonSlater', 'Leon Slater'], MachiManRandySavage: ['MachoManRandySavage', 'Macho Man Randy Savage'],
+  Cesaro: ['ClaudioCastagnoli', 'Claudio Castagnoli'],   // нинішнє ім'я; у кардах WWE лишається «Cesaro» (NAME_ALIASES)
 };
 for (const old in KEY_FIX) {
   const [k, name] = KEY_FIX[old];
   if (WRESTLERS[old]) { if (!WRESTLERS[k]) WRESTLERS[k] = { ...WRESTLERS[old], name }; delete WRESTLERS[old]; }
   if (CAT.wrestlers[old]) { CAT.wrestlers[k] = { ...CAT.wrestlers[old], ...(CAT.wrestlers[k] || {}) }; delete CAT.wrestlers[old]; }
   for (const n in UA_NAMES) UA_NAMES[n] = Array.isArray(UA_NAMES[n]) ? UA_NAMES[n].map(x => x === old ? k : x) : UA_NAMES[n] === old ? k : UA_NAMES[n];
+  if (typeof YOUNG === 'object') for (const id in YOUNG) { const t = YOUNG[id]; t.held = t.held.map(x => x === old ? k : x); t.top.forEach(x => { if (x[1] === old) x[1] = k; }); }
 }
 for (const k in WRESTLERS) { const r = RELATIONS[WRESTLERS[k].name]; if (r && !WRESTLERS[k].links) WRESTLERS[k].links = r; }   // «Родина та зв'язки»
 const BUILTIN_W = {};   // як було до правок — щоб у правці зберігати лише різницю
@@ -294,8 +296,11 @@ const NAME_ALIASES = {
   CathyKelly: 'CathyKelley', MohamedHassan: 'MuhammadHassan', Nattie: 'Natalya',
   // підтверджено власником 19.12.2026 (tools/names/report.md)
   LANight: 'LAKnight', LAJNight: 'LAKnight', Butch: 'RayoAmericano', TricWilliams: 'TrickWilliams', MollyMolly: 'MollyHolly', Trasher: 'Thrasher',
-  ShoFunaki: 'Funaki', YoshihiroTajiri: 'Tajiri', HumbertoCarrillo: 'Humberto', TheOriginalElGrandeAmericano: 'ChadGable',
+  ShoFunaki: 'Funaki', YoshihiroTajiri: 'Tajiri', HumbertoCarrillo: 'Berto', Humberto: 'Berto', TheOriginalElGrandeAmericano: 'ChadGable',
   Price: 'LucienPrice', Nima: 'BroncoNima', VikingRaiders: 'TheWarRaiders', MaxDupri: 'LAKnight',   // Max Dupri — гіммік LA Knight 2022
+  // від власника 22.12.2026
+  HappyCorbin: 'BaronCorbin', NikkiASH: 'NikkiCross', BoDallas: 'UncleHowdy', BlackjackBradshaw: 'JohnBradshawLayfield', MikeSantana: 'CruzMontana',
+  RobConway: 'RobertConway', RVD: 'RobVanDam', Cesaro: 'ClaudioCastagnoli',
   // одна команда / людина з «The» і без — під одним ключем (частіше написання)
   JudgmentDay: 'TheJudgmentDay', JudgementDay: 'TheJudgmentDay', TheVikingRaiders: 'TheWarRaiders', TheDudleyBoyz: 'DudleyBoyz',
   BashamBrothers: 'TheBashamBrothers', StreetProfits: 'TheStreetProfits', NewDay: 'TheNewDay', WarRaiders: 'TheWarRaiders',
@@ -312,7 +317,7 @@ const TEAMS = {
   MotorCityMachineGuns: ['AlexShelley', 'ChrisSabin'], Headbangers: ['Mosh', 'Thrasher'], AlphaAcademy: ['ChadGable', 'Otis'],
   BellaTwins: ['BrieBella', 'NikkiBella'], TheIrresistibleForces: ['LashLegend', 'NiaJax'], KabukiWarriors: ['Asuka', 'KairiSane'],
   PrettyDeadly: ['EltonPrince', 'KitWilson'], TheBrawlingBrutes: ['Butch', 'RidgeHolland'], NewAgeOutlaws: ['RoadDogg', 'BillyGunn'],
-  IndusSher: ['Sanga', 'VeerMahaan'],
+  IndusSher: ['Sanga', 'VeerMahaan'], CageNCope: ['Edge', 'ChristianCage'], LOD2000: ['RoadWarriorAnimal', 'RoadWarriorHawk'],
 };
 const TEAM_LOW = {}; for (const t in TEAMS) TEAM_LOW[t.toLowerCase()] = TEAMS[t];
 const teamOn = (low, date) => (TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? m[0] : m);
@@ -321,7 +326,7 @@ const DATED_ALIASES = { sincara: ['Mistico', '2014-01-01'] };   // пізніш�
 const tagFor = (raw, v) => { const a = DATED_ALIASES[String(raw).toLowerCase()]; return a && v && v.date && v.date < a[1] ? a[0] : raw; };
 const ALIAS_LOW = {}; for (const a in NAME_ALIASES) { ALIAS_LOW[a.toLowerCase()] = NAME_ALIASES[a]; if (!WKEY[a.toLowerCase()]) WKEY[a.toLowerCase()] = NAME_ALIASES[a]; }
 const aliasLow = raw => { const l = String(raw).toLowerCase(); return ALIAS_LOW[l] ? ALIAS_LOW[l].toLowerCase() : l; };
-const GROUP_SET = new Set(GROUPS.map(g => g.toLowerCase()));
+const GROUP_SET = new Set([...GROUPS, ...Object.keys(TEAMS)].map(g => g.toLowerCase()));
 const STAFF_SET = new Set(STAFF.map(g => g.toLowerCase()));
 function nameLabel(raw) {
   const w = WRESTLERS[WKEY[raw.toLowerCase()]];
@@ -340,10 +345,10 @@ function splitTag(raw) {
    RING_LABEL — імена, які не розбиваються самі. RING_THEN — у хештезі сучасне ім'я, а тоді було інше: [категорія, до дати, профіль, ім'я]. */
 const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'ilyadragunov', 'kenshemrock', 'leonslather', 'randysavage', 'machimanrandysavage', 'malakaiblack', 'theroaddogg', 'theundertaker', 'zelina',
   'cathykelly', 'mohamedhassan', 'nattie', 'judgmentday', 'judgementday', 'thedudleyboyz', 'lanight', 'lajnight', 'tricwilliams', 'mollymolly', 'trasher',
-  'shofunaki', 'yoshihirotajiri', 'humbertocarrillo', 'price', 'nima', 'bashambrothers', 'streetprofits', 'newday',
+  'shofunaki', 'yoshihirotajiri', 'rvd', 'price', 'nima', 'bashambrothers', 'streetprofits', 'newday',
   'warraiders', 'wyattsicks', 'thedisciplesofapocalypse', 'vision', 'mfts', 'irresistibleforces', 'usos', 'thekabukiwarriors', 'thevanityproject',
   'thejunkyarddog', 'honkytonkman', 'sandman']);
-const RING_LABEL = { fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster' };
+const RING_LABEL = { fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster', nikkiash: 'Nikki A.S.H.' };
 const RING_THEN = [['Lucha Underground', '2016', 'penta', 'Pentagón Jr.'], ['Lucha Underground', '2016', 'reyfenix', 'Fénix']];
 const ALIAS_KEY = Object.fromEntries(Object.keys(NAME_ALIASES).map(a => [a.toLowerCase(), a]));
 function ringLabel(raw, v) {
@@ -371,7 +376,7 @@ const noFileLinks = s => String(s || '').split('\n').filter(l => !FILE_RE.test(l
 const cleanQuality = q => String(q || '').split(/\s*·\s*/).filter(x => x && !/реслінг_?гіг/i.test(x)).join(' · ');
 /* «vs.» → «vs» скрізь; «#StoneCold #SteveAustin» — два хештеги однієї людини підряд → один */
 const vsFix = s => String(s).replace(/\b(vs|VS|Vs)\.(?=\s|$)/g, 'vs');
-const tidyText = s => vsFix(s).replace(/#Ma\.ce\b/g, '#Mace').replace(/#([\p{L}\p{N}_]+)(\s+)#([\p{L}\p{N}_]+)/gu, (m, x, sp, y) => aliasLow(x) === aliasLow(y) ? '#' + x : m);
+const tidyText = s => vsFix(s).replace(/#Ma\.ce\b/g, '#Mace').replace(/#Man\.soor\b/gi, '#Mansoor').replace(/#([\p{L}\p{N}_]+)(\s+)#([\p{L}\p{N}_]+)/gu, (m, x, sp, y) => aliasLow(x) === aliasLow(y) ? '#' + x : m);
 for (const d in MATCH_LIST) MATCH_LIST[d].forEach(r => { r[0] = vsFix(r[0]); });
 /* Назви з каналу з помилками: [було → стало]; правка з адмінки (інша назва) важливіша */
 const TITLE_FIX = {
@@ -585,6 +590,18 @@ const catIcon = c => c === LATER_CAT ? '🔖 ' : c === FREE_CAT ? '🆓 ' : c ==
 
 /* Випадаючий список: кнопка .dd-b + меню .dd-m; відкривається одне за раз, закривається кліком повз або Esc */
 const ddHTML = (label, menu, cls = '', btnCls = 'tool') => `<button class="${btnCls} dd-b" aria-haspopup="true" aria-expanded="false">${label}</button><div class="dd-m ${cls}" hidden>${menu}</div>`;
+/* Вкладки на телефоні: перші CHIPS_MAIN — у рядку, решта — у списку «Ще» (вибрана з нього показується на самій кнопці).
+   list — готові кнопки .chip; на ширших екранах — усі в рядок, як були */
+const PHONE = matchMedia('(max-width: 600px)'), CHIPS_MAIN = 3;
+function chipsRow(box, list) {
+  const more = PHONE.matches && list.length > CHIPS_MAIN + 1;
+  box.classList.toggle('has-more', more);
+  if (!more) { box.innerHTML = list.join(''); return; }
+  const rest = list.slice(CHIPS_MAIN), on = rest.find(x => x.includes('class="chip active"'));
+  box.innerHTML = list.slice(0, CHIPS_MAIN).join('')
+    + `<div class="dd">${ddHTML(on ? on.replace(/^<button[^>]*>|<\/button>$/g, '') : 'Ще', rest.map(x => x.replace('class="chip', 'class="dd-i')).join(''), '', `chip${on ? ' active' : ''}`)}</div>`;
+}
+PHONE.addEventListener('change', () => { if (!$('headRoster').hidden) renderRoster(); if (!$('headRatings').hidden) renderRatings(); if (!$('headVideos').hidden) renderHeader(); });
 function ddClose() {
   document.querySelectorAll('.dd-m:not([hidden])').forEach(m => { m.hidden = true; m.parentElement.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); });
 }
@@ -610,7 +627,7 @@ function baseFilter(v, ignoreYear) {
   return true;
 }
 function renderHeader() {
-  $('sortDd').innerHTML = ddHTML('↕ ' + V_SORT.find(x => x[0] === sortMode())[1], V_SORT.map(([id, l]) =>
+  $('sortDd').innerHTML = ddHTML('↕ ' + V_SORT.find(x => x[0] === sortMode())[PHONE.matches ? 2 : 1], V_SORT.map(([id, l]) =>
     `<button class="dd-i ${sortMode() === id ? 'active' : ''}" data-vs="${id}">${l}</button>`).join(''), '', 'sort-b');
   $('sortBox').hidden = isBlocks();            // у блоках порядок сталий — сортувати нічого
   $('hideBtn').classList.toggle('on', saved.hideWatched);
@@ -1376,11 +1393,11 @@ function renderHome() {
   const later = laterList();
   $('homeBody').innerHTML = `
     <section class="sec"><div class="hb-grid">${tiles}</div></section>
+    ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}
     ${scheduleHTML()}
     ${todayHTML()}
     ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
-    ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}
-    ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}`;
+    ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}`;
   fillViews($('homeBody'));
 }
 $('homeBody').addEventListener('click', e => {
@@ -1414,7 +1431,7 @@ function monthsHTML(items) {
   return ms.map(m => `<div class="mg${m.items.length < 3 ? ' m' + m.items.length : ''}"><div class="mon"><span>${MONTHS_UA[+m.x - 1] || 'Без дати'}</span></div>${m.items.map(card).join('')}</div>`).join('');
 }
 /* Сортування випусків: нові / старі / найкращі й найгірші за рік (топ за оцінкою глядачів, з 10) */
-const V_SORT = [['new', 'Нові спочатку'], ['old', 'Старі спочатку'], ['best', 'Найкращі за рік'], ['worst', 'Найгірші за рік']];
+const V_SORT = [['new', 'Нові спочатку', 'Нові'], ['old', 'Старі спочатку', 'Старі'], ['best', 'Найкращі за рік', 'Найкращі'], ['worst', 'Найгірші за рік', 'Найгірші']];   // третє — коротко, для телефона
 const BEST_N = 10;
 const sortMode = () => saved.sortMode || (saved.sortOld ? 'old' : 'new');
 function setSort(m) { saved.sortMode = m; saved.sortOld = m === 'old'; persist(); }
@@ -1685,8 +1702,8 @@ function renderAdv() {
     ${n ? '<button class="tool reset" data-reset>Скинути фільтри</button>' : ''}`;
 }
 function renderRoster() {
-  $('rFilters').innerHTML = ROSTER_CATS.map(c =>
-    `<button class="chip ${c === rCat ? 'active' : ''}" data-rcat="${esc(c)}">${esc(c)}</button>`).join('');
+  chipsRow($('rFilters'), ROSTER_CATS.map(c =>
+    `<button class="chip ${c === rCat ? 'active' : ''}" data-rcat="${esc(c)}">${esc(c)}</button>`));
   renderAdv();
   $('rSortBox').innerHTML = ddHTML('↕ ' + R_SORT.find(x => x[0] === rSort)[1].replace(/^\S+\s/, ''), R_SORT.map(([id, l]) =>
     `<button class="dd-i ${rSort === id ? 'active' : ''}" data-as="${id}">${l}</button>`).join(''), '', 'sort-b');
@@ -1740,7 +1757,7 @@ function renderRoster() {
   }).join('')}</div>` : '<div class="empty" style="display:block">Нікого не знайдено 🤷<br><small>Спробуй прибрати якийсь фільтр</small></div>';
 }
 $('rFilters').addEventListener('click', e => {
-  const b = e.target.closest('.chip'); if (!b) return;
+  const b = e.target.closest('[data-rcat]'); if (!b) return;
   rCat = b.dataset.rcat; renderRoster();
 });
 $('rSearch').addEventListener('input', renderRoster);
@@ -1882,11 +1899,7 @@ function openMatchType(t) {
         ${top.length ? `<div class="d-h">Найчастіші учасники</div>
           <div class="belts">${top.map(x => `<a class="belt" href="#w-${esc(x.p.raw)}">${esc(x.name)}<b>×${x.n}</b></a>`).join('')}</div>` : ''}
         ${years.map(y => `<div class="d-h">${esc(y)}</div>
-          <ul class="apps">${rows.filter(x => yearOf(x.v) === y).map(x => `
-            <li>
-              <a class="ep" href="#v-${esc(x.v._id)}"><span>${esc(x.v.title)}</span><small>${vDate(x.v)}</small></a>
-              <div class="line match ${spoilOn(x.v) ? 'spoil' : ''}">${x.time ? `<span class="t">${esc(x.time)}</span>` : ''}<span class="txt">${withNames(x.text, x.v)}</span></div>
-            </li>`).join('')}</ul>`).join('')}
+          <ul class="apps">${rows.filter(x => yearOf(x.v) === y).map(x => appRow({ ...x, match: true }, vDate(x.v), withNames(x.text, x.v))).join('')}</ul>`).join('')}
         <div class="d-hint" style="margin-top:14px">Рахуються матчі, у яких тип підписано в таймлайні випуску.</div>
         <div class="d-h">Інші типи матчів</div>
         <div class="belts">${typesAll().filter(x => x.id !== t.id).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map(x => `<a class="belt aw" href="#m-${x.id}">${esc(x.name)}<b>${x.n}</b></a>`).join('')}</div>
@@ -2205,6 +2218,13 @@ function countrymenHTML(cid) {
       return `<a class="rel" href="#w-${esc(k)}"><div class="td-av">${avatarHTML(p, w.name)}</div><div><b>${esc(w.name)}</b><small>${esc(w.brand || placesOf(w).map(x => PLACE_UA[x] || x).join(', '))}</small></div></a>`; }).join('')}</div>`;
 }
 
+/* Рядок списку матчів / появ: маленька обкладинка ліворуч, назва випуску й текст із таймлайну (профіль, команда, тип матчу, порівняння) */
+const appRow = (a, date, body) => `<li class="ap"><a class="ap-p" href="#v-${esc(a.v._id)}" tabindex="-1" aria-hidden="true">${posterHTML(a.v)}</a><div class="ap-b">
+        <a class="ep" href="#v-${esc(a.v._id)}"><span>${esc(a.v.title)}</span><small>${date}</small></a>
+        <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${body}</span></div>
+      </div></li>`;
+const appText = a => a.match ? linkTypes(withNames(a.text, a.v), a.text) : withNames(a.text, a.v);
+const APPS_SHOWN = 9;                       // у профілі — лише найновіші появи, решта — кнопкою в каталозі
 /* Остання поява в наших випусках: окремо матч і будь-яка згадка в таймлайні. apps — від новіших до старіших */
 function lastSeenHTML(apps) {
   const any = apps[0], match = apps.find(a => a.match); if (!any) return '';
@@ -2260,6 +2280,9 @@ function openWrestler(p) {
         </table>
         <div class="d-hint">Перемоги / поразки</div>`;
     }
+  } else if (TEAM_LOW[p.low]) {               // команда: склад із TEAMS (хто був лише певний час — з роками)
+    info = `<div class="d-h">Склад</div><div class="rels">${TEAM_LOW[p.low].map(m => { const [k, a, b] = [].concat(m), q = person(k), nm = nameLabel(q.raw);
+      return `<a class="rel" href="#w-${esc(q.raw)}"><div class="td-av">${avatarHTML(q, nm)}</div><div><b>${esc(nm)}</b>${a || b ? `<small>${a ? `з ${a.slice(0, 4)}` : ''} ${b ? `до ${b.slice(0, 4)}` : ''}</small>` : ''}</div></a>`; }).join('')}</div>`;
   } else if (!isGroup && !STAFF_SET.has(p.low)) {
     info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
   }
@@ -2279,13 +2302,9 @@ function openWrestler(p) {
       <div class="stat"><small>Випусків</small><b>${c.eps}</b></div>
       ${first ? `<div class="stat"><small>Перша поява</small><b style="font-size:14px">${esc(first.v.title)}</b><span>${fmtDate(first.v.date)}</span></div>` : ''}
     </div>
-    <div class="d-h">Матчі та появи</div>
-    <ul class="apps">${apps.map(a => `
-      <li>
-        <a class="ep" href="#v-${esc(a.v._id)}"><span>${esc(a.v.title)}</span><small>${fmtDate(a.v.date)}</small></a>
-        <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${a.match ? linkTypes(withNames(a.text, a.v), a.text) : withNames(a.text, a.v)}</span></div>
-      </li>`).join('')}</ul>
-    <a class="alt" href="#" data-filter="${esc(p.low)}">Показати ${c.eps} ${pEp(c.eps)} в каталозі</a>`
+    <div class="d-h">${apps.length > APPS_SHOWN ? 'Останні матчі та появи' : 'Матчі та появи'}</div>
+    <ul class="apps">${apps.slice(0, APPS_SHOWN).map(a => appRow(a, fmtDate(a.v.date), appText(a))).join('')}</ul>
+    <a class="alt" href="#" data-filter="${esc(p.low)}">Показати всі випуски в каталозі · ${c.eps}</a>`
     : '<div class="muted-note">У каталозі поки немає випусків з цим рестлером.</div>';
 
   detail.innerHTML = `
@@ -2468,11 +2487,7 @@ function openCompare(a, b) {
     const shared = pa.apps.filter(x => x.tags.has(b.toLowerCase())).sort((x, y) => byDate(y.v, x.v));
     const sharedHTML = shared.length ? `
       <div class="d-h">Разом у випусках · ${shared.length}</div>
-      <ul class="apps">${shared.map(x => `
-        <li>
-          <a class="ep" href="#v-${esc(x.v._id)}"><span>${esc(x.v.title)}</span><small>${fmtDate(x.v.date)}</small></a>
-          <div class="line ${x.match ? 'match' : ''} ${spoilOn(x.v) ? 'spoil' : ''}">${x.time ? `<span class="t">${esc(x.time)}</span>` : ''}<span class="txt">${x.match ? linkTypes(withNames(x.text, x.v), x.text) : withNames(x.text, x.v)}</span></div>
-        </li>`).join('')}</ul>`
+      <ul class="apps">${shared.map(x => appRow(x, fmtDate(x.v.date), appText(x))).join('')}</ul>`
       : `<div class="muted-note">У каталозі поки немає сегментів, де вони разом.</div>`;
 
     body = `
@@ -3134,6 +3149,11 @@ const qMatch = (hay, q) => normQ(q).split(/\s+/).filter(Boolean).every(w => hay.
 // англійські імена з профілів — щоб карди анонсів («Orange Cassidy vs. Hangman Page») вели на профілі; короткі (до 3 літер) — лише великими (MJF)
 { const WORDS = new Set(['Test', 'Smash', 'Sunny', 'Earthquake', 'Typhoon', 'Victoria']);   // імена-слова («New Year's Smash») не чіпаємо
   for (const k in WRESTLERS) { const n = WRESTLERS[k].name; if (n && !(n in UA_NAMES) && !WORDS.has(n) && (n.length >= 4 || /^[A-Z0-9]+$/.test(n))) UA_NAMES[n] = k; } }
+/* Команди зі складом (TEAMS) у кардах анонсів і таблицях оцінок: «Pretty Deadly», «The Dudley Boyz» → учасники (без тих, хто вже пішов) */
+for (const t in TEAMS) {
+  const l = splitTag(t).replace(/^The /, ''), who = TEAMS[t].filter(m => !m[2] || !Array.isArray(m)).map(m => [].concat(m)[0]);
+  for (const n of [l, 'The ' + l, ...(t === 'CageNCope' ? ['Cage & Cope', 'Cage and Cope'] : [])]) if (!(n in UA_NAMES)) UA_NAMES[n] = who.map(k => WKEY[aliasLow(k)] || k);
+}
 const UA_RE = new RegExp('(?<![\\p{L}\'’])(' + Object.keys(UA_NAMES).sort((a, b) => b.length - a.length)
   .map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\'’])', 'gu');
 const uaKeys = n => { const out = new Set(); for (const m of n.matchAll(UA_RE)) [].concat(UA_NAMES[m[1]]).forEach(k => out.add(k)); return [...out]; };
@@ -3304,7 +3324,7 @@ function youngProfileHTML(k) {
 }
 function renderRatings() {
   const q = kq.trim().toLowerCase();
-  $('kFilters').innerHTML = K_SECTIONS.map(([k, l]) => `<button class="chip ${k === kSec ? 'active' : ''}" data-ks="${k}">${l}</button>`).join('');
+  chipsRow($('kFilters'), K_SECTIONS.map(([k, l]) => `<button class="chip ${k === kSec ? 'active' : ''}" data-ks="${k}">${l}</button>`));
   let sub = [], html = '';
   $('kSortZ').hidden = kSec !== 'ages';
   if (kSec === 'matches') {
@@ -3437,13 +3457,13 @@ function renderRatings() {
           </div>`).join('')}</div></section>`).join('');
     }
   }
-  $('kFilters2').innerHTML = sub.join('');
+  chipsRow($('kFilters2'), sub);
   $('kFilters2').hidden = !sub.length;
   $('ratingsBody').className = ['matches', 'shows', 'ages', 'young'].includes(kSec) || kSec === 'awards' && kAw === 'Лідери' ? 'k-lists' : 'k-cards';   // розміри на ПК — у style.css
   $('ratingsBody').innerHTML = html;
 }
 $('headRatings').addEventListener('click', e => {
-  const b = e.target.closest('.chip, .dd-i'); if (!b) return;
+  const b = e.target.closest('.chip, .dd-i'); if (!b || b.matches('.dd-b')) return;
   if (b.dataset.ks) { kSec = b.dataset.ks; kLimit = 30; }
   if (b.dataset.ky) { kYear = b.dataset.ky; kLimit = 30; }
   if (b.dataset.kc) kComp = b.dataset.kc;
