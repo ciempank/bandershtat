@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797942183345,
+ "updatedAt": 1797942202701,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4416,6 +4416,7 @@ window.CAT_DATA = {
    "poster": "posters/by-date/20261221.webp",
    "link": "",
    "description": "### 📝 Ваш Відформатований Матчкард",
+   "draft": true,
    "segments": [
     "1️⃣ \\#JeVonEvans, \\#BravoAmericano, \\#RayoAmericano & \\#Penta vs \\#BroncoNima, \\#CarmeloHayes, \\#CruzMontana & \\#LucienPrice — Eight Man Tag Team Match",
     "2️⃣ \\#BeckyLynch vs \\#RoxannePerez",
