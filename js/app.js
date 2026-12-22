@@ -2344,14 +2344,14 @@ function titleFamiliesHTML(titles) {
   const groups = titleFamilies(titles);
   if (!groups.length) return '';
   const total = groups.reduce((s, g) => s + g.n, 0);
-  const big = ([t, n]) => `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img">${beltPic(t)}<i>🏆</i></span><span class="tb-n">×${n}</span><b>${esc(t)}</b></a>`;
+  const big = ([t, n]) => `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img">${beltPic(t)}<i>🏆</i></span><span class="tb-n">×${n}</span><b>${esc(t).replace(/\d{4}–\d{4}/, '<span class="nw">$&</span>')}</b></a>`;
   const chip = ([t, n]) => `<a class="belt" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">🏆 ${esc(t)}<b>×${n}</b></a>`;
-  // родина — рядок: пояси з фото великими, титули без фото — плашками під ними, праворуч сума родини
+  // родина — рядок: пояси з фото великими, по три в ряд і по центру (телефон — по два), титули без фото — плашками під ними, над поясами сума родини
   return `<div class="d-h">Чемпіонства · ${total}</div>
     <div class="d-hint">Натисни на титул — побачиш, у кого їх найбільше</div>
     <div class="tfs">${groups.map(g => { const im = g.list.filter(([t]) => TITLE_IMAGES[t]), no = g.list.filter(([t]) => !TITLE_IMAGES[t]);
-      return `<section class="tf"><div class="tf-l">${im.length ? `<div class="tbs" style="--k:${FAM_SIZE[g.f.id] || FAM_REST}">${im.map(big).join('')}</div>` : ''}${no.length ? `<div class="belts">${no.map(chip).join('')}</div>` : ''}</div>
-        <div class="tf-s"><b>${g.n}</b><small>${esc(g.f.name)}</small></div></section>`; }).join('')}</div>`;
+      return `<section class="tf"><div class="tf-s"><b>${g.n}</b><small>${esc(g.f.name)}</small></div>
+        ${im.length ? `<div class="tbs" style="--k:${FAM_SIZE[g.f.id] || FAM_REST}">${im.map(big).join('')}</div>` : ''}${no.length ? `<div class="belts">${no.map(chip).join('')}</div>` : ''}</section>`; }).join('')}</div>`;
 }
 /* Досягнення: з картинкою (Royal Rumble, кейс) — картинка й «×N», решта — плашками */
 function achievementsHTML(awards) {
