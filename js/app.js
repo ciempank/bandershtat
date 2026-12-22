@@ -1313,7 +1313,9 @@ const placeOf = v => v._pl !== undefined ? v._pl : (v._pl = parsePlace(placeRaw(
 const showPlace = s => parsePlace(s.loc) || (s.place ? parsePlace(Object.keys(ARENA).find(k => s.place.toLowerCase().startsWith(arenaBase(ARENA[k]).toLowerCase() + ','))) : null);
 const cityName = (id, full) => CITY[id] ? CITY[id].ua + (full && CITY[id].reg && CITY[id].reg !== CITY[id].ua ? ', ' + CITY[id].reg : '') : '';
 const arenaNames = a => [...new Set([a.name, ...(a.old || []), arenaBase(a)])];
-const placeHTML = p => `${p.arena ? `<a class="name" href="#a-${esc(p.arena)}" title="Усі шоу на цій арені">${esc(p.name)}</a>, ` : ''}<a class="name" href="#c-${esc(p.city)}" title="Усі шоу в цьому місті">${esc(cityName(p.city))}</a>${CITY[p.city].reg && CITY[p.city].reg !== CITY[p.city].ua ? `, ${esc(CITY[p.city].reg)}` : ''}`;
+// штат / країна — теж посилання: #g-<назва>, усі шоу, міста й арени звідти
+const regLink = id => CITY[id] && CITY[id].reg && CITY[id].reg !== CITY[id].ua ? `<a class="name" href="#g-${encodeURIComponent(CITY[id].reg)}" title="Усі шоу звідси">${esc(CITY[id].reg)}</a>` : '';
+const placeHTML = p => `${p.arena ? `<a class="name" href="#a-${esc(p.arena)}" title="Усі шоу на цій арені">${esc(p.name)}</a>, ` : ''}<a class="name" href="#c-${esc(p.city)}" title="Усі шоу в цьому місті">${esc(cityName(p.city))}</a>${regLink(p.city) ? ', ' + regLink(p.city) : ''}`;
 const pShow = n => plural(n, 'шоу', 'шоу', 'шоу');
 let PLACE_CNT = null;                        // скільки шоу на кожній арені / в кожному місті
 function placeCounts() {
@@ -1333,7 +1335,7 @@ function openPlace(kind, id) {               // kind: 'a' — арена, 'c' �
   detail.innerHTML = `<div class="panel">
       <div class="t-head"><div class="t-icon">${isA ? '🏟' : '📍'}</div>
         <div class="t-name">${esc(isA ? a.name : cityName(id))}</div>
-        <div class="t-sub">${isA ? `<a class="name" href="#c-${esc(city)}">${esc(cityName(city))}</a>${CITY[city] && CITY[city].reg !== CITY[city].ua ? ', ' + esc(CITY[city].reg) : ''}` : CITY[id].reg && CITY[id].reg !== CITY[id].ua ? esc(CITY[id].reg) : ''}<br>${list.length} ${pShow(list.length)} у каталозі</div>
+        <div class="t-sub">${isA ? `<a class="name" href="#c-${esc(city)}">${esc(cityName(city))}</a>${regLink(city) ? ', ' + regLink(city) : ''}` : regLink(id)}<br>${list.length} ${pShow(list.length)} у каталозі</div>
         <button class="close" aria-label="Закрити">×</button></div>
       <div class="body">
         ${others.length ? `<div class="d-hint">Інші назви: ${others.map(esc).join(', ')}</div>` : ''}
@@ -1342,6 +1344,34 @@ function openPlace(kind, id) {               // kind: 'a' — арена, 'c' �
         ${isA ? '' : countrymenHTML(id).replace('Родом з міста, де проходить шоу', 'Рестлери, родом звідси')}
         ${soon.length ? `<div class="d-h">Незабаром</div><ul class="apps">${soon.map(s => `<li><a class="ep" style="padding-bottom:10px" href="#s-${esc(s.id)}"><span>${esc(s.title)}</span><small>${kyivWhen(showStart(s))}</small></a></li>`).join('')}</ul>` : ''}
         ${years.map(y => `<div class="d-h">${esc(y)}</div><div class="grid pl-grid">${list.filter(v => yearOf(v) === y).map(card).join('')}</div>`).join('')}
+        ${list.length ? '' : '<div class="muted-note">Шоу звідси в каталозі поки немає.</div>'}
+      </div></div>`;
+  showOverlay(); fillViews(detail);
+}
+
+/* Сторінка штату / країни (CITIES[].reg): міста й арени, рестлери родом звідти, усі шоу за роками */
+const regCities = reg => Object.keys(CITY).filter(k => CITY[k].reg === reg);
+function openRegion(reg) {
+  current = null;
+  const cs = new Set(regCities(reg)), pc = placeCounts(), now = Date.now(), hit = p => p && cs.has(p.city);
+  const list = VIDEOS.filter(v => hit(placeOf(v))).sort((x, y) => byDate(y, x));
+  const cities = [...cs].filter(k => pc.c[k]).sort((x, y) => pc.c[y] - pc.c[x] || cityName(x).localeCompare(cityName(y), 'uk'));
+  const arenas = Object.keys(pc.a).filter(k => cs.has(ARENA[k].city)).sort((x, y) => pc.a[y] - pc.a[x]);
+  const soon = SHOWS.filter(s => showStart(s) > now && hit(showPlace(s)));
+  const apps = k => { const p = PEOPLE[k.toLowerCase()]; return p ? countApps(p).eps : 0; };
+  const home = Object.keys(WRESTLERS).filter(k => placesOf(WRESTLERS[k]).some(x => PLACE_UA[x] === reg)).sort((a, b) => apps(b) - apps(a) || WRESTLERS[a].name.localeCompare(WRESTLERS[b].name));
+  const rel = k => { const w = WRESTLERS[k], p = PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] };
+    return `<a class="rel" href="#w-${esc(k)}"><div class="td-av">${avatarHTML(p, w.name)}</div><div><b>${esc(w.name)}</b><small>${esc(w.brand || '')}</small></div></a>`; };
+  const TOP = 12, chips = (h, l, f) => l.length ? `<div class="d-h">${h} · ${l.length}</div><div class="belts">${l.slice(0, TOP).map(f).join('')}</div>${l.length > TOP ? `<details class="more-l"><summary>Показати всі</summary><div class="belts">${l.slice(TOP).map(f).join('')}</div></details>` : ''}` : '';
+  detail.innerHTML = `<div class="panel">
+      <div class="t-head"><div class="t-icon">📍</div><div class="t-name">${esc(reg)}</div>
+        <div class="t-sub">${list.length} ${pShow(list.length)} у каталозі</div><button class="close" aria-label="Закрити">×</button></div>
+      <div class="body">
+        ${chips('Міста', cities, k => `<a class="belt aw" href="#c-${esc(k)}">${esc(cityName(k))}<b>${pc.c[k]}</b></a>`)}
+        ${chips('Арени', arenas, k => `<a class="belt aw" href="#a-${esc(k)}">${esc(ARENA[k].name)}<b>${pc.a[k]}</b></a>`)}
+        ${soon.length ? `<div class="d-h">Незабаром</div><ul class="apps">${soon.map(s => `<li><a class="ep" style="padding-bottom:10px" href="#s-${esc(s.id)}"><span>${esc(s.title)}</span><small>${kyivWhen(showStart(s))}</small></a></li>`).join('')}</ul>` : ''}
+        ${home.length ? `<div class="d-h">Рестлери, родом звідси · ${home.length}</div><div class="rels">${home.slice(0, TOP).map(rel).join('')}</div>${home.length > TOP ? `<details class="more-l"><summary>Показати всіх</summary><div class="rels">${home.slice(TOP).map(rel).join('')}</div></details>` : ''}` : ''}
+        ${[...new Set(list.map(yearOf))].map(y => `<div class="d-h">${esc(y)}</div><div class="grid pl-grid">${list.filter(v => yearOf(v) === y).map(card).join('')}</div>`).join('')}
         ${list.length ? '' : '<div class="muted-note">Шоу звідси в каталозі поки немає.</div>'}
       </div></div>`;
   showOverlay(); fillViews(detail);
@@ -2471,6 +2501,54 @@ for (const k in WRESTLERS) {
   for (const t in (w.titles || {})) (ALL_TITLES[t] ||= { award: false, holders: 0 }).holders++;
   for (const t in (w.awards || {})) (ALL_TITLES[t] ||= { award: true, holders: 0 }).holders++;
 }
+/* Історія титулу (js/title-history.js): від нинішнього чемпіона до першого + рекорди. Вік — на день перемоги. */
+const TH_SHOWN = 25;
+const thUTC = d => Date.parse(d + 'T00:00:00Z'), thDays = (a, b) => Math.max(0, Math.round((thUTC(b) - thUTC(a)) / 864e5));
+const pDays = n => plural(n, 'день', 'дні', 'днів');
+function thAge(born, d) { let y = +d.slice(0, 4) - +born.slice(0, 4); let last = born.slice(5) > d.slice(5) ? --y : y; const b = `${+born.slice(0, 4) + last}${born.slice(4)}`; return [y, thDays(b, d)]; }
+function titleReigns(t) {
+  const rows = typeof TITLE_HISTORY === 'object' && TITLE_HISTORY[t]; if (!rows) return null;
+  const n = {}, out = []; let no = 0;
+  rows.forEach((x, i) => {
+    const next = rows[i + 1], end = next ? next[0] : isoDay(today);
+    if (!Array.isArray(x[1])) { out.push({ d: x[0], gap: x[1] ? 'end' : 'vac', days: next ? thDays(x[0], end) : null, open: !next }); return; }
+    const who = x[1].map(nm => { const [k, b] = TITLE_PEOPLE[nm] || ['', '']; const id = k || nm; n[id] = (n[id] || 0) + 1;
+      return { nm, k, id, born: (k && WRESTLERS[k] && WRESTLERS[k].born) || b, n: n[id] }; });
+    out.push({ d: x[0], ev: x[2] || '', who, no: ++no, days: thDays(x[0], end), now: !next });
+  });
+  return out;
+}
+const thName = w => w.k && WRESTLERS[w.k] ? `<a class="name" href="#w-${esc(w.k)}">${esc(w.nm)}</a>` : `<span>${esc(w.nm)}</span>`;
+function titleHistoryHTML(t) {
+  const all = titleReigns(t); if (!all) return '';
+  const rs = all.filter(r => r.who), max = rs.reduce((a, b) => b.days > a.days ? b : a), done = rs.filter(r => !r.now), min = done.length && done.reduce((a, b) => b.days < a.days ? b : a);
+  let young = null, old = null;
+  for (const r of rs) for (const w of r.who) { if (!w.born) continue; const a = thAge(w.born, r.d), v = a[0] * 366 + a[1], x = { w, r, a, v }; if (!young || v < young.v) young = x; if (!old || v > old.v) old = x; }
+  const fem = /women|divas|tbs/i.test(t);
+  const names = r => r.who.map(thName).join(' & '), dn = r => r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби';
+  const st = (h, b, s) => `<div class="stat"><small>${h}</small><b>${b}</b><span>${s}</span></div>`;
+  const ageS = x => `${x.a[0]} ${pYears(x.a[0])} ${x.a[1]} ${pDays(x.a[1])}`;
+  const uniq = new Set(rs.flatMap(r => r.who.map(w => w.id))).size;
+  const row = r => {
+    if (r.gap) return `<li class="th-gap"><span>${r.gap === 'end' ? 'Титул скасовано' : 'Титул вакантний'}</span><small>${fmtDate(r.d)}${r.gap === 'vac' && r.days ? ` · ${r.days} ${pDays(r.days)}` : ''}</small></li>`;
+    const w0 = r.who[0], p = w0.k && PEOPLE[w0.k.toLowerCase()];
+    const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
+    return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm)}</div>
+      <div class="th-b"><div class="nm">${names(r)}</div><small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
+      <div class="th-d"><b>${dn(r)}</b>${r.now ? '<small>зараз</small>' : ''}</div></li>`;
+  };
+  const list = all.slice().reverse();
+  return `<div class="stats th-stats">
+      ${st('Найдовше', dn(max), names(max) + ' · ' + max.d.slice(0, 4) + (max.now ? ', триває' : ''))}
+      ${min ? st('Найкоротше', dn(min), names(min) + ' · ' + min.d.slice(0, 4)) : ''}
+      ${young ? st(fem ? 'Наймолодша' : 'Наймолодший', ageS(young), thName(young.w) + ' · ' + young.r.d.slice(0, 4)) : ''}
+      ${old ? st(fem ? 'Найстарша' : 'Найстарший', ageS(old), thName(old.w) + ' · ' + old.r.d.slice(0, 4)) : ''}
+    </div>
+    <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. Вік — на день перемоги.</div>
+    <ul class="th">${list.slice(0, TH_SHOWN).map(row).join('')}</ul>
+    ${list.length > TH_SHOWN ? `<details class="more-l"><summary>Показати всю історію (ще ${list.length - TH_SHOWN})</summary><ul class="th">${list.slice(TH_SHOWN).map(row).join('')}</ul></details>` : ''}`;
+}
+const norm0 = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 function openTitle(t) {
   current = null;
   const meta = ALL_TITLES[t] || { award: false };
@@ -2493,6 +2571,7 @@ function openTitle(t) {
       <span class="cnt">×${x.n}</span>
     </a></li>`;
   }).join('');
+  const hist = titleHistoryHTML(t);
   const others = Object.entries(ALL_TITLES).filter(([n]) => n !== t)
     .sort((a, b) => a[1].award - b[1].award || b[1].holders - a[1].holders);
   detail.innerHTML = `
@@ -2504,14 +2583,22 @@ function openTitle(t) {
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">
+        ${hist ? `<div class="th-tabs" role="tablist"><button class="on" data-th="h">Історія</button><button data-th="r">У кого найбільше</button></div><div data-thp="h">${hist}</div>` : ''}
+        <div data-thp="r"${hist ? ' hidden' : ''}>
         ${list.length ? `<ul class="rank ${meta.award ? 'aw' : ''}">${rows}</ul>` : '<div class="muted-note">Ні в кого в каталозі немає цього титулу.</div>'}
-        <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі (дані з Notion).</div>
+        <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі (дані з Notion).</div></div>
         ${others.length ? `<div class="d-h">Інші титули</div>
           <div class="belts">${others.map(([n, m]) => `<a class="belt ${m.award ? 'aw' : ''} ${TITLE_IMAGES[n] ? 'has-img' : ''}" href="#t-${encodeURIComponent(n)}">${TITLE_IMAGES[n] ? beltImg(n, 'bimg') : (m.award ? '⭐ ' : '🏆 ')}${esc(n)}<b>${m.holders}</b></a>`).join('')}</div>` : ''}
       </div>
     </div>`;
   showOverlay();
 }
+
+detail.addEventListener('click', e => {
+  const b = e.target.closest('[data-th]'); if (!b) return;
+  b.parentNode.querySelectorAll('[data-th]').forEach(x => x.classList.toggle('on', x === b));
+  detail.querySelectorAll('[data-thp]').forEach(x => { x.hidden = x.dataset.thp !== b.dataset.th; });
+});
 
 /* ---------- Порівняння 1 на 1 ---------- */
 function cmpPicker(a, b, side) {
@@ -3630,6 +3717,7 @@ function route() {
   if ((m = h.match(/^#s-(.+)$/))) { const s = SHOWS.find(x => x.id === m[1]); if (s) return openShow(s); }
   if ((m = h.match(/^#a-(.+)$/)) && ARENA[m[1]]) return openPlace('a', arenaId(m[1]));
   if ((m = h.match(/^#c-(.+)$/)) && CITY[m[1]]) return openPlace('c', m[1]);
+  if ((m = h.match(/^#g-(.+)$/)) && regCities(m[1]).length) return openRegion(m[1]);
   if ((m = h.match(/^#edit-([ac])-(.+)$/))) return isAdmin() ? openPlaceEditor(m[1], m[2]) : openAdmin();
   if (h === '#edit-sched') return isAdmin() ? openScheduleEditor() : openAdmin();
   if ((m = h.match(/^#edit-s-(.+)$/))) return isAdmin() ? openShowEditor(m[1]) : openAdmin();
@@ -3806,6 +3894,8 @@ function sgBuild() {
   const pn = placeCounts();
   for (const k in pn.a) { const a = ARENA[k], ns = arenaNames(a); L.push({ kind: 'Арена', ic: 'stadium', label: a.name, sub: `${cityName(a.city)} · ${pn.a[k]} ${pShow(pn.a[k])}`, href: '#a-' + k, keys: [...ns.map(low), ...ns.map(cy)], w: 1 }); }
   for (const k in pn.c) L.push({ kind: 'Місто', ic: 'pin', label: cityName(k), sub: `${CITY[k].reg ? CITY[k].reg + ' · ' : ''}${pn.c[k]} ${pShow(pn.c[k])} тут`, href: '#c-' + k, keys: [low(CITY[k].en), normQ(CITY[k].ua), normQ(CITY[k].ua.replace(/-/g, ' '))], w: 1.2 });
+  const rc = {}; for (const k in pn.c) if (CITY[k].reg && CITY[k].reg !== CITY[k].ua) rc[CITY[k].reg] = (rc[CITY[k].reg] || 0) + pn.c[k];
+  for (const k in rc) L.push({ kind: 'Регіон', ic: 'pin', label: k, sub: `${rc[k]} ${pShow(rc[k])} тут`, href: '#g-' + encodeURIComponent(k), keys: [normQ(k), normQ(k.replace(/-/g, ' '))], w: 1.1 });
   for (const v of VIDEOS) L.push({ kind: 'Випуск', ic: 'play', label: v.title + (epNo(v) ? ' · ' + epLabel(v) : ''), sub: vDate(v), href: '#v-' + v._id, ep: 1,
     keys: [low(v.title), cy(v.title), normQ(showAliasHay(v.title || '')), ...(epNo(v) ? [String(epNo(v))] : [])], w: 0 });
   for (const it of L) it.words = it.keys.join(' ').split(/\s+/).filter(Boolean);
