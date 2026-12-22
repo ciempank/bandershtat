@@ -2343,7 +2343,7 @@ function titleFamiliesHTML(titles) {
   const groups = titleFamilies(titles);
   if (!groups.length) return '';
   const total = groups.reduce((s, g) => s + g.n, 0);
-  const big = ([t, n]) => `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img">${beltPic(t)}<i>🏆</i></span><span class="tb-n">×${n}</span><b>${esc(t).replace(/\d{4}–\d{4}/, '<span class="nw">$&</span>')}</b></a>`;
+  const big = ([t, n]) => `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img">${beltPic(t)}<i>🏆</i></span><b>${esc(t).replace(/\d{4}–\d{4}/, '<span class="nw">$&</span>')} <span class="tb-n">×${n}</span></b></a>`;
   const chip = ([t, n]) => `<a class="belt" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">🏆 ${esc(t)}<b>×${n}</b></a>`;
   // родина — рядок: пояси з фото великими, по три в ряд і по центру (телефон — по два), титули без фото — плашками під ними, над поясами сума родини
   return `<div class="d-h">Чемпіонства · ${total}</div>
