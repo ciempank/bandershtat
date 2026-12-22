@@ -75,6 +75,12 @@ const TITLE_IMAGES = {
   "AEW Women's Tag Team Championship": "https://static.wikia.nocookie.net/prowrestling/images/7/71/AEW_Women%27s_World_Tag_Team_Championship.png/revision/latest?cb=20251211164753",
   "NEVER Openweight Championship": "posters/titles/NEVER_Openweight_Championship.webp",
   "Lucha Underground Championship": "posters/titles/Lucha_Underground_Championship.webp",
+  "WCW World Tag Team Championship": "posters/titles/WCW_World_Tag_Team_Championship.webp",
+  "TNA X-Division Championship": "posters/titles/TNA_X_Division_Championship.webp",
+  "IWGP Junior Heavyweight Tag Team Championship": "posters/titles/IWGP_Junior_Heavyweight_Tag_Team_Championship.webp",
+  "NEVER Openweight Six Man Tag Team Championship": "posters/titles/NEVER_Openweight_Six_Man_Tag_Team_Championship.webp",
+  "PWG World Championship": "posters/titles/PWG_World_Championship.webp",
+  "PWG World Tag Team Championship": "posters/titles/PWG_World_Tag_Team_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема колонка в Notion. Титул, якого немає тут, потрапляє в «Інші титули».
