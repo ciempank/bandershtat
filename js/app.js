@@ -18,6 +18,8 @@ const SITE = {
 /* Як правильно писати імена, які не вийде розбити автоматично.
    Хештег #AlexaBliss сам стане «Alexa Bliss», а тут — виключення. */
 const NAMES = {
+  KyleOReilly: "Kyle O'Reilly", NigelMcGuinness: 'Nigel McGuinness', JessieMcKay: 'Jessie McKay', ShazzaMcKenzie: 'Shazza McKenzie', B3CCA: 'B3CCA', PhilLaFon: 'Phil LaFon', AdamOBrien: "Adam O'Brien", TysonDuPont: 'Tyson DuPont',
+  TheMFTs: 'The MFTs', JetSpeed: 'JetSpeed', MxMCollection: 'MxM Collection', LionHOOK: 'LionHOOK', TheDAngeloFamily: "The D'Angelo Family", ProtOkada: 'ProtOkada', TayJay: 'TayJay', MegaProblems: 'MegaProblems', MegaBad: 'MegaBad', SkyFlight: 'SkyFlight', TheWorkHorsemen: 'The WorkHorsemen',
   JeVonEvans: "Je'Von Evans",
   BFab: 'B-Fab',
   '2ColdScorpio': '2 Cold Scorpio',
@@ -26,7 +28,9 @@ const NAMES = {
 
 /* Команди / угруповання — у них теж буде сторінка з матчами,
    але в ростері вони окремо, у вкладці «Команди». */
-const GROUPS = ['TeamMexico', 'TeamUSA', 'TheBloodline', 'The946', 'FatalInfluence'];
+const GROUPS = ['TeamMexico', 'TeamUSA', 'TheBloodline', 'The946', 'FatalInfluence',
+  // команди з кардів js/segments-data.js
+  'ATownDownUnder', 'AussieOpen', 'AuthorsOfPain', 'AwesomeTruth', 'BangBangGang', 'BestFriends', 'BlackpoolCombatClub', 'BoomAndDoom', 'ElSkyTeam', 'ShaneTaylorPromotions', 'BritishStrongStyle', 'Brodido', 'BulletClubGold', 'CRU', 'ChaseU', 'DIY', 'DivineDominion', 'DonCallisFamily', 'Fraxiom', 'FTR', 'Gallus', 'GatesOfAgony', 'Godwinns', 'GoodBrothers', 'GrizzledYoungVeterans', 'HoundsOfHell', 'HouseOfBlack', 'JerichoAppreciationSociety', 'JetSetRodeo', 'JetSpeed', 'JurassicExpress', 'KingsOfTheBlackThrone', 'LaFaccionIngobernable', 'LegionOfDoom', 'LionHOOK', 'MSK', 'MegaBad', 'MegaProblems', 'MeloDontMiz', 'MogulEmbassy', 'MurderMachines', 'MxMCollection', 'NewCatchRepublic', 'NoQuarterCatchCrew', 'OTM', 'PrivateParty', 'ProtOkada', 'RPGVice', 'Schism', 'SistersOfSin', 'SkyFlight', 'TMDK', 'TayJay', 'TheAcclaimed', 'TheBoys', 'BabesOfWrath', 'TheBrawlingBirds', 'TheConglomeration', 'TheCreedBrothers', 'TheCut', 'TheDAngeloFamily', 'TheDarkOrder', 'TheDeathRiders', 'TheDemand', 'TheDevilsMaskedMen', 'TheDogs', 'TheDyad', 'TheElite', 'TheGoldenElite', 'TheGunns', 'TheHardys', 'TheHurtSyndicate', 'TheInspiration', 'TheIronSavages', 'TheKasperBrothers', 'TheLearningTree', 'TheLuchaBrothers', 'TheMetaFour', 'TheNewLevel', 'TheOpps', 'TheOutrunners', 'TheParagon', 'ThePatriarchy', 'ThePremierAthletes', 'TheRascalz', 'TheRighteous', 'TheSwirl', 'TheUndisputedKingdom', 'TheUnholyUnion', 'TheWay', 'TheWolfDogs', 'TheWorkHorsemen', 'TheYoungBucks', 'TimelessLoveBombs', 'TopFlight', 'TriangleOfMadness', 'TrickMeloGang', 'UnitedEmpire', 'Wrathlander'];
 
 /* Не рестлери: генменеджери, інтерв'юери, коментатори — у ростері окремо, «Інші». */
 const STAFF = ['AdamPearce', 'JackieRedmond', 'VicJoseph'];
@@ -304,6 +308,9 @@ const NAME_ALIASES = {
   WyattSicks: 'TheWyattSicks', TheDisciplesOfApocalypse: 'DisciplesOfApocalypse', Vision: 'TheVision', MFTs: 'TheMFTs',
   IrresistibleForces: 'TheIrresistibleForces', Usos: 'TheUsos', TheKabukiWarriors: 'KabukiWarriors', TheVanityProject: 'VanityProject',
   TheJunkyardDog: 'JunkyardDog', HonkyTonkMan: 'TheHonkyTonkMan', Sandman: 'TheSandman',
+  // AEW / WWF: ті самі люди під тодішніми іменами (карди js/segments-data.js)
+  AdamCopeland: 'Edge', Cope: 'Edge', BryanDanielson: 'DanielBryan', PowerhouseHobbs: 'RoyceKeys', MariahMay: 'BlakeMonroe', Saraya: 'Paige', PaulWight: 'BigShow',
+  JakeHager: 'JackSwagger', JohnnyTV: 'JohnMorrison', TheSultan: 'Rikishi', DeathRiders: 'TheDeathRiders', YoungBucks: 'TheYoungBucks', Conglomeration: 'TheConglomeration',
 };
 /* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
    Учасник — ключ профілю або [ключ, з дати, до дати] (порожньо — без межі). Команди зі складом, що часто мінявся, сюди не вносимо. */
@@ -381,6 +388,11 @@ const TITLE_FIX = {
 };
 /* «Інтерв'ю CodyRhodes…» — хештег без # у назві → ім'я рестлера */
 const camelNames = s => String(s).replace(/\b\p{Lu}\p{Ll}+(?:\p{Lu}\p{Ll}*)+\b/gu, w => WKEY[w.toLowerCase()] ? nameLabel(w) : w);
+/* Карди випусків, де автор нічого не написав (js/segments-data.js). Щойно в описі чи таймлайні з'являться хештеги — береться він. */
+if (typeof SEGMENTS === 'object') for (const v of VIDEOS) {
+  const c = SEGMENTS[vidOf(v)];
+  if (c && !(v.segments || []).length && !/#[\p{L}]/u.test(v.description || '')) { v.segments = [...c]; v._auto = true; }
+}
 VIDEOS.forEach(v => {
   if (v.title) v.title = camelNames(TITLE_FIX[v.title] || v.title);
   if (v.segments) v.segments = v.segments.map(tidyText);
