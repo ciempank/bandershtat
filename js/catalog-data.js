@@ -927,7 +927,7 @@ const WRESTLERS = {
     from: "Dublin, Ireland",
     brand: "Raw",
     debut: "2014-06-26",
-    titles: {"WWE Women's Championship": 2, "Women's World Championship": 5, "Women's Tag Team Championship": 1, "Women's Intercontinental Championship": 3, "NXT Women's Championship": 1},
+    titles: {"WWE Women's Championship": 2, "Women's World Championship": 5, "Women's Tag Team Championship": 2, "Women's Intercontinental Championship": 3, "NXT Women's Championship": 1},
     awards: {"Women Royal Rumble": 1},
     record: { 2026: [7, 7, 6, 4] },
     cagematch: "https://www.cagematch.net/?id=2&nr=2467",
