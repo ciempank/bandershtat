@@ -675,8 +675,6 @@
 
 
   /* ---------- Імпорт ---------- */
-  .f-admin { opacity: .35; }
-  .f-admin:hover { opacity: 1; }
   .imp label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 12px; }
   .imp textarea, .imp input:not([type=checkbox]), .imp select {
     display: block; width: 100%; margin-top: 6px; padding: 10px 12px; border-radius: 10px;

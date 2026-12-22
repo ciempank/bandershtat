@@ -205,8 +205,6 @@ if (SITE.logo) {
 } else { $('siteLogo').remove(); $('splashLogo').remove(); }
 if (SITE.channel) $('chanBtn').href = SITE.channel; else $('chanBtn').remove();
 if (SITE.news) $('newsBtn').href = SITE.news; else $('newsBtn').remove();
-// 5 швидких натискань на лого — вхід у режим адміна
-(() => { let n = 0, t = 0; $('homeLink').addEventListener('click', e => { const now = Date.now(); n = now - t < 600 ? n + 1 : 1; t = now; if (n >= 5) { e.preventDefault(); e.stopImmediatePropagation(); n = 0; location.hash = '#admin'; } }); })();
 if (SITE.donate) $('donBtn').href = SITE.donate; else $('donBtn').remove();
 $('footer').innerHTML = `
   <div class="f-in">
@@ -216,7 +214,6 @@ $('footer').innerHTML = `
       ${SITE.news ? `<a href="${esc(SITE.news)}" target="_blank" rel="noopener">📢 Канал</a>` : ''}
       ${SITE.donate ? `<a href="${esc(SITE.donate)}" target="_blank" rel="noopener">💛 Підтримати проєкт</a>` : ''}
       ${SITE.channel ? `<a href="${esc(SITE.channel)}" target="_blank" rel="noopener">⭐ Підписка</a>` : ''}
-      <a href="#admin" class="f-admin" title="Для авторів">🛠</a>
     </div>
   </div>`;
 // у Telegram відкриваємо посилання «рідними» способами
@@ -2761,25 +2758,16 @@ function openAdmin() {
     $('admOff').onclick = () => { localStorage.removeItem(ADMIN_LS); location.hash = ''; location.reload(); };
     return;
   }
-  detail.innerHTML = `<div class="panel">${head('🔐', 'Увімкнути режим адміна', 'Один раз на кожному пристрої, з якого будеш редагувати')}
+  // як отримати ключ — у PROJECT.md (notes); тут навмисно без підказок
+  detail.innerHTML = `<div class="panel">${head('🔐', 'Вхід', '')}
     <div class="body imp">
-      <div class="d-h" style="margin-top:0">Як отримати ключ GitHub (5 хвилин)</div>
-      <ol class="adm-steps">
-        <li>Відкрий ${extLink('https://github.com/settings/personal-access-tokens/new', '<b>github.com → створити Fine-grained token</b>')} (увійди у свій акаунт).</li>
-        <li><b>Token name</b>: будь-яка назва, напр. «Каталог». <b>Expiration</b>: 1 рік (або без терміну).</li>
-        <li><b>Repository access</b> → <b>Only select repositories</b> → обери репозиторій із сайтом.</li>
-        <li><b>Permissions → Repository permissions → Contents</b> → <b>Read and write</b>. Більше нічого не чіпай.</li>
-        <li>Натисни <b>Generate token</b> і скопіюй ключ (починається з <code>github_pat_</code>). Його покажуть лише раз.</li>
-      </ol>
-      <label>Ключ (token)<input id="admTok" placeholder="github_pat_…" autocomplete="off"></label>
+      <label>Ключ<input id="admTok" type="password" autocomplete="off"></label>
       <div class="imp-grid">
         <label>Репозиторій сайту<input id="admRepo" value="${esc(SITE.repo || '')}" placeholder="нік/назва"></label>
         <label>Гілка<input id="admBr" value="${esc(SITE.branch || 'main')}"></label>
       </div>
-      <button class="watch" id="admOn">🔓 Перевірити і ввімкнути</button>
+      <button class="watch" id="admOn">Увійти</button>
       <div id="admMsg" hidden></div>
-      <div class="d-hint" style="margin-top:12px">Ключ зберігається тільки на цьому пристрої. Глядачі кнопок редагування не бачать. Якщо загубиш телефон — просто видали ключ на GitHub.</div>
-      <div class="d-hint" style="margin-top:8px">Старий інструмент без ключа: <a href="#import">🧾 блок випуску з тексту поста</a>.</div>
     </div></div>`;
   showOverlay();
   $('admOn').onclick = async () => {
