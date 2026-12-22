@@ -8366,6 +8366,7 @@ const RELATIONS = {
   "Seth Rollins": "Becky Lynch — дружина",
   "Sika": "Rikishi — племінник; Afa — брат; Roman Reigns — син; Yokozuna — племінник",
   "Solo Sikoa": "Jey Uso — брат; Jimmy Uso — брат; Rikishi — батько; Roman Reigns — двоюрідний брат",
+  "Shane McMahon": "Vince McMahon — батько; Stephanie McMahon — сестра; Vincent J. McMahon — дід",
   "Stephanie McMahon": "Vince McMahon — батько; Triple H — чоловік; Vincent J. McMahon — дід",
   "Steven Borden": "Sting — батько",
   "Stu Hart": "Bret Hart — син; Owen Hart — син; Natalya — онука",
