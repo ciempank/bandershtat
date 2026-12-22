@@ -1198,13 +1198,11 @@ function initReels(root) {
         const d = i - c.f, u = Math.abs(d), up = Math.max(0, c.h), st = c.a.style;
         const k = Math.max(MIN, 1 - K * u) * (1 + (c.h > 0 ? .09 : .035) * c.h);
         const x = pad + (W - w - 2 * pad) * (c.f / (n - 1)) + Math.sign(d) * dist(u), y = u * u * 1.2 - 6 * up + (1 - k) * w * .28;
-        const off = x > W + w * .2 || x < -w * 1.2;
+        const off = x > W + w || x < -2 * w;
         st.visibility = off ? 'hidden' : ''; if (off) return;
         st.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${k.toFixed(4)})`;
         st.zIndex = i === hov ? 200 : 100 - Math.round(u * 10);
-        st.setProperty('--dir', d > 0 ? 'to right' : 'to left');                                   // тінь — з того боку, де передній кадр
-        st.setProperty('--dim', (Math.min(1, u * 1.2) * (1 - up)).toFixed(3));
-        st.setProperty('--far', (Math.min(.5, Math.max(0, u - .6) * .11) * (1 - up)).toFixed(3));
+        st.setProperty('--dim', Math.max(0, Math.min(.55, u * .13) - up * .6).toFixed(3));   // що далі, то темніший увесь кадр
         st.setProperty('--cap', Math.max(up, 1 - u * 1.6).toFixed(3));
       });
       L.disabled = f < .2; R.disabled = f > n - 1.2;
@@ -1213,7 +1211,7 @@ function initReels(root) {
     el._size = () => {
       const nw = el.clientWidth; if (!nw || nw === W) return; W = nw;
       const at = REEL_POS[key] || 0, ph = W <= 600;
-      w = Math.round(ph ? W * .74 : Math.min(380, W * .3)); step = Math.round(w * (ph ? .62 : .5));
+      w = Math.round(ph ? W * .72 : Math.min(360, W * .3)); step = Math.round(w * (ph ? .62 : .5));
       el.style.setProperty('--w', w + 'px'); V.style.width = W + 'px'; T.style.width = W + step * (n - 1) + 'px';
       V.style.height = Math.max(...cards.map(c => c.a.offsetHeight)) + 52 + 'px';
       T.querySelectorAll('.reel-p').forEach(x => x.remove());
