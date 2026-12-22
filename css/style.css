@@ -1195,6 +1195,5 @@
   .reel-a { display: block; position: absolute; top: calc(34px + var(--w) * .28); margin-top: -25px; z-index: 5; width: 50px; height: 50px; padding: 0 0 5px; border-radius: 50%; border: 1px solid rgba(255,255,255,.28); background: rgba(14,15,19,.92); color: #fff; font-family: inherit; font-size: 30px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.6); transition: opacity .2s, background .15s; }
   .reel-a.l { left: -14px; } .reel-a.r { right: -14px; } .reel-a:hover { background: var(--accent); } .reel-a[disabled] { opacity: 0; pointer-events: none; }
 }
-.reel-b { width: 120px; height: 4px; margin: 2px auto 0; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; } .reel-b i { display: block; width: 34%; height: 100%; border-radius: 4px; background: var(--accent); }
 @media (max-width: 600px) { .reel { margin: -20px -14px 0; } }
 @media (max-width: 1240px) { .reel-a.l { left: 6px; } .reel-a.r { right: 6px; } }

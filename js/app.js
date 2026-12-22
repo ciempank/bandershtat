@@ -1171,8 +1171,7 @@ function reelSection(title, items, more, sub) {
   return `<section class="sec">
     <div class="sec-h"><h2>${title}${sub ? ` <small>${sub}</small>` : ''}</h2>${more ? `<button class="sec-more" data-more="${esc(more)}">Усі →</button>` : ''}</div>
     <div class="reel" data-reel="${esc(more || title)}"><button class="reel-a l" aria-label="Назад" disabled>‹</button><button class="reel-a r" aria-label="Далі">›</button>
-      <div class="reel-s"><div class="reel-t"><div class="reel-v">${items.slice(0, REEL_N).map(v => `<div class="fr">${card(v)}<i class="fr-d"></i></div>`).join('')}${more ? `<div class="fr"><button class="fr-all" data-more="${esc(more)}">Усі випуски →</button><i class="fr-d"></i></div>` : ''}</div></div></div>
-      <div class="reel-b"><i></i></div></div>
+      <div class="reel-s"><div class="reel-t"><div class="reel-v">${items.slice(0, REEL_N).map(v => `<div class="fr">${card(v)}<i class="fr-d"></i></div>`).join('')}${more ? `<div class="fr"><button class="fr-all" data-more="${esc(more)}">Усі випуски →</button><i class="fr-d"></i></div>` : ''}</div></div></div></div>
   </section>`;
 }
 const REEL_POS = {}, reelSizer = new ResizeObserver(es => es.forEach(e => e.target._size && e.target._size()));
@@ -1180,7 +1179,7 @@ const CALM = matchMedia('(prefers-reduced-motion: reduce)'), MOUSE = matchMedia(
 function initReels(root) {
   reelSizer.disconnect();
   root.querySelectorAll('.reel').forEach(el => {
-    const S = el.querySelector('.reel-s'), T = el.querySelector('.reel-t'), V = el.querySelector('.reel-v'), [L, R] = el.querySelectorAll('.reel-a'), B = el.querySelector('.reel-b i'), key = el.dataset.reel;
+    const S = el.querySelector('.reel-s'), T = el.querySelector('.reel-t'), V = el.querySelector('.reel-v'), [L, R] = el.querySelectorAll('.reel-a'), key = el.dataset.reel;
     const cards = [...V.children].map(a => ({ a, f: -1, h: 0 })), n = cards.length;
     let W = 0, w = 0, step = 1, raf = 0, hov = -1, an = 0, drag = null;
     const K = .08, MIN = .68, M = (1 - MIN) / K;
@@ -1208,7 +1207,7 @@ function initReels(root) {
         st.setProperty('--far', (Math.min(.5, Math.max(0, u - .6) * .11) * (1 - up)).toFixed(3));
         st.setProperty('--cap', Math.max(up, 1 - u * 1.6).toFixed(3));
       });
-      B.style.transform = `translateX(${(f / (n - 1) * 194).toFixed(1)}%)`; L.disabled = f < .2; R.disabled = f > n - 1.2;
+      L.disabled = f < .2; R.disabled = f > n - 1.2;
       if (busy) kick();
     }
     el._size = () => {
