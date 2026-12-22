@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797966149100,
+ "updatedAt": 1797966158367,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4418,23 +4418,22 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 30fps",
    "age": "14+",
-   "description": "### 📝 Ваш Відформатований Матчкард",
    "draft": true,
    "segments": [
-    "00:05:40 — 1️⃣ Eight Man Tag Team Match: #JeVonEvans, #BravoAmericano, #RayoAmericano, #Penta vs. #BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice",
+    "00:05:40 — 1️⃣ Eight Man Tag Team Match: #JeVonEvans, #BravoAmericano, #RayoAmericano, #Penta vs #BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice",
     "00:21:33 — Інтерв'ю з #AdamPearce",
     "00:23:29 — Бекстейдж розмова між #946 і Адамом Пірсом",
     "00:24:10 — Клубхаус Судного Дня",
-    "00:26:10 — 2️⃣ #BeckyLynch vs. #RoxannePerez",
+    "00:26:10 — 2️⃣ #BeckyLynch vs #RoxannePerez",
     "00:39:33 — #ChadGable на медогляді",
     "00:40:23 — Адам Пірс вимагає повернути титул назад компанії",
     "00:41:27 — У #EthanPage рве дах",
     "00:44:39 — Інтерв'ю з #Bayley",
     "00:46:05 — Сегмент із #LivMorgan",
-    "00:54:10 — 3️⃣ #LolaVice vs. #LyraValkyria",
+    "00:54:10 — 3️⃣ #LolaVice vs #LyraValkyria",
     "01:03:03 — Бекстейдж розмова між #LivMorgan і #DominikMysterio, в яку встрягає #LAKnight",
     "01:04:57 — #CarmeloHayes і #CruzMontana роблять гучну заяву",
-    "01:06:14 — 4️⃣ #SoloSikoa vs. #RoyceKeys"
+    "01:06:14 — 4️⃣ #SoloSikoa vs #RoyceKeys"
    ],
    "place": "capital-one"
   },
