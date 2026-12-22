@@ -2243,28 +2243,22 @@ function openWrestler(p) {
   const apps = [...p.apps].sort((a, b) => byDate(b.v, a.v));
   const first = [...p.apps].sort((a, b) => byDate(a.v, b.v))[0];
 
-  let info = '';
+  let info = '', facts = '';
   if (w) {
-    const st = [];
-    if (w.born && w.died) { const a = yearsSince(w.born) - yearsSince(w.died) - (w.died.slice(5) < w.born.slice(5) ? 1 : 0); st.push(['Прожив', `${a} ${pYears(a)}`, `${fmtDate(w.born)} — ${fmtDate(w.died)}`]); }
-    else if (w.born && /Помер/.test(w.brand || '')) st.push(['Народився', fmtDate(w.born), 'дата смерті не вказана']);
-    else if (w.born) { const al = ageList(), ix = al.findIndex(x => x.k === WKEY[p.low]); st.push(['Вік', `${yearsSince(w.born)} ${pYears(yearsSince(w.born))}`, fmtDate(w.born), ix >= 0 ? WKEY[p.low] : '']); }
-    if (w.died && !w.born) st.push(['Помер', fmtDate(w.died), '']);
-    if (w.height) st.push(['Зріст', `${w.height} см`, '']);
-    if (w.weight) st.push(['Вага', `${w.weight} кг`, '']);
-    if (w.debut) { const dy = yearsSince(w.debut); st.push(['Дебют у WWE', fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому']); }
-    info += st.length ? `<div class="stats">${st.map(([a, b, c2, ageKey]) => ageKey
-      ? `<a class="stat stat-link" href="#ratings" data-goage="${esc(ageKey)}" title="Рейтинг за віком"><small>${a} ›</small><b>${esc(b)}</b>${c2 ? `<span>${esc(c2)}</span>` : ''}</a>`
-      : `<div class="stat"><small>${a}</small><b>${esc(b)}</b>${c2 ? `<span>${esc(c2)}</span>` : ''}</div>`).join('')}</div>` : '';
-    if (w.from) info += `<dl class="info"><dt>Звідки</dt><dd>${placesOf(w).map(pl =>
-      `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</dd></dl>`;
-    info += lastSeenHTML(apps);
-    info += relationsHTML(WKEY[p.low]);
+    const age = yearsSince(w.born), wk = WKEY[p.low];
+    if (w.born && w.died) { const a = age - yearsSince(w.died) - (w.died.slice(5) < w.born.slice(5) ? 1 : 0); facts += `<div class="wp-age"><b>${a} ${pYears(a)}</b><small>${fmtDate(w.born)} — ${fmtDate(w.died)}</small></div>`; }
+    else if (w.born && /Помер/.test(w.brand || '')) facts += `<div class="wp-age"><b>${fmtDate(w.born)}</b><small>дата народження</small></div>`;
+    else if (w.born) { const t = `<b>${age} ${pYears(age)}</b><small>${fmtDate(w.born)}</small>`;
+      facts += ageList().some(x => x.k === wk) ? `<a class="wp-age" href="#ratings" data-goage="${esc(wk)}" title="Рейтинг за віком">${t}</a>` : `<div class="wp-age">${t}</div>`; }
+    if (w.died && !w.born) facts += `<div class="wp-age"><b>Помер</b><small>${fmtDate(w.died)}</small></div>`;
+    if (w.from) facts += `<div class="wp-from">${placesOf(w).map(pl => `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</div>`;
+    const f = (l, v, sub) => v ? `<div class="wp-f"><small>${l}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>` : '';
+    const dy = w.debut ? yearsSince(w.debut) : 0;
+    const nums = f('Зріст', w.height && `${w.height} см`) + f('Вага', w.weight && `${w.weight} кг`) + f('Дебют у WWE', w.debut && fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому');
+    if (nums) facts += `<div class="wp-nums">${nums}</div>`;
     info += titleFamiliesHTML(w.titles);
-    const aw = Object.entries(w.awards || {});
-    if (aw.length) info += `<div class="d-h">Досягнення</div>
-        <div class="belts">${aw.map(([t, n]) => `<a class="belt aw" href="#t-${encodeURIComponent(t)}" title="Рейтинг">⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
-    info += youngProfileHTML(WKEY[p.low]);
+    info += achievementsHTML(w.awards);
+    info += youngProfileHTML(wk);
     const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
     if (rec.length) {
       const cell = (wn, ls) => {
@@ -2287,12 +2281,10 @@ function openWrestler(p) {
     info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
   }
 
-  if (!w) info += lastSeenHTML(apps);
   if (w) info += awardsHTML(WKEY[p.low] || p.raw);
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
   if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
   if (w) info += `<a class="alt cmp-btn" href="#vs-${esc(WKEY[p.low])}~">⚔ Порівняти з іншим рестлером</a>`;
-  info += shareBtnHTML('#w-' + (WKEY[p.low] || p.raw), nameLabel(p.raw) + ' — ' + SITE.name, 'alt share-btn');
   if (w && w.cagematch) info += `<a class="alt" href="${esc(w.cagematch)}" target="_blank" rel="noopener">📖 Повний профіль на Cagematch ↗</a>`;
   if (w && w.updated) info += `<div class="d-hint" style="margin-top:8px;text-align:center">Дані оновлено ${fmtDate(w.updated)}</div>`;
   const appsHTML = apps.length ? `
@@ -2307,18 +2299,21 @@ function openWrestler(p) {
     <a class="alt" href="#" data-filter="${esc(p.low)}">Показати всі випуски в каталозі · ${c.eps}</a>`
     : '<div class="muted-note">У каталозі поки немає випусків з цим рестлером.</div>';
 
+  // шапка: на ПК — фото ліворуч, дані праворуч; на телефоні — фото на всю ширину, плавно темніє, дані поверх нього (css .wp)
+  const rel = w ? relationsHTML(WKEY[p.low]) : '', relN = w ? relationsOf(WKEY[p.low]).length : 0;
+  const tags = [isGroup ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
   detail.innerHTML = `
-    <div class="panel">
-      <div class="w-head">
-        <div class="avatar">${avatarHTML(p, name)}</div>
-        <div>
-          <div class="w-name">${esc(name)}</div>
-          <div class="d-meta">
-            ${isGroup ? '<span class="tag">Команда</span>' : ''}
-            ${STAFF_SET.has(p.low) ? '<span class="tag">Персонал</span>' : ''}
-            ${w && w.brand ? w.brand.split(', ').map(b => `<span class="tag">${esc(b)}</span>`).join('') : ''}
-          </div>
+    <div class="panel wpanel">
+      <div class="wp${rel && relN <= 2 ? ' has-rel' : ''}">
+        <div class="wp-photo">${avatarHTML(p, name)}</div>
+        <div class="wp-info">
+          <h1 class="w-name">${esc(name)}</h1>
+          ${facts}
         </div>
+        ${tags.length ? `<div class="wp-tags">${tags.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}
+        ${rel ? `<div class="wp-rel">${rel}</div>` : ''}
+        <div class="wp-last">${lastSeenHTML(apps)}</div>
+        ${shareBtnHTML('#w-' + (WKEY[p.low] || p.raw), name + ' — ' + SITE.name, 'wp-share')}
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">${info}${appsHTML}</div>
@@ -2339,15 +2334,28 @@ function titleFamilies(titles) {
     return { f, list, n: list.reduce((s, [, x]) => s + x, 0) };
   }).filter(g => g.n);
 }
+/* Велика картинка титулу; якщо фото нема або не завантажилось — кубок (клас noimg) */
+const beltPic = t => TITLE_IMAGES[t] ? `<img src="${esc(TITLE_IMAGES[t])}" alt="" loading="lazy" onerror="this.closest('a').classList.add('noimg');this.remove()">` : '';
 function titleFamiliesHTML(titles) {
   const groups = titleFamilies(titles);
   if (!groups.length) return '';
-  const total = groups.reduce((s, g) => s + g.n, 0);   // усі родини одразу розгорнуті, згорнути можна вручну
-  const belt = ([t, n]) => `<a class="belt ${TITLE_IMAGES[t] ? 'has-img' : ''}" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">${TITLE_IMAGES[t] ? beltImg(t, 'bimg') : '🏆 '}${esc(t)}<b>×${n}</b></a>`;
+  const total = groups.reduce((s, g) => s + g.n, 0);
+  const big = ([t, n]) => `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img">${beltPic(t)}<i>🏆</i></span><span class="tb-n">×${n}</span><b>${esc(t)}</b></a>`;
+  const chip = ([t, n]) => `<a class="belt" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">🏆 ${esc(t)}<b>×${n}</b></a>`;
+  // родина — рядок: пояси з фото великими, титули без фото — плашками під ними, праворуч сума родини
   return `<div class="d-h">Чемпіонства · ${total}</div>
     <div class="d-hint">Натисни на титул — побачиш, у кого їх найбільше</div>
-    <div class="tfams">${groups.map(g => `<details class="tfam" open><summary><span>${esc(g.f.name)}</span><b>${g.n}</b></summary>
-      <div class="belts">${g.list.map(belt).join('')}</div></details>`).join('')}</div>`;
+    <div class="tfs">${groups.map(g => { const im = g.list.filter(([t]) => TITLE_IMAGES[t]), no = g.list.filter(([t]) => !TITLE_IMAGES[t]);
+      return `<section class="tf"><div class="tf-l">${im.length ? `<div class="tbs${im.length < 3 ? ' few' : ''}">${im.map(big).join('')}</div>` : ''}${no.length ? `<div class="belts">${no.map(chip).join('')}</div>` : ''}</div>
+        <div class="tf-s"><b>${g.n}</b><small>${esc(g.f.name)}</small></div></section>`; }).join('')}</div>`;
+}
+/* Досягнення: з картинкою (Royal Rumble, кейс) — картинка й «×N», решта — плашками */
+function achievementsHTML(awards) {
+  const aw = Object.entries(awards || {}).filter(([, n]) => n > 0); if (!aw.length) return '';
+  const link = t => `href="#t-${encodeURIComponent(t)}" title="${esc(t)}" aria-label="${esc(t)}"`;
+  return `<div class="d-h">Досягнення</div>
+    <div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><b>×${n}</b></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
+      `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
 }
 const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
 for (const k in WRESTLERS) {

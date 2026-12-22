@@ -1086,3 +1086,65 @@
 .filters.has-more { overflow: visible; flex-wrap: wrap; }
 /* Панель «Випусків» на телефоні: якщо не вміщається (AEW з PPV і довгим сортуванням) — переноситься, а не розтягує сторінку */
 @media (max-width: 600px) { .v-bar { flex-wrap: wrap; } .v-bar .sep { display: none; } }
+
+/* ---------- Сторінка рестлера (макет власника, 22.12.2026) ---------- */
+.wpanel { max-width: 1000px; }
+.wp { position: relative; display: grid; grid-template-columns: 256px minmax(0, 1fr); column-gap: 32px; padding: 24px 28px 0;
+  grid-template-areas: "ph info" "ph last" "tags last" ". last"; grid-template-rows: auto auto auto 1fr; align-items: start; }
+.wp.has-rel { grid-template-columns: 256px minmax(0, 1fr) 236px; grid-template-areas: "ph info rel" "ph last last" "tags last last" ". last last"; }
+.wp-photo { grid-area: ph; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
+.wp-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; } .wp-photo .initials { font-size: 72px; }
+.wp-tags { grid-area: tags; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 12px; } .wp-tags .tag { margin: 0; }
+.wp-info { grid-area: info; min-width: 0; padding-right: 150px; } .wp.has-rel .wp-info { padding-right: 0; }
+.wpanel .w-name { font-size: 38px; margin: 0; overflow-wrap: anywhere; }
+.wp-age { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; color: var(--text); text-decoration: none; width: fit-content; }
+.wp-age b { font-size: 17px; } .wp-age small { color: #b4b8c2; font-size: 14px; } a.wp-age:hover b { color: #f6cf4f; }
+.wp-from { margin-top: 8px; font-size: 17px; line-height: 1.4; }
+.wp-nums { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 20px; }
+.wp-f small { display: block; color: #b4b8c2; font-size: 12px; font-weight: 700; } .wp-f b { display: block; font-size: 22px; line-height: 1.25; } .wp-f span { color: #b4b8c2; font-size: 13px; }
+.wp-rel { grid-area: rel; min-width: 0; } .wp.has-rel .wp-rel { padding-top: 62px; } .wp.has-rel .rels { grid-template-columns: 1fr; } .wp.has-rel .wp-rel .d-h { margin-top: 0; }
+.wp-last { grid-area: last; min-width: 0; } .wp-last .last { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.wp:not(.has-rel) .wp-rel { grid-area: 5 / 1 / 6 / -1; }   /* родичів багато — окремим рядком на всю ширину */
+.wp-share { position: absolute; top: 17px; right: 66px; z-index: 2; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.45); color: var(--text); font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; }
+.wp-share:hover { border-color: var(--accent); } .wp .close { top: 17px; right: 18px; }
+.wpanel .body { padding: 6px 28px 26px; }
+/* титули */
+.tfs { margin-top: 6px; }
+.tf { display: flex; align-items: center; gap: 20px; padding: 18px 0; } .tf + .tf { border-top: 1px solid rgba(255,255,255,.16); }
+.tf-l { flex: 1; min-width: 0; } .tf-l .belts { margin: 0; } .tbs + .belts { margin-top: 12px; }
+.tbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 18px; } .tbs.few { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tb { position: relative; display: block; color: var(--text); text-decoration: none; text-align: center; }
+.tb-img { display: block; aspect-ratio: 20 / 9; transition: transform .18s ease; } .tb:hover .tb-img { transform: scale(1.04); }
+.tb-img img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+.tb-img i { display: none; } .noimg .tb-img i { display: grid; place-items: center; height: 100%; font-size: 44px; color: #f0c05a; font-style: normal; }
+.tb-n { position: absolute; top: 0; right: 0; font-size: 24px; font-weight: 900; line-height: 1; color: #f0c05a; text-shadow: 0 0 6px var(--card), 0 0 6px var(--card), 0 2px 3px #000; font-variant-numeric: tabular-nums; }
+.tb > b { display: block; margin-top: 8px; font-size: 14px; line-height: 1.25; }
+.tf-s { flex: 0 0 104px; text-align: right; } .tf-s b { display: block; font-size: 50px; font-weight: 900; line-height: 1; color: #f0c05a; font-variant-numeric: tabular-nums; } .tf-s small { display: block; margin-top: 6px; color: var(--muted); font-size: 12px; line-height: 1.25; }
+/* досягнення */
+.achs { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 12px; }
+.ach { display: flex; align-items: flex-start; gap: 8px; color: var(--text); text-decoration: none; } .ach img { height: 68px; max-width: 150px; object-fit: contain; display: block; } .ach b { color: #f0c05a; font-size: 22px; line-height: 1; }
+.ach i { display: none; font-style: normal; } .ach.noimg i { display: inline; font-weight: 700; } .ach.noimg { align-items: center; } .ach.noimg b { font-size: 16px; }
+@media (max-width: 900px) and (min-width: 601px) { .wp, .wp.has-rel { grid-template-columns: 200px minmax(0, 1fr); column-gap: 22px; padding: 20px 20px 0; grid-template-areas: "ph info" "tags info" "last last" "rel rel"; grid-template-rows: auto; }
+  .wp:not(.has-rel) .wp-rel { grid-area: rel; } .wp.has-rel .wp-rel { padding-top: 0; } .wp.has-rel .wp-rel .d-h { margin-top: 22px; } .wp-info, .wp.has-rel .wp-info { padding: 44px 0 0; } .wpanel .body { padding: 6px 20px 24px; } .tbs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .wp, .wp.has-rel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 0; column-gap: 0; grid-template-areas: "hero" "last" "rel"; }
+  .wp-photo { grid-area: hero; position: relative; width: 100%; aspect-ratio: auto; height: min(132vw, 78vh); height: min(132vw, 78svh); border-radius: 0; box-shadow: none; }
+  .wp-photo:has(.initials) { height: 92vw; } .wp-photo .initials { font-size: 108px; padding-bottom: 34vw; }
+  .wp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--card) 0%, rgba(24,26,33,.94) 22%, rgba(24,26,33,.72) 42%, rgba(24,26,33,.12) 70%, transparent 82%); animation: wpDark 1s ease .35s both; }
+  .wp-photo img { animation: wpZoom 1.5s cubic-bezier(.2,.7,.2,1) both; transform-origin: 50% 20%; }
+  .wp-info, .wp.has-rel .wp-info { grid-area: hero; align-self: end; position: relative; z-index: 1; padding: 0 16px 8px; animation: wpUp .7s ease .6s both; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+  .wp-tags { grid-area: hero; align-self: start; justify-self: start; z-index: 1; padding: 17px 120px 0 14px; justify-content: flex-start; }
+  .wpanel .w-name { font-size: 34px; } .wp-age { margin-top: 6px; } .wp-from { margin-top: 4px; font-size: 16px; } .wp-age small, .wp-f small, .wp-f span { color: #d2d5dc; }
+  .wp-nums { margin-top: 12px; gap: 10px 26px; } .wp-f b { font-size: 19px; }
+  .wp:not(.has-rel) .wp-rel { grid-area: rel; }
+  .wp-last, .wp-rel { padding: 0 16px; } .wp.has-rel .wp-rel { padding-top: 0; } .wp.has-rel .wp-rel .d-h { margin-top: 22px; } .wp-last .d-h { margin-top: 14px; }
+  .wp-share { top: 10px; right: 56px; width: 38px; padding: 0; font-size: 0; background: rgba(0,0,0,.65); border: none; } .wp-share svg { font-size: 18px; width: 18px; height: 18px; margin: 0; } .wp .close { top: 10px; right: 10px; }
+  .wpanel .body { padding: 4px 16px 22px; }
+  .tf { flex-direction: column-reverse; align-items: stretch; gap: 10px; padding: 14px 0; } .tf-s { display: flex; flex: none; align-items: baseline; justify-content: space-between; flex-direction: row-reverse; } .tf-s b { font-size: 28px; } .tf-s small { margin: 0; font-size: 14px; font-weight: 700; }
+  .tbs, .tbs.few { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } .tb-n { font-size: 20px; } .tb > b { font-size: 13px; margin-top: 6px; }
+  .ach img { height: 56px; }
+}
+@keyframes wpDark { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wpZoom { from { transform: scale(1.08); } to { transform: none; } }
+@keyframes wpUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wp-photo::after, .wp-photo img, .wp-info { animation: none !important; } }
