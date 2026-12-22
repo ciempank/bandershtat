@@ -1574,6 +1574,9 @@ const SEGMENTS = {
 "5️⃣ Six Woman Tag Team Match: #CharlotteFlair & #AlexaBliss & #TatumPaxley vs #JadeCargill & #Michin & #BFab",
 "6️⃣ Singles Match: #CodyRhodes vs #RandyOrton"
 ],
+"a523": [
+"1️⃣ Continental Classic Blue League Match: #BryanDanielson vs #DanielGarcia"
+],
 "a463": [
 "1️⃣ Singles Match: #JackPerry vs #TheBeastMortos",
 "2️⃣ Six Man Tag Team Match: #JordanCruz & #JayMonroe & #RJWilde vs #KevinKnight & #Wardlow & #ElClon",
