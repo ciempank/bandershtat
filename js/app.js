@@ -2264,7 +2264,7 @@ function openWrestler(p) {
     if (nums) facts += `<div class="wp-nums">${nums}</div>`;
     facts += f('Звідки', w.from && placesOf(w).map(pl => `<button class="wp-pl" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', '));
     facts += f('Дебют у WWE', w.debut && fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому');
-    info += titleFamiliesHTML(w.titles);
+    info += titleFamiliesHTML(w.titles, WKEY[p.low]);
     info += achievementsHTML(w.awards);
     info += youngProfileHTML(wk);
     const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
@@ -2337,17 +2337,23 @@ const famOf = t => TITLE_FAM_OF[t] || 'other';
 const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'tag', 'wtag'];
 const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .902, wmid: .902, tag: .839, wtag: .839 }, FAM_REST = .78;
 const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
-function titleFamilies(titles) {
+/* Титул WCW після купівлі компанії (23.03.2001 — 09.12.2001) WWE рахує як свій: ці чемпіонства — у «Світових», решта (часів WCW) — у «Світових в інших компаніях».
+   Джерело — wwe.com/titlehistory/wcw-world-championship: Booker T 26.03 і 30.07, Kurt Angle 24.07, The Rock 19.08 і 05.11, Chris Jericho 21.10 і 09.12 */
+const WCW_WORLD = 'WCW World Heavyweight Championship', WCW_IN_WWE = { BookerT: 2, KurtAngle: 1, TheRock: 2, ChrisJericho: 2 };
+function titleFamilies(titles, key) {
   const tl = Object.entries(titles || {}).filter(([, n]) => n > 0);
+  const own = Math.min(WCW_IN_WWE[key] || 0, (titles || {})[WCW_WORLD] || 0), rest = own ? (titles[WCW_WORLD] - own) : 0;
   return TITLE_FAMILIES.map(f => {
-    const list = tl.filter(([t]) => famOf(t) === f.id).sort((a, b) => (TITLE_ORDER[a[0]] ?? 99) - (TITLE_ORDER[b[0]] ?? 99) || b[1] - a[1]);
+    const list = tl.filter(([t]) => famOf(t) === f.id && !(own && t === WCW_WORLD)).sort((a, b) => (TITLE_ORDER[a[0]] ?? 99) - (TITLE_ORDER[b[0]] ?? 99) || b[1] - a[1]);
+    if (own && f.id === 'world') list.push([WCW_WORLD, own]);
+    if (rest && f.id === 'oworld') list.unshift([WCW_WORLD, rest]);
     return { f, list, n: list.reduce((s, [, x]) => s + x, 0) };
   }).filter(g => g.n).sort((a, b) => famRank(a.f.id) - famRank(b.f.id));
 }
 /* Велика картинка титулу; якщо фото нема або не завантажилось — кубок (клас noimg) */
 const beltPic = t => TITLE_IMAGES[t] ? `<img src="${esc(TITLE_IMAGES[t])}" alt="" loading="lazy" onerror="this.closest('a').classList.add('noimg');this.remove()">` : '';
-function titleFamiliesHTML(titles) {
-  const groups = titleFamilies(titles);
+function titleFamiliesHTML(titles, key) {
+  const groups = titleFamilies(titles, key);
   if (!groups.length) return '';
   const total = groups.reduce((s, g) => s + g.n, 0);
   const big = ([t, n]) => `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img">${beltPic(t)}<i>🏆</i></span><b>${esc(t).replace(/\d{4}–\d{4}/, '<span class="nw">$&</span>')} <span class="tb-n">×${n}</span></b></a>`;
@@ -2468,7 +2474,7 @@ function openCompare(a, b) {
 
     rows += `<div class="cmp-sec">🏆 Чемпіонства</div>`;
     rows += row('<b>Усього</b>', `<b>${sum(A.titles)}</b>`, `<b>${sum(B.titles)}</b>`, sum(A.titles), sum(B.titles));
-    const fa = Object.fromEntries(titleFamilies(A.titles).map(g => [g.f.id, g.n])), fb = Object.fromEntries(titleFamilies(B.titles).map(g => [g.f.id, g.n]));
+    const fa = Object.fromEntries(titleFamilies(A.titles, a).map(g => [g.f.id, g.n])), fb = Object.fromEntries(titleFamilies(B.titles, b).map(g => [g.f.id, g.n]));
     for (const f of TITLE_FAMILIES) { const x = fa[f.id] || 0, y = fb[f.id] || 0;
       if (x || y) rows += row(`<b>${esc(f.name)}</b>`, x ? `<b>${x}</b>` : '—', y ? `<b>${y}</b>` : '—', x, y, 1, false); }
     const tnames = [...new Set([...Object.keys(A.titles || {}), ...Object.keys(B.titles || {})])]
