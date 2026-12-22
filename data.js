@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797883897777,
+ "updatedAt": 1797926186414,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1150,21 +1150,21 @@ window.CAT_DATA = {
     "0:10:54 — #JeyUso вклинюється у розмову",
     "0:14:35 — Поява #AdamPearce",
     "0:16:51 — Інтерв'ю #CharlotteFlair",
-    "00:21:30 — 1️⃣ #CharlotteFlair, #ChelseaGreen, і #TiffanyStratton vs. #JadeCargill, #Michin, #BFab",
-    "00:28:07 — Конфлікт #Gunther і #NickAldis на пост-шоу #NightOfChampions",
+    "00:21:30 — 1️⃣ #CharlotteFlair, #ChelseaGreen, і #TiffanyStratton vs #JadeCargill, #Michin, #BFab",
+    "00:28:07 — Конфлікт #Gunther і #NickAldis на пост-шоу Night Of Champions",
     "00:28:45 — Бекстейдж #AdamPearce і #SamiZayn",
-    "00:32:15 — 2️⃣ AAA World Cruiserweight Title Match: #ReyFenix (c) vs. #ElHijoDelVikingo",
+    "00:32:15 — 2️⃣ AAA World Cruiserweight Title Match: #ReyFenix (c) vs #ElHijoDelVikingo",
     "00:38:43 — Інтерв'ю #Giulia",
     "00:40:03 — Бекстейдж #JimmyUso і #JacobFatu",
     "00:43:41 — Сегмент #TrickWilliams і #LilYachty",
     "00:44:04 — #CarmeloHayes вклинюється у розмову",
     "00:50:20 — Лабораторія #Danhausen",
-    "00:52:32 — 3️⃣ #BrieBella vs. #LaineyReid",
+    "00:52:32 — 3️⃣ #BrieBella vs #LaineyReid",
     "00:56:29 — Бекстейдж #DamianPriest, #RTruth, #Axiom, #NathanFrazer",
     "00:56:54 — Розмова між #DamianPriest, #RTruth і #Erik, #Ivar",
     "00:57:56 — Бекстейдж #CodyRhodes і #FinnBalor",
     "00:58:28 — Зустріч #FinnBalor і #TamaTonga",
-    "01:02:36 — 4️⃣ Undisputed WWE Title #1 Contendership Match: #JeyUso vs. #CodyRhodes"
+    "01:02:36 — 4️⃣ Undisputed WWE Title #1 Contendership Match: #JeyUso vs #CodyRhodes"
    ],
    "extraLinks": [
     {
