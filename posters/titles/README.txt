@@ -57,7 +57,10 @@ ROH_World_Tag_Team_Championship.webp  ->  ROH World Tag Team Championship
 Money_in_the_Bank.webp  ->  Money in the Bank
 Women_Money_in_the_Bank.webp  ->  Women Money in the Bank
 Royal_Rumble.webp  ->  Royal Rumble
+Women_Royal_Rumble.webp  ->  Women Royal Rumble
 ROH_World_Television_Championship.webp  ->  ROH World Television Championship
+ROH_Womens_World_Television_Championship.webp  ->  ROH Women's World Television Championship
+AEW_Womens_Championship.webp  ->  AEW Women's Championship
 AEW_Tag_Team_Championship.webp  ->  AEW Tag Team Championship
 AAA_World_Tag_Team_Championship.webp  ->  AAA World Tag Team Championship
 AAA_Mega_Championship.webp  ->  AAA Mega Championship
