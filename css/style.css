@@ -1148,3 +1148,7 @@
 @keyframes wpZoom { from { transform: scale(1.08); } to { transform: none; } }
 @keyframes wpUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .wp-photo::after, .wp-photo img, .wp-info { animation: none !important; } }
+/* «×3» біля пояса — біла плашка на темному: золотою лишається тільки сума групи, щоб не плуталися */
+.tb-n, .ach b, .ach.noimg b { padding: 4px 9px; border-radius: 999px; background: rgba(8,9,12,.82); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 15px; font-weight: 800; line-height: 1; text-shadow: none; }
+.tf .belt b { color: #fff; }
+@media (max-width: 600px) { .tb-n, .ach b, .ach.noimg b { padding: 3px 7px; font-size: 13px; } }
