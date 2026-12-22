@@ -2243,14 +2243,14 @@ function openWrestler(p) {
   const apps = [...p.apps].sort((a, b) => byDate(b.v, a.v));
   const first = [...p.apps].sort((a, b) => byDate(a.v, b.v))[0];
 
-  let info = '', facts = '';
+  let info = '', facts = '', who = '';      // who — вік: разом з іменем поверх фото
   if (w) {
     const age = yearsSince(w.born), wk = WKEY[p.low];
-    if (w.born && w.died) { const a = age - yearsSince(w.died) - (w.died.slice(5) < w.born.slice(5) ? 1 : 0); facts += `<div class="wp-age"><b>${a} ${pYears(a)}</b><small>${fmtDate(w.born)} — ${fmtDate(w.died)}</small></div>`; }
-    else if (w.born && /Помер/.test(w.brand || '')) facts += `<div class="wp-age"><b>${fmtDate(w.born)}</b><small>дата народження</small></div>`;
+    if (w.born && w.died) { const a = age - yearsSince(w.died) - (w.died.slice(5) < w.born.slice(5) ? 1 : 0); who += `<div class="wp-age"><b>${a} ${pYears(a)}</b><small>${fmtDate(w.born)} — ${fmtDate(w.died)}</small></div>`; }
+    else if (w.born && /Помер/.test(w.brand || '')) who += `<div class="wp-age"><b>${fmtDate(w.born)}</b><small>дата народження</small></div>`;
     else if (w.born) { const t = `<b>${age} ${pYears(age)}</b><small>${fmtDate(w.born)}</small>`;
-      facts += ageList().some(x => x.k === wk) ? `<a class="wp-age" href="#ratings" data-goage="${esc(wk)}" title="Рейтинг за віком">${t}</a>` : `<div class="wp-age">${t}</div>`; }
-    if (w.died && !w.born) facts += `<div class="wp-age"><b>Помер</b><small>${fmtDate(w.died)}</small></div>`;
+      who += ageList().some(x => x.k === wk) ? `<a class="wp-age" href="#ratings" data-goage="${esc(wk)}" title="Рейтинг за віком">${t}</a>` : `<div class="wp-age">${t}</div>`; }
+    if (w.died && !w.born) who += `<div class="wp-age"><b>Помер</b><small>${fmtDate(w.died)}</small></div>`;
     if (w.from) facts += `<div class="wp-from">${placesOf(w).map(pl => `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</div>`;
     const f = (l, v, sub) => v ? `<div class="wp-f"><small>${l}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>` : '';
     const dy = w.debut ? yearsSince(w.debut) : 0;
@@ -2299,17 +2299,15 @@ function openWrestler(p) {
     <a class="alt" href="#" data-filter="${esc(p.low)}">Показати всі випуски в каталозі · ${c.eps}</a>`
     : '<div class="muted-note">У каталозі поки немає випусків з цим рестлером.</div>';
 
-  // шапка: на ПК — фото ліворуч, дані праворуч; на телефоні — фото на всю ширину, плавно темніє, дані поверх нього (css .wp)
+  // шапка: фото плавно темніє знизу, ім'я й вік — поверх нього; решта даних на ПК праворуч, на телефоні теж поверх фото на всю ширину (css .wp)
   const rel = w ? relationsHTML(WKEY[p.low]) : '', relN = w ? relationsOf(WKEY[p.low]).length : 0;
   const tags = [isGroup ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
   detail.innerHTML = `
     <div class="panel wpanel">
-      <div class="wp${rel && relN <= 2 ? ' has-rel' : ''}">
+      <div class="wp${rel ? relN <= 2 ? ' has-rel' : ' many-rel' : ''}">
         <div class="wp-photo">${avatarHTML(p, name)}</div>
-        <div class="wp-info">
-          <h1 class="w-name">${esc(name)}</h1>
-          ${facts}
-        </div>
+        <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
+        <div class="wp-info">${facts}</div>
         ${tags.length ? `<div class="wp-tags">${tags.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}
         ${rel ? `<div class="wp-rel">${rel}</div>` : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
