@@ -1114,7 +1114,7 @@
 .caw i { flex: none; width: 22px; font-size: 18px; font-style: normal; text-align: center; } .caw b { display: block; font-size: 14px; line-height: 1.3; } .caw em { color: #c49bff; font-style: normal; } .caw small { display: block; margin-top: 1px; color: #b4b8c2; font-size: 12px; line-height: 1.35; }
 .wp-rel { grid-area: rel; min-width: 0; } .wp.has-rel .wp-rel { padding-top: 56px; } .wp.has-rel .rels { grid-template-columns: 1fr; } .wp.has-rel .wp-rel .d-h { margin-top: 0; }
 .wp-last { grid-area: last; min-width: 0; align-self: end; } .many-rel .wp-last, .wp-info:empty ~ .wp-last { align-self: start; } .wp-last .last { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.wp-share { position: absolute; top: 17px; right: 66px; z-index: 2; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.45); color: var(--text); font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; }
+.wp-share { position: absolute; top: 17px; right: 66px; z-index: 2; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.45); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; }
 .wp-share:hover { border-color: var(--accent); } .wp .close { top: 17px; right: 18px; }
 .wpanel .body { padding: 6px 28px 26px; }
 @media (min-width: 901px) { .wp-tags { grid-area: ph; align-self: start; margin-top: 400px; } .wp:not(.many-rel):has(.wp-tags) .wp-last { margin-bottom: 34px; } }   /* 400 — висота фото (300 × 4/3) */
@@ -1161,3 +1161,16 @@
 .tb-n, .ach b, .ach.noimg b { padding: 4px 9px; border-radius: 999px; background: rgba(8,9,12,.82); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 15px; font-weight: 800; line-height: 1; text-shadow: none; }
 .tf .belt b { color: #fff; }
 @media (max-width: 600px) { .tb-n, .ach b, .ach.noimg b { padding: 3px 7px; font-size: 13px; } }
+
+/* «Цей день в історії»: стрілки (лише для миші — на телефоні гортають пальцем) */
+.td-wrap { position: relative; }
+.td-ar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .td-ar:not([hidden]) { display: grid; place-items: center; position: absolute; top: calc(50% - 3px); z-index: 3; width: 42px; height: 42px; margin-top: -21px; padding: 0 0 4px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(14,15,19,.92); color: #fff; font-family: inherit; font-size: 28px; font-weight: 700; line-height: 1; cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,.5); }
+  .td-list { scroll-snap-type: none; }
+  .td-ar.l { left: -14px; } .td-ar.r { right: -14px; } .td-ar:hover { background: var(--accent); border-color: var(--accent); }
+}
+/* Сторінка титулу / нагороди: велика картинка по центру */
+.t-big { text-align: center; padding-top: 30px; } .t-big .t-name { padding: 0 20px; margin-top: 10px; } .t-big .t-icon { font-size: 72px; line-height: 1.1; }
+.t-big .t-belt { margin: 0; } .t-big .t-belt img { display: block; width: min(100%, 580px); height: auto; max-height: 270px; margin: 0 auto; }
+@media (max-width: 600px) { .t-big { padding-top: 52px; } .t-big .t-belt img { max-height: 220px; } .t-big .t-name { padding: 0; } }

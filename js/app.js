@@ -1204,8 +1204,8 @@ function todayHTML() {
     return `<div class="td-item${badge}"><div class="td-av td-ic">⚔</div><div><b>${linkUA(it.match)}</b><small>${agoTxt(it.n)} · найкращий матч того дня</small></div></div>`;
   };
   return `<section class="sec td"><div class="sec-h"><h2>${items.length ? '📅 Цей день в історії' : '🎂 Скоро дні народження'} <small>${items.length ? 'сьогодні, ' : ''}${d.getDate()} ${MONTHS_GEN[d.getMonth()]}</small></h2></div>
-    <div class="td-list">${items.slice(0, 12).map(row).join('')}${soon.map(x => { const nm = nameLabel(x.p.raw);
-      return `<a class="td-item td-soon" href="#w-${esc(x.p.raw)}"><div class="td-av">${avatarHTML(x.p, nm)}</div><div><b>🎂 ${esc(nm)}</b><small>${x.inDays === 1 ? 'завтра' : `через ${x.inDays} ${plural(x.inDays, 'день', 'дні', 'днів')}`} · ${x.nx.getDate()} ${MONTHS_GEN[x.nx.getMonth()]} · ${x.age} ${pYears(x.age)}</small></div></a>`; }).join('')}</div></section>`;
+    <div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list">${items.slice(0, 12).map(row).join('')}${soon.map(x => { const nm = nameLabel(x.p.raw);
+      return `<a class="td-item td-soon" href="#w-${esc(x.p.raw)}"><div class="td-av">${avatarHTML(x.p, nm)}</div><div><b>🎂 ${esc(nm)}</b><small>${x.inDays === 1 ? 'завтра' : `через ${x.inDays} ${plural(x.inDays, 'день', 'дні', 'днів')}`} · ${x.nx.getDate()} ${MONTHS_GEN[x.nx.getMonth()]} · ${x.age} ${pYears(x.age)}</small></div></a>`; }).join('')}</div></div></section>`;
 }
 /* ---------- Де проходило шоу: арени й міста ----------
    Довідник — js/places-data.js, правки з адмінки — data.js (arenas, cities). Шоу посилається на ключ арени, а не на назву,
@@ -1398,9 +1398,19 @@ function renderHome() {
     ${todayHTML()}
     ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
     ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}`;
+  tdSize.disconnect(); const td = document.querySelector('#homeBody .td-list'); if (td) tdSize.observe(td);
   fillViews($('homeBody'));
 }
+/* «Цей день в історії»: стрілки для миші; видно лише ту, куди ще є що гортати */
+function tdArrows() {
+  const l = document.querySelector('#homeBody .td-list'); if (!l) return;
+  const max = l.scrollWidth - l.clientWidth, [a, b] = l.parentElement.querySelectorAll('.td-ar');
+  a.hidden = l.scrollLeft < 4; b.hidden = l.scrollLeft > max - 4;
+}
+const tdSize = new ResizeObserver(tdArrows);
+$('homeBody').addEventListener('scroll', e => { if (e.target.matches('.td-list')) tdArrows(); }, true);
 $('homeBody').addEventListener('click', e => {
+  const ar = e.target.closest('[data-td]'); if (ar) { const l = ar.parentElement.querySelector('.td-list'); l.scrollBy({ left: +ar.dataset.td * l.clientWidth * .8, behavior: 'smooth' }); return; }
   const ex = e.target.closest('a[data-ext]'); if (ex) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(ex.href); } return; }
   const b = e.target.closest('[data-brand]'); if (b) e.preventDefault();
   if (b) { activeCat = b.dataset.brand; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; location.hash = '#videos'; window.scrollTo(0, 0); return; }
@@ -2392,7 +2402,7 @@ function openTitle(t) {
     .sort((a, b) => a[1].award - b[1].award || b[1].holders - a[1].holders);
   detail.innerHTML = `
     <div class="panel">
-      <div class="t-head">
+      <div class="t-head t-big">
         ${TITLE_IMAGES[t] ? `<div class="t-belt">${beltImg(t, '')}</div>` : `<div class="t-icon">${meta.award ? '⭐' : '🏆'}</div>`}
         <div class="t-name">${esc(t)}</div>
         <div class="t-sub">${list.length} ${plural(list.length, 'рестлер', 'рестлери', 'рестлерів')} у каталозі · разом ${total} ${plural(total, 'раз', 'рази', 'разів')}</div>
@@ -3897,6 +3907,7 @@ document.addEventListener('mouseover', e => { const el = e.target.closest && e.t
     el.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 30 : 1);
     e.preventDefault();
   }, { passive: false });
+  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); });   // інакше браузер тягне саме посилання чи фото, а рядок стоїть
   let drag = null;
   document.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
