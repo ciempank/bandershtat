@@ -2251,11 +2251,12 @@ function openWrestler(p) {
     else if (w.born) { const t = `<b>${age} ${pYears(age)}</b><small>${fmtDate(w.born)}</small>`;
       who += ageList().some(x => x.k === wk) ? `<a class="wp-age" href="#ratings" data-goage="${esc(wk)}" title="Рейтинг за віком">${t}</a>` : `<div class="wp-age">${t}</div>`; }
     if (w.died && !w.born) who += `<div class="wp-age"><b>Помер</b><small>${fmtDate(w.died)}</small></div>`;
-    if (w.from) facts += `<div class="wp-from">${placesOf(w).map(pl => `<button class="name" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', ')}</div>`;
+    // зріст і вага — рядок, звідки — рядок, дебют — рядок
     const f = (l, v, sub) => v ? `<div class="wp-f"><small>${l}</small><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</div>` : '';
-    const dy = w.debut ? yearsSince(w.debut) : 0;
-    const nums = f('Зріст', w.height && `${w.height} см`) + f('Вага', w.weight && `${w.weight} кг`) + f('Дебют у WWE', w.debut && fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому');
+    const nums = f('Зріст', w.height && `${w.height} см`) + f('Вага', w.weight && `${w.weight} кг`), dy = w.debut ? yearsSince(w.debut) : 0;
     if (nums) facts += `<div class="wp-nums">${nums}</div>`;
+    facts += f('Звідки', w.from && placesOf(w).map(pl => `<button class="wp-pl" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', '));
+    facts += f('Дебют у WWE', w.debut && fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому');
     info += titleFamiliesHTML(w.titles);
     info += achievementsHTML(w.awards);
     info += youngProfileHTML(wk);
@@ -2281,7 +2282,6 @@ function openWrestler(p) {
     info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
   }
 
-  if (w) info += awardsHTML(WKEY[p.low] || p.raw);
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
   if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
   if (w) info += `<a class="alt cmp-btn" href="#vs-${esc(WKEY[p.low])}~">⚔ Порівняти з іншим рестлером</a>`;
@@ -2310,6 +2310,7 @@ function openWrestler(p) {
         <div class="wp-info">${facts}</div>
         ${tags.length ? `<div class="wp-tags">${tags.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}
         ${rel ? `<div class="wp-rel">${rel}</div>` : ''}
+        ${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
         ${shareBtnHTML('#w-' + (WKEY[p.low] || p.raw), name + ' — ' + SITE.name, 'wp-share')}
         <button class="close" aria-label="Закрити">×</button>
@@ -3199,8 +3200,11 @@ function awardsHTML(key) {
     got.unshift({ a: { y: +y, m: 0 }, l: 'Looks Awards: ' + it.l + (lbl ? ` (${lbl})` : ''), ic: it.ic });
   }
   if (!got.length) return '';
-  return `<div class="d-h">🎖 Нагороди каналу · ${got.length}</div>
-    <div class="belts">${got.map(g => `<a class="belt aw" href="#ratings" data-goaw>${g.ic} ${esc(g.l)}<b>${g.a.m ? MONTHS_UA[g.a.m - 1].toLowerCase() + ' ' : ''}${g.a.y}</b></a>`).join('')}</div>`;
+  // однакові нагороди — одним рядком: «Реслер місяця ×3 — вересень, березень 2026 · лютий 2025»
+  const by = new Map(); for (const g of got) { const k = g.ic + g.l; by.has(k) ? by.get(k).d.push(g.a) : by.set(k, { ...g, d: [g.a] }); }
+  const when = d => [...new Set(d.map(a => a.y))].sort((a, b) => b - a).map(y => { const m = d.filter(a => a.y === y && a.m).sort((a, b) => b.m - a.m).map(a => MONTHS_UA[a.m - 1].toLowerCase()); return (m.length ? m.join(', ') + ' ' : '') + y; }).join(' · ');
+  return `<div class="wp-aw"><div class="d-h">🎖 Нагороди каналу · ${got.length}</div>
+    <div class="caws">${[...by.values()].map(g => `<a class="caw" href="#ratings" data-goaw><i>${g.ic}</i><div><b>${esc(g.l)}${g.d.length > 1 ? ` <em>×${g.d.length}</em>` : ''}</b><small>${when(g.d)}</small></div></a>`).join('')}</div></div>`;
 }
 function bestMatchesHTML(key) {
   const list = wrestlerMatches(key); if (!list.length) return '';
