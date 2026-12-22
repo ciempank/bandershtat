@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797942219641,
+ "updatedAt": 1797944607008,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4424,6 +4424,34 @@ window.CAT_DATA = {
     "4️⃣ \\#RoyceKeys (w/\\#JaidaParker) vs \\#SoloSikoa"
    ],
    "place": "capital-one"
+  },
+  "2026-12-12-jqn2vw": {
+   "title": "Wrestlepalooza 2026",
+   "category": "PLE",
+   "date": "2026-12-12",
+   "poster": "https://raw.githubusercontent.com/ciempank/bandershtat/main/posters/Wrestlepalooza26.webp",
+   "link": "https://t.me/c/2154937311/2283",
+   "subtitle": "Реслпалуза 2026 😀",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "segments": [
+    "00:00:03 — 10 ударів в гонг в пам'ять про Bronson Reed",
+    "00:04:44 — Rhea Ripley згадує Bronson Reed",
+    "00:08:22 — Початок шоу",
+    "00:11:40 — 1️⃣ Undisputed WWE Title Match: #SamiZayn (w/#CandiceLeRae & #JohnnyGargano) (c) vs #KevinOwens",
+    "00:33:28 — 2️⃣ WWE Intercontinental Title Match: #EthanPage (c) vs #ChadGable",
+    "00:50:38 — 3️⃣ Demon Rules Match: #FinnBalor vs #Gunther",
+    "01:16:01 — 4️⃣ WWE Women's Title Match: #TiffanyStratton (c) vs #ChelseaGreen",
+    "01:34:23 — Промо #ReyMysterio до свого прощального туру",
+    "01:35:19 — 5️⃣ Tag Team Match: #CMPunk & #SethRollins vs #The946 (#CarmeloHayes & #CruzMontana) (w/#BroncoNima, #JaidaParker, #LucienPrice & #RoyceKeys)"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2282"
+    }
+   ]
   }
  },
  "videosDeleted": [
