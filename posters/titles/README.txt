@@ -1,0 +1,75 @@
+Фото титулів: прозорий webp 1200x540 (робить скрипт titles_fit.py).
+Назва файлу -> титул:
+
+WWE_Championship.webp  ->  WWE Championship
+World_Heavyweight_Championship.webp  ->  World Heavyweight Championship
+Universal_Championship.webp  ->  Universal Championship
+WWE_Womens_Championship.webp  ->  WWE Women's Championship
+Intercontinental_Championship.webp  ->  Intercontinental Championship
+United_States_Championship.webp  ->  United States Championship
+Womens_Intercontinental_Championship.webp  ->  Women's Intercontinental Championship
+World_Tag_Team_Championship.webp  ->  World Tag Team Championship
+Womens_Tag_Team_Championship.webp  ->  Women's Tag Team Championship
+NXT_Championship.webp  ->  NXT Championship
+NXT_Womens_Championship.webp  ->  NXT Women's Championship
+NXT_North_American_Championship.webp  ->  NXT North American Championship
+NXT_Womens_North_American_Championship.webp  ->  NXT Women's North American Championship
+NXT_Tag_Team_Championship.webp  ->  NXT Tag Team Championship
+NXT_United_Kingdom_Championship.webp  ->  NXT United Kingdom Championship
+ECW_Heavyweight_Championship.webp  ->  ECW Heavyweight Championship
+European_Championship.webp  ->  European Championship
+Light_Heavyweight_Championship.webp  ->  Light Heavyweight Championship
+Cruiserweight_Championship.webp  ->  Cruiserweight Championship
+Hardcore_Championship.webp  ->  Hardcore Championship
+24_7_Championship.webp  ->  24/7 Championship
+WWE_Speed_Championship.webp  ->  WWE Speed Championship
+WWE_Womens_Speed_Championship.webp  ->  WWE Women's Speed Championship
+NXT_Heritage_Cup.webp  ->  NXT Heritage Cup
+NXT_UK_Tag_Team_Championship.webp  ->  NXT UK Tag Team Championship
+NXT_UK_Womens_Championship.webp  ->  NXT UK Women's Championship
+NXT_Cruiserweight_Championship.webp  ->  NXT Cruiserweight Championship
+Million_Dollar_Championship.webp  ->  Million Dollar Championship
+WCW_World_Heavyweight_Championship.webp  ->  WCW World Heavyweight Championship
+WWE_EVOLVE_Championship.webp  ->  WWE EVOLVE Championship
+WWE_EVOLVE_Womens_Championship.webp  ->  WWE EVOLVE Women's Championship
+ECW_World_Tag_Team_Championship.webp  ->  ECW World Tag Team Championship
+ECW_World_Television_Championship.webp  ->  ECW World Television Championship
+Womens_World_Championship.webp  ->  Women's World Championship
+WWE_Tag_Team_Championship.webp  ->  WWE Tag Team Championship
+United_States_Womens_Championship.webp  ->  United States Women's Championship
+World_Heavyweight_Championship_2002_2013.webp  ->  World Heavyweight Championship 2002–2013
+Divas_Championship.webp  ->  Divas Championship
+Womens_Championship_1956_2010.webp  ->  Women's Championship 1956–2010
+World_Tag_Team_Championship_1971_2010.webp  ->  World Tag Team Championship 1971–2010
+NXT_Womens_Tag_Team_Championship.webp  ->  NXT Women's Tag Team Championship
+WCW_United_States_Championship.webp  ->  WCW United States Championship
+WCW_World_Television_Championship.webp  ->  WCW World Television Championship
+TNA_World_Tag_Team_Championship.webp  ->  TNA World Tag Team Championship
+TNA_King_of_the_Mountain_Championship.webp  ->  TNA King of the Mountain Championship
+TNA_World_Championship.webp  ->  TNA World Championship
+ROH_World_Six_Man_Tag_Team_Championship.webp  ->  ROH World Six Man Tag Team Championship
+IWGP_Tag_Team_Championship.webp  ->  IWGP Tag Team Championship
+NWA_World_Tag_Team_Championship.webp  ->  NWA World Tag Team Championship
+AEW_World_Championship.webp  ->  AEW World Championship
+ROH_World_Championship.webp  ->  ROH World Championship
+OVW_Heavyweight_Championship.webp  ->  OVW Heavyweight Championship
+ROH_World_Tag_Team_Championship.webp  ->  ROH World Tag Team Championship
+Money_in_the_Bank.webp  ->  Money in the Bank
+Women_Money_in_the_Bank.webp  ->  Women Money in the Bank
+Royal_Rumble.webp  ->  Royal Rumble
+ROH_World_Television_Championship.webp  ->  ROH World Television Championship
+AEW_Tag_Team_Championship.webp  ->  AEW Tag Team Championship
+AAA_World_Tag_Team_Championship.webp  ->  AAA World Tag Team Championship
+AAA_Mega_Championship.webp  ->  AAA Mega Championship
+AEW_Trios_Championship.webp  ->  AEW Trios Championship
+NWA_Worlds_Heavyweight_Championship.webp  ->  NWA Worlds Heavyweight Championship
+AEW_TNT_Championship.webp  ->  AEW TNT Championship
+IWGP_Heavyweight_Championship.webp  ->  IWGP Heavyweight Championship
+IWGP_Intercontinental_Championship.webp  ->  IWGP Intercontinental Championship
+WCW_Cruiserweight_Championship.webp  ->  WCW Cruiserweight Championship
+AEW_TBS_Championship.webp  ->  AEW TBS Championship
+AEW_International_Championship.webp  ->  AEW International Championship
+TNA_Knockouts_World_Championship.webp  ->  TNA Knockouts World Championship
+AEW_Womens_Tag_Team_Championship.webp  ->  AEW Women's Tag Team Championship
+NEVER_Openweight_Championship.webp  ->  NEVER Openweight Championship
+Lucha_Underground_Championship.webp  ->  Lucha Underground Championship
