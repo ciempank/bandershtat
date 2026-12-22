@@ -2327,12 +2327,16 @@ function openWrestler(p) {
 const TITLE_FAM_OF = {}, TITLE_ORDER = {};
 TITLE_FAMILIES.forEach(f => f.titles.forEach((t, i) => { TITLE_FAM_OF[t] = f.id; TITLE_ORDER[t] = i; }));
 const famOf = t => TITLE_FAM_OF[t] || 'other';
+/* Порядок груп і розмір поясів у профілі (просив власник 22.12.2026): світові WWE → світові інших (−7%) → другорядні WWE (ще −3%) → командні WWE (ще −7%) → решта (ще −7%) */
+const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'tag', 'wtag'];
+const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .902, wmid: .902, tag: .839, wtag: .839 }, FAM_REST = .78;
+const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
 function titleFamilies(titles) {
   const tl = Object.entries(titles || {}).filter(([, n]) => n > 0);
   return TITLE_FAMILIES.map(f => {
     const list = tl.filter(([t]) => famOf(t) === f.id).sort((a, b) => (TITLE_ORDER[a[0]] ?? 99) - (TITLE_ORDER[b[0]] ?? 99) || b[1] - a[1]);
     return { f, list, n: list.reduce((s, [, x]) => s + x, 0) };
-  }).filter(g => g.n);
+  }).filter(g => g.n).sort((a, b) => famRank(a.f.id) - famRank(b.f.id));
 }
 /* Велика картинка титулу; якщо фото нема або не завантажилось — кубок (клас noimg) */
 const beltPic = t => TITLE_IMAGES[t] ? `<img src="${esc(TITLE_IMAGES[t])}" alt="" loading="lazy" onerror="this.closest('a').classList.add('noimg');this.remove()">` : '';
@@ -2346,7 +2350,7 @@ function titleFamiliesHTML(titles) {
   return `<div class="d-h">Чемпіонства · ${total}</div>
     <div class="d-hint">Натисни на титул — побачиш, у кого їх найбільше</div>
     <div class="tfs">${groups.map(g => { const im = g.list.filter(([t]) => TITLE_IMAGES[t]), no = g.list.filter(([t]) => !TITLE_IMAGES[t]);
-      return `<section class="tf"><div class="tf-l">${im.length ? `<div class="tbs${im.length < 3 ? ' few' : ''}">${im.map(big).join('')}</div>` : ''}${no.length ? `<div class="belts">${no.map(chip).join('')}</div>` : ''}</div>
+      return `<section class="tf"><div class="tf-l">${im.length ? `<div class="tbs" style="--k:${FAM_SIZE[g.f.id] || FAM_REST}">${im.map(big).join('')}</div>` : ''}${no.length ? `<div class="belts">${no.map(chip).join('')}</div>` : ''}</div>
         <div class="tf-s"><b>${g.n}</b><small>${esc(g.f.name)}</small></div></section>`; }).join('')}</div>`;
 }
 /* Досягнення: з картинкою (Royal Rumble, кейс) — картинка й «×N», решта — плашками */
