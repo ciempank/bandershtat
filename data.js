@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797926186414,
+ "updatedAt": 1797926327704,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3513,7 +3513,7 @@ window.CAT_DATA = {
    "segments": [
     "WWE Monday Night RAW #1548 (23.01.2023 — RAW Is XXX)",
     "#HulkHogan і #JimmyHart — відкривальне промо до 30-річчя RAW",
-    "#TheBloodline (#RomanReigns, #PaulHeyman, #TheUsos, #SoloSikoa, #SamiZayn) на ринзі — \"суд\" над #SamiZayn та рішення щодо #RoyalRumble",
+    "#TheBloodline (#RomanReigns, #PaulHeyman, #TheUsos, #SoloSikoa, #SamiZayn) на ринзі — \"суд\" над #SamiZayn та рішення щодо Royal Rumble",
     "1️⃣ RAW Tag Team Championship Match: #TheUsos (#JimmyUso & #JeyUso) vs #TheJudgmentDay (#DamianPriest & #DominikMysterio) (w/#RheaRipley & #FinnBalor) — заміна #SamiZayn замість травмованого #JimmyUso",
     "#JBL і #BaronCorbin за лаштунками — покерний турнір та зустріч із легендами (#APA, #TheGodfather)",
     "#LAKnight на ринзі — промо, поява #TheUndertaker та #BrayWyatt",
