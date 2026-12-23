@@ -88,6 +88,14 @@ const TITLE_IMAGES = {
   "FTW Championship": "posters/titles/FTW_Championship.webp",
   "IWGP Global Heavyweight Championship": "posters/titles/IWGP_Global_Heavyweight_Championship.webp",
   "Lucha Underground Trios Championship": "posters/titles/Lucha_Underground_Trios_Championship.webp",
+  "TNA Grand Championship": "posters/titles/TNA_Grand_Championship.webp",
+  "ROH Pure Championship": "posters/titles/ROH_Pure_Championship.webp",
+  "MLW World Heavyweight Championship": "posters/titles/MLW_World_Heavyweight_Championship.webp",
+  "AAA World Cruiserweight Championship": "posters/titles/AAA_World_Cruiserweight_Championship.webp",
+  "ROH Women's World Championship": "posters/titles/ROH_Womens_World_Championship.webp",
+  "IWGP Women's Championship": "posters/titles/IWGP_Womens_Championship.webp",
+  "IWGP Junior Heavyweight Championship": "posters/titles/IWGP_Junior_Heavyweight_Championship.webp",
+  "IWGP United States Heavyweight Championship": "posters/titles/IWGP_United_States_Heavyweight_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
