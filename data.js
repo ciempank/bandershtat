@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013935092,
+ "updatedAt": 1798013946646,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4907,6 +4907,33 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/526"
+    }
+   ]
+  },
+  "p567": {
+   "title": "Backlash 2023",
+   "category": "PLE",
+   "date": "2023-05-06",
+   "poster": "posters/t/567.webp",
+   "link": "https://t.me/c/2154937311/567",
+   "subtitle": "Насол",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p",
+   "age": "16+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #BiancaBelair проти #IYOSKY",
+    "2️⃣ #SethRollins проти #Omos",
+    "3️⃣ #AustinTheory проти #BobbyLashley проти #BronsonReed",
+    "4️⃣ #RheaRipley проти #ZelinaVega",
+    "5️⃣ #DamianPriest проти #BadBunny",
+    "6️⃣ #KevinOwens & #MattRiddle & #SamiZayn проти #JeyUso #JimmyUso #SoloSikoa",
+    "7️⃣ #BrockLesnar проти #CodyRhodes"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/570"
     }
    ]
   }
