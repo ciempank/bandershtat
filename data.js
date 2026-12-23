@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013697749,
+ "updatedAt": 1798013705583,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4624,6 +4624,33 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1524"
+    }
+   ]
+  },
+  "p1292": {
+   "title": "WrestleMania XIV (14)",
+   "category": "PLE",
+   "date": "1998-03-29",
+   "poster": "posters/t/1292.webp",
+   "link": "https://t.me/c/2154937311/1292",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 30fps",
+   "age": "16+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #Bradshaw & #Chainz vs #FlashFunk & #SteveBlackman vs #HenryOGodwinn & #PhineasIGodwinn vs #Mosh & #Thrasher vs #RoadWarriorAnimal & #RoadWarriorHawk vs #Jacques & #Pierre vs #RickyMorton & #RobertGibson vs #BrianChristopher & #ScottTaylor vs #8Ball & #Skull vs #BodaciousBart & #BombasticBob vs #Recon & #Sniper vs #MiguelPerez & #SavioVega vs #JesusCastillo & #JoseEstrada vs #DLoBrown & #MarkHenry vs #Faarooq & #Kama — 15 Tag Team Battle Royal",
+    "2️⃣ #TakaMichinoku (c) vs #Aguila — WWF Light Heavyweight Title Match",
+    "3️⃣ #TripleH (c) vs #OwenHart — WWF European Title Match",
+    "4️⃣ #MarcMero & #Sable vs #Luna & #Goldust — Mixed Tag Team Match",
+    "5️⃣ #TheRock (c) vs #KenShamrock — WWF Intercontinental Title Match",
+    "6️⃣ #BillyGunn & #RoadDogg (c) vs #CactusJack & #ChainsawCharlie — WWF World Tag Team Title Dumpster Rules Match",
+    "7️⃣ #Kane vs #Undertaker",
+    "8️⃣ #ShawnMichaels (c) vs #SteveAustin — WWF World Heavyweight Title Match - Special Enforcer Mike Tyson"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1291"
     }
    ]
   }
