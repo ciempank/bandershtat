@@ -2250,7 +2250,7 @@ function openPath(p, f) {
   let y = 0, html = '';
   L.forEach((v, i) => { const Y = +(v.date || '').slice(0, 4), w = isWatched(v), h = pathVHash(p, f, v);
     if (Y !== y) {
-      if (y && Y - y > 1) html += `<li class="pt-gap">${Y - y === 2 ? y + 1 : `${y + 1}–${Y - 1}`}: у каталозі нічого нема</li>`;
+      if (y && Y - y > 1) html += `<li class="pt-gap">${Y - y === 2 ? y + 1 : `${y + 1}–${Y - 1}`}: появ у каталозі нема</li>`;
       const n = L.filter(x => (x.date || '').startsWith(Y + '-')).length; html += `<li class="pt-y"><b>${Y}</b><small>${n} ${pEp(n)}</small></li>`; y = Y; }
     html += `<li class="ap pt-i${w ? ' seen' : ''}${v === nx ? ' cur' : ''}"><a class="ap-p" href="${esc(h)}" tabindex="-1" aria-hidden="true">${posterHTML(v)}${w ? '<span class="pt-ok">✓</span>' : ''}</a><div class="ap-b">
       <a class="ep" href="${esc(h)}"><span>${i + 1}. ${titleHTML(v)}</span><small>${vDate(v)}</small></a>${line(v)}</div></li>`; });
