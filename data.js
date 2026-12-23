@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798024810766,
+ "updatedAt": 1798024983957,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5042,6 +5042,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/357"
+    }
+   ]
+  },
+  "p428": {
+   "title": "Payback 2023",
+   "category": "PLE",
+   "date": "2023-09-02",
+   "poster": "posters/t/428.webp",
+   "link": "https://t.me/c/2154937311/428",
+   "subtitle": "Габела",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #TrishStratus vs #BeckyLynch",
+    "#TrishStratus та #ZoeyStark після матчу",
+    "#JohnCena на ринзі, виходить #TheMiz",
+    "2️⃣ #TheMiz vs #LAKnight",
+    "#JohnCena та #LAKnight після матчу",
+    "3️⃣ #ReyMysterio vs #AustinTheory",
+    "#BeckyLynch інтерв'ю, підходить #TiffanyStratton",
+    "4️⃣ #KevinOwens & #SamiZayn  vs #DamianPriest & #FinnBalor",
+    "The Grayson Waller Effect: #CodyRhodes, виходить #JeyUso",
+    "5️⃣ #RheaRipley vs #RaquelRodriguez",
+    "#JohnCena бере інтерв'ю у #FinnBalor та #DamianPriest",
+    "6️⃣ #SethRollins vs #ShinsukeNakamura"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/431"
     }
    ]
   }
