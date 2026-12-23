@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013713742,
+ "updatedAt": 1798013721807,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4652,6 +4652,51 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1291"
+    }
+   ]
+  },
+  "p1976": {
+   "title": "ECW One Night Stand 2005",
+   "category": "PLE",
+   "date": "2005-06-12",
+   "poster": "posters/t/1976.webp",
+   "link": "https://t.me/c/2154937311/1976",
+   "subtitle": "На Одну Ніч",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p",
+   "age": "18+",
+   "pick": true,
+   "segments": [
+    "00:00:03 — #JoeyStyles вітає легенду хардкору #MickFoley",
+    "00:05:44 — 1️⃣ #LanceStorm (w/#DawnMarie) vs #ChrisJericho",
+    "00:16:28 — Триб'ют пам'яті полеглих зірок ECW від #GaryWolfe",
+    "00:21:03 — 2️⃣ Three Way Dance: #YoshihiroTajiri (w/#MikeyWhipwreck & #TheSinisterMinister) vs #SuperCrazy vs #LittleGuido (#Nunzio) (w/#BigGuido, #JTSmith, #TonyMamaluke & #TracySmothers)",
+    "00:29:09 — Хайлайти минулого ECW",
+    "00:32:50 — 3️⃣ #Psicosis vs #ReyMysterio",
+    "00:41:51 — Kurt Angle та JBL прийшли у ВІП-ложу",
+    "00:43:48 — Хайлайти минулого ECW",
+    "00:47:17 — #KurtAngle та #JBL принижують фанатів ECW",
+    "00:52:27 — #RobVanDam повернувся в ECW",
+    "00:59:40 — 4️⃣ #Sabu (w/#BillAlfonso & #RobVanDam) vs #Rhyno",
+    "01:08:38 — #AlSnow та башка",
+    "01:09:18 — Хайлайти минулого ECW",
+    "01:11:29 — Eric Bischoff, #Edge, #Christian та решта ростеру Raw також прийшли до ВІП-ложі",
+    "01:13:21 — 5️⃣ #EddieGuerrero vs #ChrisBenoit",
+    "01:27:47 — #EricBischoff принижує #JoelGertner та весь бренд ECW",
+    "01:30:38 — 6️⃣ #MikeAwesome vs #MasatoTanaka",
+    "01:45:01 — #PaulHeyman жорстко пройшовся по ростеру Raw та SmackDown",
+    "01:52:37 — The Dudley Boyz вихід",
+    "01:54:34 — Tommy Dreamer та The Sandman вихід",
+    "02:01:30 — bWo (#StevieRichards #SimonDean #BlueMeanie) повернулися",
+    "02:03:59 — 7️⃣ Tag Team Match: #TheSandman & #TommyDreamer vs #TheDudleyBoyz (#BubbaRayDudley & #DVonDudley)",
+    "02:17:33 — #SteveAustin прийшов дати пива The Sandman",
+    "02:20:54 — Stone Cold Steve Austin вимагає, щоб реслери WWE вийшли на ринг битися",
+    "02:29:26 — ECW поквиталося з Eric Bischoff"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1975"
     }
    ]
   }
