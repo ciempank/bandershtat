@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013745217,
+ "updatedAt": 1798013756929,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4765,6 +4765,31 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1599"
+    }
+   ]
+  },
+  "p1552": {
+   "title": "New Year's Revolution 2005",
+   "category": "PLE",
+   "date": "2005-01-09",
+   "poster": "posters/t/1552.webp",
+   "link": "https://t.me/c/2154937311/1552",
+   "hosts": "Нікіфоров",
+   "quality": "1080p",
+   "age": "14+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #Eugene & #WilliamRegal (c) vs #Christian & #TysonTomko — World Tag Team Title Match",
+    "2️⃣ #Lita (c) vs #TrishStratus — World Women's Title Match",
+    "3️⃣ #SheltonBenjamin (c) vs #Maven — Intercontinental Title Match",
+    "4️⃣ #MuhammadHassan (w/#KhosrowDaivari) vs #JerryLawler (w/#JimRoss)",
+    "5️⃣ #Kane vs #GeneSnitsky",
+    "6️⃣ #TripleH vs #ChrisBenoit vs #ChrisJericho vs #Edge vs #Batista vs #RandyOrton — World Heavyweight Title Elimination Chamber Match (vakant) (Special Referee: #ShawnMichaels"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1551"
     }
    ]
   }
