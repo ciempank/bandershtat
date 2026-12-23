@@ -81,6 +81,13 @@ const TITLE_IMAGES = {
   "NEVER Openweight Six Man Tag Team Championship": "posters/titles/NEVER_Openweight_Six_Man_Tag_Team_Championship.webp",
   "PWG World Championship": "posters/titles/PWG_World_Championship.webp",
   "PWG World Tag Team Championship": "posters/titles/PWG_World_Tag_Team_Championship.webp",
+  "AEW National Championship": "posters/titles/AEW_National_Championship.webp",
+  "AEW Continental Championship": "posters/titles/AEW_Continental_Championship.webp",
+  "AEW Unified Championship": "posters/titles/AEW_Unified_Championship.webp",
+  "CMLL World Light Heavyweight Championship": "posters/titles/CMLL_World_Light_Heavyweight_Championship.webp",
+  "FTW Championship": "posters/titles/FTW_Championship.webp",
+  "IWGP Global Heavyweight Championship": "posters/titles/IWGP_Global_Heavyweight_Championship.webp",
+  "Lucha Underground Trios Championship": "posters/titles/Lucha_Underground_Trios_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема колонка в Notion. Титул, якого немає тут, потрапляє в «Інші титули».
