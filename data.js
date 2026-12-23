@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013946646,
+ "updatedAt": 1798013961222,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4934,6 +4934,33 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/570"
+    }
+   ]
+  },
+  "p411": {
+   "title": "Money in the Bank 2023",
+   "category": "PLE",
+   "date": "2023-07-01",
+   "poster": "posters/t/411.webp",
+   "link": "https://t.me/c/2154937311/411",
+   "subtitle": "Гривня в Банці",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p",
+   "age": "14+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #ShinsukeNakamura vs #Ricochet vs #LAKnight vs #SantosEscobar vs #PeteDunne vs #DamianPriest vs #LoganPaul",
+    "2️⃣ #RondaRousey & #ShaynaBaszler vs #LivMorgan & #RaquelRodriguez",
+    "3️⃣ #Gunther vs #MattRiddle",
+    "4️⃣ #CodyRhodes vs #DominikMysterio",
+    "5️⃣ #TrishStratus vs #BeckyLynch vs #Bayley vs #IYOSKY vs #ZelinaVega vs #ZoeyStark",
+    "6️⃣ #SethRollins vs #FinnBalor",
+    "7️⃣ #JeyUso & #JimmyUso vs #RomanReigns & #SoloSikoa"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/414"
     }
    ]
   }
