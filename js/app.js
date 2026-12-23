@@ -2561,9 +2561,9 @@ function openWrestler(p) {
 const TITLE_FAM_OF = {}, TITLE_ORDER = {};
 TITLE_FAMILIES.forEach(f => f.titles.forEach((t, i) => { TITLE_FAM_OF[t] = f.id; TITLE_ORDER[t] = i; }));
 const famOf = t => TITLE_FAM_OF[t] || 'other';
-/* Порядок груп і розмір поясів у профілі (просив власник 22.12.2026): світові WWE → світові інших (−7%) → другорядні WWE (ще −3%) → командні WWE (ще −7%) → решта (ще −7%) */
-const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'tag', 'wtag'];
-const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .902, wmid: .902, tag: .839, wtag: .839 }, FAM_REST = .78;
+/* Порядок груп і розмір поясів у профілі (просив власник 23.12.2026): світові WWE → світові інших → другорядні WWE → другорядні інших → NXT → командні WWE → командні інших; пояси до кінця списку трохи меншають */
+const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'other', 'nxt', 'wnxt', 'tag', 'wtag', 'otag', 'owtag'];
+const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .9, wmid: .9, other: .87, nxt: .84, wnxt: .84, tag: .81, wtag: .81 }, FAM_REST = .78;
 const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
 /* Титули WCW, виграні вже після купівлі компанії (23.03.2001 — до об'єднання з титулами WWF), WWE рахує як свої: ці чемпіонства — у групах WWE, решта (часів WCW) — в інших компаніях.
    title → [родина WWE, { рестлер: скільки }]. У даних титул один, сума не міняється.
@@ -3714,8 +3714,8 @@ function renderRatings() {
     sub = Object.keys(MAIN_TITLES).map(c => `<button class="chip ${c === kComp ? 'active' : ''}" data-kc="${c}">${c}</button>`);
     const cards = MAIN_TITLES[kComp].filter(t => !q || t.toLowerCase().includes(q)).map(t => {
       const h = titleHolders(t), top = h.slice(0, 3);
-      return `<a class="k-title" href="#t-${encodeURIComponent(t)}">
-        <div class="k-th">${TITLE_IMAGES[t] ? beltImg(t, 'bimg') : '<span class="ic">🏆</span>'}<b>${esc(t)}</b></div>
+      return `<a class="k-title${TITLE_IMAGES[t] ? '' : ' noimg'}" href="#t-${encodeURIComponent(t)}">
+        <div class="k-tw">${beltPic(t)}<span class="ic">🏆</span></div><div class="k-tn">${esc(t)}</div>
         ${top.length ? top.map((x, i) => `<div class="k-row"><span class="m">${['🥇', '🥈', '🥉'][i]}</span><span class="n">${esc(x.w.name)}</span><span class="c">×${x.n}</span></div>`).join('')
           : '<div class="k-row"><span class="n" style="color:var(--muted)">Поки немає чемпіонів у базі</span></div>'}
         <div class="k-all">${h.length} ${plural(h.length, 'чемпіон', 'чемпіони', 'чемпіонів')} · весь рейтинг →</div></a>`;
