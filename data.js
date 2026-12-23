@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025917501,
+ "updatedAt": 1798025958692,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -437,10 +437,20 @@ window.CAT_DATA = {
    "quality": "1080p",
    "age": "10+",
    "segments": [
-    "1️⃣ #RomanReigns vs. #SoloSikoa",
-    "2️⃣ #LivMorgan vs. #RheaRipley",
-    "3️⃣ #DrewMcIntyre vs. #JeyUso",
-    "4️⃣ #CMPunk vs. #SethRollins"
+    "#TheRock відкриває шоу: перший RAW на Netflix",
+    "1️⃣ #RomanReigns vs #SoloSikoa",
+    "#TheRock та #RomanReigns після матчу",
+    "#JohnCena на ринзі: прощальний тур",
+    "#LoganPaul відео",
+    "2️⃣ #LivMorgan vs #RheaRipley",
+    "#DominikMysterio та #RheaRipley після матчу, з'являється #Undertaker",
+    "#Bayley, #AdamPearce та #AmericanMade бекстейдж",
+    "3️⃣ #DrewMcIntyre vs #JeyUso w/ #TravisScott",
+    "#Gunther промо",
+    "#TheNewDay та #AlphaAcademy бекстейдж",
+    "#PaulHeyman та #RomanReigns бекстейдж",
+    "#HulkHogan та #JimmyHart на ринзі",
+    "4️⃣ #CMPunk vs #SethRollins"
    ],
    "extraLinks": [
     {
