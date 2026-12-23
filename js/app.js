@@ -418,6 +418,13 @@ if (typeof SEGMENTS === 'object') for (const v of VIDEOS) {
   const c = SEGMENTS[vidOf(v)];
   if (c && !(v.segments || []).length && !/#[\p{L}]/u.test(v.description || '')) { v.segments = [...c]; v._auto = true; }
 }
+/* Сегменти до кардів, де автор записав самі матчі (EXTRA_SEGMENTS): [рядки до 1-го матчу, після 1-го, після 2-го, …].
+   Рядки автора не змінюються. Якщо в карді вже є хоч один сегмент або інша кількість матчів — не чіпаємо. */
+const OWN_MATCH = /[0-9]️?⃣|🔟|Rumble Match|Королівська Битва/;   // матч без цифри-емодзі: десятий або сам Rumble
+if (typeof EXTRA_SEGMENTS === 'object') for (const v of VIDEOS) {
+  const x = EXTRA_SEGMENTS[vidOf(v)], s = v.segments || [];
+  if (x && s.length === x.length - 1 && s.every(l => OWN_MATCH.test(l))) v.segments = [...x[0], ...s.flatMap((l, i) => [l, ...x[i + 1]])];
+}
 VIDEOS.forEach(v => {
   if (v.title) v.title = camelNames(TITLE_FIX[v.title] || v.title);
   if (v.segments) v.segments = v.segments.map(tidyText);
