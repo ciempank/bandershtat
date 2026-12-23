@@ -364,6 +364,22 @@ function ringLabel(raw, v) {
 const plainText = (s, v) => String(s || '').replace(TAG_RE, (_, r) => ringLabel(r, v));
 const hostsOf = v => (v.hosts || '').split(',').map(h => h.replace(/#/g, '').trim()).filter(Boolean);
 const IS_MATCH = /[0-9]️?⃣/;
+/* Хто справді б'ється: рядок матчу без менеджерів «(w/…)», рефері й тих, хто втрутився чи з'явився після матчу (« — втручання #…»).
+   Решта імен рядка — поява, а не матч. «— заміна #X замість #Y»: X б'ється, Y — ні. */
+function fightersText(s) {
+  s = String(s);
+  for (let m; (m = /\(\s*(?:w\/|[^()#]*(?:referee|рефері|enforcer))/i.exec(s));) {      // дужки бувають вкладені: (w/#Команда (#A & #B)); не закриті — до кінця
+    let i = m.index, d = 0;
+    for (; i < s.length; i++) { if (s[i] === '(') d++; else if (s[i] === ')' && !--d) { i++; break; } }
+    s = s.slice(0, m.index) + ' ' + s.slice(i);
+  }
+  s = s.replace(/\bw\/.*?(?=\(c\)|\bvs\b|проти|\s[—–-]\s|$)/gi, ' ').replace(/special (?:guest )?(?:referee|enforcer).*$/i, '');
+  const vs = /#.*?(?:\bvs\b|проти)/i.exec(s); if (!vs) return s;
+  const e = vs.index + vs[0].length, i = s.slice(e).search(/\s[—–]\s/); if (i < 0) return s;
+  const sub = /заміна\s+(#[\p{L}\p{N}_]+)(?:\s+замість\D*?(#[\p{L}\p{N}_]+))?/iu.exec(s.slice(e + i));
+  s = s.slice(0, e + i);
+  return sub ? (sub[2] ? s.split(sub[2]).join(' ') : s) + ' ' + sub[1] : s;
+}
 const TIME_RE = /^(\d{1,2}:\d{2}(?::\d{2})?)\s*[—–-]?\s*/;
 
 /* ---------- Підготовка даних ---------- */
@@ -403,21 +419,22 @@ VIDEOS.forEach(v => {
   v._id = v.id || ((v.date || 'x') + '-' + hash(v.title).toString(36));
   v._tags = new Set();
   for (const s of [...(v.segments || []), v.description || '']) {
-    const seen = new Set();
+    const seen = new Set(), line = IS_MATCH.test(s);
+    const inRing = line ? new Set([...fightersText(s).matchAll(TAG_RE)].map(m => aliasLow(tagFor(m[1], v)))) : new Set();
     for (const m of String(s).matchAll(TAG_RE)) {
       if (/^\d+$/.test(m[1])) continue;            // «#1 Contender» — не ім'я
       const raw = tagFor(m[1], v), low = aliasLow(raw);
       v._tags.add(low);
       if (seen.has(low)) continue; seen.add(low);
       const tm = String(s).match(TIME_RE);
-      person(raw).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', match: IS_MATCH.test(s), tags: seen });
+      person(raw).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: inRing.has(low), tags: seen });
     }
     // команда без складу в рядку → учасникам (TEAMS)
     for (const t of [...seen]) for (const m of teamOn(t, v.date)) {
       const ml = aliasLow(m); if (seen.has(ml)) continue;
       seen.add(ml); v._tags.add(ml);
       const tm = String(s).match(TIME_RE);
-      person(m).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', match: IS_MATCH.test(s), tags: seen });
+      person(m).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: inRing.has(t), tags: seen });
     }
   }
   v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
@@ -1741,7 +1758,7 @@ function avatarHTML(p, name) {
 function countApps(p) {
   const eps = new Set(p.apps.map(a => a.v));
   const matches = p.apps.filter(a => a.match).length;
-  return { eps: eps.size, matches };
+  return { eps: eps.size, matches, seen: p.apps.length - matches };     // seen — появи без матчу: сегменти, менеджер, рефері, втручання
 }
 function holds(w, t) { return !!w && (((w.titles || {})[t] || 0) + ((w.awards || {})[t] || 0)) > 0; }
 /* Фільтри рестлерів: одразу видно лише 5 головних титулів і 5 найчастіших місць, решта — через пошук у самому фільтрі */
@@ -2002,10 +2019,10 @@ function typeRows(id) {
 }
 const typesAll = () => MATCH_TYPES.map(t => ({ ...t, n: typeRows(t.id).length })).filter(t => t.n);
 const pMatch = n => plural(n, 'матч', 'матчі', 'матчів');
-function typeLeaders(id) {                 // хто найчастіше бився в таких матчах (менеджери «w/» і рефері не рахуються)
+function typeLeaders(id) {                 // хто найчастіше бився в таких матчах (менеджери, рефері й втручання не рахуються — fightersText)
   const c = {};
   for (const x of typeRows(id)) {
-    const t = x.text.replace(/\(\s*w\/[^)]*\)/gi, '').replace(/special (?:referee|enforcer).*$/i, '');
+    const t = fightersText(x.text);
     for (const low of new Set([...t.matchAll(TAG_RE)].filter(m => !/^\d+$/.test(m[1])).map(m => aliasLow(tagFor(m[1], x.v)))))
       if (PEOPLE[low] && !GROUP_SET.has(low) && !STAFF_SET.has(low)) c[low] = (c[low] || 0) + 1;
   }
@@ -2352,7 +2369,7 @@ const appRow = (a, date, body) => `<li class="ap"><a class="ap-p" href="#v-${esc
         <a class="ep" href="#v-${esc(a.v._id)}"><span>${esc(a.v.title)}</span><small>${date}</small></a>
         <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${body}</span></div>
       </div></li>`;
-const appText = a => a.match ? linkTypes(withNames(a.text, a.v), a.text) : withNames(a.text, a.v);
+const appText = a => a.line ? linkTypes(withNames(a.text, a.v), a.text) : withNames(a.text, a.v);
 const APPS_SHOWN = 9;                       // у профілі — лише найновіші появи, решта — кнопкою в каталозі
 /* Остання поява в наших випусках: окремо матч і будь-яка згадка в таймлайні. apps — від новіших до старіших */
 function lastSeenHTML(apps) {
@@ -2420,6 +2437,7 @@ function openWrestler(p) {
     <div class="d-h">У каталозі</div>
     <div class="stats">
       <div class="stat"><small>Матчів</small><b>${c.matches}</b></div>
+      <div class="stat" title="Сегменти, вихід менеджером, рефері, втручання"><small>Появ без матчу</small><b>${c.seen}</b></div>
       <div class="stat"><small>Випусків</small><b>${c.eps}</b></div>
       ${first ? `<div class="stat"><small>Перша поява</small><b style="font-size:14px">${esc(first.v.title)}</b><span>${fmtDate(first.v.date)}</span></div>` : ''}
     </div>
@@ -2697,6 +2715,7 @@ function openCompare(a, b) {
     const ca = countApps(pa), cb = countApps(pb);
     rows += `<div class="cmp-sec">📺 У каталозі</div>`;
     rows += row('Матчів', ca.matches, cb.matches, ca.matches, cb.matches);
+    rows += row('Появ без матчу', ca.seen, cb.seen, null, null, 0);
     rows += row('Випусків', ca.eps, cb.eps, ca.eps, cb.eps);
 
     const shared = pa.apps.filter(x => x.tags.has(b.toLowerCase())).sort((x, y) => byDate(y.v, x.v));
