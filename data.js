@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798018008176,
+ "updatedAt": 1798024589022,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2045,10 +2045,14 @@ window.CAT_DATA = {
    "age": "14+",
    "pick": true,
    "segments": [
-    "1️⃣ #JeffHardy & MattHardy проти #LanceCade & #TrevorMurdoch",
+    "1️⃣ #JeffHardy & #MattHardy проти #LanceCade & #TrevorMurdoch",
+    "#ShaneMcMahon, #Umaga та #VinceMcMahon бекстейдж",
     "2️⃣ #Melina проти #MickieJames",
+    "#Edge інтерв'ю, підходить #MrKennedy",
     "3️⃣ #ChrisBenoit проти #MVP",
+    "#JohnCena та #RandyOrton бекстейдж, підходить #RonSimmons",
     "4️⃣ #BobbyLashley проти #ShaneMcMahon & #Umaga & #VinceMcMahon",
+    "#VinceMcMahon та #ShaneMcMahon зустрічають #Sabu, #RobVanDam, #TheSandman та #TommyDreamer",
     "5️⃣ #Undertaker проти #Batista",
     "6️⃣ #JohnCena проти #ShawnMichaels проти #Edge проти #RandyOrton"
    ],
