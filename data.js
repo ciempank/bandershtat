@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013961222,
+ "updatedAt": 1798013970473,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4961,6 +4961,31 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/414"
+    }
+   ]
+  },
+  "p482": {
+   "title": "Survivor Series War Games 2023",
+   "category": "PLE",
+   "date": "2023-11-25",
+   "poster": "posters/t/482.webp",
+   "link": "https://t.me/c/2154937311/482",
+   "subtitle": "Козацькі Серії : Воля та Зброя",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #BeckyLynch, #BiancaBelair, #CharlotteFlair & #Shotzi vs #Asuka, #Bayley, #IYOSKY & #KairiSane",
+    "2️⃣ #Gunther vs #TheMiz",
+    "3️⃣ #SantosEscobar vs #DragonLee",
+    "4️⃣ #RheaRipley vs #ZoeyStark",
+    "5️⃣ #DrewMcIntyre & #DamianPriest, #DominikMysterio, #FinnBalor & #JDMcDonagh vs #CodyRhodes, #JeyUso, #RandyOrton, #SamiZayn & #SethRollins"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/485"
     }
    ]
   }
