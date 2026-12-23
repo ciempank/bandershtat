@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013803652,
+ "updatedAt": 1798013812663,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4817,6 +4817,34 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/590"
+    }
+   ]
+  },
+  "p632": {
+   "title": "SummerSlam 2009",
+   "category": "PLE",
+   "date": "2009-08-23",
+   "poster": "posters/t/632.webp",
+   "link": "https://t.me/c/2154937311/632",
+   "subtitle": "Літня Бавовна",
+   "hosts": "Андрєєв, Нікіфоров, Олеже, Безлад",
+   "quality": "1080p",
+   "age": "10+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #ReyMysterio vs #DolphZiggler",
+    "2️⃣ #MVP vs #JackSwagger",
+    "3️⃣ #ChrisJericho & #BigShow vs #JTG & #ShadGaspard",
+    "4️⃣ #Kane vs #TheGreatKhali",
+    "5️⃣ #ShawnMichaels & #TripleH vs #CodyRhodes & #TedDiBiase",
+    "6️⃣ #Christian vs #WilliamRegal",
+    "7️⃣ #RandyOrton vs #JohnCena",
+    "8️⃣ #JeffHardy vs #CMPunk"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/635"
     }
    ]
   }
