@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013906154,
+ "updatedAt": 1798013915966,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1618,14 +1618,15 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров, Олеже",
    "quality": "1080p · 60fps",
    "age": "16+",
+   "pick": true,
    "segments": [
-    "1️⃣ #AustinTheory vs. #JohnCena",
-    "2️⃣ #BraunStrowman & #Ricochet vs. #Erik & #Ivar vs. #AngeloDawkins & #MontezFord vs. #ChadGable & #Otis",
-    "3️⃣ #SethRollins vs. #LoganPaul",
-    "4️⃣ #BeckyLynch, #Lita & #TrishStratus vs. #Bayley, #DakotaKai & #IYOSKY",
-    "5️⃣ #ReyMysterio vs. #DominikMysterio",
-    "6️⃣ #CharlotteFlair vs. #RheaRipley",
-    "7️⃣ #JeyUso & #JimmyUso vs. #KevinOwens & #SamiZayn"
+    "1️⃣ #AustinTheory vs #JohnCena",
+    "2️⃣ #BraunStrowman & #Ricochet vs #Erik & #Ivar vs #AngeloDawkins & #MontezFord vs #ChadGable & #Otis",
+    "3️⃣ #SethRollins vs #LoganPaul",
+    "4️⃣ #BeckyLynch, #Lita & #TrishStratus vs #Bayley, #DakotaKai & #IYOSKY",
+    "5️⃣ #ReyMysterio vs #DominikMysterio",
+    "6️⃣ #CharlotteFlair vs #RheaRipley",
+    "7️⃣ #JeyUso & #JimmyUso vs #KevinOwens & #SamiZayn"
    ],
    "extraLinks": [
     {
