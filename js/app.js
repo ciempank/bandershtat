@@ -2406,7 +2406,7 @@ function openWrestler(p) {
     facts += f('Звідки', w.from && placesOf(w).map(pl => `<button class="wp-pl" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', '));
     facts += f('Дебют у WWE', w.debut && fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому');
     info += titleFamiliesHTML(w.titles, WKEY[p.low]);
-    info += achievementsHTML(w.awards);
+    info += achievementsHTML(w.awards, TOOK_PART[wk]);
     info += youngProfileHTML(wk);
     const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
     if (rec.length) {
@@ -2520,12 +2520,12 @@ function titleFamiliesHTML(titles, key) {
         ${im.length ? `<div class="tbs" style="--k:${FAM_SIZE[g.f.id] || FAM_REST}">${im.map(big).join('')}</div>` : ''}${no.length ? `<div class="belts">${no.map(chip).join('')}</div>` : ''}</section>`; }).join('')}</div>`;
 }
 /* Досягнення: з картинкою (Royal Rumble, кейс) — картинка й «×N», решта — плашками */
-function achievementsHTML(awards) {
-  const aw = Object.entries(awards || {}).filter(([, n]) => n > 0); if (!aw.length) return '';
+function achievementsHTML(awards, part = []) {
+  const aw = Object.entries(awards || {}).filter(([, n]) => n > 0); if (!aw.length && !part.length) return '';
   const link = t => `href="#t-${encodeURIComponent(t)}" title="${esc(t)}" aria-label="${esc(t)}"`;
   return `<div class="d-h">Досягнення</div>
-    <div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><b>×${n}</b></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
-      `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>`;
+    ${aw.length ? `<div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><b>×${n}</b></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
+      `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>` : ''}${part.length ? `<ul class="ach-part">${part.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
 }
 const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
 for (const k in WRESTLERS) {
@@ -3273,7 +3273,7 @@ function openWrestlerEditor(arg) {
       <label>Досягнення (Royal Rumble, Money in the Bank…)</label>
       <div class="adm-rows" id="ewAwards">${rowsHTML(w.awards, 'ewAList')}</div>
       <button type="button" class="alt adm-add" data-add="ewAwards" data-list="ewAList">➕ Додати досягнення</button>
-      <datalist id="ewAList">${['Royal Rumble', 'Women Royal Rumble', 'Money in the Bank', 'Women Money in the Bank', 'King of the Ring', 'Queen of the Ring', 'Triple Crown', 'Grand Slam Champion'].map(t => `<option value="${t}">`).join('')}</datalist>
+      <datalist id="ewAList">${['Royal Rumble', 'Women Royal Rumble', 'Money in the Bank', 'Women Money in the Bank', 'King of the Ring', 'Queen of the Ring', 'Triple Crown', 'Grand Slam Champion', ...Object.keys(ALL_TITLES).filter(t => ALL_TITLES[t].award)].filter((t, i, a) => a.indexOf(t) === i).map(t => `<option value="${t}">`).join('')}</datalist>
       <div class="adm-btns"><button class="watch" id="ewSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="ewDel">🗑 Видалити профіль</button>'}</div>
       <div id="ewMsg" hidden></div>
       <div class="d-hint" style="margin-top:10px">Зберігаються лише змінені поля. Ці правки мають перевагу над даними в коді сайту.</div>
