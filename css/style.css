@@ -1181,6 +1181,19 @@
 .t-big .t-belt { margin: 0; } .t-big .t-belt img { display: block; width: min(100%, 580px); height: auto; max-height: 270px; margin: 0 auto; }
 @media (max-width: 600px) { .t-big { padding-top: 52px; } .t-big .t-belt img { max-height: 220px; } .t-big .t-name { padding: 0; } }
 
+/* «Вибір авторів»: перша картка — випадковий «переможець», більша за решту; .roll — поки тасуються, всі однакові (picksSection / initPicks) */
+.row4.pk { grid-template-columns: 1.4fr repeat(var(--n), minmax(0, 1fr)); align-items: center; transition: grid-template-columns .55s cubic-bezier(.2,.8,.25,1.15); }
+.row4.pk.roll { grid-template-columns: 1fr repeat(var(--n), minmax(0, 1fr)); }
+.pk .item { position: relative; min-width: 0; } .pk.roll .item { pointer-events: none; }
+.pk:not(.roll) .item:first-child:has(.pk-w) .title { font-size: 18px; font-weight: 800; }
+.pk:not(.roll) .item:first-child:has(.pk-w) .poster { box-shadow: 0 0 0 2px #f0c05a, 0 12px 34px rgba(240,192,90,.28); }
+.pk-w .ic { color: #fff; } .pk .pk-w, .pk.roll .pk-o { display: inline; } .pk .pk-o, .pk.roll .pk-w { display: none; }
+.pk-pop .poster { animation: pkPop .9s ease both; }
+@keyframes pkPop { 0% { box-shadow: 0 0 0 2px #f0c05a, 0 0 0 rgba(240,192,90,0); } 45% { box-shadow: 0 0 0 3px #f0c05a, 0 0 60px rgba(240,192,90,.75); } 100% { box-shadow: 0 0 0 2px #f0c05a, 0 12px 34px rgba(240,192,90,.28); } }
+.pk-b { display: flex; align-items: center; gap: 18px; } .pk-b .ic { width: 15px; height: 15px; vertical-align: -2px; }
+@media (max-width: 900px) { .row4.pk { grid-template-columns: 82%; grid-auto-columns: 62%; } .row4.pk.roll { grid-template-columns: 70%; grid-auto-columns: 70%; overflow-x: hidden; }
+  .row4.pk { padding-top: 3px; scroll-padding-left: 14px; } }
+@media (max-width: 600px) { .pk-sec .sec-h small { display: none; } }
 /* Стрічка випусків: кадри пірамідкою (reelSection / initReels) */
 .reel { position: relative; --w: 340px; margin-top: -20px; }
 .reel-s { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; } .reel-s::-webkit-scrollbar { display: none; }

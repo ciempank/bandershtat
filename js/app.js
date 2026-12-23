@@ -572,6 +572,7 @@ function fillViews(root) {                  // підставити числа �
 /* ---------- Вкладки ---------- */
 let tab = 'home';
 function setTab(t) {
+  if (t === 'videos' && tab !== t) newPicks();
   tab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
   $('paneHome').hidden = t !== 'home';
@@ -1190,8 +1191,9 @@ function section(title, items, more, sub) {
    Кадри лежать пірамідкою: передній найбільший, решта під ним — менші й темніші. Прокрутка справжня (свайп, стрілки, мишка),
    а .reel-v приклеєна до екрана: положення кожного кадру рахує draw() за scrollLeft; дальні наздоганяють із запізненням — «хвиля». */
 const REEL_N = 14;
+const NO_REEL = ['Останні випуски', 'Спецвипуски', 'Безкоштовно'];   // без стрічки — звичайний ряд із 4 (рішення власника, 23.12.2026)
 function reelSection(title, items, more, sub) {
-  if (items.length <= 4) return section(title, items, more, sub);
+  if (items.length <= 4 || NO_REEL.includes(title)) return section(title, items.slice(0, 4), more, sub);
   return `<section class="sec">
     <div class="sec-h"><h2>${title}${sub ? ` <small>${sub}</small>` : ''}</h2>${more ? `<button class="sec-more" data-more="${esc(more)}">Усі →</button>` : ''}</div>
     <div class="reel" data-reel="${esc(more || title)}"><button class="reel-a l" aria-label="Назад" disabled>‹</button><button class="reel-a r" aria-label="Далі">›</button>
@@ -1263,6 +1265,45 @@ function initReels(root) {
     V.addEventListener('dragstart', e => e.preventDefault());
     reelSizer.observe(el); el._size();
   });
+}
+/* ---------- «Вибір авторів»: випадковий порядок ----------
+   Щоразу, як відкривають «Випуски» (або «Перемішати»), картки тасуються, і перша — більша: «твій переможець».
+   Порядок тримається, доки людина у «Випусках»: позначки, фільтри й перегляд його не міняють. */
+let PICKS = null, pickWin = '';            // { r: id → випадкове число, spun: чи вже показали тасування }
+const newPicks = () => { PICKS = { r: {}, spun: false }; };
+function picksSection(items, more) {
+  if (!items.length) return '';
+  if (!PICKS) newPicks();
+  const r = PICKS.r, fresh = !Object.keys(r).length;
+  items.forEach(v => { r[v._id] ??= Math.random(); });
+  const by = () => [...items].sort((a, b) => r[a._id] - r[b._id]);
+  if (fresh) { if (items.length > 1 && by()[0]._id === pickWin) r[pickWin] = 1 + Math.random(); pickWin = by()[0]._id; }   // двічі поспіль той самий не випадає
+  const l = by().slice(0, 4), one = l.length < 2;
+  return `<section class="sec pk-sec">
+    <div class="sec-h"><h2>🔥 Вибір авторів <small>маст вотч</small></h2><span class="pk-b">${one ? '' : `<button class="sec-more" data-shuffle>🔀 Перемішати</button>`}${more ? `<button class="sec-more" data-more="${esc(more)}">Усі →</button>` : ''}</span></div>
+    <div class="row4 pk" style="--n:${Math.max(2, l.length - 1)}">${l.map((v, i) => i || one ? card(v) : card(v).replace(/(<div class="pickb"[^>]*>)[^<]*/, '$1<span class="pk-w">👑 Твій переможець</span><span class="pk-o">🔥 Вибір авторів</span>')).join('')}</div>
+  </section>`;
+}
+let pickSeen = null;
+function initPicks(root) {
+  if (pickSeen) { pickSeen.disconnect(); pickSeen = null; }
+  const el = root.querySelector('.pk'); if (!el || PICKS.spun) return;
+  const C = [...el.children], P = PICKS;
+  if (C.length < 2 || CALM.matches || !C[0].animate) { P.spun = true; return; }
+  el.style.minHeight = el.offsetHeight + 'px'; el.classList.add('roll');      // до тасування всі однакові; висота — кінцева, щоб сторінка не стрибала
+  pickSeen = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    pickSeen.disconnect(); pickSeen = null; el.scrollLeft = 0;
+    const X = C.map(c => c.offsetLeft), n = C.length, T = 6, rows = C.map(() => []);
+    let prev = [];
+    for (let t = 0; t < T; t++) {
+      let o; do { o = X.map((_, i) => i).sort(() => Math.random() - .5); } while (o.every((x, i) => x === prev[i])); prev = o;
+      o.forEach((to, i) => rows[i].push({ transform: `translateX(${X[to] - X[i]}px) scale(${t % 2 ? .94 : .98})`, easing: 'ease-in-out' }));
+    }
+    const an = C.map((c, i) => { c.style.zIndex = n - i; return c.animate([{ transform: 'none', easing: 'ease-in-out' }, ...rows[i], { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.3,.1,.35,1)' }); });
+    Promise.all(an.map(a => a.finished)).then(() => { P.spun = true; C.forEach(c => { c.style.zIndex = ''; }); el.classList.remove('roll'); C[0].classList.add('pk-pop'); }).catch(() => {});
+  }, { threshold: .3 });
+  pickSeen.observe(el);
 }
 /* ---------- Цей день в історії ---------- */
 const MONTHS_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
@@ -1613,7 +1654,8 @@ function render() {
     const later = laterList();
     html += section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '');
     html += reelSection('Останні випуски', newest, 'all', '');
-    html += reelSection('🔥 Вибір авторів', newest.filter(v => v.pick), newest.filter(v => v.pick).length > 4 ? 'cat:' + PICK_CAT : '', 'маст вотч');
+    const picks = newest.filter(v => v.pick);
+    html += picksSection(picks, picks.length > 4 ? 'cat:' + PICK_CAT : '');
     const by = bestYear(newest);
     if (by) html += reelSection(`⭐ Найкраще за ${by}`, bestOf(newest.filter(v => yearOf(v) === by)), 'best:' + by, 'за оцінками глядачів');
     for (const c of [...KEY_CATS, ...moreCats().filter(c => c !== LATER_CAT && c !== PICK_CAT)]) {
@@ -1640,13 +1682,14 @@ function render() {
       <div class="grid">${activeYear !== ALL_YEARS ? monthsHTML(g.items) : g.items.map(card).join('')}</div>`).join('') + yearNavHTML();
   }
   grid.innerHTML = html;
-  initReels(grid);
+  initReels(grid); initPicks(grid);
   fillViews(grid);
   empty.style.display = list.length ? 'none' : 'block';
 }
 grid.addEventListener('click', e => {
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; return; }
   const gy = e.target.closest('[data-goyear]'); if (gy) { activeYear = gy.dataset.goyear; render(); window.scrollTo(0, 0); return; }
+  if (e.target.closest('[data-shuffle]')) { newPicks(); render(); return; }
   const m = e.target.closest('[data-more]'); if (!m) return;
   const v = m.dataset.more;
   if (v === 'all') showAll = true;
@@ -4059,6 +4102,7 @@ const IC_P = {
   smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5v.01M15 9.5v.01"/>',
   zap: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
   bookmark: '<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  shuffle: '<path d="M3 6h4l10 12h4M3 18h4l3-3.6M14 9.6L17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/>',
   back: '<path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/>',
 };
 const EMO_IC = {
@@ -4067,7 +4111,7 @@ const EMO_IC = {
   '📼': 'film', '🎞': 'film', '📺': 'tv', '🎙': 'mic', '🎤': 'mic', '🧔': 'user', '👩': 'user', '👥': 'users', '👬': 'users', '👭': 'users', '🎟': 'ticket gold',
   '🗑': 'trash bad', '🥇': 'medal gold', '🥈': 'medal silver', '🥉': 'medal bronze', '🏅': 'medal', '🕯': 'candle', '🎂': 'cake', '🎬': 'clapper',
   '🏟': 'stadium', '📅': 'calendar', '🆕': 'sparkle new', '🟢': 'dot ok', '🏛': 'landmark', '👑': 'crown gold', '🔤': 'type', '📏': 'ruler', '⚖': 'scale',
-  '🏷': 'tag', '📍': 'pin', '↕': 'arrows-v', '↔': 'arrows-h', '⏱': 'clock', '📖': 'book', '✏': 'pencil', '➕': 'plus', '🎖': 'award gold',
+  '🏷': 'tag', '🔀': 'shuffle', '📍': 'pin', '↕': 'arrows-v', '↔': 'arrows-h', '⏱': 'clock', '📖': 'book', '✏': 'pencil', '➕': 'plus', '🎖': 'award gold',
   '💩': 'thumbs-down bad', '📊': 'chart', '📈': 'trend-up ok', '📉': 'trend-down bad', '👴': 'hourglass', '👶': 'sprout', '📋': 'clipboard', '⚠': 'alert warn',
   '⏳': 'hourglass', '❌': 'x bad', '💾': 'save', '📜': 'history', '🚪': 'logout', '🔐': 'lock', '🔓': 'unlock', '🧾': 'file', '⬇': 'download', '▶': 'play',
   '↗': 'external', '💀': 'skull', '😇': 'sparkle', '😈': 'zap', '😱': 'zap', '😬': 'alert', '🤣': 'smile', '🔙': 'back', '🔖': 'bookmark',
