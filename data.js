@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025815207,
+ "updatedAt": 1798025894524,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5093,6 +5093,32 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/431"
+    }
+   ]
+  },
+  "p957": {
+   "title": "Elimination Chamber 2025",
+   "category": "PLE",
+   "date": "2025-03-01",
+   "poster": "posters/t/957.webp",
+   "link": "https://t.me/c/2154937311/957",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "pick": true,
+   "segments": [
+    "13:38 — 1️⃣ #AlexaBliss vs #Bayley vs #BiancaBelair vs #LivMorgan vs #Naomi vs #RoxannePerez",
+    "#RheaRipley, #BiancaBelair та #IyoSky лицем до лиця",
+    "55:01 — 2️⃣ #CandiceLeRae & #NiaJax vs #TiffanyStratton & #TrishStratus",
+    "1:26:50 — 3️⃣ #KevinOwens vs #SamiZayn",
+    "#KevinOwens проти охорони, виходить #RandyOrton",
+    "2:15:38 — 4️⃣ #CMPunk vs #DamianPriest vs #DrewMcIntyre vs #JohnCena vs #LoganPaul vs #SethRollins",
+    "#CodyRhodes, #JohnCena та #TheRock: зрада на ринзі"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/962"
     }
    ]
   }
