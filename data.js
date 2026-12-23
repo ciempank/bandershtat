@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013970473,
+ "updatedAt": 1798018008176,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4986,6 +4986,45 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/485"
+    }
+   ]
+  },
+  "p355": {
+   "title": "RAW — 25.03.2024",
+   "category": "Raw",
+   "date": "2024-03-25",
+   "poster": "posters/t/355.webp",
+   "link": "https://t.me/c/2154937311/355",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "pick": true,
+   "segments": [
+    "#CodyRhodes на ринзі, виходить #TheRock",
+    "#TheRock бекстейдж",
+    "#TheJudgmentDay бекстейдж",
+    "1️⃣ Singles Match: #JDMcDonagh vs #Ricochet",
+    "#CMPunk на ринзі, виходять #DrewMcIntyre та #SethRollins",
+    "#ShinsukeNakamura промо про #JeyUso",
+    "2️⃣ Singles Match: #CandiceLeRae vs #IvyNile",
+    "#TheNewDay, #DIY та #AwesomeTruth бекстейдж",
+    "3️⃣ Tag Team Match: #DIY (#JohnnyGargano & #TommasoCiampa) vs #TheNewDay (#KofiKingston & #XavierWoods)",
+    "#CodyRhodes інтерв'ю",
+    "#Gunther інтерв'ю про #SamiZayn",
+    "4️⃣ Singles Match: #Andrade vs #GiovanniVinci",
+    "#RheaRipley та #DominikMysterio на ринзі, нападає #BeckyLynch",
+    "#SamiZayn та #ChadGable бекстейдж",
+    "5️⃣ Singles Match: #BronsonReed vs #SamiZayn",
+    "#JeyUso промо, підходять #JimmyUso та #SoloSikoa",
+    "#SamiZayn та #ChadGable: розмова після матчу",
+    "#SethRollins та #JeyUso бекстейдж",
+    "6️⃣ Singles Match: #JeyUso vs #ShinsukeNakamura",
+    "#TheRock нападає на #CodyRhodes за лаштунками"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/357"
     }
    ]
   }
