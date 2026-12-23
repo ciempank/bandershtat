@@ -2292,7 +2292,7 @@ const WRESTLERS = {
     debut: "2007-07-16",
     titles: {"WWE Championship": 3, "Universal Championship": 1, "World Tag Team Championship": 4, "WWE Tag Team Championship": 1, "World Tag Team Championship 1971–2010": 3, "Intercontinental Championship": 2, "ROH World Championship": 1, "NWA Worlds Heavyweight Championship": 1, "OVW Heavyweight Championship": 1, "ROH World Six Man Tag Team Championship": 1, "AEW TNT Championship": 3, "IWGP United States Heavyweight Championship": 1},
     awards: {"Royal Rumble": 2, "King of the Ring": 1, "Triple Crown": 1},
-    record: { 2025: [11, 6, 7, 3], 2026: [14, 8, 11, 3] },
+    record: { 2025: [11, 6, 7, 3], 2026: [15, 8, 11, 3] },
     cagematch: "https://www.cagematch.net/?id=2&nr=3686",
     updated: "2026-12-22",
   },
