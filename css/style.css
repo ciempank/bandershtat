@@ -1116,6 +1116,11 @@
 .wp-share:hover { border-color: var(--accent); } .wp .close { top: 17px; right: 18px; }
 .wpanel .body { padding: 6px 28px 26px; }
 @media (min-width: 901px) { .wp-tags { grid-area: ph; align-self: start; margin-top: 400px; } .wp:not(.many-rel):has(.wp-tags) .wp-last { margin-bottom: 34px; } }   /* 400 — висота фото (300 × 4/3) */
+/* праворуч від фото лише зріст / вага / звідки / дебют (ні нагород каналу, ні родини) — по центру вільного місця, а не під самим верхом */
+@media (min-width: 601px) {
+  .wp:not(:has(.wp-aw, .wp-rel)) { grid-template-rows: 1fr auto auto; }
+  .wp:not(:has(.wp-aw, .wp-rel)) .wp-info { align-self: center; }
+}
 /* титули */
 .tfs { margin-top: 6px; }
 .tf { padding: 18px 0 22px; } .tf + .tf { border-top: 1px solid rgba(255,255,255,.16); }
