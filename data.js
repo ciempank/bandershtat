@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025894524,
+ "updatedAt": 1798025917501,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5113,7 +5113,7 @@ window.CAT_DATA = {
     "1:26:50 — 3️⃣ #KevinOwens vs #SamiZayn",
     "#KevinOwens проти охорони, виходить #RandyOrton",
     "2:15:38 — 4️⃣ #CMPunk vs #DamianPriest vs #DrewMcIntyre vs #JohnCena vs #LoganPaul vs #SethRollins",
-    "#CodyRhodes, #JohnCena та #TheRock: зрада на ринзі"
+    "#CodyRhodes, #TravisScott, #JohnCena та #TheRock: зрада на ринзі"
    ],
    "extraLinks": [
     {
