@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025208909,
+ "updatedAt": 1798025250647,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4456,9 +4456,9 @@ window.CAT_DATA = {
    "quality": "1080p · 30fps",
    "age": "18+",
    "segments": [
-    "00:05:40 — 1️⃣ Eight Man Tag Team Match: #JeVonEvans, #BravoAmericano, #RayoAmericano, #Penta vs #BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice",
+    "00:05:40 — 1️⃣ Eight Man Tag Team Match: #JeVonEvans, #BravoAmericano, #RayoAmericano, #Penta vs #The946 (#BroncoNima, #CarmeloHayes, #CruzMontana, #LucienPrice)",
     "00:21:33 — Інтерв'ю з #AdamPearce",
-    "00:23:29 — Бекстейдж розмова між #946 і Адамом Пірсом",
+    "00:23:29 — Бекстейдж розмова між #The946 і Адамом Пірсом",
     "00:24:10 — Клубхаус Судного Дня",
     "00:26:10 — 2️⃣ #BeckyLynch vs #RoxannePerez",
     "00:39:33 — #ChadGable на медогляді",
