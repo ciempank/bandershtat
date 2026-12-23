@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013721807,
+ "updatedAt": 1798013730763,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4697,6 +4697,41 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1975"
+    }
+   ]
+  },
+  "p1743": {
+   "title": "WrestleMania 21",
+   "category": "PLE",
+   "date": "2005-04-03",
+   "poster": "posters/t/1743.webp",
+   "link": "https://t.me/c/2154937311/1743",
+   "subtitle": "Реслманія 21",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p",
+   "age": "14+",
+   "pick": true,
+   "segments": [
+    "00:00:03 — Інтро",
+    "00:04:52 — 1️⃣ #EddieGuerrero vs #ReyMysterio",
+    "00:21:04 — Зустріч двох чемпіонів JBL та Triple H",
+    "00:23:12 — 2️⃣ Money in the Bank Ladder Match: #Edge vs #ChrisJericho vs #SheltonBenjamin vs #ChrisBenoit vs #Christian vs #Kane",
+    "00:45:06 — #Eugene повертається на Реслманію, але #MuhammadHassan руйнує повернення",
+    "00:50:31 — #HulkHogan прийшов на допомогу",
+    "00:56:43 — 3️⃣ #Undertaker vs #RandyOrton",
+    "01:22:20 — 4️⃣ WWE Women's Title Match: #TrishStratus (c) vs #ChristyHemme",
+    "01:31:32 — 5️⃣ #KurtAngle vs #ShawnMichaels",
+    "02:07:36 — Piper's Pit з #RoddyPiper, #StoneCold та #Carlito",
+    "02:22:02 — 6️⃣ Sumo Match: #BigShow vs #Akebono",
+    "02:30:08 — 7️⃣ WWE Title Match: #JohnCena vs #JBL w/ #OrlandoJordan",
+    "02:52:55 — Зал Слави",
+    "03:01:22 — 8️⃣ World Heavyweight Title Match: #Batista vs #TripleH /w #RicFlair",
+    "03:35:52 — Рекап WrestleMania 21"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1742"
     }
    ]
   }
