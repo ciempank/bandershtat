@@ -44,7 +44,7 @@ const beltImg = (t, cls) => TITLE_IMAGES[t] ? `<img class="${cls}" src="${esc(TI
 /* EXTRA_PHOTOS → js/catalog-data.js */
 
 /* =====================================================================
-   РЕСЛЕРИ — профілі (взято з Notion «actual»).
+   РЕСЛЕРИ — профілі (головне джерело — js/catalog-data.js).
    Ключ = хештег без # (як у таймлайні). Усі поля необов'язкові.
    photo  — пряме посилання на фото (вертикальне, 3:4)
    born   — дата народження (вік рахується сам)
@@ -52,7 +52,7 @@ const beltImg = (t, cls) => TITLE_IMAGES[t] ? `<img class="${cls}" src="${esc(TI
    titles — чемпіонства: { 'Назва': кількість }
    awards — досягнення (Royal Rumble, MITB...)
    record — статистика: { рік: [перемоги, поразки, перемоги 1на1, поразки 1на1] }
-   cagematch — посилання на профіль на Cagematch · updated — коли оновлено в Notion
+   cagematch — посилання на профіль на Cagematch · updated — коли оновлено статистику
    ===================================================================== */
 /* WRESTLERS → js/catalog-data.js */
 
@@ -112,7 +112,7 @@ const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR
     VIDEOS.push(x);
   }
 })(window.CAT_VIDEOS);
-/* Колишні описки в іменах (у Notion виправлено 19.12.2026): старий ключ → [правильний ключ, правильне ім'я].
+/* Колишні описки в іменах (виправлено 19.12.2026): старий ключ → [правильний ключ, правильне ім'я].
    WRESTLERS уже під новими ключами, але правки з адмінки в data.js (фото) лежать під старими — цей блок переносить їх на нові. */
 const KEY_FIX = {
   KenShemrock: ['KenShamrock', 'Ken Shamrock'], LeonSlather: ['LeonSlater', 'Leon Slater'], MachiManRandySavage: ['MachoManRandySavage', 'Macho Man Randy Savage'],
@@ -283,7 +283,7 @@ const NAME_ALIASES = {
   Christian: 'ChristianCage',
   RonKillings: 'RTruth',
   StoneCold: 'SteveAustin',
-  // ті самі люди під іншими іменами (у Notion перейменовані)
+  // ті самі люди під іншими іменами (перейменовані)
   PeteDunne: 'RayoAmericano', TylerBate: 'BravoAmericano', LudwigKaiser: 'ElGrandeAmericano', BrutusCreed: 'DrewKasper', JuliusCreed: 'JacobKasper',
   Mankind: 'MickFoley', CactusJack: 'MickFoley', DudeLove: 'MickFoley', JohnnyNitro: 'JohnMorrison', JBL: 'JohnBradshawLayfield', Faarooq: 'RonSimmons',
   'смактунов': 'IljaDragunov', Andrade: 'AndradeElIdolo', Goldust: 'DustinRhodes', Hawk: 'RoadWarriorHawk', Animal: 'RoadWarriorAnimal', MaxxineDupri: 'MaxxineDuprie', IlyaDragunov: 'IljaDragunov',
@@ -814,9 +814,9 @@ const VIEWER_RATINGS = {
     },
   },
 };
-/* Оцінки з Notion (База «Шоу» → Raw, SmackDown): автори, а де є — глядачі й кількість голосів. Ключ — дата випуску. */
+/* Оцінки Raw і SmackDown: автори, а де є — глядачі й кількість голосів. Ключ — дата випуску. */
 /* DATE_RATINGS → js/catalog-data.js */
-/* Супершоу / PLE з Notion (база «Супершоу»). Дат там немає — випуск знаходиться за назвою:
+/* Супершоу / PLE. Дат тут немає — випуск знаходиться за назвою:
    усі слова з name мають бути в назві випуску (регістр і «Night/Ніч» не важливі).
    Якщо не знаходить — у випуску можна вказати ratingName: 'Survivor Series 2026'. */
 const NAMED_RATINGS = [
@@ -2478,7 +2478,7 @@ const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'tag',
 const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .902, wmid: .902, tag: .839, wtag: .839 }, FAM_REST = .78;
 const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
 /* Титули WCW, виграні вже після купівлі компанії (23.03.2001 — до об'єднання з титулами WWF), WWE рахує як свої: ці чемпіонства — у групах WWE, решта (часів WCW) — в інших компаніях.
-   title → [родина WWE, { рестлер: скільки }]. У Notion колонка одна, сума не міняється.
+   title → [родина WWE, { рестлер: скільки }]. У даних титул один, сума не міняється.
    Світовий — wwe.com/titlehistory/wcw-world-championship: Booker T 26.03 і 30.07, Kurt Angle 24.07, The Rock 19.08 і 05.11, Chris Jericho 21.10 і 09.12
    Командний: Undertaker & Kane 07.08, Booker T & Test 25.09, Hardy Boyz 08.10, Dudley Boyz 23.10
    США: Kanyon 24.07, Tajiri 10.09, Rhyno 23.09, Kurt Angle 22.10, Edge 12.11 (Booker T виграв 18.03, ще за WCW)
@@ -2616,7 +2616,7 @@ function openTitle(t) {
         ${hist ? `<div class="th-tabs" role="tablist"><button class="on" data-th="h">Історія</button><button data-th="r">У кого найбільше</button></div><div data-thp="h">${hist}</div>` : ''}
         <div data-thp="r"${hist ? ' hidden' : ''}>
         ${list.length ? `<ul class="rank ${meta.award ? 'aw' : ''}">${rows}</ul>` : '<div class="muted-note">Ні в кого в каталозі немає цього титулу.</div>'}
-        <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі (дані з Notion).</div></div>
+        <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі.</div></div>
         ${others.length ? `<div class="d-h">Інші титули</div>
           <div class="belts">${others.map(([n, m]) => `<a class="belt ${m.award ? 'aw' : ''} ${TITLE_IMAGES[n] ? 'has-img' : ''}" href="#t-${encodeURIComponent(n)}">${TITLE_IMAGES[n] ? beltImg(n, 'bimg') : (m.award ? '⭐ ' : '🏆 ')}${esc(n)}<b>${m.holders}</b></a>`).join('')}</div>` : ''}
       </div>
@@ -3274,7 +3274,7 @@ function openWrestlerEditor(arg) {
       <datalist id="ewAList">${['Royal Rumble', 'Women Royal Rumble', 'Money in the Bank', 'Women Money in the Bank', 'King of the Ring', 'Queen of the Ring', 'Triple Crown', 'Grand Slam Champion'].map(t => `<option value="${t}">`).join('')}</datalist>
       <div class="adm-btns"><button class="watch" id="ewSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="ewDel">🗑 Видалити профіль</button>'}</div>
       <div id="ewMsg" hidden></div>
-      <div class="d-hint" style="margin-top:10px">Зберігаються лише змінені поля. Якщо потім оновлю базу з Notion, твої правки з додатку залишаться поверх неї.</div>
+      <div class="d-hint" style="margin-top:10px">Зберігаються лише змінені поля. Ці правки мають перевагу над даними в коді сайту.</div>
     </div></div>`;
   showOverlay();
   const prev = () => { const u = fval('ewPhoto'); $('ewPrev').src = u; $('ewPrev').style.visibility = u ? 'visible' : 'hidden'; };
@@ -3437,7 +3437,7 @@ function bestMatchesHTML(key) {
 }
 
 /* ---------- Вкладка «Рейтинги» ---------- */
-// 10 головних титулів кожної компанії (назви як у базі Notion)
+// 10 головних титулів кожної компанії (назви як у TITLE_FAMILIES)
 const MAIN_TITLES = {
   WWE: ['WWE Championship', 'World Heavyweight Championship', 'Universal Championship', "WWE Women's Championship", "Women's World Championship",
         'Intercontinental Championship', 'United States Championship', 'World Tag Team Championship', 'WWE Tag Team Championship',

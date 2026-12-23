@@ -90,7 +90,7 @@ const TITLE_IMAGES = {
   "Lucha Underground Trios Championship": "posters/titles/Lucha_Underground_Trios_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
-   Кожна лінія титулу — окрема колонка в Notion. Титул, якого немає тут, потрапляє в «Інші титули».
+   Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
    Undisputed WWE Universal окремо не рахується: WM38–WM40 це WWE + Universal (два чемпіонства), з WM40 — лише WWE. */
 const TITLE_FAMILIES = [
   { id: 'world', name: 'Світові', titles: ['WWE Championship', 'Universal Championship', 'World Heavyweight Championship', 'World Heavyweight Championship 2002–2013'] },
@@ -8299,7 +8299,7 @@ const LOOKS_AWARDS = {
 };
 
 /* Родина та зв'язки: ім'я профілю → «Ім'я — хто; Ім'я — хто». Другий бік (батько ↔ син) сайт додає сам.
-   Колонка «Зв'язки» в Notion або поле в адмінці важливіші за рядок тут. */
+   Поле в адмінці важливіше за рядок тут. */
 const RELATIONS = {
   "Afa": "Rikishi — племінник; Sika — брат; Roman Reigns — племінник; Yokozuna — племінник",
   "AJ Lee": "CM Punk — чоловік",
