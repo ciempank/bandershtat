@@ -2671,22 +2671,21 @@ function titleHistoryHTML(t) {
 }
 /* Рекорди за титулами в профілі: рахуються самі з історії титулів (js/title-history.js) і кількості чемпіонств у базі.
    Дні й «найбільше» — лише де закінчених чемпіонств щонайменше REC_MIN; нічия — до REC_TIE рестлерів / команд, більше — рекорду нема.
-   Титул США — одна історія: дати й кількість WCW + WWE разом, тому у WCW United States лишається тільки «останній чемпіон». */
+   Титул США — окремо WCW (до 18.11.2001) і WWE (з 2003), хоча в TITLE_HISTORY для сторінки титулу це одна історія. */
 const REC_MIN = 5, REC_TIE = 3;
 const REC_FAMS = { world: 'світових титулів WWE', wworld: 'жіночих світових титулів WWE', tag: 'командних титулів WWE', wtag: 'жіночих командних титулів WWE', mid: 'другорядних титулів WWE', wmid: 'жіночих другорядних титулів WWE', nxt: 'титулів NXT', wnxt: 'жіночих титулів NXT' };
 let REC_BY = null;
 function buildRecords() {
-  const by = {}, US = 'United States Championship', WUS = 'WCW United States Championship';
+  const by = {}, US = 'United States Championship', US_WWE = '2001-11-18';
   const put = (id, r) => { if (WRESTLERS[id]) (by[id] ||= []).push(r); };
   // рекордсмени: [значення, ...]; best = 1 — найбільше, −1 — найменше
   const tops = (list, val, best = 1) => { if (!list.length) return []; const m = list.reduce((a, x) => best * val(x) > best * a ? val(x) : a, val(list[0])); const t = list.filter(x => val(x) === m); return t.length <= REC_TIE ? t : []; };
   const days = n => n ? `${n.toLocaleString('uk-UA')} ${pDays(n)}` : 'менше доби';
   const reign = (r, type, t, sub, more) => r.who.forEach(w => put(w.id, { type, t, sub, team: r.who.length > 1, mates: r.who.filter(x => x !== w).map(x => x.nm), ...more }));
   for (const t of Object.keys(typeof TITLE_HISTORY === 'object' ? TITLE_HISTORY : {})) {
-    const all = titleReigns(t), rs = all.filter(r => r.who), end = all[all.length - 1], y = r => r.d.slice(0, 4);
+    const all = titleReigns(t).filter(r => t !== US || r.d >= US_WWE), rs = all.filter(r => r.who), end = all[all.length - 1], y = r => r.d.slice(0, 4);
     if (!rs.length) continue;
     if (end.gap === 'end') reign(rs[rs.length - 1], 'last', t, `титул існував до ${fmtDate(end.d)}`);
-    if (t === WUS) continue;
     reign(rs[0], 'first', t, `з ${fmtDate(rs[0].d)}`);
     const done = rs.filter(r => !r.now); if (done.length < REC_MIN) continue;
     tops(rs, r => r.days).forEach(r => reign(r, 'long', t, `${days(r.days)} · ${y(r)}${r.now ? ', триває' : ''}`));
@@ -2699,7 +2698,7 @@ function buildRecords() {
     tops(ps, p => p.gap).forEach(p => p.gap > 365 && put(p.id, { type: 'gap', t, sub: `${Math.floor(p.gap / 365.25)} ${pYears(Math.floor(p.gap / 365.25))} · ${p.g}` }));
     const old = []; for (const r of rs) for (const w of r.who) if (w.born) { const a = thAge(w.born, r.d); old.push({ w, r, a, v: a[0] * 366 + a[1] }); }
     tops(old, x => x.v).forEach(x => put(x.w.id, { type: 'old', t, sub: `${x.a[0]} ${pYears(x.a[0])} · ${y(x.r)}` }));
-    const cnt = Object.keys(WRESTLERS).map(k => { const T = WRESTLERS[k].titles || {}; return { k, n: (T[t] || 0) + (t === US ? T[WUS] || 0 : 0) }; }), top = tops(cnt, x => x.n);
+    const cnt = Object.keys(WRESTLERS).map(k => ({ k, n: (WRESTLERS[k].titles || {})[t] || 0 })), top = tops(cnt, x => x.n);
     top.forEach(x => x.n > 1 && put(x.k, { type: 'most', t, sub: `×${x.n}`, tie: top.filter(o => o !== x).map(o => WRESTLERS[o.k].name) }));
   }
   const fam = Object.keys(WRESTLERS).map(k => ({ k, f: Object.fromEntries(titleFamilies(WRESTLERS[k].titles, k).map(g => [g.f.id, g.n])) }));
