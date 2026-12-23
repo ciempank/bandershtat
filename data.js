@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013705583,
+ "updatedAt": 1798013713742,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -1960,15 +1960,16 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров, Олеже",
    "quality": "1080p",
    "age": "14+",
+   "pick": true,
    "segments": [
     "1️⃣ #BigShow проти #JohnCena",
     "2️⃣ #BookerT & #RVD проти  #GarrisonCade & #MarkJindrak проти #DudleyBoyz проти #LaResistance",
     "3️⃣ #ChrisJericho проти #Christian",
     "4️⃣ #MickFoley & #TheRock проти #Batista, #RandyOrton & #RicFlair",
     "5️⃣ #MissJackie & #StacyKeibler проти #Sable & #TorrieWilson",
-    "6️⃣ #ChavoGuerrero vs. #Tajiri vs. #Nunzio vs. #Akio vs. #ReyMysterio vs. #JamieNoble vs. #BillyKidman vs. #Funaki vs. #ShannonMoore vs. #UltimoDragon",
+    "6️⃣ #ChavoGuerrero vs #Tajiri vs #Nunzio vs #Akio vs #ReyMysterio vs #JamieNoble vs #BillyKidman vs #Funaki vs #ShannonMoore vs #UltimoDragon",
     "7️⃣ #Goldberg проти #BrockLesnar",
-    "8️⃣ #Rikishi & #Scotty2Hotty vs. #JBL & #Faarooq vs. #BashamBrothers vs. #CharlieHaas & #SheltonBenjamin",
+    "8️⃣ #Rikishi & #Scotty2Hotty vs #JBL & #Faarooq vs #BashamBrothers vs #CharlieHaas & #SheltonBenjamin",
     "9️⃣ #Victoria проти #MollyHolly",
     "🔟 #EddieGuerrero проти #KurtAngle",
     "1️⃣1️⃣ #Kane проти #Undertaker",
