@@ -314,6 +314,10 @@ const NAME_ALIASES = {
   // AEW / WWF: ті самі люди під тодішніми іменами (карди js/segments-data.js)
   AdamCopeland: 'Edge', Cope: 'Edge', BryanDanielson: 'DanielBryan', PowerhouseHobbs: 'RoyceKeys', MariahMay: 'BlakeMonroe', Saraya: 'Paige', PaulWight: 'BigShow',
   JakeHager: 'JackSwagger', JohnnyTV: 'JohnMorrison', TheSultan: 'Rikishi', DeathRiders: 'TheDeathRiders', YoungBucks: 'TheYoungBucks', Conglomeration: 'TheConglomeration',
+  // профілі, додані 23.12.2026: ті самі люди під іншими іменами
+  Viscera: 'Mabel', Kama: 'TheGodfather', GrandMasterSexay: 'BrianChristopher', Tazz: 'Taz', EvanBourne: 'MattSydal', PhineasIGodwinn: 'Mideon', ScottTaylor: 'Scotty2Hotty',
+  MissJackie: 'JackieGayda', Jacques: 'JacquesRougeau', BillyGraham: 'SuperstarBillyGraham', SychoSid: 'Sid', SensationalSherri: 'SherriMartel', Doudrop: 'PiperNiven', WesLee: 'DezmondXavier', NashCarter: 'ZacharyWentz', Killswitch: 'Luchasaurus',
+  BuddyMurphy: 'BuddyMatthews', AdrianNeville: 'PAC', Neville: 'PAC', BillieKay: 'JessieMcKay', PeytonRoyce: 'CassieLee', BrittBakerDMD: 'BrittBaker',
 };
 /* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
    Учасник — ключ профілю або [ключ, з дати, до дати] (порожньо — без межі). Команди зі складом, що часто мінявся, сюди не вносимо. */
@@ -1771,12 +1775,12 @@ const advQ = { t: '', p: '' };
 const PLACE_UA = { USA: 'США', Canada: 'Канада', UK: 'Велика Британія', England: 'Англія', Scotland: 'Шотландія', Ireland: 'Ірландія', 'Northern Ireland': 'Північна Ірландія', Japan: 'Японія', Mexico: 'Мексика',
   Australia: 'Австралія', 'New Zealand': 'Нова Зеландія', Germany: 'Німеччина', France: 'Франція', Italy: 'Італія', Spain: 'Іспанія', Austria: 'Австрія', Switzerland: 'Швейцарія', Netherlands: 'Нідерланди', Poland: 'Польща',
   Russia: 'Росія', Moldova: 'Молдова', Bulgaria: 'Болгарія', Croatia: 'Хорватія', Israel: 'Ізраїль', Egypt: 'Єгипет', Iran: 'Іран', India: 'Індія', Samoa: 'Самоа', Fiji: 'Фіджі', Cuba: 'Куба', 'Puerto Rico': 'Пуерто-Рико',
-  Nigeria: 'Нігерія', Ghana: 'Гана', Guinea: 'Гвінея', Guyana: 'Гаяна', Chile: 'Чилі', Malta: 'Мальта',
+  Nigeria: 'Нігерія', Ghana: 'Гана', Guinea: 'Гвінея', Guyana: 'Гаяна', Chile: 'Чилі', Malta: 'Мальта', Belgium: 'Бельгія', 'South Africa': 'Південна Африка', Iraq: 'Ірак', China: 'Китай', Tonga: 'Тонга', Ukraine: 'Україна', Wales: 'Уельс',
   California: 'Каліфорнія', 'New York': 'Нью-Йорк', 'New York City': 'Нью-Йорк (місто)', Texas: 'Техас', Florida: 'Флорида', Minnesota: 'Міннесота', Georgia: 'Джорджія', Michigan: 'Мічиган', 'North Carolina': 'Північна Кароліна',
   'South Carolina': 'Південна Кароліна', Pennsylvania: 'Пенсильванія', 'New Jersey': 'Нью-Джерсі', Ohio: 'Огайо', Illinois: 'Іллінойс', Washington: 'Вашингтон', 'Washington D.C.': 'Вашингтон (округ Колумбія)', Tennessee: 'Теннессі', Massachusetts: 'Массачусетс', Indiana: 'Індіана',
   Oklahoma: 'Оклахома', Hawaii: 'Гаваї', Virginia: 'Вірджинія', Alabama: 'Алабама', Missouri: 'Міссурі', Connecticut: 'Коннектикут', Iowa: 'Айова', Nebraska: 'Небраска', Maryland: 'Меріленд', Nevada: 'Невада', Louisiana: 'Луїзіана',
   Arizona: 'Аризона', Arkansas: 'Арканзас', Kansas: 'Канзас', Kentucky: 'Кентуккі', Colorado: 'Колорадо', Mississippi: 'Міссісіпі', Oregon: 'Орегон', Wisconsin: 'Вісконсин', Utah: 'Юта', Idaho: 'Айдахо', 'New Mexico': 'Нью-Мексико',
-  'New Hampshire': 'Нью-Гемпшир', 'South Dakota': 'Південна Дакота', Ontario: 'Онтаріо', Quebec: 'Квебек', Alberta: 'Альберта', 'British Columbia': 'Британська Колумбія', Manitoba: 'Манітоба', 'Nova Scotia': 'Нова Шотландія',
+  'New Hampshire': 'Нью-Гемпшир', 'South Dakota': 'Південна Дакота', Maine: 'Мен', Delaware: 'Делавер', 'Rhode Island': 'Род-Айленд', 'New Brunswick': 'Нью-Брансвік', 'Newfoundland and Labrador': 'Ньюфаундленд і Лабрадор', Victoria: 'Вікторія', 'South Australia': 'Південна Австралія', Ontario: 'Онтаріо', Quebec: 'Квебек', Alberta: 'Альберта', 'British Columbia': 'Британська Колумбія', Manitoba: 'Манітоба', 'Nova Scotia': 'Нова Шотландія',
   Queensland: 'Квінсленд', 'New South Wales': 'Новий Південний Уельс', 'Western Australia': 'Західна Австралія',
   Chicago: 'Чикаго', Cleveland: 'Клівленд', Minneapolis: 'Міннеаполіс', Detroit: 'Детройт', Atlanta: 'Атланта', Dallas: 'Даллас', 'San Francisco': 'Сан-Франциско', Orlando: 'Орландо', Calgary: 'Калгарі', 'San Diego': 'Сан-Дієго',
   'Los Angeles': 'Лос-Анджелес', Honolulu: 'Гонолулу', Pittsburgh: 'Піттсбург', Montreal: 'Монреаль', Seattle: 'Сіетл', Austin: 'Остін', 'Las Vegas': 'Лас-Вегас', Houston: 'Г\'юстон', Glasgow: 'Глазго', Columbus: 'Колумбус',
@@ -1785,7 +1789,7 @@ const PLACE_UA = { USA: 'США', Canada: 'Канада', UK: 'Велика Бр
   'St. Louis': 'Сент-Луїс', Sydney: 'Сідней', Buffalo: 'Баффало', 'San Antonio': 'Сан-Антоніо', Edmonton: 'Едмонтон', Amsterdam: 'Амстердам', Kobe: 'Кобе', Yokohama: 'Йокогама', 'San Jose': 'Сан-Хосе', Manchester: 'Манчестер',
   Oakland: 'Окленд', Vancouver: 'Ванкувер', 'San Juan': 'Сан-Хуан', Boston: 'Бостон', Winnipeg: 'Вінніпег', Hollywood: 'Голлівуд', Paris: 'Париж', Vienna: 'Відень', Wien: 'Відень', Moscow: 'Москва', Krakow: 'Краків',
   Baltimore: 'Балтимор', Edinburgh: 'Единбург', Hiroshima: 'Хіросіма', Kyoto: 'Кіото', Fukuoka: 'Фукуока', Portland: 'Портленд', Perth: 'Перт', 'Tel Aviv': 'Тель-Авів', Lagos: 'Лагос', Nashville: 'Нашвілл', 'New Orleans': 'Новий Орлеан',
-  Havana: 'Гавана', Plovdiv: 'Пловдив', Queens: 'Квінз', 'Salt Lake City': 'Солт-Лейк-Сіті', 'Long Island': 'Лонг-Айленд', 'Jersey City': 'Джерсі-Сіті', Louisville: 'Луїсвілл', Split: 'Спліт', Nottingham: 'Ноттінгем' };
+  Havana: 'Гавана', Plovdiv: 'Пловдив', Queens: 'Квінз', 'Salt Lake City': 'Солт-Лейк-Сіті', 'Long Island': 'Лонг-Айленд', 'Jersey City': 'Джерсі-Сіті', Louisville: 'Луїсвілл', Split: 'Спліт', Kyiv: 'Київ', Melbourne: 'Мельбурн', 'Cape Town': 'Кейптаун', Brooklyn: 'Бруклін', Nottingham: 'Ноттінгем' };
 // «ІК титул», «інтерконтинентальне чемпіонство» → зайві слова відкидаємо, скорочення розгортаємо
 const ADV_NOISE = /^(титул|чемпион|пояс|champion|title|belt)/;
 const ADV_ABBR = { 'ик': 'ic', 'юс': 'us', 'вгц': 'whc', 'митб': 'mitb', 'котр': 'kotr', 'рр': 'rr' };
@@ -3946,7 +3950,8 @@ function sgFind(q) {
     for (const k of it.keys) { if (!k) continue;
       const kn = normQ(k);
       if (kn === qn) { sc = Math.max(sc, 120); break; }
-      if (kn.startsWith(qn)) sc = Math.max(sc, 90);
+      if (qn.length >= 3 && parts.every(p => (' ' + kn + ' ').includes(' ' + p + ' '))) sc = Math.max(sc, 95);   // ціле слово («панк» → CM Punk) важливіше за початок іншого
+      else if (kn.startsWith(qn)) sc = Math.max(sc, 90);
       else if (parts.every(p => (' ' + kn).includes(' ' + p))) sc = Math.max(sc, 70);
       else if (qn.length >= 3 && kn.includes(qn)) sc = Math.max(sc, 35);
       else if (sk && sk.length >= 3 && sgSkel(kn).startsWith(sk)) sc = Math.max(sc, 22);   // «Андертейкер» ≈ «андертакер»
