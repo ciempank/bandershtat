@@ -2459,16 +2459,28 @@ const famOf = t => TITLE_FAM_OF[t] || 'other';
 const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'tag', 'wtag'];
 const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .902, wmid: .902, tag: .839, wtag: .839 }, FAM_REST = .78;
 const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
-/* Титул WCW після купівлі компанії (23.03.2001 — 09.12.2001) WWE рахує як свій: ці чемпіонства — у «Світових», решта (часів WCW) — у «Світових в інших компаніях».
-   Джерело — wwe.com/titlehistory/wcw-world-championship: Booker T 26.03 і 30.07, Kurt Angle 24.07, The Rock 19.08 і 05.11, Chris Jericho 21.10 і 09.12 */
-const WCW_WORLD = 'WCW World Heavyweight Championship', WCW_IN_WWE = { BookerT: 2, KurtAngle: 1, TheRock: 2, ChrisJericho: 2 };
+/* Титули WCW, виграні вже після купівлі компанії (23.03.2001 — до об'єднання з титулами WWF), WWE рахує як свої: ці чемпіонства — у групах WWE, решта (часів WCW) — в інших компаніях.
+   title → [родина WWE, { рестлер: скільки }]. У Notion колонка одна, сума не міняється.
+   Світовий — wwe.com/titlehistory/wcw-world-championship: Booker T 26.03 і 30.07, Kurt Angle 24.07, The Rock 19.08 і 05.11, Chris Jericho 21.10 і 09.12
+   Командний: Undertaker & Kane 07.08, Booker T & Test 25.09, Hardy Boyz 08.10, Dudley Boyz 23.10
+   США: Kanyon 24.07, Tajiri 10.09, Rhyno 23.09, Kurt Angle 22.10, Edge 12.11 (Booker T виграв 18.03, ще за WCW)
+   Cruiserweight тут нема навмисно: усі чемпіонства з 2001-го в базі вже в колонці WWE «Cruiserweight Championship» */
+const WCW_IN_WWE = {
+  'WCW World Heavyweight Championship': ['world', { BookerT: 2, KurtAngle: 1, TheRock: 2, ChrisJericho: 2 }],
+  'WCW World Tag Team Championship': ['tag', { Undertaker: 1, Kane: 1, BookerT: 1, Test: 1, JeffHardy: 1, MattHardy: 1, BubbaRayDudley: 1, DVonDudley: 1 }],
+  'WCW United States Championship': ['mid', { ChrisKanyon: 1, Tajiri: 1, Rhyno: 1, KurtAngle: 1, Edge: 1 }],
+};
 function titleFamilies(titles, key) {
-  const tl = Object.entries(titles || {}).filter(([, n]) => n > 0);
-  const own = Math.min(WCW_IN_WWE[key] || 0, (titles || {})[WCW_WORLD] || 0), rest = own ? (titles[WCW_WORLD] - own) : 0;
+  const rows = [];                                              // [родина, титул, скільки]
+  for (const [t, n] of Object.entries(titles || {})) {
+    if (!(n > 0)) continue;
+    const [fam, who] = WCW_IN_WWE[t] || [], own = Math.min((who && who[key]) || 0, n);
+    if (own) rows.push([fam, t, own]);
+    if (n > own) rows.push([famOf(t), t, n - own]);
+  }
   return TITLE_FAMILIES.map(f => {
-    const list = tl.filter(([t]) => famOf(t) === f.id && !(own && t === WCW_WORLD)).sort((a, b) => (TITLE_ORDER[a[0]] ?? 99) - (TITLE_ORDER[b[0]] ?? 99) || b[1] - a[1]);
-    if (own && f.id === 'world') list.push([WCW_WORLD, own]);
-    if (rest && f.id === 'oworld') list.unshift([WCW_WORLD, rest]);
+    const last = t => WCW_IN_WWE[t] && WCW_IN_WWE[t][0] === f.id ? 1 : 0;      // титули WCW у групах WWE — після власних
+    const list = rows.filter(r => r[0] === f.id).map(r => [r[1], r[2]]).sort((a, b) => last(a[0]) - last(b[0]) || (TITLE_ORDER[a[0]] ?? 99) - (TITLE_ORDER[b[0]] ?? 99) || b[1] - a[1]);
     return { f, list, n: list.reduce((s, [, x]) => s + x, 0) };
   }).filter(g => g.n).sort((a, b) => famRank(a.f.id) - famRank(b.f.id));
 }
