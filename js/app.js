@@ -2492,6 +2492,7 @@ function openWrestler(p) {
     facts += f('Звідки', w.from && placesOf(w).map(pl => `<button class="wp-pl" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', '));
     facts += f('Дебют у WWE', w.debut && fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому');
     info += titleFamiliesHTML(w.titles, WKEY[p.low]);
+    info += recordsHTML(wk);
     info += achievementsHTML(w.awards, TOOK_PART[wk], wk);
     info += youngProfileHTML(wk);
     const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
@@ -2667,6 +2668,59 @@ function titleHistoryHTML(t) {
     <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. Вік — на день перемоги.</div>
     <ul class="th">${list.slice(0, TH_SHOWN).map(row).join('')}</ul>
     ${list.length > TH_SHOWN ? `<details class="more-l"><summary>Показати всю історію (ще ${list.length - TH_SHOWN})</summary><ul class="th">${list.slice(TH_SHOWN).map(row).join('')}</ul></details>` : ''}`;
+}
+/* Рекорди за титулами в профілі: рахуються самі з історії титулів (js/title-history.js) і кількості чемпіонств у базі.
+   Дні й «найбільше» — лише де закінчених чемпіонств щонайменше REC_MIN; нічия — до REC_TIE рестлерів / команд, більше — рекорду нема.
+   Титул США — одна історія: дати й кількість WCW + WWE разом, тому у WCW United States лишається тільки «останній чемпіон». */
+const REC_MIN = 5, REC_TIE = 3;
+const REC_FAMS = { world: 'світових титулів WWE', wworld: 'жіночих світових титулів WWE', tag: 'командних титулів WWE', wtag: 'жіночих командних титулів WWE', mid: 'другорядних титулів WWE', wmid: 'жіночих другорядних титулів WWE', nxt: 'титулів NXT', wnxt: 'жіночих титулів NXT' };
+let REC_BY = null;
+function buildRecords() {
+  const by = {}, US = 'United States Championship', WUS = 'WCW United States Championship';
+  const put = (id, r) => { if (WRESTLERS[id]) (by[id] ||= []).push(r); };
+  // рекордсмени: [значення, ...]; best = 1 — найбільше, −1 — найменше
+  const tops = (list, val, best = 1) => { if (!list.length) return []; const m = list.reduce((a, x) => best * val(x) > best * a ? val(x) : a, val(list[0])); const t = list.filter(x => val(x) === m); return t.length <= REC_TIE ? t : []; };
+  const days = n => n ? `${n.toLocaleString('uk-UA')} ${pDays(n)}` : 'менше доби';
+  const reign = (r, type, t, sub, more) => r.who.forEach(w => put(w.id, { type, t, sub, team: r.who.length > 1, mates: r.who.filter(x => x !== w).map(x => x.nm), ...more }));
+  for (const t of Object.keys(typeof TITLE_HISTORY === 'object' ? TITLE_HISTORY : {})) {
+    const all = titleReigns(t), rs = all.filter(r => r.who), end = all[all.length - 1], y = r => r.d.slice(0, 4);
+    if (!rs.length) continue;
+    if (end.gap === 'end') reign(rs[rs.length - 1], 'last', t, `титул існував до ${fmtDate(end.d)}`);
+    if (t === WUS) continue;
+    reign(rs[0], 'first', t, `з ${fmtDate(rs[0].d)}`);
+    const done = rs.filter(r => !r.now); if (done.length < REC_MIN) continue;
+    tops(rs, r => r.days).forEach(r => reign(r, 'long', t, `${days(r.days)} · ${y(r)}${r.now ? ', триває' : ''}`));
+    tops(done, r => r.days, -1).forEach(r => reign(r, 'short', t, `${days(r.days)} · ${y(r)}`));
+    const P = {};
+    for (const r of rs) for (const w of r.who) { const p = P[w.id] ||= { id: w.id, d: 0, n: 0, gap: 0 }; if (p.n && thDays(p.end, r.d) > p.gap) { p.gap = thDays(p.end, r.d); p.g = `${p.end.slice(0, 4)} → ${y(r)}`; }
+      p.d += r.days; p.n++; p.end = isoDay(new Date(thUTC(r.d) + r.days * 864e5 + 432e5)); }
+    const ps = Object.values(P);
+    tops(ps, p => p.d).forEach(p => p.n > 1 && put(p.id, { type: 'total', t, sub: `${days(p.d)} за ${p.n} ${plural(p.n, 'чемпіонство', 'чемпіонства', 'чемпіонств')}` }));
+    tops(ps, p => p.gap).forEach(p => p.gap > 365 && put(p.id, { type: 'gap', t, sub: `${Math.floor(p.gap / 365.25)} ${pYears(Math.floor(p.gap / 365.25))} · ${p.g}` }));
+    const old = []; for (const r of rs) for (const w of r.who) if (w.born) { const a = thAge(w.born, r.d); old.push({ w, r, a, v: a[0] * 366 + a[1] }); }
+    tops(old, x => x.v).forEach(x => put(x.w.id, { type: 'old', t, sub: `${x.a[0]} ${pYears(x.a[0])} · ${y(x.r)}` }));
+    const cnt = Object.keys(WRESTLERS).map(k => { const T = WRESTLERS[k].titles || {}; return { k, n: (T[t] || 0) + (t === US ? T[WUS] || 0 : 0) }; }), top = tops(cnt, x => x.n);
+    top.forEach(x => x.n > 1 && put(x.k, { type: 'most', t, sub: `×${x.n}`, tie: top.filter(o => o !== x).map(o => WRESTLERS[o.k].name) }));
+  }
+  const fam = Object.keys(WRESTLERS).map(k => ({ k, f: Object.fromEntries(titleFamilies(WRESTLERS[k].titles, k).map(g => [g.f.id, g.n])) }));
+  for (const f in REC_FAMS) { const top = tops(fam, x => x.f[f] || 0);
+    top.forEach(x => x.f[f] > 1 && !(by[x.k] || []).some(r => r.type === 'most' && famOf(r.t) === f && r.sub === `×${x.f[f]}`) && put(x.k, { type: 'fam', fam: f, sub: `×${x.f[f]}`, tie: top.filter(o => o !== x).map(o => WRESTLERS[o.k].name) })); }
+  const T = ['fam', 'most', 'long', 'first', 'total', 'last', 'old', 'gap', 'short'], fr = r => r.fam ? -1 : famRank(famOf(r.t));
+  for (const k in by) by[k].sort((a, b) => T.indexOf(a.type) - T.indexOf(b.type) || fr(a) - fr(b) || (TITLE_ORDER[a.t] ?? 99) - (TITLE_ORDER[b.t] ?? 99));
+  return by;
+}
+const titleRecords = k => (REC_BY ||= buildRecords())[k] || [];
+const REC_SHOWN = 6;
+function recordsHTML(k) {
+  const L = titleRecords(k); if (!L.length) return '';
+  const f = FEMALE.has(k), ch = r => r.team ? (f ? 'чемпіонки' : 'чемпіони') : f ? 'чемпіонка' : 'чемпіон', adj = (r, m, w, p) => r.team ? p : f ? w : m;
+  const head = r => ({ fam: `Найбільше ${REC_FAMS[r.fam]}`, most: 'Найбільше чемпіонств', long: 'Найдовше чемпіонство', total: 'Найбільше днів з титулом', gap: 'Найдовша перерва між чемпіонствами', short: 'Найкоротше чемпіонство',
+    first: `${adj(r, 'Найперший', 'Найперша', 'Найперші')} ${ch(r)}`, last: `${adj(r, 'Останній', 'Остання', 'Останні')} ${ch(r)}`, old: `${f ? 'Найстарша чемпіонка' : 'Найстарший чемпіон'}` })[r.type];
+  const card = r => { const w = [...(r.mates || []), ...(r.tie || [])];
+    const body = `<span class="rec-i">${r.t ? beltIcon(r.t) : '🏆'}</span><div><b>${head(r)}</b>${r.t ? `<small>${esc(r.t)}</small>` : ''}<span>${esc(r.sub)}${w.length ? ` · разом з ${esc(w.join(', '))}` : ''}</span></div>`;
+    return r.t ? `<a class="yg-i rec" href="#t-${encodeURIComponent(r.t)}">${body}</a>` : `<div class="yg-i rec">${body}</div>`; };
+  return `<div class="d-h">Рекорди за титулами · ${L.length}</div><div class="yg">${L.slice(0, REC_SHOWN).map(card).join('')}</div>${L.length > REC_SHOWN
+    ? `<details class="more-l"><summary>Показати всі рекорди (ще ${L.length - REC_SHOWN})</summary><div class="yg">${L.slice(REC_SHOWN).map(card).join('')}</div></details>` : ''}`;
 }
 const norm0 = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
 function openTitle(t) {

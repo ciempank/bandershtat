@@ -1045,6 +1045,7 @@
   .yg-m { font-size: 22px; width: 30px; text-align: center; flex-shrink: 0; } .yg-i i { font-style: normal; color: var(--muted); font-size: 20px; }
   .yg-i.gold { border-color: #d4a72c; background: linear-gradient(135deg, rgba(212,167,44,.20), rgba(212,167,44,.04)); }
   .yg-i.gold b { color: #ffd34d; }
+  .rec-i { width: 44px; flex-shrink: 0; text-align: center; font-size: 26px; } .yg-i .rec-i { display: block; } .rec-i .tl-ic { width: 44px; height: 44px; margin: 0; vertical-align: top; } .rec-i svg.ic { width: 30px; height: 30px; }
   .yg-i.chance { border-style: dashed; }
   .yg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
   .k-young .k-cnt { white-space: nowrap; }
