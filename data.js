@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798026028086,
+ "updatedAt": 1798026106395,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -438,7 +438,7 @@ window.CAT_DATA = {
    "age": "10+",
    "segments": [
     "#TheRock відкриває шоу: перший RAW на Netflix",
-    "1️⃣ #RomanReigns vs #SoloSikoa (втручання #CodyRhodes #KevinOwens #SamiZayn #JacobFatu)",
+    "1️⃣ #RomanReigns vs #SoloSikoa (втручання #CodyRhodes #KevinOwens #SamiZayn #JimmyUso #JacobFatu)",
     "#TheRock та #RomanReigns після матчу",
     "#JohnCena на ринзі: прощальний тур",
     "#LoganPaul відео",
