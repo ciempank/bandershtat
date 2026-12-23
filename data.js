@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025082546,
+ "updatedAt": 1798025179459,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3451,6 +3451,19 @@ window.CAT_DATA = {
    "link": "https://t.me/c/2154937311/2270",
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
+   "segments": [
+    "#SethRollins на ринзі — промо, виклик #946 (#RoyceKeys, #BroncoNima, #LucienPrice, #CarmeloHayes, #CruzMontana, #JaidaParker) та допомога #CMPunk",
+    "1️⃣ Tag Team Match: #TheStreetProfits (#AngeloDawkins & #MontezFord) vs. #TheMiz & #KitWilson",
+    "#IrresistibleForces (#NiaJax & #LashLegend) за лаштунками — інтерв'ю з #ByronSaxton та конфронтація з #CharlotteFlair і #TatumPaxley",
+    "2️⃣ Singles Match: #TrickWilliams vs. #DamianPriest",
+    "#CodyRhodes за лаштунками — інтерв'ю з #ByronSaxton щодо #BaronCorbin",
+    "#SamiZayn, #JohnnyGargano і #CandiceLeRae на ринзі — промо та поява #KevinOwens",
+    "#SethRollins і #CMPunk за лаштунками — інтерв'ю з #ByronSaxton",
+    "3️⃣ Singles Match: #Paige vs. #BlakeMonroe — присутність #ChelseaGreen та втручання #TiffanyStratton",
+    "#Giulia, #Danhausen і #RickySaints за лаштунками — сегмент",
+    "#946 (#RoyceKeys, #BroncoNima, #LucienPrice, #CarmeloHayes, #CruzMontana, #JaidaParker) за лаштунками — звернення щодо #CMPunk і #SethRollins",
+    "4️⃣ Singles Match: #CodyRhodes vs. #BaronCorbin"
+   ],
    "extraLinks": [
     {
      "label": "▶ 480p",
