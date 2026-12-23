@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025250647,
+ "updatedAt": 1798025292125,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3387,19 +3387,19 @@ window.CAT_DATA = {
    "quality": "1080p · 50fps",
    "age": "14+",
    "segments": [
-    "00:01:00 — #SethRollins на ринзі — промо після поразки та конфронтація з #946 (#RoyceKeys, #CarmeloHayes, #CruzMontana, #JaidaParker, #Nima, #Price)",
+    "00:01:00 — #SethRollins на ринзі — промо після поразки та конфронтація з #The946 (#RoyceKeys, #CarmeloHayes, #CruzMontana, #JaidaParker, #Nima, #Price)",
     "00:13:00 — #RoyceKeys за лаштунками — вимога матчу проти #SethRollins у #AdamPearce",
-    "00:13:38 — 1️⃣ Women's World Championship #1 Contender's Match: #Bayley vs. #StephanieVaquer",
+    "00:13:38 — 1️⃣ Women's World Championship #1 Contender's Match: #Bayley vs #StephanieVaquer",
     "00:16:35 — #ReyMysterio за лаштунками — розмова з #SethRollins щодо допомоги проти #946",
     "00:17:20 — #DominikMysterio і #LivMorgan — відеозвернення до #LAKnight",
     "00:18:15 — #LAKnight за лаштунками — інтерв'ю з #JackieRedmond",
     "00:19:45 — #ReyMysterio за лаштунками — розмова з #SethRollins щодо командного виклику",
-    "00:21:35 — 2️⃣ Tag Team Match: #946 (#CruzMontana & #CarmeloHayes) vs. #LosAmericanos (#BravoAmericano & #RayoAmericano)",
+    "00:21:35 — 2️⃣ Tag Team Match: #The946 (#CruzMontana & #CarmeloHayes) vs #LosAmericanos (#BravoAmericano & #RayoAmericano)",
     "00:30:05 — #ReyMysterio і #SethRollins за лаштунками — розмова біля медпункту",
     "00:31:15 — #ChadGable на ринзі — промо після здобуття титулу та напад #EthanPage",
-    "00:38:01 — 3️⃣ Singles Match: #LAKnight vs. #JDMcDonagh",
+    "00:38:01 — 3️⃣ Singles Match: #LAKnight vs #JDMcDonagh",
     "00:49:35 — #RoxannePerez за лаштунками — розмова з #BeckyLynch та втручання #RaquelRodriguez",
-    "00:50:35 — 4️⃣ Singles Match: #SethRollins vs. #RoyceKeys — дискваліфікація, втручання #946, #ReyMysterio та #TheBloodline (#TheUsos (#JimmyUso & #JeyUso), #SoloSikoa)"
+    "00:50:35 — 4️⃣ Singles Match: #SethRollins vs #RoyceKeys — дискваліфікація, втручання #946, #ReyMysterio та #TheBloodline (#TheUsos (#JimmyUso & #JeyUso), #SoloSikoa)"
    ],
    "extraLinks": [
     {
