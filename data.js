@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025350901,
+ "updatedAt": 1798025450359,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -335,12 +335,18 @@ window.CAT_DATA = {
    "age": "16+",
    "segments": [
     "00:00:03 — Початок шоу",
-    "00:04:55 — 1️⃣ WWE World Heavyweight Title Match: #RomanReigns (c) vs. #LAKnight",
-    "00:43:02 — 946 та The Bloodline побилися на арені",
-    "00:47:17 — 2️⃣ Money In The Bank Ladder Match: #JacyJayne vs. #RoxannePerez vs. #TiffanyStratton vs. #LashLegend vs. #SolRuca vs. #LolaVice",
-    "01:13:21 — 3️⃣ #BronsonReed vs. #ObaFemi",
-    "01:31:42 — 4️⃣ WWE Women's World Title Triple Threat Match: #StephanieVaquer (c) vs. #BeckyLynch vs. #LivMorgan",
-    "01:57:14 — 5️⃣ Money In The Bank Ladder Match: #CMPunk vs. #KevinOwens vs. #Penta vs. #BronBreakker vs. #TrickWilliams (w/#LilYachty) vs. #JeVonEvans"
+    "00:04:55 — 1️⃣ WWE World Heavyweight Title Match: #RomanReigns (c) vs #LAKnight",
+    "00:43:02 — #The946 та #TheBloodline побилися на арені",
+    "00:47:17 — 2️⃣ Money In The Bank Ladder Match: #JacyJayne vs #RoxannePerez vs #TiffanyStratton vs #LashLegend vs #SolRuca vs #LolaVice",
+    "01:13:21 — 3️⃣ #BronsonReed vs #ObaFemi",
+    "01:31:42 — 4️⃣ WWE Women's World Title Triple Threat Match: #StephanieVaquer (c) vs #BeckyLynch vs #LivMorgan",
+    "01:57:14 — 5️⃣ Money In The Bank Ladder Match: #CMPunk vs #KevinOwens vs #Penta vs #BronBreakker vs #TrickWilliams (w/#LilYachty) vs #JeVonEvans"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2175"
+    }
    ]
   },
   "2026-08-02-rs83qm": {
