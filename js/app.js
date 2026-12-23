@@ -124,6 +124,7 @@ for (const old in KEY_FIX) {
   if (CAT.wrestlers[old]) { CAT.wrestlers[k] = { ...CAT.wrestlers[old], ...(CAT.wrestlers[k] || {}) }; delete CAT.wrestlers[old]; }
   for (const n in UA_NAMES) UA_NAMES[n] = Array.isArray(UA_NAMES[n]) ? UA_NAMES[n].map(x => x === old ? k : x) : UA_NAMES[n] === old ? k : UA_NAMES[n];
   if (typeof YOUNG === 'object') for (const id in YOUNG) { const t = YOUNG[id]; t.held = t.held.map(x => x === old ? k : x); t.top.forEach(x => { if (x[1] === old) x[1] = k; }); }
+  if (typeof TITLE_PEOPLE === 'object') for (const n in TITLE_PEOPLE) if (TITLE_PEOPLE[n][0] === old) TITLE_PEOPLE[n][0] = k;
 }
 for (const k in WRESTLERS) { const r = RELATIONS[WRESTLERS[k].name]; if (r && !WRESTLERS[k].links) WRESTLERS[k].links = r; }   // «Родина та зв'язки»
 const BUILTIN_W = {};   // як було до правок — щоб у правці зберігати лише різницю
