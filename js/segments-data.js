@@ -5571,7 +5571,6 @@ const EXTRA_SEGMENTS = {
 "p415": [[], ["#TripleH вручає новий титул"], [], ["#SamiZayn та #KevinOwens бекстейдж", "Make-A-Wish у Саудівській Аравії"], [], ["#SethRollins інтерв'ю"], ["#SamiZayn вітає глядачів арабською"], []],
 "p411": [[], [], ["#DamianPriest інтерв'ю"], ["Повертається #DrewMcIntyre"], ["#JohnCena на ринзі, виходить #GraysonWaller"], [], ["#FinnBalor та #DamianPriest сперечаються після матчу", "#SamiZayn та #KevinOwens інтерв'ю"], []],
 "p423": [["Kid Rock відкриває шоу"], [], ["#BrockLesnar та #CodyRhodes після матчу"], [], [], [], ["#AlphaAcademy бекстейдж, підходить #TheMiz"], ["#IyoSky, #Bayley та #DakotaKai після матчу"], []],
-"p428": [[], ["#TrishStratus та #ZoeyStark після матчу", "#JohnCena на ринзі, виходить #TheMiz"], ["#JohnCena та #LAKnight після матчу"], ["#BeckyLynch інтерв'ю, підходить #TiffanyStratton"], [], ["The Grayson Waller Effect: #CodyRhodes, виходить #JeyUso"], ["#JohnCena бере інтерв'ю у #FinnBalor та #DamianPriest"], []],
 "p472": [["#PatMcAfee відкриває шоу"], ["#WadeBarrett та #BookerT бекстейдж, підходить #XavierWoods"], ["#XavierWoods пригощає коментаторів піцою"], ["#LAKnight прибуває на арену", "#PatMcAfee на ринзі"], ["#JohnCena та #LAKnight після матчу", "#FinnBalor та #DamianPriest бекстейдж"], []],
 "p477": [[], ["#DamianPriest намагається використати валізу, підбігає #SamiZayn"], [], ["#JohnCena після матчу", "Miz TV: Ibrahim al-Hajjaj, виходить #GraysonWaller", "#LoganPaul у пустелі на багі"], ["#LoganPaul та #ReyMysterio після матчу", "#BiancaBelair інтерв'ю"], ["#KairiSane та #IyoSky нападають на #BiancaBelair"], [], []],
 "p482": [["#SantosEscobar інтерв'ю"], ["#PrettyDeadly, #PiperNiven, #ChelseaGreen, #AkiraTozawa, #MaxxineDupri та #Otis бекстейдж, повертається #RTruth", "#SamiZayn та #JeyUso бекстейдж: про #RandyOrton"], ["#TheJudgmentDay бекстейдж"], ["#TheNewDay, #DamianPriest та #DrewMcIntyre на парковці"], ["#SethRollins, #JeyUso, #SamiZayn та #CodyRhodes бекстейдж"], []],
@@ -5610,13 +5609,10 @@ const EXTRA_SEGMENTS = {
 "p1574": [["The Highlight Reel: #ChrisJericho, #MuhammadHassan та #KhosrowDaivari, виходить #ChrisBenoit", "#TripleH та #RicFlair бекстейдж"], ["#RandyOrton та #StacyKeibler бекстейдж", "#RandyOrton на ринзі, виходить #TripleH", "#TripleH та #Batista бекстейдж", "#ShawnMichaels: інтерв'ю з #JonathanCoachman, підходить #EricBischoff"], [], ["#TripleH, #RicFlair та #Batista бекстейдж"], ["#TrishStratus на ринзі: про #Lita, виходить #Kane"], []],
 "p1545": [[], ["#Heidenreich та #PaulHeyman бекстейдж", "#Carlito збирає підписи проти #TeddyLong"], ["#Carlito та Joy Giovanni біля рингу", "#PaulHeyman, #Heidenreich та #TeddyLong бекстейдж", "#KurtAngle та Amy Weber бекстейдж"], ["#DanielPuder, #TorrieWilson та #JackieGayda бекстейдж", "Реп-батл: #JohnCena проти #KenzoSuzuki та #Hiroko"], ["#KurtAngle, Joy Giovanni та #BigShow: сутичка за лаштунками й на ринзі", "#JBL, #OrlandoJordan та Amy Weber бекстейдж", "#Heidenreich та #PaulHeyman бекстейдж"], []],
 "p587": [[], ["#Christian та #Edge бекстейдж"], ["#BethPhoenix, Rosa Mendes та #SantinoMarella бекстейдж"], [], ["#RandyOrton інтерв'ю", "Santina Marella, #TheGreatKhali, Ranjin Singh та #JimRoss, виходить #BethPhoenix"], [], []],
-"p576": [[], ["#ShaneMcMahon, #Umaga та #VinceMcMahon бекстейдж"], ["#Edge інтерв'ю, підходить #MrKennedy"], ["#JohnCena та #RandyOrton бекстейдж, підходить #RonSimmons"], ["#VinceMcMahon та #ShaneMcMahon зустрічають #Sabu, #RobVanDam, #TheSandman та #TommyDreamer"], [], []],
 "p632": [[], ["#JackSwagger та #MVP інтерв'ю"], ["#ChrisJericho та #BigShow на ринзі: про знаменитостей"], ["#CMPunk інтерв'ю"], [], [], ["#VladimirKozlov, #EzekielJackson та #WilliamRegal нападають на #Christian"], [], ["#Undertaker повертається й нападає на #CMPunk"]],
-"p645": [[], [], [], ["#VinceMcMahon та John Laurinaitis бекстейдж"], ["#AlbertoDelRio інтерв'ю"], [], ["#VinceMcMahon, #AlbertoDelRio та #CMPunk після матчу"]],
 "p914": [[], ["#RandyOrton та #CodyRhodes бекстейдж"], ["#ChrisJericho та #BigShow бекстейдж, підходить #RTruth", "#RandyOrton та #TedDiBiase бекстейдж"], ["#RandyOrton, #CodyRhodes, #TedDiBiase та #Sheamus після матчу", "#MichelleMcCool промо перед матчем"], ["#MickieJames, #MichelleMcCool та #Layla після матчу: торт"], ["#ShawnMichaels, #Kane та #TripleH бекстейдж"], []],
 "p932": [[], ["#VinceMcMahon, #JohnCena та #Batista: матч за титул одразу після клітки"], ["#GailKim та #Maryse бекстейдж"], ["#TheMiz інтерв'ю про #NXT", "#WilliamRegal на ринзі, виходить #Edge"], [], []],
 "p1200": [["#MichaelCole про стан #JerryLawler, повертається #JBL", "#TheMiz промо перед матчем"], ["#TitusONeil, #DarrenYoung та #EveTorres бекстейдж", "#Kaitlyn після нападу за лаштунками"], ["#Kane та #DanielBryan сперечаються після матчу"], ["#AlbertoDelRio, #DavidOtunga та Ricardo Rodriguez бекстейдж"], [], ["#Kane, #DanielBryan, Dr. Shelby та #AJLee бекстейдж", "#BookerT: рішення щодо Brogue Kick"], ["#PaulHeyman представляє #CMPunk"], []],
-"p533": [[], ["John Laurinaitis та його команда бекстейдж, підходить #DavidOtunga"], ["#SantinoMarella та #MickFoley бекстейдж, підходить #RonSimmons"], [], ["#ShawnMichaels інтерв'ю"], ["#Undertaker, #ShawnMichaels та #TripleH після матчу", "Зала слави 2012 на сцені"], ["#EveTorres та #ZackRyder після матчу", "John Laurinaitis та #CMPunk бекстейдж"], ["Brodus Clay та його матуся: танці на сцені", "Виступ Machine Gun Kelly", "Виступ #FloRida"], []],
 "p1005": [["#GeneOkerlund виконує гімн США", "#TitoSantana та #TheExecutioner інтерв'ю"], ["#SDJones та #KingKongBundy з #JimmyHart інтерв'ю"], ["#MattBorne та #RickySteamboat інтерв'ю"], ["#DavidSammartino та #BrunoSammartino інтерв'ю", "#BrutusBeefcake та #JohnnyValiant інтерв'ю"], ["#GregValentine, #JimmyHart та #TheJunkyardDog інтерв'ю"], ["#TheIronSheik, #NikolaiVolkoff та #FreddieBlassie інтерв'ю", "#BarryWindham, #MikeRotundo та #CaptainLouAlbano інтерв'ю"], ["#BigJohnStudd та #BobbyHeenan інтерв'ю"], ["#AndreTheGiant інтерв'ю", "#WendiRichter та Cyndi Lauper інтерв'ю", "#LeilaniKai та #TheFabulousMoolah інтерв'ю"], ["#WendiRichter та Cyndi Lauper інтерв'ю", "Billy Martin, Liberace та Muhammad Ali на ринзі"], ["#HulkHogan, #MrT та #JimmySnuka інтерв'ю"]],
 "p512": [[], ["#ShaneMcMahon прибуває на арену"], ["#TrishStratus, Linda McMahon та #StephanieMcMahon бекстейдж"], ["#Edge, #Christian та #KurtAngle бекстейдж"], ["#MickFoley: інтерв'ю з #MichaelCole", "#SteveAustin прибуває на арену"], ["#WilliamRegal та Kamala бекстейдж", "#KurtAngle інтерв'ю, нападає #ChrisBenoit"], ["#VinceMcMahon та #TrishStratus бекстейдж"], [], ["#GeneOkerlund та #BobbyHeenan приєднуються до коментаторів"], ["#SgtSlaughter та #TheIronSheik після матчу"], [], ["#VinceMcMahon та #SteveAustin після матчу"]],
 "p543": [[], ["#JonathanCoachman та #EricBischoff: пошуки #Undertaker", "#RandyOrton промо про #MickFoley та #TheRock"], ["#JonathanCoachman, #GeneOkerlund, #BobbyHeenan, #TheFabulousMoolah та #MaeYoung бекстейдж"], ["#MickFoley інтерв'ю, підходить #TheRock"], ["Зала слави 2004 на сцені"], ["#EddieGuerrero та #ChrisBenoit бекстейдж"], [], ["#VinceMcMahon дякує глядачам"], ["Відео про повернення #Edge", "#JesseVentura бере інтерв'ю у Donald Trump"], [], [], [], ["#EddieGuerrero виходить на ринг після матчу"]],
@@ -5624,4 +5620,55 @@ const EXTRA_SEGMENTS = {
 "p1552": [[], ["#Christian, #TysonTomko та #Edge бекстейдж"], [], ["#MuhammadHassan та #KhosrowDaivari інтерв'ю"], ["#Batista інтерв'ю, підходить #RandyOrton", "#StacyKeibler, #Maria та #ChristyHemme біля басейну"], ["#Batista та #TripleH бекстейдж"], []],
 "p885": [["#AlbertoDelRio, Ricardo Rodriguez та #BretHart бекстейдж"], ["#DolphZiggler, #AJLee та #BigE інтерв'ю"], ["#Kane, #DanielBryan та Vickie Guerrero бекстейдж: номери на Royal Rumble", "#DolphZiggler промо перед матчем"], ["#TheRock інтерв'ю"], []],
 "p907": [["#StephanieMcMahon відкриває шоу"], [], [], [], []]
+};
+/* Учасники Royal Rumble / Battle Royal, де в карді автора лише назва матчу (за абеткою; кілька — по черзі в карді) */
+const ROYAL_PEOPLE = {
+"p423": [
+"#AJStyles vs #ApolloCrews vs #AustinTheory vs #BronsonReed vs #Butch vs #CameronGrimes vs #ChadGable vs #Erik vs #GiovanniVinci vs #GraysonWaller vs #Ivar vs #JDMcDonagh vs #KarrionKross vs #LAKnight vs #LudwigKaiser vs #MattRiddle vs #TheMiz vs #Omos vs #Otis vs #RickBoogs vs #RidgeHolland vs #SantosEscobar vs #Sheamus vs #ShinsukeNakamura vs #TommasoCiampa"
+],
+"p493": [
+"#AngeloDawkins vs #AustinTheory vs #BaronCorbin vs #BobbyLashley vs #BookerT vs #BraunStrowman vs #BrockLesnar vs #ChadGable vs #CodyRhodes vs #DamianPriest vs #DominikMysterio vs #DrewMcIntyre vs #Edge vs #Elias vs #FinnBalor vs #Gunther vs #JohnnyGargano vs #KarrionKross vs #KofiKingston vs #LoganPaul vs #TheMiz vs #MontezFord vs #Omos vs #Otis vs #ReyMysterio vs #Ricochet vs #SantosEscobar vs #SethRollins vs #Sheamus vs #XavierWoods",
+"#Asuka vs #BFab vs #Bayley vs #BeckyLynch vs #CandiceLeRae vs #ChelseaGreen vs #DakotaKai vs #DanaBrooke vs #Emma vs #IndiHartwell vs #IyoSky vs #LaceyEvans vs #LivMorgan vs #MichelleMcCool vs #Michin vs #Natalya vs #NiaJax vs #NikkiCross vs #PiperNiven vs #RaquelRodriguez vs #RheaRipley vs #RoxannePerez vs #ShaynaBaszler vs #Shotzi vs #SonyaDeville vs #Tamina vs #TeganNox vs #XiaLi vs #ZelinaVega vs #ZoeyStark"
+],
+"p538": [
+"#AlbaFyre vs #Asuka vs #Bayley vs #BeckyLynch vs #BiancaBelair vs #CandiceLeRae vs #ChelseaGreen vs #IndiHartwell vs #IvyNile vs #JadeCargill vs #JordynneGrace vs #KairiSane vs #KatanaChance vs #KaydenCarter vs #LivMorgan vs #MaxxineDupri vs #Michin vs #Naomi vs #Natalya vs #NiaJax vs #PiperNiven vs #RoxannePerez vs #ShaynaBaszler vs #Shotzi vs #TeganNox vs #TiffanyStratton vs #Valhalla vs #XiaLi vs #ZelinaVega vs #ZoeyStark",
+"#Andrade vs #AustinTheory vs #BobbyLashley vs #BronBreakker vs #BronsonReed vs #Carlito vs #CarmeloHayes vs #CMPunk vs #CodyRhodes vs #DamianPriest vs #DominikMysterio vs #DrewMcIntyre vs #FinnBalor vs #GraysonWaller vs #Gunther vs #Ivar vs #JDMcDonagh vs #JeyUso vs #JimmyUso vs #KarrionKross vs #KofiKingston vs #LudwigKaiser vs #TheMiz vs #Omos vs #PatMcAfee vs #RTruth vs #Ricochet vs #SamiZayn vs #SantosEscobar vs #ShinsukeNakamura"
+],
+"p512": [
+"#BrotherLove vs #BushwhackerButch vs #BushwhackerLuke vs #DoinkTheClown vs #DukeDroese vs #Earthquake vs #GobbledyGooker vs #TheGoon vs #HillbillyJim vs #TheIronSheik vs #JimCornette vs #Kamala vs #KimChee vs #MichaelHayes vs #NikolaiVolkoff vs #OneManGang vs #RepoMan vs #SgtSlaughter vs #Tugboat"
+],
+"p562": [
+"#AlbertoDelRio vs #BigE vs #BigShow vs #BradMaddox vs #BrodusClay vs #Cesaro vs #CodyRhodes vs #DamienSandow vs #DarrenYoung vs #DavidOtunga vs #DolphZiggler vs #DrewMcIntyre vs #Fandango vs #Goldust vs #TheGreatKhali vs #HeathSlater vs #JinderMahal vs #JustinGabriel vs #KofiKingston vs #MarkHenry vs #TheMiz vs #RTruth vs #ReyMysterio vs #SantinoMarella vs #Sheamus vs #SinCara vs #TitusONeil vs #TysonKidd vs #XavierWoods vs #YoshiTatsu vs #ZackRyder"
+],
+"p794": [
+"#AlbaFyre vs #BiancaBelair vs #IslaDawn vs #IvyNile vs #IyoSky vs #JadeCargill vs #KairiSane vs #KatanaChance vs #KaydenCarter vs #LyraValkyria vs #MaxxineDupri vs #Natalya vs #ShaynaBaszler vs #SonyaDeville vs #ZelinaVega"
+],
+"p885": [
+"#BoDallas vs #BrodusClay vs #Cesaro vs #ChrisJericho vs #CodyRhodes vs #DamienSandow vs #DanielBryan vs #DarrenYoung vs #DavidOtunga vs #DolphZiggler vs #DrewMcIntyre vs #TheGodfather vs #Goldust vs #TheGreatKhali vs #HeathSlater vs #JinderMahal vs #JohnCena vs #Kane vs #KofiKingston vs #TheMiz vs #RandyOrton vs #ReyMysterio vs #Ryback vs #SantinoMarella vs #Sheamus vs #SinCara vs #Tensai vs #TitusONeil vs #WadeBarrett vs #ZackRyder"
+],
+"p907": [
+"#AlexaBliss vs #BFab vs #Bayley vs #BiancaBelair vs #CandiceLeRae vs #CharlotteFlair vs #ChelseaGreen vs #Giulia vs #IvyNile vs #IyoSky vs #JaidaParker vs #JordynneGrace vs #LashLegend vs #LivMorgan vs #LyraValkyria vs #MaxxineDupri vs #Michin vs #Naomi vs #Natalya vs #NiaJax vs #NikkiBella vs #PiperNiven vs #RaquelRodriguez vs #RoxannePerez vs #ShaynaBaszler vs #SonyaDeville vs #StephanieVaquer vs #TrishStratus vs #ZelinaVega vs #ZoeyStark",
+"#AJStyles vs #Andrade vs #BraunStrowman vs #BronBreakker vs #CarmeloHayes vs #ChadGable vs #CMPunk vs #DamianPriest vs #DominikMysterio vs #DrewMcIntyre vs #FinnBalor vs IShowSpeed vs #JacobFatu vs #JeyUso vs #JimmyUso vs #JoeHendry vs #JohnCena vs #LAKnight vs #LoganPaul vs #LudwigKaiser vs #TheMiz vs #Otis vs #Penta vs #ReyMysterio vs #RomanReigns vs #SamiZayn vs #SantosEscobar vs #SethRollins vs #Sheamus vs #ShinsukeNakamura"
+],
+"p914": [
+"#Batista vs #BethPhoenix vs #BigShow vs #Carlito vs #ChrisJericho vs #ChrisMasters vs #CMPunk vs #CodyRhodes vs #DolphZiggler vs #DrewMcIntyre vs #Edge vs #EvanBourne vs #TheGreatKhali vs #JackSwagger vs #JohnCena vs #JohnMorrison vs #JTG vs #Kane vs #KofiKingston vs #MarkHenry vs #MattHardy vs #TheMiz vs #MVP vs #RTruth vs #ShawnMichaels vs #SheltonBenjamin vs #TedDiBiase vs #TripleH vs #YoshiTatsu vs #ZackRyder"
+],
+"p1051": [
+"#AkiraTozawa vs #Andrade vs #Angel vs #AustinTheory vs #Berto vs #BrutusCreed vs #Carlito vs #CarmeloHayes vs #ChadGable vs #CruzDelToro vs #DragonLee vs #EltonPrince vs #GraysonWaller vs #JoaquinWilde vs #JuliusCreed vs #KarrionKross vs #KitWilson vs #LudwigKaiser vs #TheMiz vs #Otis vs #PeteDunne vs #RTruth vs #ReyFenix vs #SantosEscobar vs #ShinsukeNakamura vs #TylerBate"
+],
+"p1256": [
+"#AlbaFyre vs #BFab vs #CandiceLeRae vs #ChelseaGreen vs #Giulia vs #IvyNile vs #IzziDame vs #JaidaParker vs #KelaniJordan vs #LashLegend vs #LolaVice vs #MaxxineDupri vs #Michin vs #Natalya vs #NiaJax vs #NikkiBella vs #PiperNiven vs #StephanieVaquer vs #TatumPaxley vs #ZelinaVega"
+],
+"p1443": [
+"#AJStyles vs #AkiraTozawa vs #DominikMysterio vs #DragonLee vs #ElGrandeAmericano vs #FinnBalor vs #GraysonWaller vs #Ivar vs #JDMcDonagh vs #JeyUso vs #JimmyUso vs #KofiKingston vs #LAKnight vs #Otis vs #Penta vs #Rusev vs #Sheamus"
+],
+"p1754": [
+"#AliciaFox vs #BethPhoenix vs #BrieBella vs #EveTorres vs #GailKim vs #JillianHall vs #JoyGiovanni vs #KatieLeaBurchill vs #KellyKelly vs #Layla vs #Maria vs #Maryse vs #Melina vs #MichelleMcCool vs #MickieJames vs #MissJackie vs #MollyHolly vs #Natalya vs #NikkiBella vs #RosaMendes vs #SantinaMarella vs #Sunny vs #Tiffany vs #TorrieWilson vs #Victoria"
+],
+"p1810": [
+"#AkiraTozawa vs #AleisterBlack vs #AlexShelley vs #Angel vs #ApolloCrews vs #Axiom vs #Berto vs #ChrisSabin vs #CruzDelToro vs #ElGrandeAmericano vs #IljaDragunov vs #JoaquinWilde vs #JoeHendry vs #JohnnyGargano vs #KitWilson vs #LaParka vs #MattCardona vs #NathanFrazer vs #TheOriginalElGrandeAmericano vs #Otis vs #PsychoClown vs #ReyFenix vs #RoyceKeys vs #ShilohHill vs #ShinsukeNakamura vs #TallaTonga"
+],
+"a270": [
+"#AnthonyBowens vs #Bandido vs #DanielGarcia vs #ElClon vs #KevinKnight vs #MikeBailey vs #Pac vs #Rush vs #TommasoCiampa vs #WheelerYuta"
+]
 };

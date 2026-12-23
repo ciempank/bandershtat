@@ -425,6 +425,14 @@ if (typeof EXTRA_SEGMENTS === 'object') for (const v of VIDEOS) {
   const x = EXTRA_SEGMENTS[vidOf(v)], s = v.segments || [];
   if (x && s.length === x.length - 1 && s.every(l => OWN_MATCH.test(l))) v.segments = [...x[0], ...s.flatMap((l, i) => [l, ...x[i + 1]])];
 }
+/* Royal Rumble / Battle Royal без учасників у карді автора — дописуємо їх (ROYAL_PEOPLE). Якщо автор сам указав імена — не чіпаємо. */
+const ROYAL_LINE = /rumble match|battle ?royal|корол\S* битва|каз[иі]но.роял/i;
+if (typeof ROYAL_PEOPLE === 'object') for (const v of VIDEOS) {
+  const x = ROYAL_PEOPLE[vidOf(v)]; if (!x) continue;
+  const at = (v.segments || []).flatMap((s, i) => ROYAL_LINE.test(s) && !/#\p{L}/u.test(s) ? [i] : []);
+  if (at.length === x.length) { v.segments = [...v.segments]; at.forEach((i, k) => {
+    const [, a, b] = v.segments[i].match(/^(.*?)(\s*(?:[0-9]️?⃣|\p{Extended_Pictographic}️?)\s*;)?$/u); v.segments[i] = `${a}: ${x[k]}${b || ''}`; }); }
+}
 VIDEOS.forEach(v => {
   if (v.title) v.title = camelNames(TITLE_FIX[v.title] || v.title);
   if (v.segments) v.segments = v.segments.map(tidyText);
