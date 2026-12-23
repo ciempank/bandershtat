@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013896163,
+ "updatedAt": 1798013906154,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2135,13 +2135,14 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров",
    "quality": "1080p · 60fps",
    "age": "14+",
+   "pick": true,
    "segments": [
-    "1️⃣ #AlexaBliss, #Asuka & #BiancaBelair vs. #Bayley, #DakotaKai & #IYOSKY",
-    "2️⃣ #Gunther vs. #Sheamus",
-    "3️⃣ #LivMorgan vs. #ShaynaBaszler",
-    "4️⃣ #Edge & #ReyMysterio vs. #DamianPriest & #FinnBalor",
-    "5️⃣ #SethRollins vs. #MattRiddle",
-    "6️⃣ #RomanReigns vs. #DrewMcIntyre"
+    "1️⃣ #AlexaBliss, #Asuka & #BiancaBelair vs #Bayley, #DakotaKai & #IYOSKY",
+    "2️⃣ #Gunther vs #Sheamus",
+    "3️⃣ #LivMorgan vs #ShaynaBaszler",
+    "4️⃣ #Edge & #ReyMysterio vs #DamianPriest & #FinnBalor",
+    "5️⃣ #SethRollins vs #MattRiddle",
+    "6️⃣ #RomanReigns vs #DrewMcIntyre"
    ]
   },
   "p490": {
