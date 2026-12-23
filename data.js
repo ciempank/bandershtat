@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798006999451,
+ "updatedAt": 1798007885645,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4531,6 +4531,44 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2262"
+    }
+   ]
+  },
+  "p1724": {
+   "title": "WrestleMania 32",
+   "category": "PLE",
+   "date": "2016-04-03",
+   "poster": "posters/t/1724.webp",
+   "link": "https://t.me/c/2154937311/1724",
+   "subtitle": "Реслманія 32",
+   "hosts": "Андрєєв, Нікіфоров, Безлад, Руся",
+   "quality": "1080p",
+   "age": "14+",
+   "segments": [
+    "00:03 — Інтро",
+    "04:43 — 1️⃣ WWE Intercontinental Title Seven Way Ladder Match: #KevinOwens vs #SamiZayn vs #TheMiz vs #DolphZiggler vs #ZackRyder vs #SinCara vs #Stardust",
+    "26:41 — 2️⃣ #ChrisJericho vs #AJStyles",
+    "51:21 — Інтерв'ю з Заком Райдером",
+    "52:42 — 3️⃣ Six Man Tag Team Match: #TheNewDay (#BigE #XavierWoods #KofiKingston) vs #TheLeagueOfNations (#Sheamus #AlbertoDelRio #Rusev)",
+    "01:08:27 — #StoneCold, #ShawnMichaels та #MickFoley вийшли на Манію в Техасі",
+    "01:16:41 — 4️⃣ No Holds Barred Street Fight: #BrockLesnar (w/#PaulHeyman) vs #DeanAmbrose",
+    "01:38:34 — Промо Шейн'ОМака",
+    "01:41:09 — Зал Слави",
+    "01:43:52 — #Lita презентує новий жіночий титул",
+    "01:45:05 — 5️⃣ WWE Women's Title Triple Threat Match: #BeckyLynch vs #SashaBanks vs #CharlotteFlair",
+    "02:13:15 — 6️⃣ Hell In A Cell Match: #ShaneMcMahon vs #Undertaker",
+    "03:01:22 — 7️⃣ Andre The Giant Memorial Battle Royal — #DiamondDallasPage vs #Tatanka vs #RTruth vs #Kane vs #MarkHenry vs #DamienSandow vs #BigShow vs #Goldust vs #Fandango vs #Konnor vs #DarrenYoung vs #HeathSlater vs #JackSwagger vs #Viktor vs #CurtisAxel vs #BoDallas vs #AdamRose vs #TylerBreeze vs #ShaquilleONeal vs #BaronCorbin",
+    "03:14:49 — Скеля повертається",
+    "03:25:46 — #TheWyattFamily (#BrayWyatt #ErickRowan #BraunStrowman) перебиває Скелю",
+    "03:35:18 — 8️⃣ #TheRock vs #ErickRowan",
+    "03:36:59 — #JohnCena повертається на допомогу Скелі",
+    "03:40:53 — 9️⃣ WWE World Heavyweight Title Match: #TripleH (c) vs #RomanReigns",
+    "04:25:09 — Рекап WrestleMania 32"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1723"
     }
    ]
   }
