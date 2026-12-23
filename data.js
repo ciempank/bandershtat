@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013730763,
+ "updatedAt": 1798013745217,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4732,6 +4732,39 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1742"
+    }
+   ]
+  },
+  "p1600": {
+   "title": "Royal Rumble 2005",
+   "category": "PLE",
+   "date": "2005-01-30",
+   "poster": "posters/t/1600.webp",
+   "link": "https://t.me/c/2154937311/1600",
+   "subtitle": "Королівська Битва 2005",
+   "hosts": "Нікіфоров, Андрєєв",
+   "quality": "1080p",
+   "age": "14+",
+   "pick": true,
+   "segments": [
+    "1️⃣ (02:17) #ShawnMichaels vs #Edge",
+    "23:48 — Едді та Рік тягнуть номери",
+    "26:33 — Два шизіка зустрілись",
+    "2️⃣ (27:56) #Heidenreich vs #Undertaker — Casket Match",
+    "52:31 — Едді повертає номер Ріку та Еволюція свариться",
+    "54:39 — Крістіан та Джон Сіна влаштували реп батл",
+    "3️⃣ (57:44) #JBL (c) vs #KurtAngle vs #BigShow — WWE Heavyweight Title Triple Threat Match",
+    "01:16:13 — #Carlito хоче щоб Батіста підписав петицію",
+    "01:17:14 — Бішофф забороняє Еволюції бути біля рингу",
+    "4️⃣ (01:18:24) #TripleH (c) vs #RandyOrton — World Heavyweight Title Match",
+    "01:49:54 — Курт вкрав номер у #Nunzio",
+    "01:50:22 — П'яний чемпіон WWE",
+    "5️⃣ (01:54:00) #HardcoreHolly vs #SimonDean vs #MarkJindrak vs #OrlandoJordan vs #MuhammadHassan vs #Kane vs #TheHurricane vs #JonathanCoachman vs #EddieGuerrero vs #Scotty2Hotty vs #CharlieHaas vs #KurtAngle vs #ChrisBenoit vs #ReyMysterio vs #BookerT vs #JohnCena vs #ChrisJericho vs #ShawnMichaels vs #ReneDupree vs #Christian (w/#TysonTomko) vs #SheltonBenjamin vs #LutherReigns vs #Edge vs #Batista vs #PaulLondon vs #Viscera vs #RicFlair vs #KenzoSuzuki vs #GeneSnitsky vs #DanielPuder (Royal Rumble Match)"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1599"
     }
    ]
   }
