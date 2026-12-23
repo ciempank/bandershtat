@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798006872943,
+ "updatedAt": 1798006938717,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4492,6 +4492,44 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2206"
+    }
+   ]
+  },
+  "p2259": {
+   "title": "RAW — 30.11.2026",
+   "category": "Raw",
+   "date": "2026-11-30",
+   "poster": "posters/t/2259.webp",
+   "link": "https://t.me/c/2154937311/2259",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "#ReyMysterio оголошує прощальний тур, промо #Penta",
+    "#LosAmericanos промо перед матчем",
+    "1️⃣ World Tag Team Championship Match: #Penta & #JeVonEvans (c) vs #LosAmericanos (#BravoAmericano & #RayoAmericano)",
+    "#DominikMysterio та #JDMcDonagh у роздягальні #TheJudgmentDay",
+    "#BeckyLynch та #RoxannePerez сварка",
+    "#LivMorgan святкує своє чемпіонство",
+    "#Bayley та #StephanieVaquer проти #TheJudgmentDay",
+    "#LyraValkyria інтерв'ю",
+    "2️⃣ Singles Match: #BigCass vs #ChadGable",
+    "3️⃣ Tag Team Match: #Otis & #AkiraTozawa vs #The946 (#BroncoNima & #LucienPrice)",
+    "#EthanPage інтерв'ю, #ChadGable вимагає матчу",
+    "#AdamPearce призначає матч #EthanPage та #ChadGable",
+    "4️⃣ Women's Intercontinental Championship Match: #IYOSKY (c) vs #SolRuca",
+    "#LyraValkyria нападає після матчу",
+    "#Penta та #JeVonEvans інтерв'ю",
+    "#SethRollins промо",
+    "#LAKnight та #SethRollins сперечаються, втручається #DominikMysterio",
+    "5️⃣ Tag Team Match: #DominikMysterio & #JDMcDonagh vs #SethRollins & #LAKnight",
+    "#The946 чекають на #RomanReigns, виклик від #RoyceKeys",
+    "#RomanReigns проти #The946"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2262"
     }
    ]
   }
