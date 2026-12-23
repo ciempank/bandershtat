@@ -371,7 +371,7 @@ function ringLabel(raw, v) {
 }
 const plainText = (s, v) => String(s || '').replace(TAG_RE, (_, r) => ringLabel(r, v));
 const hostsOf = v => (v.hosts || '').split(',').map(h => h.replace(/#/g, '').trim()).filter(Boolean);
-const IS_MATCH = /[0-9]️?⃣/;
+const IS_MATCH = /[0-9]️?⃣|🔟/;   // 🔟 — один символ, без «рамки» цифри
 /* Хто справді б'ється: рядок матчу без менеджерів «(w/…)», рефері й тих, хто втрутився чи з'явився після матчу (« — втручання #…»).
    Решта імен рядка — поява, а не матч. «— заміна #X замість #Y»: X б'ється, Y — ні. */
 function fightersText(s) {
@@ -2142,6 +2142,18 @@ const cardHeadHTML = (v, title) => `<div class="card-h"><div class="d-h">${title
   <label class="card-all"><input type="checkbox" data-cardall${saved.noSpoilers ? ' checked' : ''}> Завжди ховати в непереглянутих випусках</label>`;
 /* «WWE Intercontinental Title Match» у рядку матчу → посилання на сторінку титулу з рейтингів */
 const TITLE_RULES = [
+  // інші компанії — перед загальними правилами WWE
+  [/british women/, ''], [/cmll.*women/, "CMLL World Women's Championship"], [/strong women/, "NJPW STRONG Women's Championship"],
+  [/iwgp.*junior.*tag/, 'IWGP Junior Heavyweight Tag Team Championship'], [/iwgp.*tag/, 'IWGP Tag Team Championship'], [/iwgp.*junior/, 'IWGP Junior Heavyweight Championship'],
+  [/iwgp.*women/, "IWGP Women's Championship"], [/iwgp.*intercontinental/, 'IWGP Intercontinental Championship'], [/iwgp.*united states/, 'IWGP United States Heavyweight Championship'],
+  [/iwgp.*global/, 'IWGP Global Heavyweight Championship'], [/iwgp/, 'IWGP Heavyweight Championship'],
+  [/^(?!.*\baew\b).*\broh\b.*six[- ]man/, 'ROH World Six Man Tag Team Championship'], [/^(?!.*\baew\b).*\broh\b.*tag/, 'ROH World Tag Team Championship'],
+  [/^(?!.*\baew\b).*\broh\b.*women.*(television|\btv\b)/, "ROH Women's World Television Championship"], [/^(?!.*\baew\b).*\broh\b.*women/, "ROH Women's World Championship"],
+  [/^(?!.*\baew\b).*\broh\b.*(television|\btv\b)/, 'ROH World Television Championship'], [/^(?!.*\baew\b).*\broh\b.*pure/, 'ROH Pure Championship'], [/^(?!.*\baew\b).*\broh\b/, 'ROH World Championship'],
+  [/чемпіонк\S*.*\baew\b/, "AEW Women's Championship"], [/wwe у командних/, 'WWE Tag Team Championship'],
+  [/\bftw\b/, 'FTW Championship'], [/continental crown|(^|\s)континентальн/, 'AEW Continental Championship'], [/чемпіон\S* тріо/, 'AEW Trios Championship'],
+  [/чемпіонок у командн/, "Women's Tag Team Championship"], [/командн.*\bnxt\b/, 'NXT Tag Team Championship'], [/за командні титули\s*$/, ''],   // чиї саме — з підпису не видно
+  [/титул чемпіонк\S* nxt/, "NXT Women's Championship"], [/^(wwe |nxt )*north american/, 'NXT North American Championship'],
   [/\baaa\b.*tag/, 'AAA World Tag Team Championship'], [/\baaa\b.*cruiserweight/, 'AAA World Cruiserweight Championship'], [/\baaa\b.*mega/, 'AAA Mega Championship'],
   [/\bnwa\b.*tag/, 'NWA World Tag Team Championship'], [/\btna\b.*tag/, 'TNA World Tag Team Championship'], [/\btna\b.*knockouts/, 'TNA Knockouts World Championship'], [/\btna\b/, 'TNA World Championship'],
   [/lucha underground/, 'Lucha Underground Championship'],
@@ -2150,7 +2162,7 @@ const TITLE_RULES = [
   [/nxt women'?s tag/, "NXT Women's Tag Team Championship"], [/nxt women'?s north american/, "NXT Women's North American Championship"],
   [/nxt north american/, 'NXT North American Championship'], [/nxt tag/, 'NXT Tag Team Championship'], [/nxt women'?s/, "NXT Women's Championship"],
   [/nxt cruiserweight/, 'NXT Cruiserweight Championship'], [/heritage cup/, 'NXT Heritage Cup'], [/nxt (united kingdom|uk) title|nxt uk championship/, 'NXT United Kingdom Championship'], [/\bnxt\b/, 'NXT Championship'],
-  [/aew women'?s tag/, "AEW Women's Tag Team Championship"], [/aew women'?s/, "AEW Women's Championship"], [/aew tag/, 'AEW Tag Team Championship'], [/aew trios/, 'AEW Trios Championship'],
+  [/aew women'?s.*\btag\b/, "AEW Women's Tag Team Championship"], [/aew women'?s/, "AEW Women's Championship"], [/aew (world )?tag/, 'AEW Tag Team Championship'], [/aew (world )?trios/, 'AEW Trios Championship'], [/aew unified/, 'AEW Unified Championship'],
   [/\btnt\b/, 'AEW TNT Championship'], [/\btbs\b/, 'AEW TBS Championship'], [/aew international/, 'AEW International Championship'], [/aew continental/, 'AEW Continental Championship'], [/aew national/, 'AEW National Championship'], [/\baew\b/, 'AEW World Championship'],
   [/wcw.*tag/, 'WCW World Tag Team Championship'], [/wcw.*(united states|u\.?s\.? )/, 'WCW United States Championship'], [/wcw.*television|wcw.*\btv\b/, 'WCW World Television Championship'],
   [/wcw.*cruiserweight/, 'WCW Cruiserweight Championship'], [/wcw/, 'WCW World Heavyweight Championship'],
@@ -2165,17 +2177,27 @@ const TITLE_RULES = [
   [/24\/7/, '24/7 Championship'], [/million dollar/, 'Million Dollar Championship'],
   [/undisputed|wwe (heavyweight |world )?(title|championship)|wwf (title|championship)|титул wwe|чемпіона wwe/, 'WWE Championship'],
 ];
-const titleKey = phrase => { const p = phrase.toLowerCase().replace(/&#39;|’/g, "'");
-  if (/money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualifying\b|eliminator|tournament|non[- ]title/.test(p)) return null;
-  for (const [re, t] of TITLE_RULES) if (re.test(p)) return ALL_TITLES[t] ? t : null; return null; };
-const TITLE_PHRASE = /([^<>:—–()]*?\b(?:Title|Championship)\b[^<>:—–()]*?\bMatch\b|матч\s+за\s+(?:титул|пояс)[^<>:—–()]*)/i;
-function linkTitle(html) {
+/* Одна назва в різні роки — різні титули (лінії — PROJECT.md, «Титули»): титул → [[до якої дати, справжня лінія], …] */
+const TITLE_THEN = {
+  'World Heavyweight Championship': [['2002-09-02', 'WWE Championship'], ['2013-12-15', 'World Heavyweight Championship 2002–2013'], ['2016-06-27', 'WWE Championship']],
+  'World Tag Team Championship': [['2010-08-16', 'World Tag Team Championship 1971–2010']],
+  'WWE Tag Team Championship': [['2016-08-23', 'World Tag Team Championship']],
+  "WWE Women's Championship": [['2010-09-19', "Women's Championship 1956–2010"]],
+};
+const titleThen = (t, d) => ((d && TITLE_THEN[t] || []).find(x => d < x[0]) || [0, t])[1];
+const titleKey = (phrase, date) => { const p = phrase.toLowerCase().replace(/&#39;|’/g, "'");
+  if (/money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualif(?:ying|ication)\b|eliminator|tournament|non[- ]title|winner received|претендент/.test(p)) return null;
+  for (const [re, t] of TITLE_RULES) if (re.test(p)) { const x = titleThen(t, date); return ALL_TITLES[x] ? x : null; } return null; };
+/* Значок титулу в карді — кружечок із центром пояса (posters/titles/icons/, робить tools/titles_icons.py); без фото — кубок */
+const beltIcon = t => { const u = TITLE_IMAGES[t]; return u ? `<img class="tl-ic" src="${esc(u.replace(/^posters\/titles\//, '$&icons/'))}" alt="" loading="lazy" onerror="this.replaceWith('🏆 ')">` : '🏆 '; };
+const TITLE_PHRASE = /([^<>:—–()]*?\b(?:Title|Championship)\b(?:[^<>:—–()]*?\b(?:Match|Street Fight|Battle Royal|Dance|Open Challenge)\b)?|(?:матч|бійка|четвірка|рояль)\s[^<>:—–()]*?(?:титул|пояс)[^<>:—–()]*)(?![^<>]*>)/i;   // не всередині тегу (title="…")
+function linkTitle(html, date) {
   return html.replace(TITLE_PHRASE, (m) => {
-    const lead = m.match(/^\s*(?:[0-9]️?⃣\s*)*/u)[0], rest = m.slice(lead.length);
+    const lead = m.match(/^\s*(?:(?:[0-9]️?⃣|🔟)\s*|-\s+)*/u)[0], rest = m.slice(lead.length);
     const ph = rest.replace(/[\s\p{Extended_Pictographic}️‍;]+$/u, ''), tail = rest.slice(ph.length).replace(/[\p{Extended_Pictographic}️‍]/gu, '');
-    const t = titleKey(ph);
+    const t = titleKey(ph, date);
     if (!t) return m;
-    const a = x => `<a class="tlink" href="#t-${encodeURIComponent(t)}" title="${esc(t)} — рейтинг">🏆 ${x}</a>`;
+    const a = x => `<a class="tlink" href="#t-${encodeURIComponent(t)}" title="${esc(t)} — рейтинг">${x.replace(/^\S+/, w => `<span class="tl-nb">${beltIcon(t)}${w}</span>`)}</a>`;   // іконка не відривається від назви
     // «World Title Steel Cage Match» → окремо титул, окремо тип матчу (його посилання ставить linkTypes)
     const g = typesOf(ph).map(x => ph.match(x.re)).sort((x, y) => x.index - y.index)[0];
     if (g && /title|championship/i.test(ph.slice(0, g.index))) return `${lead}${a(ph.slice(0, g.index).trim())} ${ph.slice(g.index)}${tail}`;
@@ -2196,7 +2218,7 @@ function segmentsHTML(list, spoil, v) {
     // у рядку матчу — без смайлика-«значка титулу» в кінці (♐️ 📢 🌍 …)
     const raw = m ? s.slice(m[0].length) : s;
     const body = withNames(IS_MATCH.test(s) ? raw.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : raw, v);
-    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body), raw) : body}${star}</span></li>`;
+    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}</span></li>`;
   }).join('');
 }
 // попередній / наступний — за датою випуску, серед усіх шоу
