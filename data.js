@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013594394,
+ "updatedAt": 1798013697749,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4598,6 +4598,32 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/537"
+    }
+   ]
+  },
+  "p1525": {
+   "title": "King of the Ring 1998",
+   "category": "PLE",
+   "date": "1998-06-28",
+   "poster": "posters/t/1525.webp",
+   "link": "https://t.me/c/2154937311/1525",
+   "subtitle": "Король Рингу",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #KenShamrock vs #JeffJarrett (w/#TennesseeLee) — King Of The Ring 1998 Semi Final Match",
+    "2️⃣ #DanSevern vs #TheRock — King Of The Ring 1998 Semi Final Match",
+    "3️⃣ #AlSnow & #Head vs #BrianChristopher & #ScottTaylor — Tag Team Match (Special Referee: #JerryLawler)",
+    "4️⃣ #KenShamrock vs #TheRock — King Of The Ring 1998 Final Match",
+    "5️⃣ #Mankind vs #Undertaker — Hell In A Cell Match",
+    "6️⃣ #SteveAustin (c) vs #Kane (w/#PaulBearer) — WWF World Heavyweight Title First Blood Match"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1524"
     }
    ]
   }
