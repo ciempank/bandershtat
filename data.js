@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798025450359,
+ "updatedAt": 1798025815207,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4634,7 +4634,7 @@ window.CAT_DATA = {
     "Зала слави 2012 на сцені",
     "6️⃣ #DavidOtunga, #DolphZiggler, #DrewMcIntyre, #JackSwagger, #MarkHenry & #TheMiz w/ #TeddyLong vs #BookerT, #KofiKingston, #RTruth, #SantinoMarella, #TheGreatKhali & #ZackRyder w/ #JohnLaurinaitis",
     "#EveTorres та #ZackRyder після матчу",
-    "John Laurinaitis та #CMPunk бекстейдж",
+    "#JohnLaurinaitis та #CMPunk бекстейдж",
     "7️⃣ #CMPunk vs #ChrisJericho",
     "#BrodusClay та його матуся: танці на сцені",
     "Виступ Machine Gun Kelly",
