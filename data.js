@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013794128,
+ "updatedAt": 1798013803652,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4791,6 +4791,32 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1551"
+    }
+   ]
+  },
+  "p587": {
+   "title": "Backlash 2009",
+   "category": "PLE",
+   "date": "2009-04-26",
+   "poster": "posters/t/587.webp",
+   "link": "https://t.me/c/2154937311/587",
+   "subtitle": "Насол",
+   "hosts": "Андрєєв, Олеже, Безлад, Нікіфоров",
+   "quality": "1080p",
+   "age": "14+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #JackSwagger проти #Christian",
+    "2️⃣ #ChrisJericho проти #RickySteamboat",
+    "3️⃣ #CMPunk проти #Kane",
+    "4️⃣ #JeffHardy проти #MattHardy",
+    "5️⃣ #CodyRhodes #RandyOrton #TedDiBiase (#Legacy) проти #Batista #ShaneMcMahon #TripleH",
+    "6️⃣ #Edge проти #JohnCena"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/590"
     }
    ]
   }
