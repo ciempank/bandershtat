@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798026134243,
+ "updatedAt": 1798027401806,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5129,6 +5129,42 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/962"
+    }
+   ]
+  },
+  "p2125": {
+   "title": "SMACKDOWN — 04.09.2026",
+   "category": "SmackDown",
+   "date": "2026-09-04",
+   "poster": "posters/t/2125.webp",
+   "link": "https://t.me/c/2154937311/2125",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "00:01:55 — #Gunther максимально розлючений ситуацією",
+    "00:02:30 — #SamiZayn за словом у кишеню не полізе",
+    "00:05:45 — #FinnBalor не терпітиме цей бабський базарок",
+    "00:06:49 — Бекстейдж розмова між #CMPunk і #NickAldis",
+    "00:11:26 — #CharlotteFlair, #AlexaBliss і #TatumPaxley перед матчем обмінюються словами",
+    "00:14:22 — 1️⃣ Non Title Tag Team Match : #FatalInfluence (#FallonHenley & #LaineyReid) (w/ #JacyJayne) vs #CharlotteFlair & #TatumPaxley (w/ #AlexaBliss)",
+    "00:19:48 — Інтерв'ю у #NikkiBella",
+    "00:21:14 — #Gunther приходить в офіс до #NickAldis",
+    "00:23:14 — Що скаже лікар про стан #ChelseaGreen",
+    "00:28:43 — 2️⃣ #NiaJax (w/ #LashLegend) vs #TiffanyStratton (w/ #ChelseaGreen)",
+    "00:33:45 — Інтерв'ю #KevinOwens",
+    "00:35:05 — Це мала би бути розмова тет-а-тет між #CoreyGraves і #CodyRhodes, але #RandyOrton вирішив вставити свої 5 копійок",
+    "00:39:25 — #LilYachty і #TrickWilliams у роздягальні",
+    "00:46:02 — 3️⃣ #KitWilson & #TheMiz vs #Bakusai (#Kyoki & #ShinsukeNakamura)",
+    "00:53:51 — #WarRaiders звертаються до #DamianPriest і #RTruth",
+    "00:56:07 — Інтерв'ю #BlakeMonroe",
+    "00:57:53 — Бекстейдж #SamiZayn і #JohnnyGargano (w/ #CandiceLeRae)",
+    "01:03:32 — 4️⃣ Undisputed WWE Title Match : #CMPunk (c) vs #JohnnyGargano (w/ #CandiceLeRae)"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2127"
     }
    ]
   }
