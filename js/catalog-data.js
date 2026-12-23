@@ -7137,7 +7137,7 @@ const WRESTLERS = {
     weight: 98,
     from: "Smithfield, North Carolina, USA",
     debut: "2001-07-05",
-    titles: {"World Tag Team Championship 1971–2010": 2, "European Championship": 1, "Hardcore Championship": 1, "Cruiserweight Championship": 3, "WCW Cruiserweight Championship": 1},
+    titles: {"World Tag Team Championship 1971–2010": 2, "European Championship": 1, "Hardcore Championship": 1, "Cruiserweight Championship": 2, "WCW Cruiserweight Championship": 1},
     updated: "2026-12-18",
   },
   TheIronSheik: {
