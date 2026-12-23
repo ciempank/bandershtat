@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013915966,
+ "updatedAt": 1798013935092,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4880,6 +4880,33 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/532"
+    }
+   ]
+  },
+  "p522": {
+   "title": "WrestleMania 39 — Ніч 2",
+   "category": "PLE",
+   "date": "2023-04-02",
+   "poster": "posters/t/522.webp",
+   "link": "https://t.me/c/2154937311/522",
+   "subtitle": "Реслманія 39",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "pick": true,
+   "segments": [
+    "1️⃣ #BrockLesnar vs #Omos",
+    "2️⃣ #Natalya & #Shotzi vs #ChelseaGreen & #SonyaDeville vs #LivMorgan & #RaquelRodriguez vs #RondaRousey & #ShaynaBaszler",
+    "3️⃣ #Gunther vs #Sheamus vs #DrewMcIntyre",
+    "4️⃣ #BiancaBelair vs #Asuka",
+    "5️⃣ #TheMiz vs #SnoopDogg",
+    "6️⃣ #Edge vs #FinnBalor",
+    "7️⃣ #CodyRhodes vs #RomanReigns"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/526"
     }
    ]
   }
