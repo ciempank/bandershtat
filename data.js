@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1797971064121,
+ "updatedAt": 1798005838082,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -310,10 +310,16 @@ window.CAT_DATA = {
    "quality": "1080p · 30fps",
    "segments": [
     "00:36 — Cold Open",
-    "03:37 —1️⃣ #CodyRhodes vs. #RandyOrton - Last Man Standing Match",
-    "40:39 —2️⃣ The Vision (#AustinTheory & #BronBreakker)  (c) vs. #JeVonEvans & #Penta - матч за титули командних чемпіонів світу",
-    "01:05:30 —3️⃣ #ChelseaGreen vs. #LivMorgan - матч за титул чемпіонки Crown Jewel",
-    "01:35:32 —4️⃣ #RomanReigns vs. #SamiZayn - матч за титул чемпіона Crown Jewel"
+    "03:37 —1️⃣ #CodyRhodes vs #RandyOrton - Last Man Standing Match",
+    "40:39 —2️⃣ The Vision (#AustinTheory & #BronBreakker) w/ #MaxinneDupri & #BronsonReed  (c) vs #JeVonEvans & #Penta w/ #ObaFemi - матч за титули командних чемпіонів світу",
+    "01:05:30 —3️⃣ #ChelseaGreen vs #LivMorgan - матч за титул чемпіонки Crown Jewel",
+    "01:35:32 —4️⃣ #RomanReigns vs #SamiZayn - матч за титул чемпіона Crown Jewel"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2219"
+    }
    ]
   },
   "2026-10-10-x6os9o": {
