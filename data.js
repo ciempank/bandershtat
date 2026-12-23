@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798024792011,
+ "updatedAt": 1798024810766,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4609,7 +4609,7 @@ window.CAT_DATA = {
     "3️⃣ #CodyRhodes vs #BigShow",
     "4️⃣ #BethPhoenix & #EveTorres vs #KellyKelly & #MariaMenounos",
     "#ShawnMichaels інтерв'ю",
-    "5️⃣ #TripleH vs #Undertaker",
+    "5️⃣ #TripleH vs #Undertaker Hell In a Cell Match",
     "#Undertaker, #ShawnMichaels та #TripleH після матчу",
     "Зала слави 2012 на сцені",
     "6️⃣ #DavidOtunga, #DolphZiggler, #DrewMcIntyre, #JackSwagger, #MarkHenry & #TheMiz w/ #TeddyLong vs #BookerT, #KofiKingston, #RTruth, #SantinoMarella, #TheGreatKhali & #ZackRyder w/ #JohnLaurinaitis",
