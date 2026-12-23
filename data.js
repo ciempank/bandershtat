@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798013851107,
+ "updatedAt": 1798013862421,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -836,6 +836,7 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Нікіфоров, Олеже, Безлад",
    "quality": "1080p",
    "age": "10+",
+   "pick": true,
    "segments": [
     "1️⃣ #DanielBryan проти #TripleH",
     "2️⃣ #SethRollins & #DeanAmbrose #RomanReigns проти #Kane & #BillyGunn & #RoadDogg",
