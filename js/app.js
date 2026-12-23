@@ -318,6 +318,7 @@ const NAME_ALIASES = {
   Viscera: 'Mabel', Kama: 'TheGodfather', GrandMasterSexay: 'BrianChristopher', Tazz: 'Taz', EvanBourne: 'MattSydal', PhineasIGodwinn: 'Mideon', ScottTaylor: 'Scotty2Hotty',
   MissJackie: 'JackieGayda', Jacques: 'JacquesRougeau', BillyGraham: 'SuperstarBillyGraham', SychoSid: 'Sid', SensationalSherri: 'SherriMartel', Doudrop: 'PiperNiven', WesLee: 'DezmondXavier', NashCarter: 'ZacharyWentz', Killswitch: 'Luchasaurus',
   BuddyMurphy: 'BuddyMatthews', AdrianNeville: 'PAC', Neville: 'PAC', BillieKay: 'JessieMcKay', PeytonRoyce: 'CassieLee', BrittBakerDMD: 'BrittBaker',
+  StokelyHathaway: 'Stokely', MalcolmBivens: 'Stokely', TheJackyl: 'DonCallis', Jackyl: 'DonCallis',
 };
 /* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
    Учасник — ключ профілю або [ключ, з дати, до дати] (порожньо — без межі). Команди зі складом, що часто мінявся, сюди не вносимо. */
@@ -338,6 +339,7 @@ const tagFor = (raw, v) => { const a = DATED_ALIASES[String(raw).toLowerCase()];
 const ALIAS_LOW = {}; for (const a in NAME_ALIASES) { ALIAS_LOW[a.toLowerCase()] = NAME_ALIASES[a]; if (!WKEY[a.toLowerCase()]) WKEY[a.toLowerCase()] = NAME_ALIASES[a]; }
 const aliasLow = raw => { const l = String(raw).toLowerCase(); return ALIAS_LOW[l] ? ALIAS_LOW[l].toLowerCase() : l; };
 const GROUP_SET = new Set([...GROUPS, ...Object.keys(TEAMS)].map(g => g.toLowerCase()));
+const MANAGERS = new Set(['DonCallis', 'Stokely', 'PrinceNana']);   // менеджери: без підказки «Може стати одним із наймолодших»
 const STAFF_SET = new Set(STAFF.map(g => g.toLowerCase()));
 function nameLabel(raw) {
   const w = WRESTLERS[WKEY[raw.toLowerCase()]];
@@ -3573,7 +3575,7 @@ function youngOrg(k) {
 }
 // «може стати»: ще не тримав титул, вік дозволяє обігнати рекорд / топ-5 / топ-10
 function youngChances(k) {
-  const w = WRESTLERS[k], org = youngOrg(k); if (!org || !w.born || GENDER_UNSURE.has(k)) return [];
+  const w = WRESTLERS[k], org = youngOrg(k); if (!org || !w.born || GENDER_UNSURE.has(k) || MANAGERS.has(k)) return [];
   const fem = FEMALE.has(k), now = isoDay(today), out = [];
   for (const id in YT) {
     const t = YT[id]; if (t.org !== org || t.fem !== fem || t.held.includes(k) || t.top.some(r => r[1] === k)) continue;
