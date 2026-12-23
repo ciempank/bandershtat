@@ -284,6 +284,7 @@ const NAME_ALIASES = {
   Christian: 'ChristianCage',
   RonKillings: 'RTruth',
   StoneCold: 'SteveAustin',
+  MonicaMonroe: 'SerenaThorn', LadyBirdMonroe: 'SerenaThorn', MeiYing: 'WendyChoo', KarenQ: 'WendyChoo',
   // ті самі люди під іншими іменами (перейменовані)
   PeteDunne: 'RayoAmericano', TylerBate: 'BravoAmericano', LudwigKaiser: 'ElGrandeAmericano', BrutusCreed: 'DrewKasper', JuliusCreed: 'JacobKasper',
   Mankind: 'MickFoley', CactusJack: 'MickFoley', DudeLove: 'MickFoley', JohnnyNitro: 'JohnMorrison', JBL: 'JohnBradshawLayfield', Faarooq: 'RonSimmons',
