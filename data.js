@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798006938717,
+ "updatedAt": 1798006999451,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -286,7 +286,8 @@ window.CAT_DATA = {
   },
   "BronsonReed": {
    "died": "2026-11-27",
-   "from": "Adelaide, Australia"
+   "from": "Adelaide, Australia",
+   "brand": "Помер"
   },
   "EveTorres": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_lg/public/rd-talent/Profile/Eve_pro.png"
