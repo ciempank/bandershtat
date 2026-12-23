@@ -410,7 +410,7 @@ const WRESTLERS = {
     from: "Aarons Creek, Virginia, USA",
     brand: "AEW",
     titles: {"AEW World Championship": 2, "AEW Tag Team Championship": 1, "AEW Trios Championship": 3, "ROH World Six Man Tag Team Championship": 2},
-    awards: {"Owen Hart Cup": 1},
+    awards: {"Owen Hart Cup": 1, "AEW Triple Crown": 1},
     record: { 2026: [19, 8, 9, 4] },
     cagematch: "https://www.cagematch.net/?id=2&nr=11161",
     updated: "2026-12-22",
@@ -5175,6 +5175,7 @@ const WRESTLERS = {
     from: "Winnipeg, Manitoba, Canada",
     brand: "AEW",
     titles: {"AEW World Championship": 2, "AEW Tag Team Championship": 1, "AEW Trios Championship": 2, "AEW International Championship": 1, "TNA World Championship": 1, "AAA Mega Championship": 1, "IWGP Heavyweight Championship": 1, "IWGP Intercontinental Championship": 1, "IWGP Junior Heavyweight Championship": 2, "IWGP Junior Heavyweight Tag Team Championship": 1, "IWGP United States Heavyweight Championship": 2, "NEVER Openweight Six Man Tag Team Championship": 2, "PWG World Championship": 1},
+    awards: {"AEW Triple Crown": 1, "AEW Grand Slam Champion": 1},
   },
   KenPatera: {
     name: "Ken Patera",
@@ -5472,6 +5473,7 @@ const WRESTLERS = {
     brand: "AEW",
     debut: "2019-04-09",
     titles: {"AEW Women's Championship": 1, "AEW Women's Tag Team Championship": 1, "AEW TBS Championship": 1},
+    awards: {"Women AEW Triple Crown": 1},
     record: { 2026: [27, 12, 13, 4] },
     cagematch: "https://www.cagematch.net/?id=2&nr=20328",
     updated: "2026-12-22",
@@ -8840,6 +8842,7 @@ const WRESTLERS = {
     brand: "AEW",
     debut: "2019-06-12",
     titles: {"NXT North American Championship": 1, "AEW World Championship": 1, "MLW World Heavyweight Championship": 1, "AEW Tag Team Championship": 1, "AEW Trios Championship": 2, "Lucha Underground Trios Championship": 1},
+    awards: {"AEW Triple Crown": 1},
     record: { 2026: [23, 4, 12, 3] },
     cagematch: "https://www.cagematch.net/?id=2&nr=12703",
     updated: "2026-12-22",
@@ -10049,7 +10052,7 @@ const WRESTLERS = {
     from: "Franklin Square, New York, USA",
     brand: "AEW",
     titles: {"AEW Women's Championship": 1, "CMLL World Women's Championship": 1, "NJPW STRONG Women's Championship": 1, "AEW Women's Tag Team Championship": 1, "AEW TBS Championship": 2},
-    awards: {"Women Owen Hart Cup": 1},
+    awards: {"Women Owen Hart Cup": 1, "Women AEW Triple Crown": 1},
     record: { 2026: [22, 10, 14, 2] },
     cagematch: "https://www.cagematch.net/?id=2&nr=17272",
     updated: "2026-12-12",
@@ -10618,6 +10621,14 @@ const LOOKS_AWARDS = {
   ],
 };
 
+/* Уточнення до нагороди: який сезон виграно або з якого дня звання (AEW Triple Crown / Grand Slam). Нагорода → ключ рестлера → текст */
+const AWARD_NOTES = {
+  "Tough Enough": {"Maven":"сезон 1 (2001)","Nidia":"сезон 1 (2001)","LindaMiles":"сезон 2 (2002)","JackieGayda":"сезон 2 (2002)","JohnMorrison":"сезон 3 (2003)","MattCappotelli":"сезон 3 (2003)","DanielPuder":"сезон 4 (2004)","AndyLeavine":"сезон 5 (2011)","JoshBredl":"сезон 6 (2015)","SaraLee":"сезон 6 (2015)"},
+  "NXT (реаліті)": {"WadeBarrett":"сезон 1 (2010)","Kaval":"сезон 2 (2010)","Kaitlyn":"сезон 3 (2010)","Fandango":"сезон 4 (2010–2011)"},
+  "AEW Triple Crown": {"KennyOmega":"з 04.09.2022","AdamPage":"з 14.01.2026","SwerveStrickland":"з 30.08.2026"},
+  "Women AEW Triple Crown": {"WillowNightingale":"з 26.07.2026","KrisStatlander":"з 14.11.2026"},
+  "AEW Grand Slam Champion": {"KennyOmega":"з 09.03.2025"},
+};
 /* Участь без перемоги — текстом під нагородами в профілі: ключ рестлера → рядки. Перемоги — поле awards у WRESTLERS */
 const TOOK_PART = {
   TheMiz: ["Tough Enough, сезон 4 (2004) — фіналіст"],

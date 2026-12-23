@@ -2410,7 +2410,7 @@ function openWrestler(p) {
     facts += f('Звідки', w.from && placesOf(w).map(pl => `<button class="wp-pl" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}</button>`).join(', '));
     facts += f('Дебют у WWE', w.debut && fmtDate(w.debut), dy > 0 ? `${dy} ${pYears(dy)} тому` : 'менше року тому');
     info += titleFamiliesHTML(w.titles, WKEY[p.low]);
-    info += achievementsHTML(w.awards, TOOK_PART[wk]);
+    info += achievementsHTML(w.awards, TOOK_PART[wk], wk);
     info += youngProfileHTML(wk);
     const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
     if (rec.length) {
@@ -2524,12 +2524,14 @@ function titleFamiliesHTML(titles, key) {
         ${im.length ? `<div class="tbs" style="--k:${FAM_SIZE[g.f.id] || FAM_REST}">${im.map(big).join('')}</div>` : ''}${no.length ? `<div class="belts">${no.map(chip).join('')}</div>` : ''}</section>`; }).join('')}</div>`;
 }
 /* Досягнення: з картинкою (Royal Rumble, кейс) — картинка й «×N», решта — плашками */
-function achievementsHTML(awards, part = []) {
+const awardNote = (t, k) => (AWARD_NOTES[t] || {})[k] || '';   // «сезон 3 (2010)», «з 04.09.2022»
+const seasonNo = (t, k) => +(awardNote(t, k).match(/^сезон (\d+)/) || [0, 0])[1];
+function achievementsHTML(awards, part = [], key = '') {
   const aw = Object.entries(awards || {}).filter(([, n]) => n > 0); if (!aw.length && !part.length) return '';
   const link = t => `href="#t-${encodeURIComponent(t)}" title="${esc(t)}" aria-label="${esc(t)}"`;
   return `<div class="d-h">Досягнення</div>
     ${aw.length ? `<div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><b>×${n}</b></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
-      `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>×${n}</b></a>`).join('')}</div>` : ''}${part.length ? `<ul class="ach-part">${part.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+      `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>${n === 1 && awardNote(t, key) ? esc(awardNote(t, key)) : '×' + n}</b></a>`).join('')}</div>` : ''}${part.length ? `<ul class="ach-part">${part.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
 }
 const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
 for (const k in WRESTLERS) {
@@ -2591,7 +2593,7 @@ function openTitle(t) {
   const list = Object.keys(WRESTLERS)
     .map(k => { const w = WRESTLERS[k]; return { k, w, n: (w.titles || {})[t] || (w.awards || {})[t] || 0 }; })
     .filter(x => x.n > 0)
-    .sort((a, b) => b.n - a.n || a.w.name.localeCompare(b.w.name));
+    .sort((a, b) => b.n - a.n || seasonNo(t, a.k) - seasonNo(t, b.k) || a.w.name.localeCompare(b.w.name));   // реаліті — за сезонами
   const max = list.length ? list[0].n : 1;
   const total = list.reduce((s, x) => s + x.n, 0);
   let pos = 0, prev = null;
@@ -2602,7 +2604,7 @@ function openTitle(t) {
     return `<li class="${pos <= 3 ? 'top' + pos : ''}"><a href="#w-${esc(x.k)}">
       <span class="pos">${medal}</span>
       <div class="avatar">${avatarHTML(p, x.w.name)}</div>
-      <div><div class="nm">${esc(x.w.name)}</div>${x.w.brand ? `<div class="br">${esc(x.w.brand)}</div>` : ''}
+      <div><div class="nm">${esc(x.w.name)}</div>${awardNote(t, x.k) ? `<div class="br">⭐ ${esc(awardNote(t, x.k))}</div>` : ''}${x.w.brand ? `<div class="br">${esc(x.w.brand)}</div>` : ''}
         <div class="bar2"><div style="width:${Math.round(x.n / max * 100)}%"></div></div></div>
       <span class="cnt">×${x.n}</span>
     </a></li>`;
