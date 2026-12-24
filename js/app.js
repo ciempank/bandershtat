@@ -3034,7 +3034,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = 'c661186b';
+const MATCH_DB_V = 'e972d4bc';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3062,12 +3062,14 @@ function cardSides(s, v) {
     return [...o];
   }).filter(x => x.length);
 }
+const NOT_MATCH = /погодиться|добився|сказати|отримав матч|прийшли на допомогу/i;   // рядок з номером, але це розмова про матч
 function cardDuels(a, b, same) {             // same — вони в одній команді, інакше по різні боки
   const A = a.toLowerCase(), B = b.toLowerCase(), out = [];
   for (const v of VIDEOS) {
     if (!v.date || !v._tags.has(A) || !v._tags.has(B)) continue;
     for (const s of v.segments || []) {
       if (!IS_MATCH.test(s) || !/\bvs\b|проти/i.test(s)) continue;
+      if (NOT_MATCH.test(s)) continue;
       const S = cardSides(s, v), i = S.findIndex(x => x.includes(A)), j = S.findIndex(x => x.includes(B));
       if (i < 0 || j < 0 || (i === j) !== !!same || S.length < 2 || S.flat().length > 16) continue;
       out.push({ v, S, one: S.length === 2 && S[0].length === 1 && S[1].length === 1 });
@@ -3152,7 +3154,7 @@ document.addEventListener('click', e => {
 /* ---------- «Головні суперники» й «Головні партнери» в профілі ----------
    js/rivals-data.js — готові підсумки з бази матчів (генерує tools/h2h/build.py), щоб не вантажити в профілі всю базу.
    RIVALS: { ключ: [суперники сам на сам, партнери] }, рядок — [ключ профілю або «=Ім'я» без профілю, матчів, перемог, поразок] */
-const RIVALS_V = 'c5f79c42';
+const RIVALS_V = '41ec215e';
 let rivWait = null;
 const loadRivals = () => window.RIVALS ? Promise.resolve() : rivWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/rivals-data.js?v=' + RIVALS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3179,14 +3181,14 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = '20a538d8';
+const PAIRS_V = 'd1223e46';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
 }).then(() => document.querySelectorAll('.h2-was[data-p]').forEach(x => { x.outerHTML = pairHTML(x.dataset.p, x.dataset.d); })).catch(() => { pairWait = null; });
 const isDuel = S => S.length === 2 && S[0].length === 1 && S[1].length === 1 && !!WKEY[S[0][0]] && !!WKEY[S[1][0]] && S[0][0] !== S[1][0];
 function pairSlot(s, v) {
-  if (!v || !v.date || !IS_MATCH.test(s) || !/\bvs\b|проти/i.test(s)) return '';
+  if (!v || !v.date || !IS_MATCH.test(s) || NOT_MATCH.test(s) || !/\bvs\b|проти/i.test(s)) return '';
   const S = cardSides(s, v); if (!isDuel(S)) return '';
   const k = [WKEY[S[0][0]], WKEY[S[1][0]]].sort().join('~');
   if (window.PAIRS) return pairHTML(k, v.date);
