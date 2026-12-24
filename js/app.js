@@ -2850,7 +2850,8 @@ async function loadChamps() {
   if (n && /^#[wt]-/.test(location.hash) && detail.classList.contains('open')) { const y = detail.scrollTop; route(); detail.scrollTop = y; }
 }
 /* Блок на головній: на ПК — вузькі плитки з фото, під мишкою плитка розсувається (ім'я, титул, дні); на телефоні й планшеті — стрічка вже розгорнутих. */
-let homeOrg = 'WWE';
+const HOME_CHAMPS = ['WWE Championship', 'World Heavyweight Championship', "WWE Women's Championship", "Women's World Championship", 'Intercontinental Championship', 'United States Championship',
+  'AEW World Championship', "AEW Women's Championship", 'AEW TNT Championship', 'NXT Championship', "NXT Women's Championship"];   // лише головні титули, у такому порядку
 function champTile(t) {
   const all = titleReigns(t), r = all && all[all.length - 1]; if (!r || r.gap === 'end') return '';
   const hid = saved.noTitles, who = hid ? [] : r.who || [], photo = w => (WRESTLERS[w.k] || {}).photo || '', cut = w => /\.png(\?|$)/i.test(photo(w));
@@ -2864,14 +2865,11 @@ function champTile(t) {
 }
 function champsHomeHTML() {
   return `<section class="sec" id="homeChamps"><div class="sec-h hc-h"><h2>Чинні чемпіони</h2>
-      <div class="hc-o">${Object.keys(CHAMP_ORGS).map(o => `<button type="button" data-hco="${o}" aria-pressed="${o === homeOrg}">${o}</button>`).join('')}</div>
       <button type="button" class="hc-s" data-notitles>${saved.noTitles ? 'Показати' : 'Сховати'}</button>
-      <a class="sec-more" href="#champions${homeOrg === 'WWE' ? '' : '-' + homeOrg.toLowerCase()}">Усі →</a></div>
-    <div class="hc">${CHAMP_ORGS[homeOrg].map(champTile).join('')}</div></section>`;
+      <a class="sec-more" href="#champions">Усі →</a></div>
+    <div class="hc">${HOME_CHAMPS.map(champTile).join('')}</div></section>`;
 }
 function drawHomeChamps() { const x = $('homeChamps'); if (x) x.outerHTML = champsHomeHTML(); }
-document.addEventListener('click', e => { const b = e.target.closest('[data-hco]'); if (!b) return;
-  homeOrg = b.dataset.hco; drawHomeChamps(); const n = document.querySelector(`[data-hco="${homeOrg}"]`); if (n) n.focus({ preventScroll: true }); });
 const spoilBtn = () => `<button type="button" class="chip sp-btn" data-notitles>${saved.noTitles ? '👁 Показати чемпіонів' : '🙈 Сховати чемпіонів'}</button>`;
 /* Картки-плакати. WWE і NXT — фото чемпіона без фону (PNG) поверх розмитого пояса; AEW — фото з власним фоном на всю картку (solid), команди й тріо — стовпчиками (cols). */
 const CHAMP_UA = {

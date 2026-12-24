@@ -1245,8 +1245,6 @@
 .th-belt { flex: none; width: 34px; text-align: center; font-size: 20px; } .th-belt .tl-ic { width: 34px; height: 34px; margin: 0; }
 /* Чинні чемпіони на головній: --w × --h — вузька плитка (фото), --o — розгорнута */
 .hc-h { justify-content: flex-start; gap: 10px 16px; } .hc-h .sec-more { text-decoration: none; }
-.hc-o { display: flex; gap: 3px; padding: 3px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
-.hc-o button { padding: 7px 14px; border: 0; border-radius: 9px; background: none; color: #b4b7c0; font-size: 13px; font-weight: 800; cursor: pointer; } .hc-o button:hover { color: #fff; } .hc-o button[aria-pressed="true"] { background: #c92f2f; color: #fff; }
 .hc-s { margin-left: auto; padding: 7px 0; border: 0; background: none; color: #a3a7b1; font-size: 13px; font-weight: 700; cursor: pointer; } .hc-s:hover { color: #fff; }
 .hc { --w: 100px; --h: 124px; --o: 250px; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; } .hc::-webkit-scrollbar { display: none; }
 .hc-i { position: relative; flex: 0 0 var(--o); height: var(--h); overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; }
@@ -1254,6 +1252,8 @@
 .hc-b { position: absolute; left: -46px; top: 50%; width: 190px; height: auto; transform: translateY(-50%); opacity: .5; -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 80%); mask-image: linear-gradient(90deg, #000 45%, transparent 80%); }
 .hc-i.vac .hc-b { left: 4px; width: calc(min(100%, var(--w)) - 8px); opacity: 1; -webkit-mask-image: none; mask-image: none; }
 .hc-f.ch-p { position: absolute; left: 0; top: 0; width: min(100%, var(--w)); height: 100%; aspect-ratio: auto; border-radius: 0; background: none; box-shadow: none; } .hc-f.ch-p::after { display: none; } .hc-f .ch-ph { display: block; } .hc-f .ch-ini { display: grid; height: 100%; }
+/* команди: без згасання знизу (воно лише для підпису на плакатах), фото до нижнього краю */
+.hc .hc-f .ch-ph img { -webkit-mask-image: none; mask-image: none; } .hc .hc-f.two .ch-ph img { height: 101%; } .hc .hc-f.cols .ch-ph { height: 100%; }
 .hc-t { position: absolute; left: calc(var(--w) + 8px); width: calc(var(--o) - var(--w) - 18px); top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .hc-t small { font-size: 12px; font-weight: 700; line-height: 1.25; color: #b4b7c0; } .hc-t b { font-size: 16px; font-weight: 800; line-height: 1.18; } .hc-t i { font-style: normal; font-size: 13px; font-weight: 700; color: #ffd966; }
 @media (hover: hover) and (min-width: 901px) {
@@ -1262,8 +1262,7 @@
   .hc-i:hover, .hc:not(:hover) .hc-i:focus-visible { flex: 0 0 var(--o); border-color: rgba(255,217,102,.5); } .hc-i:hover .hc-t, .hc:not(:hover) .hc-i:focus-visible .hc-t { opacity: 1; transition-delay: .1s; }
 }
 @media (max-width: 600px) {
-  .hc-h { flex-wrap: wrap; } .hc-h h2 { flex: 1; } .hc-h .sec-more { order: 1; } .hc-h .hc-o { order: 2; } .hc-h .hc-s { order: 3; } .hc-h::after { content: ''; order: 1; flex-basis: 100%; height: 0; }
-  .hc { --w: 78px; --h: 96px; --o: 204px; gap: 8px; } .hc-h { row-gap: 5px; margin-bottom: 10px; } .hc-h::after { margin-top: -5px; } .hc-o button { padding: 6px 13px; } .hc-b { width: 150px; left: -36px; } .hc-t { gap: 3px; } .hc-t small { font-size: 11.5px; } .hc-t b { font-size: 14.5px; } .hc-t i { font-size: 12px; } :is(.two, .cols) + .hc-t { gap: 1px; } :is(.two, .cols) + .hc-t b { font-size: 13px; }
+  .hc { --w: 78px; --h: 96px; --o: 204px; gap: 8px; } .hc-h { margin-bottom: 10px; } .hc-b { width: 150px; left: -36px; } .hc-t { gap: 3px; } .hc-t small { font-size: 11.5px; } .hc-t b { font-size: 14.5px; } .hc-t i { font-size: 12px; } :is(.two, .cols) + .hc-t { gap: 1px; } :is(.two, .cols) + .hc-t b { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .hc-i, .hc-t { transition: none !important; } }
 .sec-h .sp-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
