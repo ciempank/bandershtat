@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798113574976,
+ "updatedAt": 1798113599524,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2257,9 +2257,13 @@ window.CAT_DATA = {
    "age": "10+",
    "pick": true,
    "segments": [
-    "11:50 — 1️⃣ #JohnCena vs #KofiKingston vs #RandyOrton vs #Sheamus vs #TedDiBiase vs #TripleH",
+    "11:50 — 1️⃣ #JohnCena vs #KofiKingston vs #RandyOrton vs #Sheamus vs #TedDiBiaseJr vs #TripleH",
+    "#VinceMcMahon, #JohnCena та #Batista: матч за титул одразу після клітки",
     "56:06 — 2️⃣ #DrewMcIntyre vs #Kane",
+    "#GailKim та #Maryse бекстейдж",
     "1:13:38 — 3️⃣ #GailKim & #Maryse vs #Layla & #MichelleMcCool",
+    "#TheMiz інтерв'ю про #NXT",
+    "#WilliamRegal на ринзі, виходить #Edge",
     "1:30:38 — 4️⃣ #MVP vs #TheMiz",
     "1:46:38 — 5️⃣ #ChrisJericho vs #CMPunk vs #JohnMorrison vs #RTruth vs #ReyMysterio vs #Undertaker"
    ],
