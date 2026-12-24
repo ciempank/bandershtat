@@ -3032,7 +3032,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = '68789107';
+const MATCH_DB_V = '3f099b3c';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3084,8 +3084,9 @@ function duels(a, b) {
       one: S.length === 2 && S[0].length === 1 && S[1].length === 1, who: win === 4 ? '' : sa === 4 ? 'a' : sb === 4 ? 'b' : 'x' });
   }
   for (const c of cardDuels(a, b)) {          // наш випуск: підставляємо кнопку й дату ефіру; нема в базі — додаємо рядок
-    const r = L.filter(x => !x.v && x.one === c.one && dayDiff(c.v.date, x.d) >= -1 && dayDiff(c.v.date, x.d) <= (x.tape ? 30 : 2))
-      .sort((x, y) => Math.abs(dayDiff(c.v.date, x.d)) - Math.abs(dayDiff(c.v.date, y.d)))[0];
+    const near = L.filter(x => !x.v && dayDiff(c.v.date, x.d) >= -1 && dayDiff(c.v.date, x.d) <= (x.tape ? 30 : 2)).sort((x, y) => Math.abs(dayDiff(c.v.date, x.d)) - Math.abs(dayDiff(c.v.date, y.d)));
+    // спершу — такий самий матч; інакше той самий день: у карді менеджер буває записаний як учасник («#TripleH /w #RicFlair»)
+    const r = near.find(x => x.one === c.one) || near.find(x => Math.abs(dayDiff(c.v.date, x.d)) <= 1);
     if (r) { r.v = c.v; if (r.tape) { r.d = c.v.date; r.tape = false; } }
     else L.push({ d: c.v.date, ev: '', v: c.v, ple: c.v.category === 'PLE' || isPPV(c.v), win: -1, type: '', title: '', S: c.S.map(s => s.map(x => x === a.toLowerCase() ? a : x === b.toLowerCase() ? b : x)), one: c.one, who: '?' });
   }
