@@ -3107,16 +3107,24 @@ function duels(a, b, same) {
   return L.sort((x, y) => y.d.localeCompare(x.d));
 }
 const HOW = ['', 'дискваліфікація', 'відлік', 'здача'];
+/* Бренд шоу для кольору назви: PLE — фіолетовий, тижневі — кольором бренду */
+const showBrand = (n, ple) => ple ? 'ple' : /^raw\b/i.test(n) ? 'raw' : /^smackdown/i.test(n) ? 'sd' : /^nxt/i.test(n) ? 'nxt' : /^(aew|dynamite|collision|rampage)/i.test(n) ? 'aew' : /nitro|thunder|^wcw/i.test(n) ? 'wcw' : /impact|^tna/i.test(n) ? 'tna' : '';
+/* Картка матчу: зверху шоу й дата, посередині сторони (a — ліворуч, b — праворуч, як у шапці), унизу титул, тип і «Дивитися».
+   Зелений градієнт — з боку переможця. same — вони в одній команді: зліва вони, справа суперники */
 function duelRow(r, a, b, same) {
   const nm = x => WRESTLERS[x] ? WRESTLERS[x].name : PEOPLE[x] ? nameLabel(PEOPLE[x].raw) : x;
-  const side = s => s.map(x => x === a || x === b ? `<b>${esc(nm(x))}</b>` : esc(nm(x))).join(', ');
-  const res = r.who === '?' ? '<i>переможця ще не вписано</i>' : r.win === 4 ? 'Без переможця'
-    : same ? (r.who === 'a' ? '<b>Перемога</b>' : 'Поразка') + (HOW[r.win] ? ` · ${HOW[r.win]}` : '')
-    : `Перемога: ${r.one ? `<b>${esc(nm(r.S[0][0]))}</b>` : side(r.S[0])}${HOW[r.win] ? ` · ${HOW[r.win]}` : ''}`;
-  const more = [r.title && r.title !== '*' ? `🏆 ${esc(r.title)}${r.chg ? ' — новий чемпіон' : ''}` : r.title ? '🏆 Титульний матч' : '', esc(r.type)].filter(Boolean).join(' · ');
-  return `<li class="h2-r ${same ? (r.who === 'a' ? 'a' : 'n') : r.who === 'a' || r.who === 'b' ? r.who : 'n'}"><div class="h2-d">${fmtDate(r.d)}${r.tape ? '<span title="Дата зйомки: в ефір вийшло пізніше">зйомка</span>' : ''}</div>
-    <div class="h2-m"><div class="h2-e">${esc(r.v ? r.v.title.replace(/\s*[—–-]\s*\d\d\.\d\d\.\d{4}$/, '') : r.ev)}${r.ple ? '<em>PLE</em>' : ''}</div>
-    ${r.one ? '' : `<div class="h2-s">${r.S.map(side).join(' <u>vs</u> ')}</div>`}<div class="h2-w">${res}</div>${more ? `<div class="h2-t">${more}</div>` : ''}</div>${r.v ? watchLink(r.v) : ''}</li>`;
+  const names = s => s.map(x => x === a || x === b ? `<b>${esc(nm(x))}</b>` : esc(nm(x))).join(', ');
+  const L = r.S.findIndex(x => x.includes(a)), R = same ? r.S.findIndex((x, i) => i !== L) : r.S.findIndex(x => x.includes(b)), W = r.who === '?' || r.win === 4 ? -1 : 0;
+  const how = HOW[r.win] ? `<small>${HOW[r.win]}</small>` : '', won = `<span class="h2-w">Перемога${how}</span>`;
+  const side = (i, c) => `<div class="h2-s ${c}${W === i ? ' win' : W >= 0 ? ' lose' : ''}"><div>${names(r.S[i])}</div>${W === i ? won : ''}</div>`;
+  const rest = r.S.map((x, i) => i).filter(i => i !== L && i !== R);
+  const show = (r.v ? r.v.title.replace(/\s*[—–-]\s*\d\d\.\d\d\.\d{4}$/, '') : r.ev).replace(/^(raw|smackdown)\b/i, x => x.toUpperCase());
+  const foot = [r.title ? `<span class="h2-t gold">🏆 ${r.title === '*' ? 'Титульний матч' : esc(r.title)}${r.chg ? '<b>новий чемпіон</b>' : ''}</span>` : '', r.type ? `<span class="h2-t">${esc(r.type)}</span>` : '', r.v ? watchLink(r.v) : ''].join('');
+  const cls = W < 0 ? 'n' : W === L ? 'a' : W === R ? (same ? 'l' : 'b') : 'n';
+  return `<li class="h2-r ${cls}"><div class="h2-h"><span class="h2-e ${showBrand(show, r.ple)}">${esc(show)}</span>${r.ple ? '<em>PLE</em>' : ''}<time>${fmtDate(r.d)}${r.tape ? '<small title="Дата зйомки: в ефір вийшло пізніше">зйомка</small>' : ''}</time></div>
+    <div class="h2-m">${side(L, 'l')}<i>vs</i>${side(R, 'r')}</div>
+    ${rest.length ? `<div class="h2-o">${rest.map(i => `<span>vs ${names(r.S[i])}${W === i ? ' ' + won : ''}</span>`).join('')}</div>` : ''}
+    ${W < 0 ? `<div class="h2-nr">${r.who === '?' ? 'Результат невідомий' : 'Без переможця'}</div>` : ''}${foot ? `<div class="h2-f">${foot}</div>` : ''}</li>`;
 }
 const H2_SHOWN = 6;
 function duelsHTML(a, b, open) {
