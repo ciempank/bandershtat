@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120807285,
+ "updatedAt": 1798120833121,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5562,6 +5562,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/354"
+    }
+   ]
+  },
+  "p290": {
+   "title": "SMACKDOWN — 15.03.2024",
+   "category": "SmackDown",
+   "date": "2024-03-15",
+   "poster": "posters/t/290.webp",
+   "link": "https://t.me/c/2154937311/290",
+   "hosts": "Андрєєв, Олеже",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "segments": [
+    "Концерт #TheRock",
+    "1️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #LegadoDelFantasma (#Angel & #Berto) vs #LWO (#JoaquinWilde & #CruzDelToro)",
+    "#LAKnight інтерв'ю, нападає #AJStyles",
+    "#LoganPaul та #NickAldis бекстейдж",
+    "#PaulHeyman, #SoloSikoa та #JimmyUso бекстейдж",
+    "2️⃣ Singles Match: #GraysonWaller vs #RandyOrton",
+    "#LoganPaul та #AustinTheory нападають на #RandyOrton, виходить #KevinOwens",
+    "#DakotaKai та #KabukiWarriors інтерв'ю",
+    "3️⃣ Singles Match: #DragonLee vs #SantosEscobar",
+    "#LegadoDelFantasma нападають на #DragonLee, виходять #Carlito та #ReyMysterio",
+    "4️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #NewCatchRepublic (#PeteDunne & #TylerBate) vs #PrettyDeadly (#EltonPrince & #KitWilson)",
+    "5️⃣ Singles Match: #Bayley vs #DakotaKai",
+    "#DamageCTRL нападають на #Bayley, виходить #Naomi"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/292"
     }
    ]
   }
