@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798114332945,
+ "updatedAt": 1798114353646,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5341,6 +5341,45 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2160"
+    }
+   ]
+  },
+  "p2152": {
+   "title": "RAW — 28.09.2026",
+   "category": "Raw",
+   "date": "2026-09-28",
+   "poster": "posters/t/2152.webp",
+   "link": "https://t.me/c/2154937311/2152",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "#TheUsos та #JacobFatu готують помсту",
+    "#TheUsos та #JacobFatu проти #JaidaParker на парковці",
+    "#Penta, #JeVonEvans, #DominikMysterio та #JDMcDonagh домовляються про матч",
+    "1️⃣ Singles Match: #LolaVice vs #RoxannePerez",
+    "#RaquelRodriguez, #RoxannePerez та #SolRuca після матчу",
+    "#DragonLee та #ReyMysterio інтерв'ю, з'являється #BigCass",
+    "#The946 промо про #TheBloodline",
+    "#ObaFemi та #BronBreakker підписують контракт",
+    "#AdamPearce, #IYOSKY та #LyraValkyria: умова матчу",
+    "2️⃣ Singles Match: #BigCass vs #DragonLee",
+    "#StephanieVaquer промо",
+    "#LAKnight промо",
+    "#TheUsos та #JacobFatu бекстейдж",
+    "3️⃣ Singles Match: #IYOSKY vs #LyraValkyria",
+    "#TheUsos, #JacobFatu та #LAKnight у роздягальні",
+    "#Bayley та #LyraValkyria",
+    "#ReyFenix, #ChadGable та #EthanPage бекстейдж",
+    "4️⃣ Tag Team Match: #DominikMysterio & #JDMcDonagh vs #Penta & #JeVonEvans",
+    "#BronBreakker нападає після матчу",
+    "#BeckyLynch та #LivMorgan на ринзі",
+    "#TheUsos та #JacobFatu проти #The946 — масова бійка"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2154"
     }
    ]
   }
