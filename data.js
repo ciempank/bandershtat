@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798087987051,
+ "updatedAt": 1798088028923,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5197,6 +5197,36 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/507"
+    }
+   ]
+  },
+  "a656": {
+   "title": "Dynamite — 04.06.2025",
+   "category": "AEW",
+   "date": "2025-06-04",
+   "poster": "posters/aew/658.webp",
+   "link": "https://t.me/c/3010870480/656",
+   "subtitle": "Fyter Fest",
+   "hosts": "Андрєєв",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "#WillOspreay та #SwerveStrickland на ринзі, втручаються #LioRush та #ActionAndretti",
+    "1️⃣ Singles Match: #JonMoxley vs #MarkBriscoe",
+    "2️⃣ Tag Team Match: #SistersOfSin (#JuliaHart & #SkyeBlue) vs #ToniStorm & #MinaShirakawa",
+    "#WillOspreay сперечається з #MJF за лаштунками, втручається #MVP",
+    "#MJF викликає #Mistico на матч, виходять #Komander та #KevinKnight",
+    "3️⃣ Six Man Tag Team Match: #JetSpeed (#MikeBailey & #KevinKnight) & #Komander vs #LaFaccionIngobernable (#Rush, #Dralistico & #TheBeastMortos)",
+    "#TheHurtSyndicate на ринзі після матчу: бійка з #JetSpeed та #Komander",
+    "#ChristianCage та #NickWayne за лаштунками",
+    "4️⃣ Singles Match: #MaxCaster vs #PowerhouseHobbs",
+    "5️⃣ AEW International Championship Four Way Match: #KennyOmega (c) vs #BrodyKing vs #ClaudioCastagnoli vs #MascaraDorada",
+    "#KazuchikaOkada нападає на #KennyOmega після матчу"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/659"
     }
    ]
   }
