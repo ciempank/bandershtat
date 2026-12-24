@@ -1246,6 +1246,24 @@
 .ch-w .avatar { width: 46px; height: 46px; flex: none; font-size: 15px; } .ch-w .avatar * { font-size: 15px; } .ch-w b { font-size: 17px; line-height: 1.25; }
 .ch-vac { padding: 12px 0; text-align: center; color: var(--muted); font-weight: 700; }
 .ch-s { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; color: var(--muted); font-size: 13.5px; line-height: 1.35; } .ch-s .th-w { margin: 0; flex: none; }
+/* чинні чемпіони WWE / NXT — плакати */
+.ch-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.ch-p { position: relative; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate; border-radius: 16px; background: linear-gradient(180deg, #3a3122, #181a22 85%); box-shadow: 0 0 0 1px rgba(255,255,255,.08); container-type: inline-size; }
+.ch-bg { position: absolute; inset: 0; overflow: hidden; z-index: -1; } .ch-bg img { position: absolute; left: 50%; top: 46%; height: 150%; width: auto; max-width: none; transform: translate(-50%, -50%); filter: blur(5px) brightness(.72); }
+.ch-ph { position: absolute; left: 0; right: 0; bottom: 0; height: 95%; } .ch-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 0; display: block; filter: drop-shadow(0 0 14px rgba(0,0,0,.45)); transition: transform .35s; transform-origin: 50% 100%; }
+.ch-ph.solid { height: 100%; } .ch-ph.solid img { object-position: 50% 15%; filter: none; }
+.ch-ini { display: grid; place-items: center; height: 80%; font-size: 30cqw; font-weight: 800; color: rgba(255,255,255,.85); }
+.two .ch-ph { height: 76%; width: 66%; } .two .ch-ph:nth-of-type(1) { left: -5%; right: auto; } .two .ch-ph + .ch-ph { left: auto; right: -5%; }
+.two .ch-ph { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); } .two .ch-ph + .ch-ph { -webkit-mask-image: linear-gradient(270deg, #000 82%, transparent); mask-image: linear-gradient(270deg, #000 82%, transparent); }
+.two .ch-ini { font-size: 18cqw; }
+.ch-belt { position: absolute; left: 4%; right: 4%; top: 24%; } .ch-belt img { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
+.ch-p::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(20,22,30,.72) 52%, #14161e 88%); }
+.ch-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 0 5cqw 5cqw; text-align: center; pointer-events: none; } .ch-cap a { pointer-events: auto; color: #fff; text-decoration: none; } .ch-cap a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ch-n { font-size: clamp(18px, 9.6cqw, 34px); font-weight: 700; line-height: 1.12; text-wrap: balance; color: #fff; } .ch-n i { font-style: normal; opacity: .6; } .two .ch-n { font-size: clamp(16px, 7.6cqw, 27px); } .ch-p .ch-w { display: inline; } .ch-p .ch-vac { padding: 0; color: #fff; font-size: .8em; }
+.ch-l { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 1px 10px; margin-top: 5px; font-size: clamp(12.5px, 5cqw, 17px); line-height: 1.3; } .ch-l b { color: #ffd966; font-weight: 700; white-space: nowrap; }
+.ch-go { position: absolute; right: 10px; top: 10px; z-index: 3; } .ch-go .th-w { margin: 0; }
+@media (hover: hover) { .ch-p:hover .ch-ph img { transform: scale(1.03); } }
+@media (max-width: 560px) { .ch-grid { grid-template-columns: 1fr 1fr; gap: 10px; } .ch-go { right: 7px; top: 7px; } .ch-go .th-w { box-sizing: border-box; width: 30px; height: 30px; padding: 0 0 0 9px; overflow: hidden; line-height: 30px; letter-spacing: 12px; } }
 @media (max-width: 600px) { .wp-spoil { right: 102px; width: auto; padding: 0 12px; font-size: 13px; } .wp-spoil .l { display: none; } .wp-spoil { text-transform: capitalize; } .wp-spoil svg { width: 15px; height: 15px; } .wp-tags { padding-right: 236px; } }
 
 /* --- 23.12.2026: шлях рестлера --- */
