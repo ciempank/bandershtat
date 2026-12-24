@@ -2841,35 +2841,34 @@ async function loadChamps() {
   if (n && /^#[wt]-/.test(location.hash) && detail.classList.contains('open')) { const y = detail.scrollTop; route(); detail.scrollTop = y; }
 }
 const spoilBtn = () => `<button type="button" class="chip sp-btn" data-notitles>${saved.noTitles ? '👁 Показати чемпіонів' : '🙈 Сховати чемпіонів'}</button>`;
-/* WWE і NXT — картки-плакати: фото чемпіона без фону поверх розмитого пояса. AEW — звичайні картки з поясом: там фото з власним фоном. */
+/* Картки-плакати. WWE і NXT — фото чемпіона без фону (PNG) поверх розмитого пояса; AEW — фото з власним фоном на всю картку (solid), команди й тріо — стовпчиками (cols). */
 const CHAMP_UA = {
   'WWE Championship': 'Беззаперечний WWE чемпіон', 'World Heavyweight Championship': 'Чемпіон світу у важкій вазі', "WWE Women's Championship": 'Чемпіонка WWE', "Women's World Championship": 'Чемпіонка світу',
   'Intercontinental Championship': 'Інтерконтинентальний чемпіон', 'United States Championship': 'Чемпіон США', "Women's Intercontinental Championship": 'Інтерконтинентальна чемпіонка', "United States Women's Championship": 'Чемпіонка США',
   'World Tag Team Championship': 'Командні чемпіони світу', 'WWE Tag Team Championship': 'Командні чемпіони WWE', "Women's Tag Team Championship": 'Командні чемпіонки WWE',
   'NXT Championship': 'Чемпіон NXT', "NXT Women's Championship": 'Чемпіонка NXT', 'NXT North American Championship': 'Північноамериканський чемпіон NXT', "NXT Women's North American Championship": 'Північноамериканська чемпіонка NXT', 'NXT Tag Team Championship': 'Командні чемпіони NXT',
+  'AEW World Championship': 'Чемпіон світу AEW', "AEW Women's Championship": 'Чемпіонка світу AEW', 'AEW International Championship': 'Міжнародний чемпіон AEW', 'AEW Continental Championship': 'Континентальний чемпіон AEW',
+  'AEW National Championship': 'Національний чемпіон AEW', 'AEW TNT Championship': 'Чемпіон TNT', 'AEW TBS Championship': 'Чемпіонка TBS', 'AEW Tag Team Championship': 'Командні чемпіони AEW',
+  "AEW Women's Tag Team Championship": 'Командні чемпіонки AEW', 'AEW Trios Championship': 'Чемпіони тріо AEW',
 };
 function champPoster(t, r) {
-  const hid = saved.noTitles, who = hid ? [] : r.who || [], belt = TITLE_IMAGES[t];
+  const hid = saved.noTitles, who = hid ? [] : r.who || [], belt = TITLE_IMAGES[t], cut = w => /\.png(\?|$)/i.test((WRESTLERS[w.k] || {}).photo || '');
   const ph = who.map(w => { const u = (WRESTLERS[w.k] || {}).photo || '', ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
-    return `<a class="ch-ph${/\.png(\?|$)/i.test(u) ? '' : ' solid'}" href="#w-${esc(w.k)}" tabindex="-1" aria-hidden="true">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</a>`; }).join('');
-  const nm = who.length ? who.map(w => `<a class="ch-w" href="#w-${esc(w.k)}">${esc(w.nm)}</a>`).join(' <i>&amp;</i> ') : `<span class="ch-vac">${hid ? 'Чемпіона сховано' : 'Титул вакантний'}</span>`;
-  return `<div class="ch-c ch-p${who.length > 1 ? ' two' : ''}">
+    return `<a class="ch-ph${cut(w) ? '' : ' solid'}" href="#w-${esc(w.k)}" tabindex="-1" aria-hidden="true">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</a>`; }).join('');
+  const nm = who.length ? who.map(w => `<a class="ch-w" href="#w-${esc(w.k)}">${esc(w.nm)}</a>`).reduce((a, x, i) => a + (i === who.length - 1 ? ' <i>&amp;</i> ' : ', ') + x) : `<span class="ch-vac">${hid ? 'Чемпіона сховано' : 'Титул вакантний'}</span>`;
+  return `<div class="ch-c ch-p${who.length > 1 ? (who.length === 2 && who.every(cut) ? ' two' : ' cols') + (who.length > 2 ? ' tri' : '') : ''}">
     ${belt ? `<div class="ch-bg"><img src="${esc(belt)}" alt="" loading="lazy"></div>` : ''}${ph || (belt ? `<a class="ch-belt" href="#t-${encodeURIComponent(t)}" tabindex="-1" aria-hidden="true">${beltImg(t, '')}</a>` : '')}
     ${hid ? '' : `<div class="ch-go">${watchLink(reignEpisode(t, r))}</div>`}
     <div class="ch-cap"><div class="ch-n">${nm}</div><div class="ch-l"><a href="#t-${encodeURIComponent(t)}" title="${esc(t)}${hid ? '' : ` · з ${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}`}">${esc(CHAMP_UA[t] || t)}</a>${who.length ? `<b>${r.days ? `${r.days} ${pDays(r.days)}` : 'щойно'}</b>` : ''}</div></div></div>`;
 }
 function champsHTML(org, q) {
   const cards = CHAMP_ORGS[org].filter(t => TITLE_HISTORY[t] && (!q || t.toLowerCase().includes(q))).map(t => {
-    const all = titleReigns(t), r = all[all.length - 1]; if (!r || r.gap === 'end') return ''; if (org !== 'AEW') return champPoster(t, r);
-    const who = r.who ? r.who.map(w => `<a class="ch-w" href="#w-${esc(w.k)}"><div class="avatar">${avatarHTML(PEOPLE[w.k.toLowerCase()] || { low: norm0(w.nm), raw: w.k || w.nm, apps: [] }, w.nm)}</div><b>${esc(w.nm)}</b></a>`).join('') : '<div class="ch-vac">Титул вакантний</div>';
-    return `<div class="k-title ch-c${TITLE_IMAGES[t] ? '' : ' noimg'}"><a class="ch-t" href="#t-${encodeURIComponent(t)}" title="Історія титулу"><div class="k-tw">${TITLE_IMAGES[t] ? beltImg(t, '') : '🏆'}</div><div class="k-tn">${esc(t)}</div></a>
-      ${saved.noTitles ? '<div class="ch-vac">Чемпіона сховано</div>' : `<div class="ch-ws">${who}</div>
-      <div class="ch-s"><span>з ${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${r.days ? ` · ${r.days} ${pDays(r.days)}` : ''}</span>${watchLink(reignEpisode(t, r))}</div>`}</div>`;
+    const all = titleReigns(t), r = all[all.length - 1]; if (!r || r.gap === 'end') return ''; return champPoster(t, r);
   }).join('');
   const at = champsAt && new Date(champsAt);
   return `<section class="sec"><div class="sec-h"><h2>Чинні чемпіони <small>${org}</small></h2>${spoilBtn()}</div>
     <div class="k-note">Обережно, спойлери: тут може бути чемпіон із шоу, яке ми ще не переклали. Список оновлюється сам${at ? `, звірено ${fmtDate(isoDay(at))} о ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}` : ''}.</div>
-    <div class="${org !== 'AEW' && cards ? 'ch-grid' : 'k-titles'}">${cards || '<div class="muted-note">Нічого не знайдено</div>'}</div></section>`;
+    <div class="${cards ? 'ch-grid' : 'k-titles'}">${cards || '<div class="muted-note">Нічого не знайдено</div>'}</div></section>`;
 }
 /* Рекорди за титулами в профілі: рахуються самі з історії титулів (js/title-history.js) і кількості чемпіонств у базі.
    Дні й «найбільше» — лише де закінчених чемпіонств щонайменше REC_MIN; нічия — до REC_TIE рестлерів / команд, більше — рекорду нема.

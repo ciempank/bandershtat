@@ -1241,18 +1241,17 @@
 .home-ch { display: flex; align-items: center; gap: 14px; margin: 22px 0 0; padding: 14px 18px; border-radius: 16px; border: 1px solid rgba(246,207,79,.35); background: linear-gradient(100deg, rgba(246,207,79,.14), rgba(255,255,255,.03) 60%); color: var(--text); text-decoration: none; }
 .home-ch .ic { font-size: 26px; line-height: 1; } .home-ch b { display: block; font-size: 17px; } .home-ch small { color: var(--muted); font-size: 13px; } .home-ch i { margin-left: auto; font-style: normal; font-size: 20px; color: #f6cf4f; }
 .sec-h .sp-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
-.ch-c { display: flex; flex-direction: column; } .ch-t { color: inherit; text-decoration: none; } .ch-t .k-tw img { max-width: 100%; }
-.ch-ws { display: grid; gap: 8px; margin-top: 4px; } .ch-w { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; } .ch-w:hover b { color: var(--accent); }
-.ch-w .avatar { width: 46px; height: 46px; flex: none; font-size: 15px; } .ch-w .avatar * { font-size: 15px; } .ch-w b { font-size: 17px; line-height: 1.25; }
 .ch-vac { padding: 12px 0; text-align: center; color: var(--muted); font-weight: 700; }
-.ch-s { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; color: var(--muted); font-size: 13.5px; line-height: 1.35; } .ch-s .th-w { margin: 0; flex: none; }
-/* чинні чемпіони WWE / NXT — плакати */
+/* чинні чемпіони — плакати */
 .ch-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .ch-p { position: relative; aspect-ratio: 4 / 5; overflow: hidden; isolation: isolate; border-radius: 16px; background: linear-gradient(180deg, #3a3122, #181a22 85%); box-shadow: 0 0 0 1px rgba(255,255,255,.08); container-type: inline-size; }
 .ch-bg { position: absolute; inset: 0; overflow: hidden; z-index: -1; } .ch-bg img { position: absolute; left: 50%; top: 46%; height: 120%; width: auto; max-width: none; transform: translate(-50%, -50%); filter: blur(5px) brightness(.72); }
 .ch-bg::after { content: ''; position: absolute; inset: 0; background: #181a21; opacity: .35; }
 .ch-ph { position: absolute; left: 0; right: 0; top: 0; height: 112%; } .ch-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 0; display: block; filter: drop-shadow(0 0 14px rgba(0,0,0,.45)); transition: transform .35s; transform-origin: 50% 30%; }
-.ch-ph.solid { height: 100%; } .ch-ph.solid img { object-position: 50% 15%; filter: none; }
+.ch-ph.solid { height: 100%; } .ch-ph.solid img { object-position: 50% 0; filter: none; }
+.cols { display: flex; } .cols .ch-ph { position: relative; flex: 1 1 0; min-width: 0; height: 86%; } .cols .ch-ph + .ch-ph { box-shadow: -2px 0 0 #14161e; } .cols.tri .ch-ph { height: 74%; } .cols .ch-ph img { transform: none !important; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
+.cols .ch-w, .two .ch-w { white-space: nowrap; }
+.cols .ch-n { font-size: clamp(16px, 7.6cqw, 27px); } .cols.tri .ch-n { font-size: clamp(14px, 6.4cqw, 22px); } .cols .ch-ini { font-size: 14cqw; }
 .ch-ini { display: grid; place-items: center; height: 80%; font-size: 30cqw; font-weight: 800; color: rgba(255,255,255,.85); }
 /* команда: фото від верхнього краю картки, боки виходять за неї — тож ніде не видно зрізу; низ розчиняється під підписом */
 .two .ch-ph { inset: 0 50% 0 0; height: auto; } .two .ch-ph + .ch-ph { inset: 0 0 0 50%; }
