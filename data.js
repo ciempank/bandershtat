@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798116921818,
+ "updatedAt": 1798120258415,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5429,6 +5429,22 @@ window.CAT_DATA = {
     "9. AEW World Title Match – Ladder Match (vacant) — MJF vs. Kyle Fletcher"
    ],
    "loc": "target"
+  },
+  "2027-02-07-ykuylj": {
+   "title": "Royal Rumble 2027",
+   "cat": "PLE",
+   "date": "2027-02-07",
+   "time": "01:00",
+   "tz": "ny",
+   "subtitle": "Королівська Битва",
+   "poster": "https://image.tmdb.org/t/p/original/eJ8IpyW5pWxmQWZioVvDwgHBSWV.jpg",
+   "loc": "state-farm-stadium"
+  }
+ },
+ "arenas": {
+  "state-farm-stadium": {
+   "name": "State Farm Stadium",
+   "city": "phoenix"
   }
  }
 };
