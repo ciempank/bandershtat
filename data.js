@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120644814,
+ "updatedAt": 1798120659510,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5422,6 +5422,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2058"
+    }
+   ]
+  },
+  "p2050": {
+   "title": "SMACKDOWN — 24.07.2026",
+   "category": "SmackDown",
+   "date": "2026-07-24",
+   "poster": "posters/t/2050.webp",
+   "link": "https://t.me/c/2154937311/2050",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "#NickAldis, #Gunther та #AdamPearce: підписання контракту й бійка",
+    "#SamiZayn вимагає матчу в #AdamPearce",
+    "1️⃣ Singles Match: #BrieBella vs #LaineyReid",
+    "#NikkiBella повертається: #BrieBella, #Paige та #FatalInfluence",
+    "#FinnBalor та #Gunther бекстейдж",
+    "#SoloSikoa, #RoyceKeys та #LAKnight бекстейдж",
+    "#TiffanyStratton, #ChelseaGreen та #BlakeMonroe сперечаються",
+    "2️⃣ WWE Women's Championship Ladder Match Qualifying Match: #ChelseaGreen vs #KianaJames",
+    "#DamianPriest, #RTruth та #CodyRhodes бекстейдж",
+    "#CodyRhodes та #CMPunk на ринзі",
+    "#CharlotteFlair промо про #JadeCargill",
+    "3️⃣ WWE Women's Championship Qualifying Match: #CharlotteFlair vs #NiaJax",
+    "4️⃣ Undisputed WWE Championship #1 Contender's Fatal Four Way Match: #DamianPriest vs #FinnBalor vs #RoyceKeys vs #TrickWilliams"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2052"
     }
    ]
   }
