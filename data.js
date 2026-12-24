@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120783659,
+ "updatedAt": 1798120807285,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5523,6 +5523,45 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/295"
+    }
+   ]
+  },
+  "p352": {
+   "title": "RAW — 18.03.2024",
+   "category": "Raw",
+   "date": "2024-03-18",
+   "poster": "posters/t/352.webp",
+   "link": "https://t.me/c/2154937311/352",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "segments": [
+    "#JeyUso викликає #JimmyUso, виходять #SoloSikoa та #CodyRhodes",
+    "#AdamPearce та #PaulHeyman бекстейдж",
+    "1️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #DIY (#JohnnyGargano & #TommasoCiampa) vs #TheCreedBrothers (#BrutusCreed & #JuliusCreed)",
+    "#TheJudgmentDay та #Andrade бекстейдж, підходить #Ricochet",
+    "2️⃣ Tag Team Match: #KatanaChance & #KaydenCarter vs #TheWay (#CandiceLeRae & #IndiHartwell)",
+    "#CodyRhodes на ринзі, виходить #PaulHeyman",
+    "#NiaJax промо",
+    "#CodyRhodes та #JeyUso бекстейдж",
+    "3️⃣ Singles Match: #DominikMysterio vs #Ricochet",
+    "#SamiZayn та #ChadGable бекстейдж",
+    "#SamiZayn та #Gunther підписують контракт",
+    "#SamiZayn, #AwesomeTruth та #DIY бекстейдж",
+    "4️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #AwesomeTruth (#TheMiz & #RTruth) vs #IndusSher (#VeerMahaan & #Sanga)",
+    "#SamiZayn та #ChadGable: суперечка за лаштунками",
+    "#DrewMcIntyre на ринзі, виходить #SethRollins",
+    "#BeckyLynch промо",
+    "5️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #Otis & #AkiraTozawa vs #TheNewDay (#KofiKingston & #XavierWoods)",
+    "#BeckyLynch та #LivMorgan бекстейдж",
+    "#SethRollins та #CodyRhodes бекстейдж",
+    "6️⃣ Last Woman Standing Match: #BeckyLynch vs #NiaJax",
+    "#RheaRipley та #BeckyLynch віч-на-віч"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/354"
     }
    ]
   }
