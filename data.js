@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798114227370,
+ "updatedAt": 1798114332945,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5300,6 +5300,48 @@ window.CAT_DATA = {
     "Коронація King of the Ring",
     "#TripleH бекстейдж: оголошення про Clash at the Castle",
     "5️⃣ #CodyRhodes проти #LoganPaul"
+   ]
+  },
+  "p2158": {
+   "title": "RAW — 05.10.2026",
+   "category": "Raw",
+   "date": "2026-10-05",
+   "poster": "posters/t/2158.webp",
+   "link": "https://t.me/c/2154937311/2158",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "#RomanReigns прибуває на арену, зустріч з #TheUsos",
+    "#LAKnight кидає виклик #RomanReigns",
+    "1️⃣ Tag Team Match: #Penta & #JeVonEvans vs #TheVision (#BronBreakker & #AustinTheory)",
+    "#BronsonReed нападає після матчу, виходить #ObaFemi",
+    "#ObaFemi промо",
+    "#LivMorgan промо",
+    "#JoeHendry виступає з гітарою, #JDMcDonagh",
+    "#ReyMysterio та #DragonLee проти #TheJudgmentDay бекстейдж",
+    "#The946 промо",
+    "#RomanReigns та #TheUsos у роздягальні",
+    "2️⃣ Tag Team Match: #LolaVice & #SolRuca vs #RaquelRodriguez & #RoxannePerez",
+    "#AdamPearce та #SoloSikoa бекстейдж",
+    "#EthanPage промо",
+    "3️⃣ Singles Match: #EthanPage vs #ReyFenix",
+    "#LivMorgan, #DominikMysterio та #JDMcDonagh бекстейдж",
+    "4️⃣ Tag Team Match: #DominikMysterio & #JDMcDonagh vs #LWO (#ReyMysterio & #DragonLee)",
+    "#BigCass нападає після матчу",
+    "#BeckyLynch промо",
+    "#ChadGable звертається до #ReyFenix",
+    "#LyraValkyria інтерв'ю, втручається #Bayley",
+    "#JaidaParker промо від імені #The946",
+    "#PaulHeyman та #BronsonReed бекстейдж",
+    "5️⃣ Women's World Championship #1 Contender's Match: #BeckyLynch vs #LivMorgan",
+    "#StephanieVaquer виходить після матчу"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2160"
+    }
    ]
   }
  },
