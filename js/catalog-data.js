@@ -113,6 +113,16 @@ const TITLE_IMAGES = {
   "Lucha Underground Gift of the Gods Championship": "posters/titles/Lucha_Underground_Gift_of_the_Gods_Championship.webp",
   "NWF Heavyweight Championship": "posters/titles/NWF_Heavyweight_Championship.webp",
   "NWA World Junior Heavyweight Championship": "posters/titles/NWA_World_Junior_Heavyweight_Championship.webp",
+  "MLW National Openweight Championship": "posters/titles/MLW_National_Openweight_Championship.webp",
+  "MLW World Middleweight Championship": "posters/titles/MLW_World_Middleweight_Championship.webp",
+  "CMLL World Lightweight Championship": "posters/titles/CMLL_World_Lightweight_Championship.webp",
+  "NJPW STRONG Openweight Championship": "posters/titles/NJPW_STRONG_Openweight_Championship.webp",
+  "NWA World Television Championship": "posters/titles/NWA_World_Television_Championship.webp",
+  "CMLL World Trios Championship": "posters/titles/CMLL_World_Trios_Championship.webp",
+  "CMLL World Tag Team Championship": "posters/titles/CMLL_World_Tag_Team_Championship.webp",
+  "NWA World Historic Middleweight Championship": "posters/titles/NWA_World_Historic_Middleweight_Championship.webp",
+  "Mexican National Trios Championship": "posters/titles/Mexican_National_Trios_Championship.webp",
+  "CMLL World Women's Championship": "posters/titles/CMLL_World_Womens_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
