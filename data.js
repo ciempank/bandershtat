@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798092678724,
+ "updatedAt": 1798113370871,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5242,6 +5242,30 @@ window.CAT_DATA = {
      "label": "▶ 480p",
      "url": "https://t.me/c/3010870480/659"
     }
+   ]
+  },
+  "p591": {
+   "title": "King & Queen of the Ring 2024",
+   "category": "PLE",
+   "date": "2024-05-25",
+   "poster": "posters/t/591.webp",
+   "link": "https://t.me/c/2154937311/591",
+   "subtitle": "Король та Королева Рингу",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "1️⃣ #LivMorgan проти #BeckyLynch",
+    "#ChadGable та #MaxxineDupri перед матчем",
+    "2️⃣ #ChadGable проти #SamiZayn проти #BronsonReed",
+    "#BiancaBelair та #JadeCargill інтерв'ю",
+    "3️⃣ #LyraValkyria проти #NiaJax",
+    "Коронація Queen of the Ring",
+    "#BeckyLynch інтерв'ю",
+    "4️⃣ #Gunther проти #RandyOrton",
+    "Коронація King of the Ring",
+    "#TripleH бекстейдж: оголошення про Clash at the Castle",
+    "5️⃣ #CodyRhodes проти #LoganPaul"
    ]
   }
  },
