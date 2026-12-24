@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120659510,
+ "updatedAt": 1798120686321,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5442,7 +5442,7 @@ window.CAT_DATA = {
     "#FinnBalor та #Gunther бекстейдж",
     "#SoloSikoa, #RoyceKeys та #LAKnight бекстейдж",
     "#TiffanyStratton, #ChelseaGreen та #BlakeMonroe сперечаються",
-    "2️⃣ WWE Women's Championship Ladder Match Qualifying Match: #ChelseaGreen vs #KianaJames",
+    "2️⃣ WWE Women's Championship Qualifying Match: #ChelseaGreen vs #KianaJames",
     "#DamianPriest, #RTruth та #CodyRhodes бекстейдж",
     "#CodyRhodes та #CMPunk на ринзі",
     "#CharlotteFlair промо про #JadeCargill",
