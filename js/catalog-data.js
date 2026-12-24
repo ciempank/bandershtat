@@ -124,6 +124,12 @@ const TITLE_IMAGES = {
   "Mexican National Trios Championship": "posters/titles/Mexican_National_Trios_Championship.webp",
   "CMLL World Women's Championship": "posters/titles/CMLL_World_Womens_Championship.webp",
   "WCW International World Heavyweight Championship": "posters/titles/WCW_World_Heavyweight_Championship.webp",
+  "Mexican National Welterweight Championship": "posters/titles/Mexican_National_Welterweight_Championship.webp",
+  "CMLL World Welterweight Championship": "posters/titles/CMLL_World_Welterweight_Championship.webp",
+  "WCW Cruiserweight Tag Team Championship": "posters/titles/WCW_Cruiserweight_Tag_Team_Championship.webp",
+  "PWF Heavyweight Championship": "posters/titles/PWF_Heavyweight_Championship.webp",
+  "MLW World Tag Team Championship": "posters/titles/MLW_World_Tag_Team_Championship.webp",
+  "NWA World Women's Tag Team Championship": "posters/titles/NWA_World_Womens_Tag_Team_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
