@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798121462999,
+ "updatedAt": 1798121530983,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5601,6 +5601,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/292"
+    }
+   ]
+  },
+  "p732": {
+   "title": "SMACKDOWN — 13.09.2024",
+   "category": "SmackDown",
+   "date": "2024-09-13",
+   "poster": "posters/t/732.webp",
+   "link": "https://t.me/c/2154937311/732",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "segments": [
+    "#TripleH відкриває шоу",
+    "1️⃣ #SoloSikoa vs #CodyRhodes WWE Championship Match Steel Cage Match",
+    "#TheBloodline нападають на #CodyRhodes, виходить #RomanReigns",
+    "#NickAldis інтерв'ю",
+    "#KevinOwens та #RandyOrton виходять проти #AustinTheory та #GraysonWaller",
+    "2️⃣ #KevinOwens & #RandyOrton vs #AustinTheory & #GraysonWaller",
+    "#NickAldis оголошує матч для Bad Blood",
+    "#NiaJax на ринзі, виходять #Bayley та #Naomi",
+    "#NickAldis інтерв'ю про #RomanReigns",
+    "3️⃣ #Andrade vs #CarmeloHayes",
+    "#LAKnight звертається до #Andrade",
+    "#BiancaBelair та #JadeCargill інтерв'ю",
+    "#RomanReigns та #NickAldis на ринзі, виходить #CodyRhodes"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/734"
     }
    ]
   }
