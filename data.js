@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798113664406,
+ "updatedAt": 1798113771095,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -305,6 +305,9 @@ window.CAT_DATA = {
   },
   "TedDiBiaseJr": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_lg/public/rd-talent/Profile/Ted_Dibiase_pro.png"
+  },
+  "StevieRay": {
+   "photo": "https://static.wikia.nocookie.net/wwenetwork/images/6/69/Stevie_Ray_pro.png/revision/latest?cb=20200119222754"
   }
  },
  "videos": {
