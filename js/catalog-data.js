@@ -108,6 +108,11 @@ const TITLE_IMAGES = {
   "TNA Knockouts World Tag Team Championship": "posters/titles/TNA_Knockouts_World_Tag_Team_Championship.webp",
   "NWA National Championship": "posters/titles/NWA_National_Championship.webp",
   "TNA International Championship": "posters/titles/TNA_International_Championship.webp",
+  "AAA Fusion Championship": "posters/titles/AAA_Fusion_Championship.webp",
+  "AAA World Trios Championship": "posters/titles/AAA_World_Trios_Championship.webp",
+  "Lucha Underground Gift of the Gods Championship": "posters/titles/Lucha_Underground_Gift_of_the_Gods_Championship.webp",
+  "NWF Heavyweight Championship": "posters/titles/NWF_Heavyweight_Championship.webp",
+  "NWA World Junior Heavyweight Championship": "posters/titles/NWA_World_Junior_Heavyweight_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
