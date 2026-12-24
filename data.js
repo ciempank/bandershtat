@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120757942,
+ "updatedAt": 1798120783659,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5488,6 +5488,41 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/298"
+    }
+   ]
+  },
+  "p293": {
+   "title": "SMACKDOWN — 22.03.2024",
+   "category": "SmackDown",
+   "date": "2024-03-22",
+   "poster": "posters/t/293.webp",
+   "link": "https://t.me/c/2154937311/293",
+   "hosts": "Андрєєв",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "segments": [
+    "#SantosEscobar відео про #ReyMysterio",
+    "1️⃣ Singles Match: #ReyMysterio vs #SantosEscobar",
+    "#Naomi, #Bayley та #BiancaBelair бекстейдж",
+    "#CodyRhodes, #Naomi та #BiancaBelair бекстейдж",
+    "2️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #ATownDownUnder (#AustinTheory & #GraysonWaller) vs #TheOC (#LukeGallows & #KarlAnderson)",
+    "#BronBreakker відео",
+    "#IyoSky нападає на #Bayley за лаштунками",
+    "3️⃣ Singles Match: #IYOSKY vs #Naomi",
+    "#DamageCTRL нападають на #Naomi, виходить #BiancaBelair",
+    "#CodyRhodes та #NickAldis бекстейдж",
+    "#BiancaBelair, #Naomi та #TiffanyStratton бекстейдж",
+    "#KevinOwens, #NickAldis, #PrettyDeadly та #RandyOrton бекстейдж",
+    "#LAKnight приїжджає додому до #AJStyles",
+    "4️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #AuthorsOfPain (#Akam & #Rezar) vs #TheStreetProfits (#AngeloDawkins & #MontezFord)",
+    "#PaulHeyman записує повідомлення для #RomanReigns",
+    "#RomanReigns та #CodyRhodes на ринзі",
+    "#JimmyUso, #SoloSikoa, #SethRollins та #JeyUso виходять до #CodyRhodes"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/295"
     }
    ]
   }
