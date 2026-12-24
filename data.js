@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120686321,
+ "updatedAt": 1798120742009,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5453,6 +5453,41 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2052"
+    }
+   ]
+  },
+  "p296": {
+   "title": "SMACKDOWN — 29.03.2024",
+   "category": "SmackDown",
+   "date": "2024-03-29",
+   "poster": "posters/t/296.webp",
+   "link": "https://t.me/c/2154937311/296",
+   "hosts": "Андрєєв, Олеже, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "16+",
+   "segments": [
+    "1️⃣ Tag Team Match: #PrettyDeadly (#EltonPrince & #KitWilson) vs #RandyOrton & #KevinOwens",
+    "#LoganPaul тікає від #RandyOrton та #KevinOwens",
+    "#Bayley нападає на #IyoSky під час фотосесії",
+    "#NickAldis представляє #JadeCargill",
+    "#DamageCTRL інтерв'ю, підходять #BiancaBelair та #Naomi",
+    "#NickAldis, #AlbaFyre, #IslaDawn та #AJStyles бекстейдж",
+    "2️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #ATownDownUnder (#AustinTheory & #GraysonWaller) vs #TheStreetProfits (#AngeloDawkins & #MontezFord)",
+    "#AuthorsOfPain та #KarrionKross нападають на #TheStreetProfits та #BobbyLashley",
+    "#SantosEscobar та #DominikMysterio на ринзі, виходять #ReyMysterio та #LWO",
+    "#BiancaBelair та #Naomi бекстейдж",
+    "#TheJudgmentDay бекстейдж",
+    "3️⃣ Undisputed WWE Tag Team Championship Six Pack Ladder Match Qualifying Match: #LegadoDelFantasma (#Angel & #Berto) vs #NewCatchRepublic (#PeteDunne & #TylerBate)",
+    "#PaulHeyman, #JimmyUso та #SoloSikoa промо",
+    "#AJStyles на ринзі, виходить #LAKnight",
+    "#TiffanyStratton відео",
+    "4️⃣ Singles Match: #BiancaBelair vs #DakotaKai",
+    "#KabukiWarriors нападають на #BiancaBelair та #Naomi, виходить #JadeCargill"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/298"
     }
    ]
   }
