@@ -2238,7 +2238,7 @@ function segmentsHTML(list, spoil, v) {
     // у рядку матчу — без смайлика-«значка титулу» в кінці (♐️ 📢 🌍 …)
     const raw = m ? s.slice(m[0].length) : s;
     const body = withNames(IS_MATCH.test(s) ? raw.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : raw, v);
-    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}</span></li>`;
+    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}${pairSlot(s, v)}</span></li>`;
   }).join('');
 }
 // попередній / наступний — за датою випуску, серед усіх шоу
@@ -3075,6 +3075,7 @@ function cardDuels(a, b, same) {             // same — вони в одній 
   }
   return out;
 }
+const RECAPS = new Set(['RAW — 26.12.2022']);   // випуски-огляди: матчі в карді — повтори за рік
 const dayDiff = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5;
 function duels(a, b, same) {
   const D = window.MATCH_DB, ia = mdbPerson(a), ib = mdbPerson(b), L = [];
@@ -3086,11 +3087,19 @@ function duels(a, b, same) {
     L.push({ d, ev, ple: !!(fl & 1), tape: !!(fl & 2), win, chg: !!(m[1] & 8), type: D.T[m[2]], title: D.T[m[3]], S: S.map(s => s.map(i => i === ia ? a : i === ib ? b : D.P[i].split('|')[0].replace(/^\?/, ''))),
       one: S.length === 2 && S[0].length === 1 && S[1].length === 1, who: win === 4 ? '' : sa === 4 ? 'a' : sb === 4 ? 'b' : 'x' });
   }
-  for (const c of cardDuels(a, b, same)) {          // наш випуск: підставляємо кнопку й дату ефіру; нема в базі — додаємо рядок
-    const near = L.filter(x => !x.v && dayDiff(c.v.date, x.d) >= -1 && dayDiff(c.v.date, x.d) <= (x.tape ? 30 : 2)).sort((x, y) => Math.abs(dayDiff(c.v.date, x.d)) - Math.abs(dayDiff(c.v.date, y.d)));
+  // наші випуски: підставляємо кнопку й дату ефіру; нема в базі — додаємо рядок
+  const link = (c, r) => { r.v = c.v; if (r.tape || dayDiff(c.v.date, r.d) > 2) { r.d = c.v.date; r.tape = false; } return true; }, close = (c, L) => L.sort((x, y) => Math.abs(dayDiff(c.v.date, x.d)) - Math.abs(dayDiff(c.v.date, y.d)));
+  const left = cardDuels(a, b, same).filter(c => {
+    const near = close(c, L.filter(x => !x.v && dayDiff(c.v.date, x.d) >= -1 && dayDiff(c.v.date, x.d) <= (x.tape ? 30 : 2)));
     // спершу — такий самий матч; інакше той самий день: у карді менеджер буває записаний як учасник («#TripleH /w #RicFlair»)
     const r = near.find(x => x.one === c.one) || near.find(x => Math.abs(dayDiff(c.v.date, x.d)) <= 1);
-    if (r) { r.v = c.v; if (r.tape) { r.d = c.v.date; r.tape = false; } }
+    return !(r && link(c, r)); });
+  for (const c of left) {
+    if (c.v.category === 'Спецвипуски' || RECAPS.has(c.v.title)) continue;                                                   // повтори старих матчів
+    if (L.some(x => x.v && x.v !== c.v && x.one === c.one && Math.abs(dayDiff(c.v.date, x.v.date)) <= 1)) continue;     // той самий матч у двох наших випусках
+    // записане наперед шоу без позначки в базі (Dynamite / Collision 2024–2025) або неточна дата випуску
+    const r = close(c, L.filter(x => !x.v && x.one === c.one && (Math.abs(dayDiff(c.v.date, x.d)) <= 5 || Math.abs(dayDiff(c.v.date, x.d)) <= 60 && mnz(x.ev) === mnz(c.v.title))))[0];
+    if (r) link(c, r);
     else L.push({ d: c.v.date, ev: '', v: c.v, ple: c.v.category === 'PLE' || isPPV(c.v), win: -1, type: '', title: '', S: c.S.map(s => s.map(x => x === a.toLowerCase() ? a : x === b.toLowerCase() ? b : x)), one: c.one, who: '?' });
   }
   return L.sort((x, y) => y.d.localeCompare(x.d));
@@ -3165,6 +3174,33 @@ function rivalsHTML(k) {
 }
 function fillRivals(k) {
   loadRivals().then(() => { const x = $('rvBox'); if (x && x.dataset.k === k) x.innerHTML = rivalsHTML(k); }).catch(() => {});   // без цього блоку профіль повний
+}
+
+/* ---------- Історія суперництва в карді випуску ----------
+   Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
+   js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
+const PAIRS_V = '20a538d8';
+let pairWait = null;
+const loadPairs = () => pairWait ||= new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
+}).then(() => document.querySelectorAll('.h2-was[data-p]').forEach(x => { x.outerHTML = pairHTML(x.dataset.p, x.dataset.d); })).catch(() => { pairWait = null; });
+const isDuel = S => S.length === 2 && S[0].length === 1 && S[1].length === 1 && !!WKEY[S[0][0]] && !!WKEY[S[1][0]] && S[0][0] !== S[1][0];
+function pairSlot(s, v) {
+  if (!v || !v.date || !IS_MATCH.test(s) || !/\bvs\b|проти/i.test(s)) return '';
+  const S = cardSides(s, v); if (!isDuel(S)) return '';
+  const k = [WKEY[S[0][0]], WKEY[S[1][0]]].sort().join('~');
+  if (window.PAIRS) return pairHTML(k, v.date);
+  loadPairs(); return `<span class="h2-was" data-p="${esc(k)}" data-d="${esc(v.date)}" hidden></span>`;
+}
+function pairHTML(k, date) {
+  const x = window.PAIRS[k]; if (!x) return '';
+  const [a, b] = k.split('~'), d = date.replace(/-/g, ''), [one, team] = x.split('|'), was = (one.match(/\d{8}[abnu]/g) || []).filter(m => m.slice(0, 8) < d), n = was.length;
+  const go = t => `<a class="h2-was" href="#vs-${esc(a)}~${esc(b)}" title="Усі матчі між собою">${t}</a>`;
+  if (!n) { const t = (team.match(/\d{8}/g) || []).filter(m => m < d).length; return t ? go(`Раніше були в одній команді: ${t} ${pMatch(t)}`) : ''; }
+  const c = w => was.filter(m => m[8] === w).length, wa = c('a'), wb = c('b'), nr = c('n'), un = c('u');
+  const lead = wa === wb ? (wa ? `рахунок ${wa}:${wb}` : '') : `веде ${esc(WRESTLERS[wa > wb ? a : b].name)} ${Math.max(wa, wb)}:${Math.min(wa, wb)}`;
+  const L = was[n - 1], last = `востаннє ${L.slice(6, 8)}.${L.slice(4, 6)}.${L.slice(0, 4)}`;
+  return go([`Раніше сам на сам: ${n} ${pMatch(n)}`, ...(saved.noTitles ? [] : [lead, nr && `без переможця: ${nr}`, un && `результат невідомий: ${un}`]), last].filter(Boolean).join(' · '));
 }
 
 /* ---------- Порівняння 1 на 1 ---------- */
