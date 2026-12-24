@@ -3208,7 +3208,7 @@ function pairSlot(s, v) {
 function pairHTML(k, date, l) {
   const x = window.PAIRS[k]; if (!x) return '';
   const [a, b] = k.split('~'), d = date.replace(/-/g, ''), [one, team] = x.split('|'), was = (one.match(/\d{8}[abnu]/g) || []).filter(m => m.slice(0, 8) < d), n = was.length;
-  const go = (t, same) => `<details class="h2-was" data-a="${esc(l)}" data-b="${esc(l === a ? b : a)}" data-d="${esc(date)}"${same ? ' data-same="1"' : ''}><summary>${t}</summary><div class="h2-wb"></div></details>`;
+  const go = (t, same) => `<details class="h2-was" data-a="${esc(l)}" data-b="${esc(l === a ? b : a)}" data-d="${esc(date)}"${same ? ' data-same="1"' : ''}><summary title="Їхні попередні матчі" aria-label="Їхні попередні матчі"></summary><div class="h2-wi">${t}</div><div class="h2-wb"></div></details>`;
   if (!n) { const t = (team.match(/\d{8}/g) || []).filter(m => m < d).length; return t ? go(`Раніше були в одній команді: ${t} ${pMatch(t)}`, true) : ''; }
   const c = w => was.filter(m => m[8] === w).length, wa = c('a'), wb = c('b'), nr = c('n'), un = c('u');
   const lead = wa === wb ? (wa ? `рахунок ${wa}:${wb}` : '') : `веде ${esc(WRESTLERS[wa > wb ? a : b].name)} ${Math.max(wa, wb)}:${Math.min(wa, wb)}`;
@@ -3216,7 +3216,7 @@ function pairHTML(k, date, l) {
   return go([`Раніше сам на сам: ${n} ${pMatch(n)}`, ...(saved.noTitles ? [] : [lead, nr && `без переможця: ${nr}`, un && `результат невідомий: ${un}`]), last].filter(Boolean).join(' · '));
 }
 
-/* Розгорнули рядок — картки тих самих матчів, що й у «Порівняти», але лише до дати випуску. Повна база вантажиться тільки тут, за натиском */
+/* У карді видно лише галочку вниз (просив власник 25.12.2026); розгорнули — рахунок і картки тих самих матчів, що й у «Порівняти», але лише до дати випуску. Повна база вантажиться тільки тут, за натиском */
 function fillWas(x, open) {
   const box = x.querySelector('.h2-wb'), { a, b, d, same } = x.dataset, all = `<a class="chip" href="#vs-${esc(a)}~${esc(b)}">Порівняти рестлерів</a>`;
   if (!open && saved.noTitles) { box.innerHTML = '<button type="button" class="chip h2-show">👁 Показати матчі й переможців</button>'; return; }

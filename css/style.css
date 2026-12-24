@@ -673,13 +673,15 @@
   .h2-w { display: inline-block; margin-top: 3px; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--ok); } .h2-w small { display: block; font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--muted); }
   .h2-o { margin-top: 8px; font-size: 13px; line-height: 1.45; color: var(--muted); text-align: center; } .h2-o > span { display: block; } .h2-o b { color: var(--text); } .h2-o .h2-w { margin: 0 0 0 4px; }
   .h2-nr { margin-top: 8px; text-align: center; font-size: 13px; font-weight: 700; color: var(--muted); }
-  .h2-f { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; text-align: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); } .h2-f .th-w { flex: none; margin: 4px calc(50% - 60px) 0; }
+  .h2-f { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; text-align: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); } .h2-f .th-w { background: #3a3e4a; flex: none; margin: 4px calc(50% - 60px) 0; }
   .h2-t { font-size: 13px; line-height: 1.4; color: var(--muted); } .h2-t.gold { color: #e6c25a; font-weight: 700; } .h2-t.gold b { margin-left: 8px; padding: 1px 7px; border-radius: 5px; background: rgba(230,194,90,.18); font-size: 12px; white-space: nowrap; }
   .h2-n { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 8px 0; } .h2-x { margin-top: 12px; } .h2-x summary { cursor: pointer; font-weight: 800; padding: 8px 0; }
   .h2-was { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.4; } .h2-was[hidden] { display: none; }
-  .h2-was > summary { display: flex; align-items: center; gap: 10px; width: fit-content; max-width: 100%; box-sizing: border-box; padding: 7px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--muted); cursor: pointer; list-style: none; }
+  .h2-was > summary { display: grid; place-items: center; width: 44px; height: 30px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--muted); cursor: pointer; list-style: none; }
   .h2-was > summary::-webkit-details-marker { display: none; } .h2-was > summary:hover, .h2-was[open] > summary { color: var(--text); border-color: var(--muted); }
-  .h2-was > summary::after { content: ''; flex: none; width: 7px; height: 7px; margin: -3px 2px 0 auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; } .h2-was[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  .h2-was > summary::after { content: ''; width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; } .h2-was[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+  .h2-wi { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--text); }
+  .h2-f .th-w:hover { background: #4c5162; }
   .h2-wb { margin-top: 8px; } .h2-wf { display: flex; flex-wrap: wrap; gap: 8px; } .h2-wf .chip { text-decoration: none; }
   .seg .h2-l li.h2-r { display: block; padding: 12px 14px; border: 1px solid var(--line); line-height: inherit; } .seg .h2-l li.h2-r[hidden] { display: none; }
   .rvs { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 18px; } .rv-l { display: grid; gap: 6px; margin: 8px 0; }
