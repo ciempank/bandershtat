@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120472795,
+ "updatedAt": 1798120644814,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5391,6 +5391,37 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2154"
+    }
+   ]
+  },
+  "p2059": {
+   "title": "SMACKDOWN — 31.07.2026",
+   "category": "SmackDown",
+   "date": "2026-07-31",
+   "poster": "posters/t/2059.webp",
+   "link": "https://t.me/c/2154937311/2059",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "#FinnBalor, #SamiZayn та #Gunther сперечаються — бійка на рампі",
+    "1️⃣ Tag Team Match: #Michin & #BFab vs #TiffanyStratton & #ChelseaGreen",
+    "#CharlotteFlair та #JadeCargill після матчу",
+    "#Axiom, #ReyFenix, #DominikMysterio та #JDMcDonagh конфлікт",
+    "#TamaTonga, #TallaTonga та #Haku",
+    "2️⃣ WWE Tag Team Championship & AAA World Tag Team Championship Winners Take All Match: #DamianPriest & #RTruth (c) vs #TheWarRaiders (#Erik & #Ivar) (c)",
+    "#CMPunk та #TrickWilliams інтерв'ю",
+    "#TrickWilliams та #BaronCorbin: виклик перед SummerSlam",
+    "#ObaFemi та #BrockLesnar промо",
+    "3️⃣ AAA Cruiserweight Championship Match: #ReyFenix (c) vs #JDMcDonagh",
+    "#SethRollins та #RomanReigns промо перед матчем",
+    "4️⃣ WWE Women's Championship Qualifying Match: #Giulia vs #LashLegend",
+    "#CMPunk та #CodyRhodes на ринзі перед SummerSlam"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/2058"
     }
    ]
   }
