@@ -2615,10 +2615,9 @@ function openWrestler(p) {
       <div class="wp${rel ? relN <= 2 ? ' has-rel' : ' many-rel' : ''}">
         <div class="wp-photo">${avatarHTML(p, name)}</div>
         <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
-        <div class="wp-info">${facts}</div>
+        <div class="wp-mid"><div class="wp-info">${facts}</div>${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}${rel && relN <= 2 ? `<div class="wp-rel">${rel}</div>` : ''}</div>
         ${tags.length || pathBtn ? `<div class="wp-side">${tags.length ? `<div class="wp-tags">${tags.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
-        ${rel ? `<div class="wp-rel">${rel}</div>` : ''}
-        ${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}
+        ${rel && relN > 2 ? `<div class="wp-rel">${rel}</div>` : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
         ${shareBtnHTML('#w-' + (WKEY[p.low] || p.raw), name + ' — ' + SITE.name, 'wp-share')}
         ${hasT ? `<button type="button" class="wp-share wp-spoil" data-notitles title="Сховати або показати титули, рекорди й статистику"><span class="on">🙈 <span class="l">Сховати </span>спойлери</span><span class="off">👁 <span class="l">Показати </span>спойлери</span></button>` : ''}

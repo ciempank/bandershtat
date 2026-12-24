@@ -1094,18 +1094,21 @@
 /* ---------- Сторінка рестлера (макет власника, 22.12.2026) ---------- */
 .wpanel { max-width: 1000px; }
 .wp { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 32px; padding: 24px 28px 0;
-  grid-template-areas: "ph info" "ph aw" "ph last"; grid-template-rows: auto auto 1fr; align-items: start; }
-.wp.many-rel { grid-template-areas: "ph info" "ph aw" "ph last" "ph rel"; grid-template-rows: auto auto auto 1fr; }
-.wp.has-rel { grid-template-columns: 300px minmax(0, 1fr) 236px; grid-template-areas: "ph info rel" "ph aw aw" "ph last last"; }
+  grid-template-areas: "ph mid" "ph last"; grid-template-rows: 1fr auto; align-items: start; }
+/* факти, нагороди каналу й родина — одна група, завжди посередині вільного місця між верхом і «Востаннє в каталозі» */
+.wp-mid { grid-area: mid; align-self: center; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "aw"; }
+.has-rel .wp-mid { grid-template-columns: minmax(0, 1fr) 236px; column-gap: 32px; grid-template-areas: "info rel" "aw aw"; padding-top: 44px; }
+.wp:has(.wp-info:empty):not(:has(.wp-aw, .wp-rel)) { grid-template-rows: auto 1fr; } .wp:has(.wp-info:empty):not(:has(.wp-aw, .wp-rel)) .wp-last { align-self: start; }
+.wp.many-rel { grid-template-areas: "ph mid" "ph last" "ph rel"; grid-template-rows: 1fr auto auto; }
 .wp-photo { grid-area: ph; position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
 .wp-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; } .wp-photo .initials { font-size: 72px; }
-.wp-side { grid-area: tags; min-width: 0; padding-top: 12px; display: grid; gap: 12px; } .wp-side .wp-path { justify-content: center; }
+.wp-side { grid-area: tags; min-width: 0; padding-top: 12px; display: grid; gap: 12px; } .wp-side .wp-path { justify-self: center; }
 .wp-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } .wp-tags .tag { margin: 0; }
 .wp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,15,19,.96) 0%, rgba(14,15,19,.82) 18%, rgba(14,15,19,.35) 38%, transparent 56%); animation: wpDark 1s ease .35s both; }
 .wp-photo img { animation: wpZoom 1.5s cubic-bezier(.2,.7,.2,1) both; transform-origin: 50% 20%; }
 /* накладка того ж розміру, що й фото: ім'я тримається його низу, навіть коли права колонка вища */
 .wp-over { grid-area: ph; align-self: start; aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; position: relative; z-index: 1; padding: 0 18px 16px; min-width: 0; text-shadow: 0 1px 6px rgba(0,0,0,.7); animation: wpUp .7s ease .6s both; }
-.wp-info { grid-area: info; min-width: 0; padding: 4px 150px 0 0; } .wp.has-rel .wp-info { padding: 4px 0 0; }
+.wp-info { grid-area: info; min-width: 0; padding: 4px 150px 0 0; } .wp.has-rel .wp-info { padding: 0; }
 .wpanel .w-name { font-size: 32px; margin: 0; overflow-wrap: anywhere; text-wrap: balance; }
 .wp-age { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 10px; margin-top: 6px; color: var(--text); text-decoration: none; width: fit-content; }
 .wp-age b { font-size: 17px; } .wp-age small { color: #d2d5dc; font-size: 14px; } a.wp-age:hover b { color: #f6cf4f; }
@@ -1117,17 +1120,13 @@
 .caws { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin-top: 10px; }
 .caw { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 12px; border: 1px solid rgba(138,59,226,.5); border-radius: 12px; background: rgba(138,59,226,.12); color: var(--text); text-decoration: none; transition: .15s; } .caw:hover { filter: brightness(1.3); }
 .caw i { flex: none; width: 22px; font-size: 18px; font-style: normal; text-align: center; } .caw b { display: block; font-size: 14px; line-height: 1.3; } .caw em { color: #c49bff; font-style: normal; } .caw small { display: block; margin-top: 1px; color: #b4b8c2; font-size: 12px; line-height: 1.35; }
-.wp-rel { grid-area: rel; min-width: 0; } .wp.has-rel .wp-rel { padding-top: 56px; } .wp.has-rel .rels { grid-template-columns: 1fr; } .wp.has-rel .wp-rel .d-h { margin-top: 0; }
-.wp-last { grid-area: last; min-width: 0; align-self: end; } .many-rel .wp-last, .wp-info:empty ~ .wp-last { align-self: start; } .wp-last .last { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.wp-rel { grid-area: rel; min-width: 0; } .wp.has-rel .rels { grid-template-columns: 1fr; } .wp.has-rel .wp-rel .d-h { margin-top: 0; }
+.wp-last { grid-area: last; min-width: 0; align-self: end; } .many-rel .wp-last { align-self: start; } .wp-last .last { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .wp-share { position: absolute; top: 17px; right: 66px; z-index: 2; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.45); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; }
 .wp-share:hover { border-color: var(--accent); } .wp .close { top: 17px; right: 18px; }
 .wpanel .body { padding: 6px 28px 26px; }
 @media (min-width: 901px) { .wp-side { grid-area: ph; align-self: start; margin-top: 400px; } .wp:not(.many-rel):has(.wp-tags):not(:has(.wp-path)) .wp-last { margin-bottom: 34px; } }   /* 400 — висота фото (300 × 4/3) */
-/* праворуч від фото лише зріст / вага / звідки / дебют (ні нагород каналу, ні родини) — по центру вільного місця, а не під самим верхом */
-@media (min-width: 601px) {
-  .wp:not(:has(.wp-aw, .wp-rel)) { grid-template-rows: 1fr auto auto; }
-  .wp:not(:has(.wp-aw, .wp-rel)) .wp-info { align-self: center; }
-}
+@media (max-width: 900px) { .wp .wp-mid { display: contents; } } @media (max-width: 900px) and (min-width: 601px) { .wp-info { align-self: center; } }
 /* титули */
 .tfs { margin-top: 6px; }
 .tf { padding: 18px 0 22px; } .tf + .tf { border-top: 1px solid rgba(255,255,255,.16); }
@@ -1154,7 +1153,7 @@
   .wp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--card) 0%, rgba(24,26,33,.94) 22%, rgba(24,26,33,.72) 42%, rgba(24,26,33,.12) 70%, transparent 82%); }
   .wp-over { grid-area: name; align-self: end; aspect-ratio: auto; padding: 0 16px; align-items: stretch; text-align: left; }
   .wp-info, .wp.has-rel .wp-info { grid-area: facts; position: relative; z-index: 1; padding: 0 16px 8px; animation: wpUp .7s ease .6s both; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
-  .wp-side { display: contents; } .wp-side .wp-path { grid-area: path; position: relative; z-index: 1; margin: 0 16px 8px; animation: wpUp .7s ease .6s both; }
+  .wp-side { display: contents; } .wp-side .wp-path { grid-area: path; justify-self: stretch; position: relative; z-index: 1; margin: 0 16px 8px; animation: wpUp .7s ease .6s both; }
   .wp-tags { grid-area: name; align-self: start; justify-self: start; z-index: 1; padding: 17px 120px 0 14px; justify-content: flex-start; }
   .wpanel .w-name { font-size: 34px; } .wp-age { margin-top: 6px; justify-content: flex-start; } .wp-age small, .wp-f small, .wp-f span { color: #d2d5dc; }
   .wp-info { padding-top: 10px !important; } .wp-nums { gap: 8px 26px; } .wp-f b { font-size: 18px; }
