@@ -96,6 +96,18 @@ const TITLE_IMAGES = {
   "IWGP Women's Championship": "posters/titles/IWGP_Womens_Championship.webp",
   "IWGP Junior Heavyweight Championship": "posters/titles/IWGP_Junior_Heavyweight_Championship.webp",
   "IWGP United States Heavyweight Championship": "posters/titles/IWGP_United_States_Heavyweight_Championship.webp",
+  "NJPW World Television Championship": "posters/titles/NJPW_World_Television_Championship.webp",
+  "TNA Digital Media Championship": "posters/titles/TNA_Digital_Media_Championship.webp",
+  "CMLL World Heavyweight Championship": "posters/titles/CMLL_World_Heavyweight_Championship.webp",
+  "NJPW STRONG Women's Championship": "posters/titles/NJPW_STRONG_Womens_Championship.webp",
+  "AJPW World Tag Team Championship": "posters/titles/AJPW_World_Tag_Team_Championship.webp",
+  "AAA Latin American Championship": "posters/titles/AAA_Latin_American_Championship.webp",
+  "NJPW STRONG Openweight Tag Team Championship": "posters/titles/NJPW_STRONG_Openweight_Tag_Team_Championship.webp",
+  "AAA World Mixed Tag Team Championship": "posters/titles/AAA_World_Mixed_Tag_Team_Championship.webp",
+  "AJPW All Asia Tag Team Championship": "posters/titles/AJPW_All_Asia_Tag_Team_Championship.webp",
+  "TNA Knockouts World Tag Team Championship": "posters/titles/TNA_Knockouts_World_Tag_Team_Championship.webp",
+  "NWA National Championship": "posters/titles/NWA_National_Championship.webp",
+  "TNA International Championship": "posters/titles/TNA_International_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
