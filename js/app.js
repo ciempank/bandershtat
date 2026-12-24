@@ -34,7 +34,7 @@ const GROUPS = ['TeamMexico', 'TeamUSA', 'TheBloodline', 'The946', 'FatalInfluen
   'BulletClubWarDogs', 'CageOfAgony', 'DeathTriangle', 'GoldenLovers', 'HouseOfTorture', 'LosAmericanos', 'LosIngobernablesDeJapon', 'SoCalUncensored', 'StrongHearts', 'TheFratHouse', 'TheGoldenJets', 'TheInfantry', 'TheLethalTwist', 'TheRougeauBrothers', 'TheVendetta', 'TheVonErichs', 'UnboundCo'];
 
 /* Не рестлери: генменеджери, інтерв'юери, коментатори — у ростері окремо, «Інші». */
-const STAFF = ['AdamPearce', 'JackieRedmond', 'VicJoseph', 'NickAldis', 'ReneePaquette', 'TonyKhan', 'JeremyBorash'];
+const STAFF = ['AdamPearce', 'JackieRedmond', 'VicJoseph', 'NickAldis', 'ReneePaquette', 'TonyKhan', 'JeremyBorash', 'TonySchiavone', 'MichaelCole'];
 
 /* Картинки поясів (з wwe.com). Ключ — назва титулу як у базі. Можна правити/додавати. */
 /* TITLE_IMAGES → js/catalog-data.js */
@@ -319,6 +319,8 @@ const NAME_ALIASES = {
   MissJackie: 'JackieGayda', Jacques: 'JacquesRougeau', BillyGraham: 'SuperstarBillyGraham', SychoSid: 'Sid', SensationalSherri: 'SherriMartel', Doudrop: 'PiperNiven', WesLee: 'DezmondXavier', NashCarter: 'ZacharyWentz', Killswitch: 'Luchasaurus',
   BuddyMurphy: 'BuddyMatthews', AdrianNeville: 'PAC', Neville: 'PAC', BillieKay: 'JessieMcKay', PeytonRoyce: 'CassieLee', BrittBakerDMD: 'BrittBaker',
   StokelyHathaway: 'Stokely', MalcolmBivens: 'Stokely', TheJackyl: 'DonCallis', Jackyl: 'DonCallis',
+  // 24.12.2026: профілі вже були під іншим іменем; TopDolls — описка
+  BigBill: 'BigCass', Athena: 'EmberMoon', TopDolls: 'TopDolla', BlackTaurus: 'TheBeastMortos', CJParker: 'JuiceRobinson', VanceArcher: 'LanceArcher', ReneeYoung: 'ReneePaquette',
 };
 /* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
    Учасник — ключ профілю або [ключ, з дати, до дати] (порожньо — без межі). Команди зі складом, що часто мінявся, сюди не вносимо. */
@@ -360,7 +362,7 @@ const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'i
   'cathykelly', 'mohamedhassan', 'nattie', 'judgmentday', 'judgementday', 'thedudleyboyz', 'lanight', 'lajnight', 'tricwilliams', 'mollymolly', 'trasher',
   'shofunaki', 'yoshihirotajiri', 'rvd', 'price', 'nima', 'bashambrothers', 'streetprofits', 'newday',
   'warraiders', 'wyattsicks', 'thedisciplesofapocalypse', 'vision', 'mfts', 'irresistibleforces', 'usos', 'thekabukiwarriors', 'thevanityproject',
-  'thejunkyarddog', 'honkytonkman', 'sandman']);
+  'thejunkyarddog', 'honkytonkman', 'sandman', 'topdolls']);
 const RING_LABEL = { fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster', nikkiash: 'Nikki A.S.H.' };
 const RING_THEN = [['Lucha Underground', '2016', 'penta', 'Pentagón Jr.'], ['Lucha Underground', '2016', 'reyfenix', 'Fénix']];
 const ALIAS_KEY = Object.fromEntries(Object.keys(NAME_ALIASES).map(a => [a.toLowerCase(), a]));
@@ -2758,7 +2760,6 @@ function titleHistoryHTML(t) {
     ${list.length > TH_SHOWN ? `<details class="more-l"><summary>Показати всю історію (ще ${list.length - TH_SHOWN})</summary><ul class="th">${list.slice(TH_SHOWN).map(row).join('')}</ul></details>` : ''}`;
 }
 /* Профіль: коли й на якому шоу виграв кожен титул (з історії титулів), від новіших. WCW US окремо не йде — він уже в історії титулу США */
-const REIGNS_SHOWN = 5;
 function reignsHTML(k) {
   const L = [];
   for (const t of Object.keys(TITLE_HISTORY)) if (t !== 'WCW United States Championship') for (const r of titleReigns(t)) if (r.who && r.who.some(w => w.id === k)) L.push([t, r]);
@@ -2768,8 +2769,9 @@ function reignsHTML(k) {
     return `<li class="${r.now ? 'th-now' : ''}"><span class="th-belt">${beltIcon(t)}</span><div class="th-b"><div class="nm"><a class="name" href="#t-${encodeURIComponent(t)}">${esc(t)}</a></div>
       <small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${mates.length ? ` · разом з ${mates.map(thName).join(', ')}` : ''}</small></div>
       <div class="th-d"><b>${r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби'}</b>${r.now ? '<small>зараз</small>' : ''}${watchLink(reignEpisode(t, r))}</div></li>`; };
-  return `<div class="d-h">Коли ${FEMALE.has(k) ? 'виграла' : 'виграв'} титули · ${L.length}</div><ul class="th">${L.slice(0, REIGNS_SHOWN).map(row).join('')}</ul>${L.length > REIGNS_SHOWN
-    ? `<details class="more-l"><summary>Показати всі (ще ${L.length - REIGNS_SHOWN})</summary><ul class="th">${L.slice(REIGNS_SHOWN).map(row).join('')}</ul></details>` : ''}`;
+  // згорнуто: визирає лише верх першої плашки, натиск будь-де на неї чи на кнопку відкриває весь список
+  return `<div class="d-h">Коли ${FEMALE.has(k) ? 'виграла' : 'виграв'} титули · ${L.length}</div><div class="rg" data-rg><ul class="th" id="rgList" inert>${L.map(row).join('')}</ul>
+    <button type="button" class="rg-b" aria-expanded="false" aria-controls="rgList">Показати ${L.length > 1 ? `всі · ${L.length}` : 'титул'}</button></div>`;
 }
 
 /* ---------- Чинні чемпіони ----------
@@ -2968,6 +2970,13 @@ function openTitle(t) {
   showOverlay();
 }
 
+detail.addEventListener('click', e => {        // профіль: «Коли виграв титули» — розгорнути / згорнути
+  const g = e.target.closest('[data-rg]'); if (!g) return;
+  const open = g.classList.contains('open'), b = g.querySelector('.rg-b'); if (open && !e.target.closest('.rg-b')) return;
+  b.dataset.t ||= b.textContent; g.classList.toggle('open', !open); g.querySelector('.th').inert = open;
+  b.setAttribute('aria-expanded', !open); b.textContent = open ? b.dataset.t : 'Згорнути';
+  if (open) g.previousElementSibling.scrollIntoView({ block: 'nearest' });
+});
 document.addEventListener('click', e => {
   if (!e.target.closest('[data-notitles]')) return;
   saved.noTitles = !saved.noTitles; persist();

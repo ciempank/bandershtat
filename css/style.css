@@ -1232,6 +1232,9 @@
 .th-d { flex: none; text-align: right; max-width: 34%; } .th-d b { font-size: 14px; font-variant-numeric: tabular-nums; } .th > li.th-now { border-color: rgba(246,207,79,.55); } .th-now .th-d small { color: #f6cf4f; }
 .th .nw { white-space: nowrap; }
 .th > li.th-gap { justify-content: space-between; border-style: dashed; background: none; color: var(--muted); padding: 7px 14px; font-size: 13px; }
+/* «Коли виграв титули»: згорнуто — видно лише верхню половину першої плашки, що тане донизу */
+.rg:not(.open) { cursor: pointer; } .rg:not(.open) .th { max-height: 36px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.rg-b { display: block; width: 100%; margin-top: 8px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: none; color: var(--text); font: inherit; font-weight: 700; cursor: pointer; } .rg:not(.open) .rg-b { margin-top: 2px; }
 .more-l { margin-top: 8px; } .more-l > summary { cursor: pointer; padding: 11px; text-align: center; border: 1px solid var(--line); border-radius: 12px; font-weight: 700; list-style: none; } .more-l > summary::-webkit-details-marker { display: none; } .more-l[open] > summary { display: none; }
 
 /* --- 23.12.2026: спойлери в профілі, «Дивитися» біля зміни титулу, чинні чемпіони --- */
