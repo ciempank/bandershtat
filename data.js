@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798114353646,
+ "updatedAt": 1798114570944,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -3605,7 +3605,7 @@ window.CAT_DATA = {
     "#JBL і #BaronCorbin за лаштунками — покерний турнір та зустріч із легендами (#APA, #TheGodfather)",
     "#LAKnight на ринзі — промо, поява #TheUndertaker та #BrayWyatt",
     "#DamageCTRL (#Bayley, #DakotaKai & #IyoSky) і #BeckyLynch — зрив матчу в клітці та бійка",
-    "#DX (#TripleH, #ShawnMichaels, #RoadDogg, #XPac) і #KurtAngle на ринзі — конфронтація з #Imperium (#Gunther, #LudwigKaiser, #GiovanniVinci) та призначення матчу",
+    "#DGenerationX (#TripleH, #ShawnMichaels, #RoadDogg, #XPac) і #KurtAngle на ринзі — конфронтація з #Imperium (#Gunther, #LudwigKaiser, #GiovanniVinci) та призначення матчу",
     "2️⃣ Six-Man Tag Team Match: #Imperium (#Gunther, #LudwigKaiser & #GiovanniVinci) vs #TheStreetProfits (#MontezFord & #AngeloDawkins) & #SethRollins (special guest referee: #KurtAngle)",
     "#BaronCorbin за лаштунками — покерний турнір та сегмент із легендами (#TedDiBiase, #IRS, #Faarooq)",
     "#BobbyLashley за лаштунками — інтерв'ю та розмова з #MVP",
