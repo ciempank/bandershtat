@@ -6654,7 +6654,7 @@ const SEGMENTS = {
 "#DamianPriest скаржиться на брак титульних шансів",
 "#Danhausen, #Gunther та #FinnBalor на ринзі",
 "#KevinOwens та #CMPunk: анонс матчу",
-"4️⃣ Undisputed WWE Championship Match: #SamiZayn (c) vs #TrickWilliams"
+"4️⃣ Undisputed WWE Championship No Disqualification Match: #SamiZayn (c) vs #TrickWilliams"
 ],
 "p2223": [
 "#JohnCena та #CharlotteFlair говорять про John Cena Classic",
@@ -7807,5 +7807,26 @@ const MATCH_FIX = {
 "384165933": "AEW World Trios Championship Match: #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods) (c) (w/#PrinceNana) vs #AdamPage & #Brodido (#BrodyKing & #Bandido)",
 "162841428": "AEW World Tag Team Championship #1 Contender's Match: #DarbyAllin & #StevenBorden vs #KyleFletcher & #KevinKnight (w/#DonCallis)",
 "505991003": "AEW National Championship Match: #AndradeElIdolo (c) vs #PAC (w/#MarinaShafir)"
+},
+"p702": {
+"1199405093": "No Disqualification Match: #TheMiz vs #BronsonReed"
+},
+"p710": {
+"606370648": "Street Fight Match: #NiaJax vs #Michin"
+},
+"p729": {
+"1412660906": "Street Fight Match: #DexterLumis, #ErickRowan, #JoeGacy & #NikkiCross vs #BrutusCreed, #ChadGable, #IvyNile & #JuliusCreed"
+},
+"p753": {
+"1668813798": "Street Fight Match: #ZacharyWentz vs #WesLee"
+},
+"p874": {
+"823225061": "Street Fight Match: #FinnBalor vs #DamianPriest"
+},
+"p968": {
+"1635021891": "Street Fight Match: #ChelseaGreen vs #Michin"
+},
+"p983": {
+"1449791216": "No Holds Barred Match: #LudwigKaiser vs #Penta"
 }
 };

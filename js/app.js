@@ -2043,7 +2043,7 @@ const MATCH_TYPES = [
   ['iron-man', 'Iron Man', 'Хто набере більше перемог за відведений час', '(?:\\d+[- ]minute )?iron (?:wo)?man'],
   ['iron-survivor', 'Iron Survivor Challenge', 'П’ятеро, очки й штрафний бокс', 'iron survivor(?: challenge)?'],
   ['survivor-series', 'Survivor Series Elimination', 'Командний бій на вибування', 'survivor series (?:style )?(?:[\\w-]+ man tag team )?elimination'],
-  ['street-fight', 'Street Fight', 'Бійка без правил', '(?:(?:sin city|boyle heights|long island|chicago|philadelphia|miracle on (?:\\S+ )?34th) )?street fight|вулична бійка'],
+  ['street-fight', 'Street Fight', 'Бійка без правил', '(?:(?:sin city|boyle heights|long island|chicago|philadelphia|miracle on (?:\\S+ )?34th) )?street fight|(?:bakersfield|beach) brawl|вулична бійка'],
   ['no-dq', 'No Disqualification', 'Без дискваліфікацій', 'no disqualification|no dq'],
   ['no-holds-barred', 'No Holds Barred', 'Дозволено все', 'no hold' + QT + 's?' + QT + ' barred'],
   ['extreme-rules', 'Extreme Rules', 'Правил немає, предмети дозволено', 'extreme rules(?= match)'],
