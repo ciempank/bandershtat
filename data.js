@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798114047079,
+ "updatedAt": 1798114072441,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2280,7 +2280,7 @@ window.CAT_DATA = {
     "56:06 — 2️⃣ #DrewMcIntyre vs #Kane",
     "#GailKim та #Maryse бекстейдж",
     "1:13:38 — 3️⃣ #GailKim & #Maryse vs #Layla & #MichelleMcCool",
-    "#TheMiz інтерв'ю про #NXT",
+    "#TheMiz інтерв'ю про NXT",
     "#WilliamRegal на ринзі, виходить #Edge",
     "1:30:38 — 4️⃣ #MVP vs #TheMiz",
     "1:46:38 — 5️⃣ #ChrisJericho vs #CMPunk vs #JohnMorrison vs #RTruth vs #ReyMysterio vs #Undertaker"
