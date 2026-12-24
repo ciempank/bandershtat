@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798114570944,
+ "updatedAt": 1798114944914,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -320,6 +320,11 @@ window.CAT_DATA = {
   },
   "Rosey": {
    "photo": "https://i.namu.wiki/i/jEVQ83KB6KFfy4rZFS3RfwL_A9G2DWT5Uo4VEhcVeB5OjpSxsb9zVsD3Poa2m8iENg3SI9dZwOHRybJ5V0DYzA.webp"
+  },
+  "BadBunny": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/a5588dfd-1eb9-4781-859b-c400beab4b0b/deendsg-d9e2a255-4752-4d64-8c15-21fcdacb0020.png/v1/fill/w_1024,h_1280/bad_bunny_wwe_custom_png_2021_by_antonixo02_deendsg-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTI4MCIsInBhdGgiOiIvZi9hNTU4OGRmZC0xZWI5LTQ3ODEtODU5Yi1jNDAwYmVhYjRiMGIvZGVlbmRzZy1kOWUyYTI1NS00NzUyLTRkNjQtOGMxNS0yMWZjZGFjYjAwMjAucG5nIiwid2lkdGgiOiI8PTEwMjQifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.rz2HZd381_86XZ7V2rMBsoC-nLAXJolGlJKseC5Z1DE",
+   "born": "1994-03-10",
+   "name": "Bad Bunny"
   }
  },
  "videos": {
