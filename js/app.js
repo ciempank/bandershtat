@@ -2064,6 +2064,7 @@ const MATCH_TYPES = [
   ['inferno', 'Inferno Match', 'Ринг у вогні, програє той, хто загорівся', 'inferno'],
   ['first-blood', 'First Blood', 'Програє той, у кого першого піде кров', 'first blood'],
   ['lumberjack', 'Lumberjack Match', 'Навколо рингу — рестлери, які не дають утекти', 'lumberjack'],
+  ['special-referee', 'Special Referee', 'Матч судить запрошений рефері — рестлер або знаменитість', 'special (?:guest )?referee|запрошений рефері'],
   ['mask-vs-mask', 'Mask vs Mask', 'Переможений знімає маску', 'mask vs\\.? mask'],
   ['chain', 'Chain Match', 'Суперники скуті ланцюгом', '\\bchain\\b'],
   ['strap', 'Strap Match', 'Суперники зв’язані ременем', '\\bstrap\\b'],
