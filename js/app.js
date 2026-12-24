@@ -2765,13 +2765,13 @@ function reignsHTML(k) {
   for (const t of Object.keys(TITLE_HISTORY)) if (t !== 'WCW United States Championship') for (const r of titleReigns(t)) if (r.who && r.who.some(w => w.id === k)) L.push([t, r]);
   if (!L.length) return '';
   L.sort((a, b) => b[1].d.localeCompare(a[1].d));
-  const row = ([t, r]) => { const mates = r.who.filter(w => w.id !== k);
-    return `<li class="${r.now ? 'th-now' : ''}"><span class="th-belt">${beltIcon(t)}</span><div class="th-b"><div class="nm"><a class="name" href="#t-${encodeURIComponent(t)}">${esc(t)}</a></div>
+  const row = ([t, r], i) => { const mates = r.who.filter(w => w.id !== k);
+    return `<li class="${r.now ? 'th-now' : ''}"${i ? ' inert' : ''}><span class="th-belt">${beltIcon(t)}</span><div class="th-b"><div class="nm"><a class="name" href="#t-${encodeURIComponent(t)}">${esc(t)}</a></div>
       <small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${mates.length ? ` · разом з ${mates.map(thName).join(', ')}` : ''}</small></div>
       <div class="th-d"><b>${r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби'}</b>${r.now ? '<small>зараз</small>' : ''}${watchLink(reignEpisode(t, r))}</div></li>`; };
-  // згорнуто: визирає лише верх першої плашки, натиск будь-де на неї чи на кнопку відкриває весь список
-  return `<div class="d-h">Коли ${FEMALE.has(k) ? 'виграла' : 'виграв'} титули · ${L.length}</div><div class="rg" data-rg><ul class="th" id="rgList" inert>${L.map(row).join('')}</ul>
-    <button type="button" class="rg-b" aria-expanded="false" aria-controls="rgList">Показати ${L.length > 1 ? `всі · ${L.length}` : 'титул'}</button></div>`;
+  // згорнуто: перша плашка повністю (посилання в ній працюють) і верх другої; натиск на них чи на кнопку відкриває весь список. Один титул — без кнопки
+  return `<div class="d-h">Коли ${FEMALE.has(k) ? 'виграла' : 'виграв'} титули · ${L.length}</div>${L.length < 2 ? `<ul class="th">${L.map(row).join('')}</ul>` : `<div class="rg" data-rg><ul class="th" id="rgList">${L.map(row).join('')}</ul>
+    <button type="button" class="rg-b" aria-expanded="false" aria-controls="rgList">Показати всі · ${L.length}</button></div>`}`;
 }
 
 /* ---------- Чинні чемпіони ----------
@@ -2971,9 +2971,9 @@ function openTitle(t) {
 }
 
 detail.addEventListener('click', e => {        // профіль: «Коли виграв титули» — розгорнути / згорнути
-  const g = e.target.closest('[data-rg]'); if (!g) return;
+  const g = e.target.closest('[data-rg]'); if (!g || e.target.closest('a')) return;
   const open = g.classList.contains('open'), b = g.querySelector('.rg-b'); if (open && !e.target.closest('.rg-b')) return;
-  b.dataset.t ||= b.textContent; g.classList.toggle('open', !open); g.querySelector('.th').inert = open;
+  b.dataset.t ||= b.textContent; g.classList.toggle('open', !open); g.querySelectorAll('.th > li').forEach((li, i) => { li.inert = open && i > 0; });
   b.setAttribute('aria-expanded', !open); b.textContent = open ? b.dataset.t : 'Згорнути';
   if (open) g.previousElementSibling.scrollIntoView({ block: 'nearest' });
 });
