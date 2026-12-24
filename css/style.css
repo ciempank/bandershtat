@@ -1254,7 +1254,7 @@
 .ch-ph.solid { height: 100%; } .ch-ph.solid img { object-position: 50% 15%; filter: none; }
 .ch-ini { display: grid; place-items: center; height: 80%; font-size: 30cqw; font-weight: 800; color: rgba(255,255,255,.85); }
 .two .ch-ph { height: 76%; width: 66%; } .two .ch-ph:nth-of-type(1) { left: -5%; right: auto; } .two .ch-ph + .ch-ph { left: auto; right: -5%; }
-.two .ch-ph { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); } .two .ch-ph + .ch-ph { -webkit-mask-image: linear-gradient(270deg, #000 82%, transparent); mask-image: linear-gradient(270deg, #000 82%, transparent); }
+.two .ch-ph { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent), linear-gradient(180deg, transparent, #000 5%); mask-image: linear-gradient(90deg, #000 82%, transparent), linear-gradient(180deg, transparent, #000 5%); -webkit-mask-composite: source-in; mask-composite: intersect; } .two .ch-ph + .ch-ph { -webkit-mask-image: linear-gradient(270deg, #000 82%, transparent), linear-gradient(180deg, transparent, #000 5%); mask-image: linear-gradient(270deg, #000 82%, transparent), linear-gradient(180deg, transparent, #000 5%); } .two .ch-ph img { filter: none; }
 .two .ch-ini { font-size: 18cqw; }
 .ch-belt { position: absolute; left: 4%; right: 4%; top: 24%; } .ch-belt img { width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); }
 .ch-p::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 62%; pointer-events: none; background: linear-gradient(180deg, transparent, rgba(20,22,30,.72) 52%, #14161e 88%); }
