@@ -3032,7 +3032,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = '3f099b3c';
+const MATCH_DB_V = 'c661186b';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3055,7 +3055,8 @@ function mdbPerson(k) {                       // профіль → людина
 function cardSides(s, v) {
   return fightersText(s).replace(/#[\p{L}\p{N}_]+\s*\((?=[^()]*#)/gu, ' (').split(/\bvs\b\.?|проти/i).map(x => {   // «#Команда (#A & #B)» — лише A і B
     const o = new Set();
-    for (const m of x.matchAll(TAG_RE)) { const l = aliasLow(tagFor(m[1], v)), t = teamOn(l, v.date); if (t.length) t.forEach(y => y[1] || o.add(y[0].toLowerCase())); else o.add(l); }
+    for (const m of x.matchAll(TAG_RE)) { if (/^\d$/.test(m[1])) continue;   // «#1 Contender» — не ім'я
+      const l = aliasLow(tagFor(m[1], v)), t = teamOn(l, v.date); if (t.length) t.forEach(y => y[1] || o.add(y[0].toLowerCase())); else o.add(l); }
     return [...o];
   }).filter(x => x.length);
 }
