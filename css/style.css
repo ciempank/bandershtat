@@ -665,6 +665,11 @@
   .h2-e { font-weight: 800; } .h2-e em { font-style: normal; font-size: 10px; font-weight: 800; margin-left: 6px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; }
   .h2-s, .h2-t { color: var(--muted); font-size: 12px; line-height: 1.4; } .h2-s b { color: var(--text); } .h2-s u { text-decoration: none; opacity: .7; } .h2-w i { color: var(--muted); font-style: normal; }
   .h2-n { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 8px 0; } .h2-x { margin-top: 12px; } .h2-x summary { cursor: pointer; font-weight: 800; padding: 8px 0; }
+  .rvs { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 18px; } .rv-l { display: grid; gap: 6px; margin: 8px 0; }
+  .rv { display: flex; align-items: center; gap: 10px; padding: 7px 12px 7px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); text-decoration: none; min-width: 0; }
+  a.rv:hover { border-color: var(--accent); } .rv > div:nth-child(2) { flex: 1; min-width: 0; } .rv b { display: block; font-size: 14px; } .rv small { color: var(--muted); font-size: 12px; }
+  .rv-s { font-weight: 900; font-size: 16px; white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; } .rv-s i, .rv-s u { font-style: normal; text-decoration: none; } .rv-s i { color: var(--ok); }
+  .no-t .rv-s { display: none; }
   .cmp-table { margin-top: 10px; }
   .cmp-row { display: grid; grid-template-columns: 1fr minmax(110px, 1.2fr) 1fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .cl { text-align: center; color: var(--muted); font-size: 12px; }

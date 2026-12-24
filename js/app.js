@@ -2602,6 +2602,7 @@ function openWrestler(p) {
     info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
   }
 
+  if (w) info += `<div id="rvBox" data-k="${esc(WKEY[p.low])}"></div>`;
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
   if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
   if (w) info += `<a class="alt cmp-btn" href="#vs-${esc(WKEY[p.low])}~">⚔ Порівняти з іншим рестлером</a>`;
@@ -2643,6 +2644,7 @@ function openWrestler(p) {
       <div class="body">${info}${appsHTML}</div>
     </div>`;
   showOverlay();
+  if (w) fillRivals(WKEY[p.low]);
 }
 
 
@@ -3137,6 +3139,33 @@ document.addEventListener('click', e => {
   if (e.target.closest('.h2-open')) fillDuels(x.dataset.a, x.dataset.b, true);
   const all = e.target.closest('.h2-all'); if (all) { all.previousElementSibling.querySelectorAll('li[hidden]').forEach(l => { l.hidden = false; }); all.remove(); }
 });
+
+/* ---------- «Головні суперники» й «Головні партнери» в профілі ----------
+   js/rivals-data.js — готові підсумки з бази матчів (генерує tools/h2h/build.py), щоб не вантажити в профілі всю базу.
+   RIVALS: { ключ: [суперники сам на сам, партнери] }, рядок — [ключ профілю або «=Ім'я» без профілю, матчів, перемог, поразок] */
+const RIVALS_V = 'c5f79c42';
+let rivWait = null;
+const loadRivals = () => window.RIVALS ? Promise.resolve() : rivWait ||= new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'js/rivals-data.js?v=' + RIVALS_V; s.onload = ok; s.onerror = no; document.head.append(s);
+}).catch(() => { rivWait = null; throw new Error('rivals'); });
+function rivalsHTML(k) {
+  const R = window.RIVALS[k]; if (!R) return '';
+  const block = (L, same) => {
+    if (!L.length) return '';
+    const fem = L.every(([x]) => FEMALE.has(x));
+    return `<section><div class="d-h">${same ? (fem ? 'Головні партнерки' : 'Головні партнери') : fem ? 'Головні суперниці' : 'Головні суперники'}</div>
+      <div class="d-hint">${same ? 'Матчі в одній команді' : 'Матчі сам на сам'}</div><div class="rv-l">${L.map(([x, n, w, l]) => {
+      const own = WRESTLERS[x], nm = own ? own.name : x.replace(/^=/, ''), c = own ? cardDuels(k, x, same).filter(d => same || d.one).length : 0;
+      const body = `<div class="td-av">${avatarHTML(own ? person(x) : { low: norm0(nm), raw: nm, apps: [] }, nm)}</div><div><b>${esc(nm)}</b><small>${n} ${pMatch(n)}${c ? ` · у нас ${c}` : ''}</small></div>
+        ${saved.noSpoilers ? '' : `<span class="rv-s" title="Перемоги — поразки"><i>${w}</i>:<u>${l}</u></span>`}`;
+      return own ? `<a class="rv" href="#vs-${esc(k)}~${esc(x)}" title="Усі матчі: ${esc(WRESTLERS[k].name)} і ${esc(nm)}">${body}</a>` : `<div class="rv">${body}</div>`; }).join('')}</div></section>`;
+  };
+  const h = block(R[0], false) + block(R[1], true);
+  return h && `<div class="rvs">${h}</div><div class="d-hint">За відомими телематчами й PLE з 1980 року. Рахунок: перемоги — поразки, решта матчів — без переможця. Натисни на ім'я — побачиш усі матчі.</div>`;
+}
+function fillRivals(k) {
+  loadRivals().then(() => { const x = $('rvBox'); if (x && x.dataset.k === k) x.innerHTML = rivalsHTML(k); }).catch(() => {});   // без цього блоку профіль повний
+}
 
 /* ---------- Порівняння 1 на 1 ---------- */
 function cmpPicker(a, b, side) {
