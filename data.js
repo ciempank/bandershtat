@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120463667,
+ "updatedAt": 1798120472795,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5447,5 +5447,28 @@ window.CAT_DATA = {
    "name": "State Farm Stadium",
    "city": "phoenix"
   }
- }
+ },
+ "schedule": [
+  {
+   "name": "RAW",
+   "cat": "Raw",
+   "day": 2,
+   "time": "20:00",
+   "link": "https://t.me/TheWWELooks"
+  },
+  {
+   "name": "AEW Dynamite",
+   "cat": "AEW",
+   "day": 4,
+   "time": "21:00",
+   "link": "https://t.me/aewlooks"
+  },
+  {
+   "name": "SmackDown",
+   "cat": "SmackDown",
+   "day": 6,
+   "time": "12:00",
+   "link": "https://t.me/TheWWELooks"
+  }
+ ]
 };
