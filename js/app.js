@@ -3036,7 +3036,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = 'e972d4bc';
+const MATCH_DB_V = '102a6f8e';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3164,7 +3164,7 @@ document.addEventListener('click', e => {
 /* ---------- «Головні суперники» й «Головні партнери» в профілі ----------
    js/rivals-data.js — готові підсумки з бази матчів (генерує tools/h2h/build.py), щоб не вантажити в профілі всю базу.
    RIVALS: { ключ: [суперники сам на сам, партнери] }, рядок — [ключ профілю або «=Ім'я» без профілю, матчів, перемог, поразок] */
-const RIVALS_V = '41ec215e';
+const RIVALS_V = '4a1dd8a8';
 let rivWait = null;
 const loadRivals = () => window.RIVALS ? Promise.resolve() : rivWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/rivals-data.js?v=' + RIVALS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3191,7 +3191,7 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = 'd1223e46';
+const PAIRS_V = '3220e6b7';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
