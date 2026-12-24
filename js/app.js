@@ -1603,7 +1603,7 @@ function renderHome() {
     <section class="sec"><div class="hb-grid">${tiles}</div></section>
     ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}
     ${pathsHomeHTML()}
-    <a class="home-ch" href="#champions"><span class="ic">🏆</span><span><b>Чинні чемпіони</b><small>WWE · NXT · AEW</small></span><i>→</i></a>
+    ${champsHomeHTML()}
     ${scheduleHTML()}
     ${todayHTML()}
     ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
@@ -2846,8 +2846,32 @@ async function loadChamps() {
   if (!c || !Array.isArray(c.rows)) return;
   champsAt = c.at; const n = applyChamps(c.rows);
   if (tab === 'ratings' && kSec === 'champs') renderRatings();
+  if (n) drawHomeChamps();
   if (n && /^#[wt]-/.test(location.hash) && detail.classList.contains('open')) { const y = detail.scrollTop; route(); detail.scrollTop = y; }
 }
+/* Блок на головній: на ПК — вузькі плитки з фото, під мишкою плитка розсувається (ім'я, титул, дні); на телефоні й планшеті — стрічка вже розгорнутих. */
+let homeOrg = 'WWE';
+function champTile(t) {
+  const all = titleReigns(t), r = all && all[all.length - 1]; if (!r || r.gap === 'end') return '';
+  const hid = saved.noTitles, who = hid ? [] : r.who || [], photo = w => (WRESTLERS[w.k] || {}).photo || '', cut = w => /\.png(\?|$)/i.test(photo(w));
+  const ph = who.map(w => { const ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
+    return `<span class="ch-ph${cut(w) ? '' : ' solid'}">${photo(w) ? `<img src="${esc(photo(w))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</span>`; }).join('');
+  const nms = who.map(w => who.length > 2 ? w.nm.split(' ').pop() : w.nm), nm = nms.length > 1 ? nms.slice(0, -1).join(', ') + ' & ' + nms[nms.length - 1] : nms[0] || (hid ? 'Сховано' : 'Вакантний');
+  const ttl = (CHAMP_UA[t] || t).replace(/^Північноамериканськ(ий|а)/, 'Північноамер.').replace(/^Інтерконтинентальн(ий|а)/, 'Інтерконт.');
+  return `<a class="hc-i${who.length ? '' : ' vac'}" href="#t-${encodeURIComponent(t)}">${beltImg(t, 'hc-b')}
+    ${ph ? `<span class="hc-f ch-p${who.length > 1 ? (who.length === 2 && who.every(cut) ? ' two' : ' cols') + (who.length > 2 ? ' tri' : '') : ''}">${ph}</span>` : ''}
+    <span class="hc-t"><small>${esc(ttl)}</small><b>${esc(nm)}</b>${who.length ? `<i>${r.days ? `${r.days} ${pDays(r.days)}` : 'щойно'}</i>` : ''}</span></a>`;
+}
+function champsHomeHTML() {
+  return `<section class="sec" id="homeChamps"><div class="sec-h hc-h"><h2>Чинні чемпіони</h2>
+      <div class="hc-o">${Object.keys(CHAMP_ORGS).map(o => `<button type="button" data-hco="${o}" aria-pressed="${o === homeOrg}">${o}</button>`).join('')}</div>
+      <button type="button" class="hc-s" data-notitles>${saved.noTitles ? 'Показати' : 'Сховати'}</button>
+      <a class="sec-more" href="#champions${homeOrg === 'WWE' ? '' : '-' + homeOrg.toLowerCase()}">Усі →</a></div>
+    <div class="hc">${CHAMP_ORGS[homeOrg].map(champTile).join('')}</div></section>`;
+}
+function drawHomeChamps() { const x = $('homeChamps'); if (x) x.outerHTML = champsHomeHTML(); }
+document.addEventListener('click', e => { const b = e.target.closest('[data-hco]'); if (!b) return;
+  homeOrg = b.dataset.hco; drawHomeChamps(); const n = document.querySelector(`[data-hco="${homeOrg}"]`); if (n) n.focus({ preventScroll: true }); });
 const spoilBtn = () => `<button type="button" class="chip sp-btn" data-notitles>${saved.noTitles ? '👁 Показати чемпіонів' : '🙈 Сховати чемпіонів'}</button>`;
 /* Картки-плакати. WWE і NXT — фото чемпіона без фону (PNG) поверх розмитого пояса; AEW — фото з власним фоном на всю картку (solid), команди й тріо — стовпчиками (cols). */
 const CHAMP_UA = {
@@ -2988,6 +3012,7 @@ document.addEventListener('click', e => {
   saved.noTitles = !saved.noTitles; persist();
   const p = detail.querySelector('.wpanel'); if (p) p.classList.toggle('no-t', saved.noTitles);
   if (tab === 'ratings' && kSec === 'champs') renderRatings();
+  drawHomeChamps();
 });
 detail.addEventListener('click', e => {
   const b = e.target.closest('[data-th]'); if (!b) return;
