@@ -636,7 +636,9 @@
 
   /* ---------- Порівняння ---------- */
   .cmp-tool { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
-  @media (max-width: 600px) { .cmp-tool span { display: none; } }
+  .sb-tools .cmp-tool span { display: inline; }   /* на телефоні теж словом: самі мечі не читаються як «порівняти» */
+  @media (max-width: 600px) { .cmp-tool svg, .cmp-tool .ic { display: none; } .sb-tools .tool { padding: 8px 10px; } .sb-tools .cmp-tool { color: var(--text); } }
+  @media (max-width: 380px) { .sb-tools .tool { padding: 8px; font-size: 12px; } .sb-tools .sort-b { font-size: 12px; } }
   .cmp-btn { margin-top: 16px; }
   .cmp-head { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 24px 20px 8px; }
   .cmp-head .close { top: 12px; right: 12px; }
