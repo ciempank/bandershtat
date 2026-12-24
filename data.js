@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798114072441,
+ "updatedAt": 1798114227370,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4578,7 +4578,7 @@ window.CAT_DATA = {
    "segments": [
     "1️⃣ Intercontinental Championship Match: #ChadGable (c) vs #EthanPage",
     "2️⃣ Six Woman Tag Team Match: #ChelseaGreen & #TiffanyStratton & #IYOSKY vs #LivMorgan & #RaquelRodriguez & #RoxannePerez",
-    "3️⃣ Six Man Tag Team Match: #Penta & #JeVonEvans & #DragonLee vs #TheVision (#BronBreakker, #BronsonReed & #AustinTheory) w/ #Logan Paul & w/ #MaxxineDupri",
+    "3️⃣ Six Man Tag Team Match: #Penta & #JeVonEvans & #DragonLee vs #TheVision (#BronBreakker, #BronsonReed & #AustinTheory) w/ #LoganPaul & w/ #MaxxineDupri",
     "4️⃣ Singles Match: #RoyceKeys vs #SoloSikoa",
     "#RomanReigns, #TheUsos, #SoloSikoa та #RoyceKeys — бійка після матчу",
     "#The946 нападають на #RomanReigns та #TheUsos",
