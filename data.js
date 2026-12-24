@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798088028923,
+ "updatedAt": 1798092678724,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -4080,6 +4080,20 @@ window.CAT_DATA = {
    "hosts": "Андрєєв, Арециде",
    "quality": "1080p",
    "age": "16+",
+   "segments": [
+    "1️⃣ Casino Battle Royale Match: #AceRomero vs #AdamPage vs #BillyGunn vs #BrandonCutler vs #BrianPillmanJr vs #DustinThomas vs #Glacier vs #IsiahKassidy vs #JimmyHavoc vs #JoeyJanela vs #JungleBoy vs #Luchasaurus vs #MarkoStunt vs #MarqQuen vs #MichaelNakazawa vs #MJF vs #OrangeCassidy vs #ShawnSpears vs #SonnyKiss vs #SunnyDaze vs #TommyDreamer",
+    "2️⃣ Singles Match: #KipSabian vs #SammyGuevara",
+    "3️⃣ Six Man Tag Team Match: #SoCalUncensored (#ChristopherDaniels, #FrankieKazarian & #ScorpioSky) vs #StrongHearts (#CIMA, #THawk & #ElLindaman)",
+    "Brandi Rhodes оголошує ще одну учасницю матчу",
+    "4️⃣ Fatal Four Way Match: #AwesomeKong vs #BrittBaker vs #KylieRae vs #NylaRose",
+    "5️⃣ Tag Team Match: #Angelico & #JackEvans vs #BestFriends (#ChuckTaylor & #TrentBeretta)",
+    "6️⃣ Six Woman Tag Team Match: #AjaKong & #EmiSakura & #YukaSakazaki vs #HikaruShida & #Riho & #RyoMizunami",
+    "7️⃣ Singles Match: #CodyRhodes vs #DustinRhodes",
+    "#CodyRhodes та #DustinRhodes після матчу",
+    "8️⃣ AAA World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #TheLuchaBrothers (#Penta & #ReyFenix)",
+    "9️⃣ Singles Match: #ChrisJericho vs #KennyOmega",
+    "Дебют #JonMoxley"
+   ],
    "extraLinks": [
     {
      "label": "▶ 480p",
