@@ -2037,7 +2037,7 @@ const MATCH_TYPES = [
   ['money-in-the-bank', 'Money in the Bank', 'Матч із драбинами за кейс', 'money in the bank(?= (?:ladder )?match)'],
   ['ladder', 'Ladder Match', 'Трофей висить над рингом, дістати — драбиною', '\\bladder\\b'],
   ['tables', 'Tables Match', 'Перемагає той, хто проб’є суперником стіл', '\\btables?(?= match)'],
-  ['tlc', 'Tables, Ladders & Chairs', 'Столи, драбини й стільці — усе дозволено', 'tables?,? ladders?,?(?: and| &amp;| &)? chairs|\\btlc\\b'],
+  ['tlc', 'Tables, Ladders & Chairs', 'Столи, драбини й стільці — усе дозволено', 'tables?,? ladders?,?(?: and| &amp;| &)? (?:chairs|scares)|\\btlc\\b'],
   ['steel-cage', 'Steel Cage', 'Бій у сталевій клітці', '(?:barbed wire )?steel cage'],
   ['last-man-standing', 'Last Man Standing', 'Програє той, хто не встане на рахунок десять', 'last (?:(?:wo)?man|luchador) standing'],
   ['iron-man', 'Iron Man', 'Хто набере більше перемог за відведений час', '(?:\\d+[- ]minute )?iron (?:wo)?man'],
