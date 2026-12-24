@@ -123,6 +123,7 @@ const TITLE_IMAGES = {
   "NWA World Historic Middleweight Championship": "posters/titles/NWA_World_Historic_Middleweight_Championship.webp",
   "Mexican National Trios Championship": "posters/titles/Mexican_National_Trios_Championship.webp",
   "CMLL World Women's Championship": "posters/titles/CMLL_World_Womens_Championship.webp",
+  "WCW International World Heavyweight Championship": "posters/titles/WCW_World_Heavyweight_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
