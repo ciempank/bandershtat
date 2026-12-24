@@ -2914,7 +2914,7 @@ function champsHTML(org, q) {
 /* Рекорди за титулами в профілі: рахуються самі з історії титулів (js/title-history.js) і кількості чемпіонств у базі.
    Дні й «найбільше» — лише де закінчених чемпіонств щонайменше REC_MIN; нічия — до REC_TIE рестлерів / команд, більше — рекорду нема.
    Титул США — окремо WCW (до 18.11.2001) і WWE (з 2003), хоча в TITLE_HISTORY для сторінки титулу це одна історія. */
-const REC_MIN = 5, REC_TIE = 3;
+const REC_MIN = 5, REC_TIE = 3, REC_ONCE = new Set(['24/7 Championship', 'Hardcore Championship']);
 const REC_FAMS = { world: 'світових титулів WWE', wworld: 'жіночих світових титулів WWE', tag: 'командних титулів WWE', wtag: 'жіночих командних титулів WWE', mid: 'другорядних титулів WWE', wmid: 'жіночих другорядних титулів WWE', nxt: 'титулів NXT', wnxt: 'жіночих титулів NXT' };
 let REC_BY = null;
 function buildRecords() {
@@ -2943,9 +2943,11 @@ function buildRecords() {
     const cnt = Object.keys(WRESTLERS).map(k => ({ k, n: (WRESTLERS[k].titles || {})[t] || 0 })), top = tops(cnt, x => x.n);
     top.forEach(x => x.n > 1 && put(x.k, { type: 'most', t, sub: `×${x.n}`, tie: top.filter(o => o !== x).map(o => WRESTLERS[o.k].name) }));
   }
-  const fam = Object.keys(WRESTLERS).map(k => ({ k, f: Object.fromEntries(titleFamilies(WRESTLERS[k].titles, k).map(g => [g.f.id, g.n])) }));
+  // 24/7 і Hardcore переходили по кілька разів на день — у «Найбільше другорядних» кожен рахується один раз (просив власник 25.12.2026)
+  const once = t => Object.fromEntries(Object.entries(t || {}).map(([x, n]) => [x, REC_ONCE.has(x) ? Math.min(n, 1) : n]));
+  const fam = Object.keys(WRESTLERS).map(k => ({ k, f: Object.fromEntries(titleFamilies(once(WRESTLERS[k].titles), k).map(g => [g.f.id, g.n])) }));
   for (const f in REC_FAMS) { const top = tops(fam, x => x.f[f] || 0);
-    top.forEach(x => x.f[f] > 1 && !(by[x.k] || []).some(r => r.type === 'most' && famOf(r.t) === f && r.sub === `×${x.f[f]}`) && put(x.k, { type: 'fam', fam: f, sub: `×${x.f[f]}`, tie: top.filter(o => o !== x).map(o => WRESTLERS[o.k].name) })); }
+    top.forEach(x => x.f[f] > 1 && !(by[x.k] || []).some(r => r.type === 'most' && famOf(r.t) === f && r.sub === `×${x.f[f]}`) && put(x.k, { type: 'fam', fam: f, sub: `×${x.f[f]}`, once: f === 'mid' && [...REC_ONCE].some(t => (WRESTLERS[x.k].titles || {})[t] > 1), tie: top.filter(o => o !== x).map(o => WRESTLERS[o.k].name) })); }
   const T = ['fam', 'most', 'long', 'first', 'total', 'last', 'old', 'gap', 'short'], fr = r => r.fam ? -1 : famRank(famOf(r.t));
   for (const k in by) by[k].sort((a, b) => T.indexOf(a.type) - T.indexOf(b.type) || fr(a) - fr(b) || (TITLE_ORDER[a.t] ?? 99) - (TITLE_ORDER[b.t] ?? 99));
   return by;
@@ -2958,7 +2960,7 @@ function recordsHTML(k) {
   const head = r => ({ fam: `Найбільше ${REC_FAMS[r.fam]}`, most: 'Найбільше чемпіонств', long: 'Найдовше чемпіонство', total: 'Найбільше днів з титулом', gap: 'Найдовша перерва між чемпіонствами', short: 'Найкоротше чемпіонство',
     first: `${adj(r, 'Найперший', 'Найперша', 'Найперші')} ${ch(r)}`, last: `${adj(r, 'Останній', 'Остання', 'Останні')} ${ch(r)}`, old: `${f ? 'Найстарша чемпіонка' : 'Найстарший чемпіон'}` })[r.type];
   const card = r => { const w = [...(r.mates || []), ...(r.tie || [])];
-    const body = `<span class="rec-i">${r.t ? beltIcon(r.t) : '🏆'}</span><div><b>${head(r)}</b>${r.t ? `<small>${esc(r.t)}</small>` : ''}<span>${esc(r.sub)}${w.length ? ` · разом з ${esc(w.join(', '))}` : ''}</span></div>`;
+    const body = `<span class="rec-i">${r.t ? beltIcon(r.t) : '🏆'}</span><div><b>${head(r)}</b>${r.t ? `<small>${esc(r.t)}</small>` : ''}<span>${esc(r.sub)}${w.length ? ` · разом з ${esc(w.join(', '))}` : ''}${r.once ? ' · 24/7 і Hardcore — по одному разу' : ''}</span></div>`;
     return r.t ? `<a class="yg-i rec" href="#t-${encodeURIComponent(r.t)}">${body}</a>` : `<div class="yg-i rec">${body}</div>`; };
   return `<div class="d-h">Рекорди за титулами · ${L.length}</div><div class="yg">${L.slice(0, REC_SHOWN).map(card).join('')}</div>${L.length > REC_SHOWN
     ? `<details class="more-l"><summary>Показати всі рекорди (ще ${L.length - REC_SHOWN})</summary><div class="yg">${L.slice(REC_SHOWN).map(card).join('')}</div></details>` : ''}`;
@@ -3121,7 +3123,7 @@ function duelRow(r, a, b, same) {
   const show = (r.v ? r.v.title.replace(/\s*[—–-]\s*\d\d\.\d\d\.\d{4}$/, '') : r.ev).replace(/^(raw|smackdown)\b/i, x => x.toUpperCase());
   const foot = [r.title ? `<span class="h2-t gold">🏆 ${r.title === '*' ? 'Титульний матч' : esc(r.title)}${r.chg ? '<b>новий чемпіон</b>' : ''}</span>` : '', r.type ? `<span class="h2-t">${esc(r.type)}</span>` : '', r.v ? watchLink(r.v) : ''].join('');
   const cls = W < 0 ? 'n' : W === L ? 'a' : W === R ? (same ? 'l' : 'b') : 'n';
-  return `<li class="h2-r ${cls}"><div class="h2-h"><span class="h2-e ${showBrand(show, r.ple)}">${esc(show)}</span>${r.ple ? '<em>PLE</em>' : ''}<time>${fmtDate(r.d)}${r.tape ? '<small title="Дата зйомки: в ефір вийшло пізніше">зйомка</small>' : ''}</time></div>
+  return `<li class="h2-r ${cls}"><div class="h2-h"><span class="h2-e ${showBrand(show, r.ple)}">${esc(show)}</span><time>${r.ple ? '<em>PLE</em> · ' : ''}${fmtDate(r.d)}${r.tape ? '<small title="Дата зйомки: в ефір вийшло пізніше">зйомка</small>' : ''}</time></div>
     <div class="h2-m">${side(L, 'l')}<i>vs</i>${side(R, 'r')}</div>
     ${rest.length ? `<div class="h2-o">${rest.map(i => `<span>vs ${names(r.S[i])}${W === i ? ' ' + won : ''}</span>`).join('')}</div>` : ''}
     ${W < 0 ? `<div class="h2-nr">${r.who === '?' ? 'Результат невідомий' : 'Без переможця'}</div>` : ''}${foot ? `<div class="h2-f">${foot}</div>` : ''}</li>`;
@@ -3193,25 +3195,44 @@ const PAIRS_V = 'd1223e46';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
-}).then(() => document.querySelectorAll('.h2-was[data-p]').forEach(x => { x.outerHTML = pairHTML(x.dataset.p, x.dataset.d); })).catch(() => { pairWait = null; });
+}).then(() => document.querySelectorAll('.h2-was[data-p]').forEach(x => { x.outerHTML = pairHTML(x.dataset.p, x.dataset.d, x.dataset.l); })).catch(() => { pairWait = null; });
 const isDuel = S => S.length === 2 && S[0].length === 1 && S[1].length === 1 && !!WKEY[S[0][0]] && !!WKEY[S[1][0]] && S[0][0] !== S[1][0];
 function pairSlot(s, v) {
   if (!v || !v.date || !IS_MATCH.test(s) || NOT_MATCH.test(s) || !/\bvs\b|проти/i.test(s)) return '';
   const S = cardSides(s, v); if (!isDuel(S)) return '';
   const k = [WKEY[S[0][0]], WKEY[S[1][0]]].sort().join('~');
-  if (window.PAIRS) return pairHTML(k, v.date);
-  loadPairs(); return `<span class="h2-was" data-p="${esc(k)}" data-d="${esc(v.date)}" hidden></span>`;
+  const l = WKEY[S[0][0]];                    // ліворуч — той, хто перший у карді
+  if (window.PAIRS) return pairHTML(k, v.date, l);
+  loadPairs(); return `<span class="h2-was" data-p="${esc(k)}" data-d="${esc(v.date)}" data-l="${esc(l)}" hidden></span>`;
 }
-function pairHTML(k, date) {
+function pairHTML(k, date, l) {
   const x = window.PAIRS[k]; if (!x) return '';
   const [a, b] = k.split('~'), d = date.replace(/-/g, ''), [one, team] = x.split('|'), was = (one.match(/\d{8}[abnu]/g) || []).filter(m => m.slice(0, 8) < d), n = was.length;
-  const go = t => `<a class="h2-was" href="#vs-${esc(a)}~${esc(b)}" title="Усі матчі між собою">${t}</a>`;
-  if (!n) { const t = (team.match(/\d{8}/g) || []).filter(m => m < d).length; return t ? go(`Раніше були в одній команді: ${t} ${pMatch(t)}`) : ''; }
+  const go = (t, same) => `<details class="h2-was" data-a="${esc(l)}" data-b="${esc(l === a ? b : a)}" data-d="${esc(date)}"${same ? ' data-same="1"' : ''}><summary>${t}</summary><div class="h2-wb"></div></details>`;
+  if (!n) { const t = (team.match(/\d{8}/g) || []).filter(m => m < d).length; return t ? go(`Раніше були в одній команді: ${t} ${pMatch(t)}`, true) : ''; }
   const c = w => was.filter(m => m[8] === w).length, wa = c('a'), wb = c('b'), nr = c('n'), un = c('u');
   const lead = wa === wb ? (wa ? `рахунок ${wa}:${wb}` : '') : `веде ${esc(WRESTLERS[wa > wb ? a : b].name)} ${Math.max(wa, wb)}:${Math.min(wa, wb)}`;
   const L = was[n - 1], last = `востаннє ${L.slice(6, 8)}.${L.slice(4, 6)}.${L.slice(0, 4)}`;
   return go([`Раніше сам на сам: ${n} ${pMatch(n)}`, ...(saved.noTitles ? [] : [lead, nr && `без переможця: ${nr}`, un && `результат невідомий: ${un}`]), last].filter(Boolean).join(' · '));
 }
+
+/* Розгорнули рядок — картки тих самих матчів, що й у «Порівняти», але лише до дати випуску. Повна база вантажиться тільки тут, за натиском */
+function fillWas(x, open) {
+  const box = x.querySelector('.h2-wb'), { a, b, d, same } = x.dataset, all = `<a class="chip" href="#vs-${esc(a)}~${esc(b)}">Порівняти рестлерів</a>`;
+  if (!open && saved.noTitles) { box.innerHTML = '<button type="button" class="chip h2-show">👁 Показати матчі й переможців</button>'; return; }
+  box.innerHTML = '<div class="h2-n">Завантажуємо матчі…</div>';
+  loadMatchDB().then(() => {
+    const L = duels(a, b, !!same).filter(r => (same || r.one) && (r.v ? r.v.date : r.d) < d);
+    box.innerHTML = `<ul class="h2-l">${L.map((r, i) => duelRow(r, a, b, !!same).replace('<li ', i >= H2_SHOWN ? '<li hidden ' : '<li ')).join('')}</ul><div class="h2-wf">${L.length > H2_SHOWN ? `<button type="button" class="chip h2-more">Показати всі · ${L.length}</button>` : ''}${all}</div>`;
+    x.dataset.ok = 1;
+  }).catch(() => { box.innerHTML = '<div class="h2-n">Не вдалося завантажити матчі. Перевір інтернет, згорни й розгорни ще раз.</div>'; });
+}
+document.addEventListener('toggle', e => { const x = e.target; if (x.matches && x.matches('details.h2-was') && x.open && !x.dataset.ok) fillWas(x); }, true);
+document.addEventListener('click', e => {
+  const x = e.target.closest('details.h2-was'); if (!x) return;
+  if (e.target.closest('.h2-show')) fillWas(x, true);
+  const more = e.target.closest('.h2-more'); if (more) { x.querySelectorAll('li[hidden]').forEach(l => { l.hidden = false; }); more.remove(); }
+});
 
 /* ---------- Порівняння 1 на 1 ---------- */
 function cmpPicker(a, b, side) {
