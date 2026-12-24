@@ -2476,10 +2476,10 @@ const SEGMENTS = {
 "2️⃣ Singles Match: #KipSabian vs #SammyGuevara",
 "3️⃣ Six Man Tag Team Match: #SoCalUncensored (#ChristopherDaniels, #FrankieKazarian & #ScorpioSky) vs #StrongHearts (#CIMA, #THawk & #ElLindaman)",
 "Brandi Rhodes оголошує ще одну учасницю матчу",
-"4️⃣ Fatal Four Way Match: #AwesomeKong vs #BrittBaker vs #KylieRae vs #NylaRose",
+"4️⃣ Fatal Four Way Match: #AwesomeKong (w/Brandi Rhodes) vs #BrittBaker vs #KylieRae vs #NylaRose",
 "5️⃣ Tag Team Match: #Angelico & #JackEvans vs #BestFriends (#ChuckTaylor & #TrentBeretta)",
 "6️⃣ Six Woman Tag Team Match: #AjaKong & #EmiSakura & #YukaSakazaki vs #HikaruShida & #Riho & #RyoMizunami",
-"7️⃣ Singles Match: #CodyRhodes vs #DustinRhodes",
+"7️⃣ Brother vs. Brother Match: #CodyRhodes (w/Brandi Rhodes) vs #DustinRhodes",
 "#CodyRhodes та #DustinRhodes після матчу",
 "8️⃣ AAA World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #TheLuchaBrothers (#Penta & #ReyFenix)",
 "9️⃣ Singles Match: #ChrisJericho vs #KennyOmega",
@@ -2487,12 +2487,12 @@ const SEGMENTS = {
 ],
 "a487": [
 "1️⃣ Triple Threat Tag Team Match: #BestFriends (#ChuckTaylor & #TrentBeretta) vs #PrivateParty (#IsiahKassidy & #MarqQuen) vs #SoCalUncensored (#FrankieKazarian & #ScorpioSky)",
-"2️⃣ Singles Match: #Allie vs #LevaBates",
+"2️⃣ Singles Match: #Allie vs #LevaBates (w/#PeterAvalon)",
 "3️⃣ Hardcore Match: #AlexJebailey vs #MichaelNakazawa",
 "4️⃣ Singles Match: #ChristopherDaniels vs #CIMA",
 "5️⃣ Triple Threat Match: #NylaRose vs #Riho vs #YukaSakazaki",
-"6️⃣ Fatal Four Way Match: #AdamPage vs #JimmyHavoc vs #JungleBoy vs #MJF",
-"7️⃣ Singles Match: #CodyRhodes vs #DarbyAllin",
+"6️⃣ Fatal Four Way Match: #AdamPage vs #JimmyHavoc vs #JungleBoy (w/#Luchasaurus) vs #MJF",
+"7️⃣ Singles Match: #CodyRhodes (w/Brandi Rhodes) vs #DarbyAllin",
 "#ShawnSpears виходить після матчу",
 "8️⃣ Six Man Tag Team Match: #TheElite (#KennyOmega & #TheYoungBucks (#MattJackson & #NickJackson)) vs #TheLuchaBrothers (#Penta & #ReyFenix) & #LaredoKid",
 "9️⃣ Unsanctioned Match: #JoeyJanela vs #JonMoxley",
@@ -2501,192 +2501,192 @@ const SEGMENTS = {
 "a119": [
 "#JeffJarrett, #KarenJarrett, #SatnamSingh та #SonjayDutt на ринзі, виходять #PaulWight, #AnthonyOgogo та Grado",
 "1️⃣ ROH World Tag Team Championship Match: #AussieOpen (#MarkDavis & #KyleFletcher) (c) vs #MJF & #AdamCole",
-"2️⃣ FTW Championship Match: #JackPerry (c) vs #HOOK",
+"2️⃣ FTW Championship FTW Rules Match: #JackPerry (c) vs #HOOK",
 "3️⃣ Real World Championship Match: #CMPunk (c) vs #SamoaJoe",
-"4️⃣ Six Man Tag Team Match: #BulletClubGold (#JayWhite & #JuiceRobinson) & #KonosukeTakeshita vs #TheGoldenElite (#KennyOmega, #KotaIbushi & #AdamPage)",
+"4️⃣ Six Man Tag Team Match: #BulletClubGold (#JayWhite & #JuiceRobinson) & #KonosukeTakeshita (w/#AustinGunn, #ColtenGunn & #DonCallis) vs #TheGoldenElite (#KennyOmega, #KotaIbushi & #AdamPage)",
 "5️⃣ AEW World Tag Team Championship Match: #FTR (#DaxHarwood & #CashWheeler) (c) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "6️⃣ Stadium Stampede Match: #BlackpoolCombatClub (#JonMoxley, #ClaudioCastagnoli & #WheelerYuta) & #MikeSantana & #Ortiz vs #EddieKingston & #Penta & #BestFriends (#ChuckTaylor & #TrentBeretta) & #OrangeCassidy",
 "7️⃣ AEW Women's World Championship Four Way Match: #HikaruShida (c) vs #BrittBaker vs #Saraya vs #ToniStorm",
-"8️⃣ Coffin Match: #ChristianCage & #SwerveStrickland vs #Sting & #DarbyAllin",
+"8️⃣ Coffin Match: #ChristianCage & #SwerveStrickland (w/#PrinceNana) vs #Sting & #DarbyAllin",
 "Fozzy виконують «Judas» наживо",
-"9️⃣ Singles Match: #ChrisJericho vs #WillOspreay",
-"🔟 AEW World Trios Championship House Rules Match: #HouseOfBlack (#MalakaiBlack, #BrodyKing & #BuddyMatthews) (c) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn",
+"9️⃣ Singles Match: #ChrisJericho (w/#SammyGuevara) vs #WillOspreay (w/#DonCallis)",
+"🔟 AEW World Trios Championship House Rules Match: #HouseOfBlack (#MalakaiBlack, #BrodyKing & #BuddyMatthews) (c) (w/#JuliaHart) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn",
 "1️⃣1️⃣ AEW World Championship Match: #MJF (c) vs #AdamCole"
 ],
 "a114": [
 "1️⃣ Over Budget Charity Battle Royale Match: #ActionAndretti vs #AdamPage vs #AngeloParker vs #BishopKaun vs #BrianCage vs #ChuckTaylor vs #DaltonCastle vs #DanielGarcia vs #DariusMartin vs #JakeHager vs #Komander vs #KyleFletcher vs #MarkDavis vs #MattMenard vs #ScorpioSky vs #Serpentico vs #ShawnSpears vs #ToaLiona vs #TonyNese vs #TrentBeretta",
-"2️⃣ Six Woman Tag Team Match: #Athena & #MercedesMartinez & #Diamante vs #HikaruShida & #WillowNightingale & #SkyeBlue",
-"3️⃣ AEW World Trios Championship Match: #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn (c) vs #JeffJarrett & #JayLethal & #SatnamSingh",
-"4️⃣ ROH World Tag Team Championship Match: #MJF & #AdamCole (c) vs #TheDarkOrder (#AlexReynolds & #JohnSilver)",
+"2️⃣ Six Woman Tag Team Match: #Athena & #MercedesMartinez & #Diamante (w/#BillieStarkz) vs #HikaruShida & #WillowNightingale & #SkyeBlue",
+"3️⃣ AEW World Trios Championship Match: #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn (c) (w/Dennis Rodman) vs #JeffJarrett & #JayLethal & #SatnamSingh (w/#SonjayDutt & #KarenJarrett)",
+"4️⃣ ROH World Tag Team Championship Match: #MJF & #AdamCole (c) vs #TheDarkOrder (#AlexReynolds & #JohnSilver) (w/#EvilUno)",
 "#MJF та #SamoaJoe на вході",
 "5️⃣ ROH World Television Championship Match: #SamoaJoe (c) vs #ShaneTaylor",
-"6️⃣ AEW TNT Championship Match: #Luchasaurus (c) vs #DarbyAllin",
+"6️⃣ AEW TNT Championship Match: #Luchasaurus (c) (w/#ChristianCage) vs #DarbyAllin (w/#NickWayne)",
 "7️⃣ Singles Match: #Miro vs #PowerhouseHobbs",
 "#CJPerry виходить після матчу",
-"8️⃣ AEW TBS Championship Match: #KrisStatlander (c) vs #RubySoho",
+"8️⃣ AEW TBS Championship Match: #KrisStatlander (c) vs #RubySoho (w/#Saraya)",
 "9️⃣ No Disqualification Strap Match: #BryanDanielson vs #RickyStarks",
 "🔟 Tag Team Match: #BlackpoolCombatClub (#ClaudioCastagnoli & #WheelerYuta) vs #EddieKingston & #KatsuyoriShibata",
-"1️⃣1️⃣ Singles Match: #KennyOmega vs #KonosukeTakeshita",
+"1️⃣1️⃣ Singles Match: #KennyOmega vs #KonosukeTakeshita (w/#DonCallis)",
 "1️⃣2️⃣ Eight Man Tag Team Match: #BulletClubGold (#JayWhite & #JuiceRobinson & #TheGunns (#AustinGunn & #ColtenGunn)) vs #FTR (#DaxHarwood & #CashWheeler) & #TheYoungBucks (#MattJackson & #NickJackson)",
 "1️⃣3️⃣ AEW International Championship Match: #OrangeCassidy (c) vs #JonMoxley"
 ],
 "a109": [
 "Церемонія пам'яті #AntonioInoki",
 "1️⃣ Eight Person Mixed Tag Team Match: #KeithLee & #SatoshiKojima & #Athena & #BillieStarkz vs #ShaneTaylorPromotions (#ShaneTaylor & #LeeMoriarty) & #Diamante & #MercedesMartinez",
-"2️⃣ Singles Match: #ClaudioCastagnoli vs #JoshBarnett",
+"2️⃣ Singles Match: #ClaudioCastagnoli (w/#JonMoxley) vs #JoshBarnett",
 "3️⃣ Singles Match: #Luchasaurus vs #NickWayne",
 "4️⃣ AEW World Trios Championship Match: #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn (c) vs #TMDK (#ShaneHaste, #MikeyNicholls & #BadDudeTito)",
 "5️⃣ ROH World Tag Team Championship Handicap Match: #MJF (c) vs #TheRighteous (#Dutch & #Vincent)",
 "6️⃣ ROH World Championship & NJPW STRONG Openweight Championship Match: #EddieKingston (c) vs #KatsuyoriShibata",
-"7️⃣ AEW TBS Championship Match: #KrisStatlander (c) vs #JuliaHart",
-"8️⃣ AEW World Tag Team Championship #1 Contender's Four Way Tag Team Match: #OrangeCassidy & #HOOK vs #TheGunns (#AustinGunn & #ColtenGunn) vs #TheLuchaBrothers (#Penta & #ReyFenix) vs #TheYoungBucks (#MattJackson & #NickJackson)",
-"9️⃣ Singles Match: #AdamPage vs #SwerveStrickland",
+"7️⃣ AEW TBS Championship Match: #KrisStatlander (c) vs #JuliaHart (w/#BrodyKing)",
+"8️⃣ AEW World Tag Team Championship #1 Contender's Four Way Tag Team Match: #OrangeCassidy & #HOOK vs #TheGunns (#AustinGunn & #ColtenGunn) vs #TheLuchaBrothers (#Penta & #ReyFenix) vs #TheYoungBucks (#MattJackson & #NickJackson) (w/Alex Abrahantes)",
+"9️⃣ Singles Match: #AdamPage vs #SwerveStrickland (w/#PrinceNana)",
 "🔟 Singles Match: #RickyStarks vs #WheelerYuta",
 "1️⃣1️⃣ Singles Match: #BryanDanielson vs #ZackSabreJr",
-"1️⃣2️⃣ Six Man Tag Team Match: #ChrisJericho & #KennyOmega & #KotaIbushi vs #DonCallisFamily (#WillOspreay, #KonosukeTakeshita & #SammyGuevara)",
+"1️⃣2️⃣ Six Man Tag Team Match: #ChrisJericho & #KennyOmega & #KotaIbushi vs #DonCallisFamily (#WillOspreay, #KonosukeTakeshita & #SammyGuevara) (w/#DonCallis)",
 "1️⃣3️⃣ AEW World Tag Team Championship Match: #FTR (#DaxHarwood & #CashWheeler) (c) vs #AussieOpen (#MarkDavis & #KyleFletcher)",
 "1️⃣4️⃣ AEW TNT Championship Two Out Of Three Falls Match: #ChristianCage (c) vs #DarbyAllin",
 "Події після головного матчу: #Sting, #DarbyAllin, #ChristianCage, #NickWayne та #Luchasaurus"
 ],
 "a102": [
-"1️⃣ ROH World Championship Match: #EddieKingston (c) vs #JayLethal",
+"1️⃣ ROH World Championship Match: #EddieKingston (c) vs #JayLethal (w/#JeffJarrett, #KarenJarrett, #SatnamSingh & #SonjayDutt)",
 "#EddieKingston та #Ortiz звертаються до глядачів",
 "2️⃣ Singles Match: #BuddyMatthews vs #ClaudioCastagnoli",
 "3️⃣ ROH World Tag Team Championship Match: #MJF & #SamoaJoe (c) vs #TheGunns (#AustinGunn & #ColtenGunn)",
 "#MJF, #TheGunns та #AdamCole після матчу",
-"4️⃣ Six Man Tag Team Match: #Sting & #DarbyAllin & #AdamCopeland vs #ThePatriarchy (#ChristianCage, #Luchasaurus & #NickWayne)",
-"5️⃣ AEW International Championship Match: #OrangeCassidy (c) vs #JonMoxley",
-"6️⃣ AEW Women's World Championship Match: #HikaruShida (c) vs #ToniStorm",
-"7️⃣ AEW World Tag Team Championship Four Way Tag Team Ladder Match: #RickyStarks & #BigBill (c) vs #FTR (#DaxHarwood & #CashWheeler) vs #KingsOfTheBlackThrone (#MalakaiBlack & #BrodyKing) vs #LaFaccionIngobernable (#Rush & #Dralistico)",
+"4️⃣ Six Man Tag Team Match: #Sting & #DarbyAllin & #AdamCopeland (w/#RicFlair) vs #ThePatriarchy (#ChristianCage, #Luchasaurus & #NickWayne)",
+"5️⃣ AEW International Championship Match: #OrangeCassidy (c) (w/#HOOK) vs #JonMoxley (w/#WheelerYuta)",
+"6️⃣ AEW Women's World Championship Match: #HikaruShida (c) vs #ToniStorm (w/#Luther)",
+"7️⃣ AEW World Tag Team Championship Four Way Tag Team Ladder Match: #RickyStarks & #BigBill (c) vs #FTR (#DaxHarwood & #CashWheeler) vs #KingsOfTheBlackThrone (#MalakaiBlack & #BrodyKing) vs #LaFaccionIngobernable (#Rush & #Dralistico) (w/José the Assistant & #PrestonVance)",
 "8️⃣ AEW TBS Championship Triple Threat Match: #KrisStatlander (c) vs #JuliaHart vs #SkyeBlue",
-"9️⃣ Texas Death Match: #AdamPage vs #SwerveStrickland",
+"9️⃣ Texas Death Match: #AdamPage vs #SwerveStrickland (w/#PrinceNana)",
 "🔟 Tag Team Match: #TheGoldenJets (#ChrisJericho & #KennyOmega) vs #TheYoungBucks (#MattJackson & #NickJackson)",
-"1️⃣1️⃣ AEW World Championship Match: #MJF (c) vs #JayWhite"
+"1️⃣1️⃣ AEW World Championship Match: #MJF (c) (w/#AdamCole) vs #JayWhite (w/#TheGunns)"
 ],
 "a98": [
 "1️⃣ Singles Match: #KrisStatlander vs #WillowNightingale",
 "2️⃣ AEW TNT Championship #1 Contender's Battle Royale Match: #ActionAndretti vs #AlexReynolds vs #AngeloParker vs #BryanKeith vs #ChristopherDaniels vs #DaltonCastle vs #Danhausen vs #DariusMartin vs #JohnSilver vs #JohnnyTV vs #KipSabian vs #LanceArcher vs #LeeJohnson vs #Luchasaurus vs #MattMenard vs #RockyRomero vs #Serpentico vs #TheBlade vs #TheButcher vs #TrentBeretta",
 "3️⃣ FTW Championship FTW Rules Match: #HOOK (c) vs #WheelerYuta",
 "4️⃣ Eight Man Tag Team Match: #BlackpoolCombatClub (#ClaudioCastagnoli & #BryanDanielson) & #MarkBriscoe & #DanielGarcia vs #JayWhite & #JayLethal & #BrodyKing & #Rush",
-"5️⃣ Singles Match: #AndradeElIdolo vs #Miro",
-"6️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #Riho",
-"7️⃣ Singles Match: #DustinRhodes vs #SwerveStrickland",
-"8️⃣ Eight Man Tag Team Match: #RickyStarks & #BigBill & #DonCallisFamily (#KonosukeTakeshita & #PowerhouseHobbs) vs #Sting & #DarbyAllin & #ChrisJericho & #SammyGuevara",
+"5️⃣ Singles Match: #AndradeElIdolo (w/#CJPerry) vs #Miro",
+"6️⃣ AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther & #MariahMay) vs #Riho",
+"7️⃣ Singles Match: #DustinRhodes vs #SwerveStrickland (w/#PrinceNana)",
+"8️⃣ Eight Man Tag Team Match: #RickyStarks & #BigBill & #DonCallisFamily (#KonosukeTakeshita & #PowerhouseHobbs) (w/#DonCallis) vs #Sting & #DarbyAllin & #ChrisJericho & #SammyGuevara",
 "9️⃣ AEW TBS Championship House Rules Match: #JuliaHart (c) vs #Abadon",
-"🔟 AEW TNT Championship No Disqualification Match: #ChristianCage (c) vs #AdamCopeland",
+"🔟 AEW TNT Championship No Disqualification Match: #ChristianCage (c) (w/#MotherWayne & #NickWayne) vs #AdamCopeland",
 "#Luchasaurus, #ChristianCage та #AdamCopeland після матчу",
-"1️⃣1️⃣ AEW TNT Championship Match: #AdamCopeland vs #ChristianCage",
+"1️⃣1️⃣ AEW TNT Championship Match: #AdamCopeland (c) vs #ChristianCage (w/#Luchasaurus, #MotherWayne & #NickWayne)",
 "1️⃣2️⃣ Continental Classic Final Match: #EddieKingston vs #JonMoxley",
-"1️⃣3️⃣ AEW World Championship Match: #MJF (c) vs #SamoaJoe",
+"1️⃣3️⃣ AEW World Championship Match: #MJF (c) (w/#AdamCole) vs #SamoaJoe",
 "Розв'язка історії з «Дияволом»"
 ],
 "a93": [
 "1️⃣ Twelve Man Tag Team Match: #JeffJarrett & #JayLethal & #SatnamSingh & #WillieMack & #PrivateParty (#IsiahKassidy & #MarqQuen) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn & #BulletClubGold (#JayWhite & #TheGunns (#AustinGunn & #ColtenGunn))",
 "2️⃣ Tag Team Match: #KrisStatlander & #WillowNightingale vs #SistersOfSin (#JuliaHart & #SkyeBlue)",
-"3️⃣ AEW TNT Championship Match: #ChristianCage (c) vs #DanielGarcia",
+"3️⃣ AEW TNT Championship Match: #ChristianCage (c) (w/#Luchasaurus, #MotherWayne & #NickWayne) vs #DanielGarcia",
 "4️⃣ Continental Crown Championship Match: #EddieKingston (c) vs #BryanDanielson",
-"5️⃣ All Star Scramble Match: #BrianCage vs #ChrisJericho vs #DanteMartin vs #HOOK vs #LanceArcher vs #Magnus vs #PowerhouseHobbs vs #Wardlow",
+"5️⃣ All Star Scramble Match: #BrianCage (w/#PrinceNana) vs #ChrisJericho vs #DanteMartin vs #HOOK vs #LanceArcher (w/#JakeRoberts) vs #Magnus vs #PowerhouseHobbs vs #Wardlow (w/#AdamCole, #MikeBennett & #MattTaven)",
 "6️⃣ AEW International Championship Match: #OrangeCassidy (c) vs #RoderickStrong",
 "#KyleOReilly виходить після матчу",
 "7️⃣ Tag Team Match: #BlackpoolCombatClub (#JonMoxley & #ClaudioCastagnoli) vs #FTR (#DaxHarwood & #CashWheeler)",
-"8️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #DeonnaPurrazzo",
+"8️⃣ AEW Women's World Championship Match: #ToniStorm (c) (w/#MariahMay & #Luther) vs #DeonnaPurrazzo",
 "9️⃣ Singles Match: #KonosukeTakeshita vs #WillOspreay",
 "#KyleFletcher виходить до #WillOspreay",
-"🔟 AEW World Championship Triple Threat Match: #SamoaJoe (c) vs #AdamPage vs #SwerveStrickland",
+"🔟 AEW World Championship Triple Threat Match: #SamoaJoe (c) vs #AdamPage vs #SwerveStrickland (w/#PrinceNana)",
 "#RicFlair та #RickySteamboat виходять перед останнім матчем #Sting",
-"1️⃣1️⃣ AEW World Tag Team Championship Tornado Tag Team Match: #Sting & #DarbyAllin (c) vs #TheYoungBucks (#MattJackson & #NickJackson)",
+"1️⃣1️⃣ AEW World Tag Team Championship Tornado Tag Team Match: #Sting & #DarbyAllin (c) (w/#RicFlair, Garrett Borden & #StevenBorden) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "#Sting звертається до глядачів"
 ],
 "a88": [
-"1️⃣ Singles Match: #MattSydal vs #TrentBeretta",
+"1️⃣ Singles Match: #MattSydal (w/#MikeSydal) vs #TrentBeretta",
 "#TrentBeretta, #MattSydal, #MikeSydal та #ChuckTaylor після матчу",
-"2️⃣ Tag Team Match: #KatsuyoriShibata & #OrangeCassidy vs #ShaneTaylorPromotions (#ShaneTaylor & #LeeMoriarty)",
+"2️⃣ Tag Team Match: #KatsuyoriShibata & #OrangeCassidy vs #ShaneTaylorPromotions (#ShaneTaylor & #LeeMoriarty) (w/#AnthonyOgogo)",
 "3️⃣ AEW World Trios Championship & ROH World Six Man Tag Team Championship Winners Take All Match: #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn (c) vs #BulletClubGold (#JayWhite & #TheGunns (#AustinGunn & #ColtenGunn)) (c)",
 "4️⃣ AEW Continental Championship Match: #KazuchikaOkada (c) vs #PAC",
 "5️⃣ Six Man Tag Team Match: #AdamCopeland & #EddieKingston & #MarkBriscoe vs #HouseOfBlack (#MalakaiBlack, #BrodyKing & #BuddyMatthews)",
-"6️⃣ AEW TBS Championship House Rules Match: #JuliaHart (c) vs #WillowNightingale",
+"6️⃣ AEW TBS Championship House Rules Match: #JuliaHart (c) vs #WillowNightingale (w/#StokelyHathaway)",
 "#MercedesMone виходить після матчу",
 "7️⃣ AEW International Championship Match: #RoderickStrong (c) vs #KyleOReilly",
 "#TheUndisputedKingdom після матчу",
 "8️⃣ FTW Championship FTW Rules Match: #HOOK (c) vs #ChrisJericho",
-"9️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #ThunderRosa",
+"9️⃣ AEW Women's World Championship Match: #ToniStorm (c) (w/#MariahMay & #Luther) vs #ThunderRosa",
 "🔟 Singles Match: #BryanDanielson vs #WillOspreay",
 "1️⃣1️⃣ AEW World Tag Team Championship Tournament Final Ladder Match: #FTR (#DaxHarwood & #CashWheeler) vs #TheYoungBucks (#MattJackson & #NickJackson)",
-"1️⃣2️⃣ AEW World Championship Match: #SamoaJoe (c) vs #SwerveStrickland"
+"1️⃣2️⃣ AEW World Championship Match: #SamoaJoe (c) vs #SwerveStrickland (w/#PrinceNana)"
 ],
 "a83": [
 "1️⃣ Singles Match: #DeonnaPurrazzo vs #ThunderRosa",
 "2️⃣ Six Man Tag Team Match: #CageOfAgony (#BrianCage, #BishopKaun & #ToaLiona) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn",
-"3️⃣ AEW International Championship Match: #RoderickStrong (c) vs #WillOspreay",
+"3️⃣ AEW International Championship Match: #RoderickStrong (c) (w/#MattTaven & #MikeBennett) vs #WillOspreay",
 "#AdamCole та #MJF на ринзі",
-"4️⃣ Six Man Tag Team Match: #BangBangGang (#JayWhite & #TheGunns (#AustinGunn & #ColtenGunn)) vs #DeathTriangle (#PAC, #Penta & #ReyFenix)",
-"5️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #SerenaDeeb",
+"4️⃣ Unified World Trios Championship Match: #BangBangGang (#JayWhite & #TheGunns (#AustinGunn & #ColtenGunn)) (c) vs #DeathTriangle (#PAC, #Penta & #ReyFenix) (w/Alex Abrahantes)",
+"5️⃣ AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther & #MariahMay) vs #SerenaDeeb",
 "6️⃣ Singles Match: #OrangeCassidy vs #TrentBeretta",
 "7️⃣ FTW Championship FTW Rules Triple Threat Match: #ChrisJericho (c) vs #HOOK vs #KatsuyoriShibata",
-"8️⃣ IWGP World Heavyweight Championship Eliminator Match: #JonMoxley vs #KonosukeTakeshita",
+"8️⃣ IWGP World Heavyweight Championship Eliminator Match: #JonMoxley vs #KonosukeTakeshita (w/#DonCallis)",
 "9️⃣ AEW TNT Championship Barbed Wire Steel Cage Match: #AdamCopeland (c) vs #MalakaiBlack",
-"🔟 AEW TBS Championship Match: #WillowNightingale (c) vs #MercedesMone",
-"1️⃣1️⃣ AEW World Championship Match: #SwerveStrickland (c) vs #ChristianCage",
+"🔟 AEW TBS Championship Match: #WillowNightingale (c) (w/#StokelyHathaway & #KrisStatlander) vs #MercedesMone",
+"1️⃣1️⃣ AEW World Championship Match: #SwerveStrickland (c) (w/#PrinceNana) vs #ChristianCage (w/#Luchasaurus, #NickWayne & #MotherWayne)",
 "1️⃣2️⃣ Anarchy In The Arena Match: #FTR (#DaxHarwood & #CashWheeler) & #BryanDanielson & #DarbyAllin vs #TheElite (#TheYoungBucks (#MattJackson & #NickJackson) & #KazuchikaOkada & #JackPerry)"
 ],
 "a78": [
 "1️⃣ Sixteen Man Tag Team Match: #JayLethal & #SatnamSingh & #AnthonyOgogo & #AriyaDaivari & #PrivateParty (#IsiahKassidy & #MarqQuen) & #TheDarkOrder (#AlexReynolds & #JohnSilver) vs #KipSabian & #RockyRomero & #TommyBillington & #KyleFletcher & #LioRush & #ActionAndretti & #TopFlight (#DanteMartin & #DariusMartin)",
 "2️⃣ Mixed Tag Team Match: #KrisStatlander & #StokelyHathaway vs #WillowNightingale & #TomohiroIshii",
-"3️⃣ Ten Man Tag Team Match: #DustinRhodes & #SammyGuevara & #KatsuyoriShibata & #TheVonErichs (#MarshallVonErich & #RossVonErich) vs #TheUndisputedKingdom (#MattTaven & #MikeBennett) & #CageOfAgony (#BrianCage, #BishopKaun & #ToaLiona)",
+"3️⃣ Ten Man Tag Team Match: #DustinRhodes & #SammyGuevara & #KatsuyoriShibata & #TheVonErichs (#MarshallVonErich & #RossVonErich) (w/#KevinVonErich) vs #TheUndisputedKingdom (#MattTaven & #MikeBennett) & #CageOfAgony (#BrianCage, #BishopKaun & #ToaLiona)",
 "4️⃣ AEW World Trios Championship Four Way Ladder Match: #ThePatriarchy (#ChristianCage, #Luchasaurus & #NickWayne) (c) vs #BangBangGang (#JuiceRobinson & #TheGunns (#AustinGunn & #ColtenGunn)) vs #BlackpoolCombatClub (#PAC, #ClaudioCastagnoli & #WheelerYuta) vs #HouseOfBlack (#MalakaiBlack, #BrodyKing & #BuddyMatthews)",
-"5️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #MariahMay",
-"6️⃣ FTW Championship FTW Rules Match: #ChrisJericho (c) vs #HOOK",
-"7️⃣ AEW World Tag Team Championship Triple Threat Tag Team Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #FTR (#DaxHarwood & #CashWheeler) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens)",
+"5️⃣ AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther) vs #MariahMay",
+"6️⃣ FTW Championship Last Chance FTW Rules Match: #ChrisJericho (c) (w/#BigBill & #BryanKeith) vs #HOOK",
+"7️⃣ AEW World Tag Team Championship Triple Threat Tag Team Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #FTR (#DaxHarwood & #CashWheeler) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) (w/#BillyGunn)",
 "#GrizzledYoungVeterans та #FTR після матчу",
 "8️⃣ Casino Gauntlet Match: #AdamPage vs #ChristianCage vs #JeffJarrett vs #KazuchikaOkada vs #KyleOReilly vs #Luchasaurus vs #MarkBriscoe vs #NigelMcGuinness vs #OrangeCassidy vs #Ricochet vs #RoderickStrong vs #ZackSabreJr",
 "9️⃣ American Championship Match: #MJF (c) vs #WillOspreay",
-"🔟 AEW TBS Championship Match: #MercedesMone (c) vs #BrittBaker",
+"🔟 AEW TBS Championship Match: #MercedesMone (c) (w/#Kamille) vs #BrittBaker",
 "1️⃣1️⃣ AEW TNT Championship Coffin Match: #JackPerry (c) vs #DarbyAllin",
 "#TheYoungBucks, #JackPerry, #DarbyAllin та #Sting після матчу",
-"1️⃣2️⃣ AEW World Championship Title vs Career Match: #SwerveStrickland (c) vs #BryanDanielson",
+"1️⃣2️⃣ AEW World Championship Title vs Career Match: #SwerveStrickland (c) (w/#PrinceNana) vs #BryanDanielson",
 "#BryanDanielson з родиною на ринзі"
 ],
 "a73": [
-"1️⃣ Tag Team Match: #TheAcclaimed (#MaxCaster & #AnthonyBowens) vs #TheIronSavages (#Boulder & #Bronson)",
-"2️⃣ Six Man Tag Team Match: #DustinRhodes & #SammyGuevara & #Hologram vs #ThePremierAthletes (#AriyaDaivari, #TonyNese & #JoshWoods)",
+"1️⃣ Tag Team Match: #TheAcclaimed (#MaxCaster & #AnthonyBowens) (w/#BillyGunn) vs #TheIronSavages (#Boulder & #Bronson) (w/#JackedJameson)",
+"2️⃣ Six Man Tag Team Match: #DustinRhodes & #SammyGuevara & #Hologram vs #ThePremierAthletes (#AriyaDaivari, #TonyNese & #JoshWoods) (w/#MarkSterling)",
 "3️⃣ Six Man Tag Team Match: #BangBangGang (#JuiceRobinson & #TheGunns (#AustinGunn & #ColtenGunn)) vs #TheDarkOrder (#EvilUno, #AlexReynolds & #JohnSilver)",
-"4️⃣ Three Way Trios Match: #ActionAndretti & #TopFlight (#DanteMartin & #DariusMartin) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty & #TheBeastMortos) vs #TheUndisputedKingdom (#RoderickStrong, #MattTaven & #MikeBennett)",
+"4️⃣ Three Way Trios Match: #ActionAndretti & #TopFlight (#DanteMartin & #DariusMartin) (w/#LeilaGrey) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty & #TheBeastMortos) vs #TheUndisputedKingdom (#RoderickStrong, #MattTaven & #MikeBennett)",
 "5️⃣ Singles Match: #DanielGarcia vs #MJF",
 "6️⃣ AEW World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #BlackpoolCombatClub (#ClaudioCastagnoli & #WheelerYuta)",
 "7️⃣ AEW International Championship Match: #WillOspreay (c) vs #PAC",
-"8️⃣ Chicago Street Fight Match: #KrisStatlander vs #WillowNightingale",
-"9️⃣ AEW Continental Championship Four Way Match: #KazuchikaOkada (c) vs #KonosukeTakeshita vs #MarkBriscoe vs #OrangeCassidy",
+"8️⃣ Chicago Street Fight Match: #KrisStatlander (w/#StokelyHathaway) vs #WillowNightingale",
+"9️⃣ AEW Continental Championship Four Way Match: #KazuchikaOkada (c) vs #KonosukeTakeshita (w/#DonCallis) vs #MarkBriscoe vs #OrangeCassidy",
 "🔟 AEW TBS Championship Match: #MercedesMone (c) vs #HikaruShida",
 "1️⃣1️⃣ AEW World Championship Match: #BryanDanielson (c) vs #JackPerry",
 "#BryanDanielson, #ChristianCage та #BlackpoolCombatClub після матчу",
-"1️⃣2️⃣ Lights Out Steel Cage Match: #AdamPage vs #SwerveStrickland"
+"1️⃣2️⃣ Lights Out Steel Cage Match: #AdamPage vs #SwerveStrickland (w/#PrinceNana)"
 ],
 "a70": [
 "1️⃣ ROH World Television Championship Match: #AtlantisJr (c) vs #BrianCage",
 "2️⃣ Singles Match: #AnnaJay vs #HarleyCameron",
-"3️⃣ Tag Team Match: #MxMCollection (#Mansoor & #MasonMadden) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens)",
+"3️⃣ Tag Team Match: #MxMCollection (#Mansoor & #MasonMadden) (w/#Rico) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) (w/#BillyGunn)",
 "#MercedesMone, #Kamille та #QueenAminata бекстейдж",
 "#TonyKhan та родина #AntonioInoki: вшанування пам'яті",
-"4️⃣ Eight Man Tag Team Match: #OrangeCassidy & #KyleOReilly & #TheOutrunners (#TruthMagnum & #TurboFloyd) vs #TonyNese & #AriyaDaivari & #TheDarkOrder (#AlexReynolds & #JohnSilver)",
+"4️⃣ Eight Man Tag Team Match: #OrangeCassidy & #KyleOReilly & #TheOutrunners (#TruthMagnum & #TurboFloyd) (w/#RockyRomero) vs #TonyNese & #AriyaDaivari & #TheDarkOrder (#AlexReynolds & #JohnSilver) (w/#MarkSterling, #JoshWoods & #EvilUno)",
 "#KazuchikaOkada, #KyleOReilly та #ChristopherDaniels бекстейдж",
 "5️⃣ Singles Match: #AdamPage vs #JayWhite",
 "6️⃣ AEW Women's World Championship Match: #MariahMay (c) vs #WillowNightingale",
 "7️⃣ AEW TNT Championship Match: #JackPerry (c) vs #KatsuyoriShibata",
 "#JackPerry, #KatsuyoriShibata, #DanielGarcia, #MJF та #AdamCole після матчу",
-"8️⃣ AEW International Championship Triple Threat Match: #WillOspreay (c) vs #KonosukeTakeshita vs #Ricochet",
+"8️⃣ AEW International Championship Triple Threat Match: #WillOspreay (c) vs #KonosukeTakeshita (w/#DonCallis) vs #Ricochet",
 "#SwerveStrickland, #PrinceNana, #MVP та #SheltonBenjamin",
 "9️⃣ Two Out Of Three Falls Match: #Hologram vs #TheBeastMortos",
 "🔟 Singles Match: #BrodyKing vs #DarbyAllin",
 "1️⃣1️⃣ AEW World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #PrivateParty (#IsiahKassidy & #MarqQuen)",
-"1️⃣2️⃣ ROH World Championship Match: #MarkBriscoe (c) vs #ChrisJericho",
-"1️⃣3️⃣ AEW World Championship Match: #BryanDanielson (c) vs #JonMoxley",
+"1️⃣2️⃣ ROH World Championship Match: #MarkBriscoe (c) vs #ChrisJericho (w/#BigBill)",
+"1️⃣3️⃣ AEW World Championship Match: #BryanDanielson (c) vs #JonMoxley (w/#MarinaShafir)",
 "Події після головного матчу"
 ],
 "a65": [
-"1️⃣ Singles Match: #AnnaJay vs #DeonnaPurrazzo",
+"1️⃣ Singles Match: #AnnaJay vs #DeonnaPurrazzo (w/#TayaValkyrie)",
 "#BillieStarkz інтерв'ю, з'являються #RedVelvet, #LeylaHirsch та #Athena",
-"2️⃣ Fatal Four Way Match: #BuddyMatthews vs #DanteMartin vs #Komander vs #TheBeastMortos",
-"3️⃣ Singles Match: #BigBoomAJ vs #QTMarshall",
+"2️⃣ Fatal Four Way Match: #BuddyMatthews vs #DanteMartin vs #Komander (w/Alex Abrahantes) vs #TheBeastMortos",
+"3️⃣ Singles Match: #BigBoomAJ (w/Big Justice & The Rizzler) vs #QTMarshall (w/The Ace of Space Academy)",
 "#MercedesMone та #Kamille бекстейдж",
 "4️⃣ AEW World Tag Team Championship Four Way Tag Team Match: #PrivateParty (#IsiahKassidy & #MarqQuen) (c) vs #KingsOfTheBlackThrone (#MalakaiBlack & #BrodyKing) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) vs #TheOutrunners (#TruthMagnum & #TurboFloyd)",
 "#OrangeCassidy інтерв'ю",
@@ -2697,27 +2697,27 @@ const SEGMENTS = {
 "#MariahMay та #MinaShirakawa: святкування титулу",
 "9️⃣ AEW TNT Championship Match: #JackPerry (c) vs #DanielGarcia",
 "🔟 AEW International Championship Match: #KonosukeTakeshita (c) vs #Ricochet",
-"1️⃣1️⃣ Singles Match: #BobbyLashley vs #SwerveStrickland",
-"1️⃣2️⃣ AEW World Championship Match: #JonMoxley (c) vs #OrangeCassidy",
+"1️⃣1️⃣ Singles Match: #BobbyLashley (w/#MVP & #SheltonBenjamin) vs #SwerveStrickland (w/#PrinceNana)",
+"1️⃣2️⃣ AEW World Championship Match: #JonMoxley (c) (w/#MarinaShafir) vs #OrangeCassidy",
 "Події після головного матчу: #ChristianCage, #JayWhite та #DarbyAllin"
 ],
 "a62": [
 "1️⃣ Singles Match: #LeilaGrey vs #ToniStorm",
 "2️⃣ Singles Match: #JeffJarrett vs #QTMarshall",
 "#ToniStorm інтерв'ю, з'являється #DeonnaPurrazzo",
-"3️⃣ Eight Man Tag Team Match: #LioRush & #ActionAndretti & #MurderMachines (#LanceArcher & #BrianCage) vs #TheOutrunners (#TruthMagnum & #TurboFloyd) & #TopFlight (#DanteMartin & #DariusMartin)",
+"3️⃣ Eight Man Tag Team Match: #LioRush & #ActionAndretti & #MurderMachines (#LanceArcher & #BrianCage) (w/#DonCallis) vs #TheOutrunners (#TruthMagnum & #TurboFloyd) & #TopFlight (#DanteMartin & #DariusMartin) (w/#LeilaGrey)",
 "#PrivateParty виходять до #ActionAndretti та #LioRush",
 "4️⃣ Continental Classic Semi Final Match: #KyleFletcher vs #WillOspreay",
 "5️⃣ Continental Classic Semi Final Match: #KazuchikaOkada vs #Ricochet",
 "#SwerveStrickland та #PrinceNana проти #Ricochet",
 "6️⃣ AEW Women's World Championship Tijuana Street Fight Match: #MariahMay (c) vs #ThunderRosa",
-"7️⃣ Dynamite Diamond Ring Final Match: #AdamCole vs #MJF",
+"7️⃣ Dynamite Diamond Ring Final Match: #AdamCole (w/#MattTaven & #MikeBennett) vs #MJF",
 "#MJF, #AdamCole, #RoderickStrong та #KyleOReilly після матчу",
-"8️⃣ AEW International Championship Match: #KonosukeTakeshita (c) vs #PowerhouseHobbs",
+"8️⃣ AEW International Championship Match: #KonosukeTakeshita (c) (w/#DonCallis) vs #PowerhouseHobbs",
 "9️⃣ AEW TBS Championship Match: #MercedesMone (c) vs #KrisStatlander",
 "🔟 AEW Continental Championship Continental Classic Final Match: #KazuchikaOkada (c) vs #WillOspreay",
 "#ChristopherDaniels та #KennyOmega на ринзі",
-"1️⃣1️⃣ AEW World Championship Four Way Match: #JonMoxley (c) vs #AdamPage vs #JayWhite vs #OrangeCassidy",
+"1️⃣1️⃣ AEW World Championship Four Way Match: #JonMoxley (c) (w/#MarinaShafir) vs #AdamPage vs #JayWhite vs #OrangeCassidy",
 "Події після головного матчу"
 ],
 "a715": [
@@ -2739,120 +2739,120 @@ const SEGMENTS = {
 "#JonMoxley та #TheDeathRiders: фінал останнього Rampage"
 ],
 "a713": [
-"1️⃣ International Women's Cup Final Match: #Athena vs #MomoWatanabe vs #Persephone vs #WillowNightingale",
+"1️⃣ International Women's Cup Final Match: #Athena vs #MomoWatanabe (w/#Thekla) vs #Persephone vs #WillowNightingale",
 "2️⃣ ROH World Tag Team Championship Match: #DustinRhodes & #SammyGuevara (c) vs #HouseOfTorture (#SHO & #YoshinobuKanemaru)",
 "3️⃣ Lucha Gauntlet Match: #ElDesperado vs #Hechicero vs #KoseiFujita vs #MascaraDorada vs #MasterWato vs #SoberanoJr vs #TaijiIshimori vs #Titan",
 "4️⃣ Grappling Rules Exhibition Match: #HiroshiTanahashi vs #KatsuyoriShibata",
 "5️⃣ STRONG Women's Championship & Undisputed British Women's Championship Winner Takes All Match: #MercedesMone (c) vs #MinaShirakawa (c)",
-"6️⃣ Singles Match: #BrodyKing vs #DavidFinlay",
+"6️⃣ Singles Match: #BrodyKing vs #DavidFinlay (w/Gedo)",
 "7️⃣ Singles Match: #ClaudioCastagnoli vs #ShotaUmino",
-"8️⃣ AEW International Championship & NEVER Openweight Championship Match: #KonosukeTakeshita (c) vs #TomohiroIshii",
+"8️⃣ AEW International Championship & NEVER Openweight Championship Match: #KonosukeTakeshita (c) (w/#DonCallis) vs #TomohiroIshii",
 "9️⃣ IWGP Tag Team Championship Triple Threat Tag Team Match: #LosIngobernablesDeJapon (#TetsuyaNaito & #HiromuTakahashi) vs #TheYoungBucks (#MattJackson & #NickJackson) vs #UnitedEmpire (#GreatOKhan & #JeffCobb)",
 "🔟 IWGP Global Heavyweight Championship Match: #YotaTsuji (c) vs #JackPerry",
-"1️⃣1️⃣ Singles Match: #GabeKidd vs #KennyOmega",
-"1️⃣2️⃣ IWGP World Heavyweight Championship Match: #ZackSabreJr (c) vs #Ricochet"
+"1️⃣1️⃣ Singles Match: #GabeKidd (w/#ClarkConnors & #DrillaMoloney) vs #KennyOmega",
+"1️⃣2️⃣ IWGP World Heavyweight Championship Match: #ZackSabreJr (c) (w/Hartley Jackson, #KoseiFujita, Robbie Eagles & Ryohei Oiwa) vs #Ricochet"
 ],
 "a55": [
-"1️⃣ Tag Team Match: #Hologram & #Komander vs #TheSwirl (#BlakeChristian & #LeeJohnson)",
+"1️⃣ Tag Team Match: #Hologram & #Komander (w/Alex Abrahantes) vs #TheSwirl (#BlakeChristian & #LeeJohnson)",
 "2️⃣ Eight Man Tag Team Match: #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #CarlieBravo & #ShawnDean) vs #TheUndisputedKingdom (#AdamCole, #RoderickStrong & #KyleOReilly) & #DanielGarcia",
 "#Bandido, #Gravity та #ChrisJericho: бійка замість титульного матчу, поруч #BigBill та #BryanKeith",
-"3️⃣ Six Man Tag Team Match: #BigBoomAJ & #TheConglomeration (#OrangeCassidy & #MarkBriscoe) vs #JohnnyTV & #MxMCollection (#Mansoor & #MasonMadden)",
+"3️⃣ Six Man Tag Team Match: #BigBoomAJ & #TheConglomeration (#OrangeCassidy & #MarkBriscoe) (w/Big Justice & The Rizzler) vs #JohnnyTV & #MxMCollection (#Mansoor & #MasonMadden) (w/#TayaValkyrie)",
 "4️⃣ Singles Match: #AdamPage vs #MJF",
 "5️⃣ AEW TBS Championship Match: #MercedesMone (c) vs #MomoWatanabe",
-"6️⃣ AEW World Championship #1 Contender's Match: #Ricochet vs #SwerveStrickland",
+"6️⃣ AEW World Championship #1 Contender's Match: #Ricochet vs #SwerveStrickland (w/#PrinceNana)",
 "#SwerveStrickland та #PrinceNana після матчу",
 "7️⃣ AEW Continental Championship Match: #KazuchikaOkada (c) vs #BrodyKing",
-"8️⃣ AEW World Tag Team Championship Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) vs #TheOutrunners (#TruthMagnum & #TurboFloyd)",
-"9️⃣ AEW Women's World Championship Falls Count Anywhere Match: #ToniStorm (c) vs #MariahMay",
-"🔟 AEW International Championship Match: #KonosukeTakeshita (c) vs #KennyOmega",
+"8️⃣ AEW World Tag Team Championship Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) (w/#MVP) vs #TheOutrunners (#TruthMagnum & #TurboFloyd)",
+"9️⃣ AEW Women's World Championship Falls Count Anywhere Match: #ToniStorm (c) (w/#Luther) vs #MariahMay",
+"🔟 AEW International Championship Match: #KonosukeTakeshita (c) (w/#DonCallis) vs #KennyOmega",
 "1️⃣1️⃣ Steel Cage Match: #KyleFletcher vs #WillOspreay",
 "#TonySchiavone та гості з фільму «Королева рингу»",
 "1️⃣2️⃣ AEW World Championship Triple Threat Match: #JonMoxley (c) vs #AdamCopeland vs #ChristianCage",
 "#PrinceNana та #SwerveStrickland нападають на #JonMoxley після матчу"
 ],
 "a50": [
-"1️⃣ Six Man Tag Team Match: #ARFox & #TopFlight (#DanteMartin & #DariusMartin) vs #NickWayne & #CRU (#ActionAndretti & #LioRush)",
-"2️⃣ Singles Match: #AnthonyBowens vs #MaxCaster",
+"1️⃣ Six Man Tag Team Match: #ARFox & #TopFlight (#DanteMartin & #DariusMartin) (w/#LeilaGrey) vs #NickWayne & #CRU (#ActionAndretti & #LioRush) (w/#KipSabian & #MotherWayne)",
+"2️⃣ Singles Match: #AnthonyBowens (w/#BillyGunn) vs #MaxCaster",
 "3️⃣ Men's Owen Hart Foundation Tournament Quarter Final Match: #KevinKnight vs #WillOspreay",
-"4️⃣ AEW World Tag Team Championship Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) vs #TheLearningTree (#BigBill & #BryanKeith)",
+"4️⃣ AEW World Tag Team Championship Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) (w/#MVP) vs #TheLearningTree (#BigBill & #BryanKeith)",
 "5️⃣ Women's Owen Hart Foundation Tournament Quarter Final Match: #JuliaHart vs #MercedesMone",
 "6️⃣ AEW World Trios Championship Match: #TheDeathRiders (#ClaudioCastagnoli, #PAC & #WheelerYuta) (c) vs #AdamCopeland & #FTR (#DaxHarwood & #CashWheeler)",
 "#FTR нападають на #AdamCopeland після матчу",
 "Відео про підготовку #ToniStorm",
-"7️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #MeganBayne",
+"7️⃣ AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther) vs #MeganBayne (w/#PenelopeFord)",
 "#Luther та #ToniStorm після матчу",
-"8️⃣ Men's Owen Hart Foundation Tournament Quarter Final Match: #KyleFletcher vs #MarkBriscoe",
+"8️⃣ Men's Owen Hart Foundation Tournament Quarter Final Match: #KyleFletcher (w/#DonCallis) vs #MarkBriscoe",
 "9️⃣ ROH World Championship Title vs Mask Match: #ChrisJericho (c) vs #Bandido",
 "🔟 AEW TNT Championship Match: #DanielGarcia (c) vs #AdamCole",
 "1️⃣1️⃣ AEW International Championship Triple Threat Match: #KennyOmega (c) vs #MikeBailey vs #Ricochet",
-"1️⃣2️⃣ AEW World Championship Match: #JonMoxley (c) vs #SwerveStrickland",
+"1️⃣2️⃣ AEW World Championship Match: #JonMoxley (c) (w/#MarinaShafir) vs #SwerveStrickland (w/#PrinceNana)",
 "#TheYoungBucks та #AdamPage після матчу"
 ],
 "a46": [
 "1️⃣ Tag Team Match: #AnnaJay & #HarleyCameron vs #MeganBayne & #PenelopeFord",
 "2️⃣ Eight Man Tag Team Match: #Bandido & #ARFox & #Hologram & #Komander vs #RPGVice (#TrentBeretta & #RockyRomero) & #CRU (#ActionAndretti & #LioRush)",
 "3️⃣ Women's Owen Hart Foundation Tournament Final Match: #JamieHayter vs #MercedesMone",
-"4️⃣ Tag Team Match: #DanielGarcia & #NigelMcGuinness vs #FTR (#DaxHarwood & #CashWheeler)",
+"4️⃣ Tag Team Match: #DanielGarcia & #NigelMcGuinness (w/#MattMenard) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway)",
 "5️⃣ Stretcher Match: #MarkBriscoe vs #Ricochet",
-"6️⃣ AEW World Tag Team Championship Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) vs #DustinRhodes & #SammyGuevara",
+"6️⃣ AEW World Tag Team Championship Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) (w/#MVP & #MJF) vs #DustinRhodes & #SammyGuevara",
 "7️⃣ AEW Continental Championship Match: #KazuchikaOkada (c) vs #MikeBailey",
-"8️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #MinaShirakawa",
+"8️⃣ AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther) vs #MinaShirakawa",
 "9️⃣ Anarchy In The Arena Match: #KennyOmega & #SwerveStrickland & #WillowNightingale & #TheOpps (#SamoaJoe, #KatsuyoriShibata & #PowerhouseHobbs) vs #TheDeathRiders (#JonMoxley, #ClaudioCastagnoli, #WheelerYuta & #MarinaShafir) & #TheYoungBucks (#MattJackson & #NickJackson)",
-"🔟 Six Man Tag Team Match: #DonCallisFamily (#KonosukeTakeshita, #KyleFletcher & #JoshAlexander) vs #TheParagon (#AdamCole, #KyleOReilly & #RoderickStrong)",
+"🔟 Six Man Tag Team Match: #DonCallisFamily (#KonosukeTakeshita, #KyleFletcher & #JoshAlexander) (w/#DonCallis & #LanceArcher) vs #TheParagon (#AdamCole, #KyleOReilly & #RoderickStrong)",
 "Бійка після матчу, на ринзі #HiroshiTanahashi",
 "1️⃣1️⃣ Men's Owen Hart Foundation Tournament Final Match: #AdamPage vs #WillOspreay"
 ],
 "a39": [
-"1️⃣ Eight Man Tag Team Match: #DustinRhodes & #SammyGuevara & #TheVonErichs (#MarshallVonErich & #RossVonErich) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #CarlieBravo & #ShawnDean)",
-"2️⃣ Eight Man Tag Team Match: #BigBoomAJ & #TheConglomeration (#KyleOReilly, #Hologram & #TomohiroIshii) vs #DonCallisFamily (#LanceArcher & #RPGVice (#TrentBeretta & #RockyRomero) & #Hechicero)",
-"3️⃣ Tag Team Match: #FTR (#DaxHarwood & #CashWheeler) vs #TheOutrunners (#TruthMagnum & #TurboFloyd)",
+"1️⃣ Eight Man Tag Team Match: #DustinRhodes & #SammyGuevara & #TheVonErichs (#MarshallVonErich & #RossVonErich) (w/#KevinVonErich) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #CarlieBravo & #ShawnDean) (w/#AnthonyOgogo & #TrishAdora)",
+"2️⃣ Eight Man Tag Team Match: #BigBoomAJ & #TheConglomeration (#KyleOReilly, #Hologram & #TomohiroIshii) (w/Big Justice & The Rizzler) vs #DonCallisFamily (#LanceArcher & #RPGVice (#TrentBeretta & #RockyRomero) & #Hechicero)",
+"3️⃣ Tag Team Match: #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway) vs #TheOutrunners (#TruthMagnum & #TurboFloyd)",
 "4️⃣ AEW World Trios Championship Match: #TheOpps (#SamoaJoe, #KatsuyoriShibata & #PowerhouseHobbs) (c) vs #GabeKidd & #TheDeathRiders (#ClaudioCastagnoli & #WheelerYuta)",
 "#TheDeathRiders та #GabeKidd нападають на #SamoaJoe після матчу",
 "5️⃣ Men's Casino Gauntlet Match: #AnthonyBowens vs #Bandido vs #BrodyKing vs #JoshAlexander vs #JuiceRobinson vs #KonosukeTakeshita vs #KotaIbushi vs #MarkBriscoe vs #MaxCaster vs #Mistico vs #MJF vs #Ricochet vs #RoderickStrong vs #TheBeastMortos",
 "#AdamCole звертається до глядачів",
-"6️⃣ AEW TNT Championship Four Way Match: #DanielGarcia vs #DustinRhodes vs #KyleFletcher vs #SammyGuevara",
+"6️⃣ AEW TNT Championship Four Way Match: #DanielGarcia (w/#MattMenard) vs #DustinRhodes vs #KyleFletcher (w/#DonCallis) vs #SammyGuevara",
 "ДжоДжо Офферман співає перед виходом #SwerveStrickland",
-"7️⃣ Tag Team Match: #SwerveStrickland & #WillOspreay vs #TheYoungBucks (#MattJackson & #NickJackson)",
+"7️⃣ Tag Team Match: #SwerveStrickland & #WillOspreay (w/#PrinceNana) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "8️⃣ Women's Casino Gauntlet Match: #AlexWindsor vs #Athena vs #JuliaHart vs #KrisStatlander vs #MeganBayne vs #MinaShirakawa vs #QueenAminata vs #Syuri vs #TayMelo vs #Thekla vs #ThunderRosa vs #WillowNightingale",
-"9️⃣ AEW World Tag Team Championship Triple Threat Tag Team Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) vs #JetSpeed (#MikeBailey & #KevinKnight) vs #ThePatriarchy (#ChristianCage & #NickWayne)",
+"9️⃣ AEW World Tag Team Championship Triple Threat Tag Team Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) (w/#MJF & #MVP) vs #JetSpeed (#MikeBailey & #KevinKnight) vs #ThePatriarchy (#ChristianCage & #NickWayne) (w/#KipSabian & #MotherWayne)",
 "#FTR, #NickWayne та #KipSabian проти #ChristianCage після матчу, виходить #AdamCopeland",
-"🔟 AEW Women's World Championship Match: #ToniStorm (c) vs #MercedesMone",
-"1️⃣1️⃣ AEW Continental Championship & AEW International Championship Winner Takes All Match: #KazuchikaOkada (c) vs #KennyOmega (c)",
-"1️⃣2️⃣ AEW World Championship Texas Death Match: #JonMoxley (c) vs #AdamPage"
+"🔟 AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther) vs #MercedesMone",
+"1️⃣1️⃣ AEW Continental Championship & AEW International Championship Winner Takes All Match: #KazuchikaOkada (c) (w/#DonCallis) vs #KennyOmega (c) (w/#KotaIbushi)",
+"1️⃣2️⃣ AEW World Championship Texas Death Match: #JonMoxley (c) (w/#MarinaShafir) vs #AdamPage"
 ],
 "a32": [
-"1️⃣ Eight Man Tag Team Match: #CRU (#ActionAndretti & #LioRush) & #DonCallisFamily (#Hechicero & #JoshAlexander) vs #ElDesperado & #YuyaUemura & #TheParagon (#RoderickStrong & #KyleOReilly)",
-"2️⃣ Six Man Tag Team Match: #MichaelOku & #JetSpeed (#MikeBailey & #KevinKnight) vs #TheDemand (#Ricochet, #BishopKaun & #ToaLiona)",
-"3️⃣ Eight Woman Tag Team Match: #HarleyCameron & #KrisStatlander & #QueenAminata & #WillowNightingale vs #MeganBayne & #TriangleOfMadness (#Thekla, #JuliaHart & #SkyeBlue)",
-"4️⃣ AEW World Trios Championship Match: #TheOpps (#SamoaJoe, #KatsuyoriShibata & #PowerhouseHobbs) (c) vs #BulletClubWarDogs (#DrillaMoloney, #ClarkConnors & #RobbieX)",
-"5️⃣ Tag Team Match: #CageNCope (#AdamCopeland & #ChristianCage) vs #Luchasaurus & #KipSabian",
-"6️⃣ AEW TNT Championship Match: #KyleFletcher (c) vs #HiromuTakahashi",
+"1️⃣ Eight Man Tag Team Match: #CRU (#ActionAndretti & #LioRush) & #DonCallisFamily (#Hechicero & #JoshAlexander) (w/#LanceArcher & #RockyRomero) vs #ElDesperado & #YuyaUemura & #TheParagon (#RoderickStrong & #KyleOReilly)",
+"2️⃣ Six Man Tag Team Match: #MichaelOku & #JetSpeed (#MikeBailey & #KevinKnight) (w/Amira Blair) vs #TheDemand (#Ricochet, #BishopKaun & #ToaLiona)",
+"3️⃣ Eight Woman Tag Team Match: #HarleyCameron & #KrisStatlander & #QueenAminata & #WillowNightingale vs #MeganBayne & #TriangleOfMadness (#Thekla, #JuliaHart & #SkyeBlue) (w/#PenelopeFord)",
+"4️⃣ AEW World Trios Championship Match: #TheOpps (#SamoaJoe, #KatsuyoriShibata & #PowerhouseHobbs) (c) vs #BulletClubWarDogs (#DrillaMoloney, #ClarkConnors & #RobbieX) (w/Gedo)",
+"5️⃣ Tag Team Match: #CageNCope (#AdamCopeland & #ChristianCage) vs #Luchasaurus & #KipSabian (w/#MotherWayne)",
+"6️⃣ AEW TNT Championship Match: #KyleFletcher (c) (w/#DonCallis & #LanceArcher) vs #HiromuTakahashi",
 "7️⃣ AEW TBS Championship Four Way Match: #MercedesMone (c) vs #AlexWindsor vs #Bozilla vs #Persephone",
 "Відео про #NigelMcGuinness та Джонні Сейнт",
-"8️⃣ IWGP World Heavyweight Championship Match: #ZackSabreJr (c) vs #NigelMcGuinness",
+"8️⃣ IWGP World Heavyweight Championship Match: #ZackSabreJr (c) vs #NigelMcGuinness (w/#DanielGarcia)",
 "Бійка #QueenAminata та #Thekla, на допомогу приходить #JamieHayter",
-"9️⃣ AEW World Tag Team Championship Triple Threat Tag Team Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) vs #Brodido (#BrodyKing & #Bandido) vs #FTR (#DaxHarwood & #CashWheeler)",
-"🔟 AEW Unified Championship Match: #KazuchikaOkada (c) vs #SwerveStrickland",
+"9️⃣ AEW World Tag Team Championship Triple Threat Tag Team Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) vs #Brodido (#BrodyKing & #Bandido) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway)",
+"🔟 AEW Unified Championship Match: #KazuchikaOkada (c) (w/#DonCallis) vs #SwerveStrickland",
 "#KazuchikaOkada нападає на #SwerveStrickland після матчу, виходить #PrinceNana",
 "Повернення #Wardlow, на рампі #DonCallis та #KonosukeTakeshita",
-"1️⃣1️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #Athena",
+"1️⃣1️⃣ AEW Women's World Championship Match: #ToniStorm (c) vs #Athena (w/#BillieStarkz)",
 "1️⃣2️⃣ AEW World Championship Match: #AdamPage (c) vs #MJF",
-"1️⃣3️⃣ Lights Out Steel Cage Match: #GabeKidd & #TheDeathRiders (#JonMoxley & #ClaudioCastagnoli) & #TheYoungBucks (#MattJackson & #NickJackson) vs #WillOspreay & #HiroshiTanahashi & #DarbyAllin & #GoldenLovers (#KennyOmega & #KotaIbushi)",
+"1️⃣3️⃣ Lights Out Steel Cage Match: #GabeKidd & #TheDeathRiders (#JonMoxley & #ClaudioCastagnoli) & #TheYoungBucks (#MattJackson & #NickJackson) (w/#MarinaShafir & #WheelerYuta) vs #WillOspreay & #HiroshiTanahashi & #DarbyAllin & #GoldenLovers (#KennyOmega & #KotaIbushi)",
 "#TheDeathRiders нападають на #WillOspreay після матчу"
 ],
 "a23": [
 "1️⃣ Tag Team Match: #TheOpps (#SamoaJoe & #PowerhouseHobbs) vs #TheWorkHorsemen (#AnthonyHenry & #JDDrake)",
-"2️⃣ Singles Match: #DanielGarcia vs #KatsuyoriShibata",
-"3️⃣ Six Man Tag Team Match: #Hologram & #TheParagon (#KyleOReilly & #RoderickStrong) vs #TheFratHouse (#ColeKarter, #GriffGarrison & #PrestonVance)",
+"2️⃣ Singles Match: #DanielGarcia (w/#MarinaShafir) vs #KatsuyoriShibata",
+"3️⃣ Six Man Tag Team Match: #Hologram & #TheParagon (#KyleOReilly & #RoderickStrong) vs #TheFratHouse (#ColeKarter, #GriffGarrison & #PrestonVance) (w/#JackedJameson)",
 "4️⃣ Tornado Tailgate Brawl Match: #HarleyCameron & #MinaShirakawa & #QueenAminata & #WillowNightingale vs #MeganBayne & #PenelopeFord & #SistersOfSin (#JuliaHart & #SkyeBlue)",
-"5️⃣ Tag Team Match: #CageNCope (#AdamCopeland & #ChristianCage) vs #FTR (#DaxHarwood & #CashWheeler)",
+"5️⃣ Tag Team Match: #CageNCope (#AdamCopeland & #ChristianCage) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway)",
 "#MotherWayne та #NickWayne на сцені, #FTR нападають на #AdamCopeland, #ChristianCage та #BethPhoenix",
-"6️⃣ Singles Match: #BigBill vs #EddieKingston",
+"6️⃣ Singles Match: #BigBill (w/#BryanKeith) vs #EddieKingston",
 "7️⃣ Tables N Tacks Match: #MarkBriscoe vs #MJF",
 "8️⃣ Six Man Tag Team Match: #TheDemand (#Ricochet, #BishopKaun & #ToaLiona) vs #TheHurtSyndicate (#BobbyLashley, #SheltonBenjamin & #MVP)",
 "9️⃣ AEW TBS Championship Match: #MercedesMone (c) vs #Riho",
 "🔟 AEW Unified Championship Triple Threat Match: #KazuchikaOkada (c) vs #KonosukeTakeshita vs #MascaraDorada",
-"1️⃣1️⃣ Coffin Match: #DarbyAllin vs #JonMoxley",
+"1️⃣1️⃣ Coffin Match: #DarbyAllin vs #JonMoxley (w/#MarinaShafir)",
 "1️⃣2️⃣ AEW Women's World Championship Four Way Match: #ToniStorm (c) vs #JamieHayter vs #KrisStatlander vs #Thekla",
 "1️⃣3️⃣ AEW World Tag Team Championship Four Way Ladder Match: #Brodido (#BrodyKing & #Bandido) (c) vs #DonCallisFamily (#Hechicero & #JoshAlexander) vs #JetSpeed (#MikeBailey & #KevinKnight) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "#JackPerry нападає на #TheYoungBucks після матчу, повертається #Luchasaurus",
@@ -2860,28 +2860,28 @@ const SEGMENTS = {
 ],
 "a141": [
 "1️⃣ Eight Man Tag Team Match: #RoderickStrong & #TheConglomeration (#KyleOReilly, #OrangeCassidy & #TomohiroIshii) vs #TheDeathRiders (#ClaudioCastagnoli, #DanielGarcia, #PAC & #WheelerYuta)",
-"2️⃣ Tag Team Match: #EddieKingston & #HOOK vs #TheFratHouse (#ColeKarter & #GriffGarrison)",
+"2️⃣ Tag Team Match: #EddieKingston & #HOOK vs #TheFratHouse (#ColeKarter & #GriffGarrison) (w/#JackedJameson)",
 "3️⃣ Tag Team Match: #HarleyCameron & #WillowNightingale vs #MeganBayne & #PenelopeFord",
-"4️⃣ Tag Team Match: #FTR (#DaxHarwood & #CashWheeler) vs #JetSpeed (#MikeBailey & #KevinKnight)",
+"4️⃣ Tag Team Match: #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway) vs #JetSpeed (#MikeBailey & #KevinKnight)",
 "5️⃣ Singles Match: #JamieHayter vs #Thekla",
 "6️⃣ $500K Tag Team Match: #JurassicExpress (#JackPerry & #Luchasaurus) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "7️⃣ AEW World Trios Championship #1 Contender's Tornado Trios Match: #TheDemand (#Ricochet, #BishopKaun & #ToaLiona) vs #TheHurtSyndicate (#BobbyLashley, #SheltonBenjamin & #MVP)",
-"8️⃣ AEW TNT Championship Match: #KyleFletcher (c) vs #MarkBriscoe",
+"8️⃣ AEW TNT Championship Match: #KyleFletcher (c) (w/#DonCallis) vs #MarkBriscoe",
 "9️⃣ AEW Women's World Championship Match: #KrisStatlander (c) vs #ToniStorm",
 "🔟 AEW TBS Championship & Interim ROH Women's World Television Championship Winner Takes All Match: #MercedesMone (c) vs #MinaShirakawa (c)",
-"1️⃣1️⃣ AEW World Tag Team Championship Match: #Brodido (#BrodyKing & #Bandido) (c) vs #DonCallisFamily (#KazuchikaOkada & #KonosukeTakeshita)",
+"1️⃣1️⃣ AEW World Tag Team Championship Match: #Brodido (#BrodyKing & #Bandido) (c) vs #DonCallisFamily (#KazuchikaOkada & #KonosukeTakeshita) (w/#DonCallis)",
 "1️⃣2️⃣ AEW World Championship Match: #AdamPage (c) vs #SamoaJoe",
-"1️⃣3️⃣ I Quit Match: #DarbyAllin vs #JonMoxley"
+"1️⃣3️⃣ I Quit Match: #DarbyAllin vs #JonMoxley (w/#MarinaShafir)"
 ],
 "a200": [
 "1️⃣ Tag Team Match: #Hyan & #MayaWorld vs #SistersOfSin (#JuliaHart & #SkyeBlue)",
-"2️⃣ Singles Match: #EddieKingston vs #ZackGibson",
-"3️⃣ Tag Team Match: #DonCallisFamily (#MarkDavis & #RockyRomero) vs #MascaraDorada & #Bandido",
+"2️⃣ Singles Match: #EddieKingston vs #ZackGibson (w/James Drake)",
+"3️⃣ Tag Team Match: #DonCallisFamily (#MarkDavis & #RockyRomero) vs #MascaraDorada & #Bandido (w/Alex Abrahantes)",
 "4️⃣ Eight Man Tag Team Match: #JetSpeed (#MikeBailey & #KevinKnight) & #JurassicExpress (#JackPerry & #Luchasaurus) vs #JoshAlexander & #TheDemand (#Ricochet, #BishopKaun & #ToaLiona)",
 "5️⃣ Continental Classic Semi Final Match: #KazuchikaOkada vs #KonosukeTakeshita",
 "6️⃣ Continental Classic Semi Final Match: #JonMoxley vs #KyleFletcher",
 "#KyleFletcher нападає на #JonMoxley після матчу",
-"7️⃣ AEW World Tag Team Championship Chicago Street Fight Match: #FTR (#DaxHarwood & #CashWheeler) (c) vs #BangBangGang (#JuiceRobinson & #AustinGunn)",
+"7️⃣ AEW World Tag Team Championship Chicago Street Fight Match: #FTR (#DaxHarwood & #CashWheeler) (c) (w/#StokelyHathaway) vs #BangBangGang (#JuiceRobinson & #AustinGunn)",
 "Відео про нагороди року",
 "8️⃣ AEW Women's World Tag Team Championship Match: #BabesOfWrath (#WillowNightingale & #HarleyCameron) (c) vs #MercedesMone & #Athena",
 "9️⃣ Singles Match: #DarbyAllin vs #GabeKidd",
@@ -2892,14 +2892,14 @@ const SEGMENTS = {
 "#DonCallis та #KazuchikaOkada промо, відповідає #JonMoxley",
 "1️⃣2️⃣ AEW Continental Championship Continental Classic Final Match: #KazuchikaOkada (c) vs #JonMoxley",
 "#JonMoxley промо після матчу",
-"1️⃣3️⃣ AEW World Championship Four Way Match: #SamoaJoe (c) vs #AdamPage vs #MJF vs #SwerveStrickland"
+"1️⃣3️⃣ AEW World Championship Four Way Match: #SamoaJoe (c) vs #AdamPage vs #MJF vs #SwerveStrickland (w/#PrinceNana)"
 ],
 "a249": [
-"1️⃣ Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) vs #TheInfantry (#ShawnDean & #CarlieBravo)",
+"1️⃣ Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) (w/#AaronSolo, Big Justice & The Rizzler) vs #TheInfantry (#ShawnDean & #CarlieBravo) (w/Christyan XO, #ShaneTaylor & #TrishAdora)",
 "2️⃣ AEW TBS Championship Match: #WillowNightingale (c) vs #LenaKross",
 "3️⃣ AEW National Championship Blackjack Battle Royale Match: #Ricochet (c) vs #AceAustin vs #AnthonyBowens vs #ARFox vs #AustinGunn vs #DaltonCastle vs #DanielGarcia vs #Dralistico vs #ElClon vs #JackPerry vs #JohnnyTV vs #JuiceRobinson vs #KatsuyoriShibata vs #Komander vs #LioRush vs #RockyRomero vs #Rush vs #ScorpioSky vs #TheBeastMortos vs #TommasoCiampa vs #TrentBeretta",
 "Родина #JackPerry біля рингу",
-"4️⃣ AEW World Tag Team Championship Match: #FTR (#DaxHarwood & #CashWheeler) (c) vs #TheYoungBucks (#MattJackson & #NickJackson)",
+"4️⃣ AEW World Tag Team Championship Match: #FTR (#DaxHarwood & #CashWheeler) (c) (w/#StokelyHathaway) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "Повернення #AdamCopeland та #ChristianCage: бійка з #FTR та #Stokely, виходять #TheYoungBucks",
 "5️⃣ Singles Match: #MarinaShafir vs #ToniStorm",
 "Дебют #RondaRousey: зустріч з #ToniStorm, нападає #MarinaShafir",
@@ -2908,28 +2908,28 @@ const SEGMENTS = {
 "Повернення #WillOspreay: бійка з #TheDeathRiders",
 "#WillowNightingale у медичному кабінеті, інтерв'ю з #ReneePaquette",
 "7️⃣ AEW Women's World Tag Team Championship Match: #BabesOfWrath (#WillowNightingale & #HarleyCameron) (c) vs #DivineDominion (#MeganBayne & #LenaKross)",
-"8️⃣ Singles Match: #BrodyKing vs #SwerveStrickland",
+"8️⃣ Singles Match: #BrodyKing vs #SwerveStrickland (w/#PrinceNana)",
 "#SwerveStrickland та #PrinceNana після матчу, виходить #KennyOmega",
 "9️⃣ AEW Women's World Championship Two Out Of Three Falls Match: #Thekla (c) vs #KrisStatlander",
 "🔟 AEW World Trios Championship Match: #DonCallisFamily (#KazuchikaOkada, #KyleFletcher & #MarkDavis) (c) vs #Mistico & #JetSpeed (#MikeBailey & #KevinKnight)",
-"1️⃣1️⃣ Singles Match: #AndradeElIdolo vs #Bandido",
+"1️⃣1️⃣ Singles Match: #AndradeElIdolo (w/#DonCallis) vs #Bandido",
 "1️⃣2️⃣ Tornado Trios Match: #DarbyAllin & #OrangeCassidy & #RoderickStrong vs #TheDogs (#DavidFinlay, #GabeKidd & #ClarkConnors)",
-"1️⃣3️⃣ AEW World Championship Texas Death Match: #MJF (c) vs #AdamPage"
+"1️⃣3️⃣ AEW World Championship Last Chance Texas Death Match: #MJF (c) vs #AdamPage"
 ],
 "a299": [
 "#ReneePaquette та #MickFoley відкривають пре-шоу",
-"1️⃣ AEW Women's World Tag Team Championship Eliminator Match: #DivineDominion (#MeganBayne & #LenaKross) (c) vs #ZaydaSteel & #VivaVan",
-"2️⃣ Six Man Tag Team Match: #TheDeathRiders (#ClaudioCastagnoli, #WheelerYuta & #DanielGarcia) vs #TheOpps (#HOOK, #AnthonyBowens & #KatsuyoriShibata)",
-"3️⃣ Ten Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #TheConglomeration (#MarkBriscoe, #OrangeCassidy & #RoderickStrong) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #AnthonyOgogo, #CarlieBravo & #ShawnDean)",
+"1️⃣ AEW Women's World Tag Team Championship Five Minute Eliminator Match: #DivineDominion (#MeganBayne & #LenaKross) (c) vs #ZaydaSteel & #VivaVan (w/#ChristopherDaniels)",
+"2️⃣ Six Man Tag Team Match: #TheDeathRiders (#ClaudioCastagnoli, #WheelerYuta & #DanielGarcia) (w/#MarinaShafir) vs #TheOpps (#HOOK, #AnthonyBowens & #KatsuyoriShibata)",
+"3️⃣ Ten Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #TheConglomeration (#MarkBriscoe, #OrangeCassidy & #RoderickStrong) (w/Big Justice, #HarleyCameron & The Rizzler) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #AnthonyOgogo, #CarlieBravo & #ShawnDean) (w/Christyan XO)",
 "#ShaneTaylorPromotions, #EddieKingston та #Ortiz після матчу",
 "#MJF, #MickFoley та #DarbyAllin на пре-шоу",
-"4️⃣ AEW World Tag Team Championship New York Street Fight I Quit Match: #FTR (#DaxHarwood & #CashWheeler) (c) vs #CageNCope (#AdamCopeland & #ChristianCage)",
+"4️⃣ AEW World Tag Team Championship New York Street Fight I Quit Match: #FTR (#DaxHarwood & #CashWheeler) (c) (w/#StokelyHathaway) vs #CageNCope (#AdamCopeland & #ChristianCage)",
 "5️⃣ AEW International Championship Match: #KazuchikaOkada (c) vs #KonosukeTakeshita",
 "#KyleFletcher та #KonosukeTakeshita після матчу",
 "6️⃣ Women's Owen Hart Foundation Tournament Quarter Final Match: #Athena vs #MinaShirakawa",
 "7️⃣ AEW Continental Championship No Time Limit Match: #JonMoxley (c) vs #KyleOReilly",
 "8️⃣ Men's Owen Hart Foundation Tournament Quarter Final Match: #SamoaJoe vs #WillOspreay",
-"9️⃣ Men's Owen Hart Foundation Tournament Quarter Final Match: #Bandido vs #SwerveStrickland",
+"9️⃣ Men's Owen Hart Foundation Tournament Quarter Final Match: #Bandido vs #SwerveStrickland (w/#PrinceNana)",
 "🔟 AEW Women's World Championship Four Way Match: #Thekla (c) vs #HikaruShida vs #JamieHayter vs #KrisStatlander",
 "1️⃣1️⃣ Stadium Stampede Match: #ChrisJericho & #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) & #KennyOmega & #JackPerry & #TheYoungBucks (#MattJackson & #NickJackson) vs #TheDemand (#Ricochet, #BishopKaun & #ToaLiona) & #DonCallisFamily (#MarkDavis & #AndradeElIdolo) & #TheDogs (#DavidFinlay & #ClarkConnors)",
 "1️⃣2️⃣ AEW World Championship Title vs Hair Match: #DarbyAllin (c) vs #MJF",
@@ -2949,13 +2949,13 @@ const SEGMENTS = {
 "Повернення #JayWhite",
 "🔟 Women's Owen Hart Foundation Tournament Final Match: #MayaWorld vs #MercedesMone",
 "1️⃣1️⃣ Death's Door Steel Cage Match: #MJF & #KevinKnight & #DonCallisFamily (#KyleFletcher, #JakeDoyle, #KazuchikaOkada & #AndradeElIdolo) vs #TheConglomeration (#MarkBriscoe, #OrangeCassidy, #RoderickStrong & #KyleOReilly) & #KonosukeTakeshita & #DarbyAllin",
-"1️⃣2️⃣ Men's Owen Hart Foundation Tournament Final Match: #SwerveStrickland vs #WillOspreay"
+"1️⃣2️⃣ Men's Owen Hart Foundation Tournament Final Match: #SwerveStrickland (w/#PrinceNana) vs #WillOspreay"
 ],
 "a353": [
 "#TheRougeauBrothers промо",
 "1️⃣ AEW World Trios Championship Match: #TheConglomeration (#OrangeCassidy, #RoderickStrong & #KyleOReilly) (c) vs #TheLethalTwist (#JayLethal, #LeeJohnson & #BlakeChristian)",
 "2️⃣ AEW International Championship #1 Contender's Ladder Match: #ElClon vs #JackPerry vs #Komander vs #MikeBailey vs #NickWayne vs #TheBeastMortos",
-"3️⃣ Tag Team Match: #TheYoungBucks (#MattJackson & #NickJackson) vs #WillOspreay & #JonMoxley",
+"3️⃣ Tag Team Match: #TheYoungBucks (#MattJackson & #NickJackson) vs #WillOspreay & #JonMoxley (w/#MarinaShafir)",
 "4️⃣ AEW International Championship Match: #KyleFletcher (c) vs #Bandido",
 "5️⃣ Double Chain Match: #BangBangGang (#JayWhite & #JuiceRobinson) vs #TheDogs (#DavidFinlay & #ClarkConnors)",
 "6️⃣ AEW TBS Championship Match: #HikaruShida (c) vs #MayaWorld",
@@ -2967,13 +2967,13 @@ const SEGMENTS = {
 ],
 "a434": [
 "1️⃣ Tag Team Match: #DivineDominion (#MeganBayne & #LenaKross) vs #SistersOfSin (#JuliaHart & #SkyeBlue)",
-"2️⃣ Best Of Five Series Match: #FTR (#DaxHarwood & #CashWheeler) vs #MotorCityMachineGuns (#AlexShelley & #ChrisSabin)",
+"2️⃣ Best Of Five Series Match: #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway) vs #MotorCityMachineGuns (#AlexShelley & #ChrisSabin)",
 "3️⃣ AEW Women's World Championship Match: #MercedesMone (c) vs #Thekla",
 "4️⃣ Singles Match: #ChrisJericho vs #NickWayne",
-"5️⃣ AEW World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #KyleFletcher & #KevinKnight",
+"5️⃣ AEW World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #KyleFletcher & #KevinKnight (w/#DonCallis)",
 "6️⃣ AEW TBS Championship Four Way Match: #Persephone (c) vs #DaniLuna vs #Hyan vs #QueenAminata",
 "7️⃣ AEW National Championship Match: #AndradeElIdolo (c) vs #TommasoCiampa",
-"8️⃣ AEW World Trios Championship Two Out Of Three Falls Match: #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods) (c) vs #AdamPage & #Brodido (#BrodyKing & #Bandido)",
+"8️⃣ AEW World Trios Championship Two Out Of Three Falls Match: #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods) (c) (w/#PrinceNana) vs #AdamPage & #Brodido (#BrodyKing & #Bandido)",
 "#SwerveStrickland та #AdamPage після матчу",
 "#ReneePaquette та #IljaDragunov",
 "9️⃣ AEW Continental Championship Match: #JonMoxley (c) vs #MarkDavis",
@@ -2986,7 +2986,7 @@ const SEGMENTS = {
 "3️⃣ Six Man Tag Team Match: #DrewMcIntyre & #Sheamus & #Ricochet vs #Imperium (#Gunther, #LudwigKaiser & #GiovanniVinci)"
 ],
 "2025-10-11-gfrhtl": [
-"1️⃣ Australian Street Fight Match: #BronsonReed vs #RomanReigns",
+"1️⃣ Australian Street Fight Match: #BronsonReed (w/#PaulHeyman) vs #RomanReigns",
 "#RomanReigns та #TheUsos після матчу",
 "2️⃣ Women's Crown Jewel Championship Match: #StephanieVaquer vs #TiffanyStratton",
 "#TripleH вручає перстень і пояс",
@@ -3017,22 +3017,22 @@ const SEGMENTS = {
 "#NickAldis та #BeckyLynch після матчу",
 "3️⃣ Intercontinental Championship Match: #Penta (c) vs #EthanPage",
 "4️⃣ WWE Women's Tag Team Championship Match: #Paige & #BrieBella (c) vs #TheIrresistibleForces (#NiaJax & #LashLegend)",
-"5️⃣ World Tag Team Championship Match: #TheVision (#LoganPaul & #AustinTheory) (c) vs #TheStreetProfits (#AngeloDawkins & #MontezFord)"
+"5️⃣ World Tag Team Championship Match: #TheVision (#LoganPaul & #AustinTheory) (c) (w/#PaulHeyman) vs #TheStreetProfits (#AngeloDawkins & #MontezFord)"
 ],
 "p2042": [
 "1️⃣ Singles Match: #LaredoKid vs #TrickWilliams",
-"2️⃣ WWE Women's Tag Team Championship Match: #Paige & #BrieBella (c) vs #FatalInfluence (#FallonHenley & #LaineyReid)",
-"3️⃣ Singles Match: #Danhausen vs #JDMcDonagh",
+"2️⃣ WWE Women's Tag Team Championship Match: #Paige & #BrieBella (c) vs #FatalInfluence (#FallonHenley & #LaineyReid) (w/#JacyJayne)",
+"3️⃣ No Disqualification Match: #Danhausen vs #JDMcDonagh (w/#DominikMysterio)",
 "4️⃣ Singles Match: #Bayley vs #LyraValkyria",
 "#RomanReigns, #SethRollins, Jalen Brunson та Tyrese Haliburton на арені",
 "5️⃣ Tag Team Match: #CMPunk & #CodyRhodes vs #Gunther & #SamiZayn"
 ],
 "p2128": [
-"1️⃣ Singles Match: #DominikMysterio vs #JoeHendry",
+"1️⃣ Singles Match: #DominikMysterio (w/#JDMcDonagh, #LivMorgan, #RaquelRodriguez & #RoxannePerez) vs #JoeHendry",
 "#LivMorgan промо про матч зі #StephanieVaquer",
 "Quavo виступає наживо",
-"2️⃣ Five Minute Challenge Match: #BaronCorbin vs #LilYachty",
-"3️⃣ United States Championship Match: #BaronCorbin (c) vs #TrickWilliams",
+"2️⃣ No Disqualification Five Minute Challenge Match: #BaronCorbin vs #LilYachty",
+"3️⃣ United States Championship Match: #BaronCorbin (c) vs #TrickWilliams (w/#LilYachty)",
 "#PaulHeyman представляє #ObaFemi та #BronBreakker",
 "4️⃣ Singles Match: #BronBreakker vs #ObaFemi",
 "5️⃣ Six Woman Tag Team Match: #CharlotteFlair & #AlexaBliss & #TatumPaxley vs #JadeCargill & #Michin & #BFab",
@@ -3051,22 +3051,22 @@ const SEGMENTS = {
 ],
 "a463": [
 "1️⃣ Singles Match: #JackPerry vs #TheBeastMortos",
-"2️⃣ Six Man Tag Team Match: #JordanCruz & #JayMonroe & #RJWilde vs #KevinKnight & #Wardlow & #ElClon",
-"3️⃣ Eight Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #SkyFlight (#MattSydal & #DariusMartin) vs #DonCallisFamily (#JoshAlexander & #LanceArcher & #RPGVice (#TrentBeretta & #RockyRomero))",
-"4️⃣ AEW TBS Championship Four Way Match: #QueenAminata (c) vs #Hyan vs #Persephone vs #SkyeBlue",
-"5️⃣ AEW International Championship Match: #KazuchikaOkada (c) vs #AdamCopeland",
-"6️⃣ AEW World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #MarkDavis & #JakeDoyle",
-"7️⃣ AEW World Trios Championship Texas Death Match: #AdamPage & #Brodido (#BrodyKing & #Bandido) (c) vs #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods)",
+"2️⃣ Six Man Tag Team Match: #JordanCruz & #JayMonroe & #RJWilde vs #KevinKnight & #Wardlow & #ElClon (w/#JoshAlexander, #LanceArcher, #RockyRomero & #TrentBeretta)",
+"3️⃣ Eight Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #SkyFlight (#MattSydal & #DariusMartin) (w/#ChristopherDaniels) vs #DonCallisFamily (#JoshAlexander & #LanceArcher & #RPGVice (#TrentBeretta & #RockyRomero))",
+"4️⃣ AEW TBS Championship Four Way Match: #QueenAminata (c) vs #Hyan vs #Persephone (w/#BrittBaker) vs #SkyeBlue",
+"5️⃣ AEW International Championship Match: #KazuchikaOkada (c) (w/#DonCallis) vs #AdamCopeland",
+"6️⃣ AEW World Tag Team Championship Match: #TheYoungBucks (#MattJackson & #NickJackson) (c) vs #MarkDavis & #JakeDoyle (w/#DonCallis)",
+"7️⃣ AEW World Trios Championship Texas Death Match: #AdamPage & #Brodido (#BrodyKing & #Bandido) (c) vs #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods) (w/#PrinceNana)",
 "8️⃣ AEW Women's World Tag Team Championship Match: #TheBrawlingBirds (#JamieHayter & #AlexWindsor) (c) vs #Wrathlander (#KrisStatlander & #HarleyCameron)",
 "9️⃣ AEW National Championship Match: #TommasoCiampa (c) vs #IljaDragunov",
 "🔟 AEW Women's World Championship Match: #MercedesMone (c) vs #MarinaShafir",
 "1️⃣1️⃣ Anarchy In The Arena Match: #TheCut (#JayWhite, #DavidFinlay, #ClarkConnors, #AustinGunn, #ColtenGunn & #AceAustin) vs #TheDeathRiders (#JonMoxley, #DanielGarcia & #GabeKidd) & #TheConglomeration (#OrangeCassidy, #KyleOReilly & #RoderickStrong)",
-"1️⃣2️⃣ AEW World Championship Match: #WillOspreay (c) vs #KyleFletcher"
+"1️⃣2️⃣ AEW World Championship Match: #WillOspreay (c) (w/#AndradeElIdolo, #MikeBailey, #AlexWindsor & #JamieHayter) vs #KyleFletcher (w/#DonCallis, #JakeDoyle, #KevinKnight & #MarkDavis)"
 ],
 "a390": [
 "1️⃣ Eight Man Tag Team Match: #LioRush & #TheRascalz (#ZacharyWentz, #DezmondXavier & #MyronReed) vs #TheOpps (#AnthonyBowens, #KatsuyoriShibata, #HOOK & #ActionAndretti)",
 "2️⃣ Tag Team Match: #SistersOfSin (#JuliaHart & #SkyeBlue) vs #Wrathlander (#KrisStatlander & #HarleyCameron)",
-"3️⃣ Eight Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #CarlieBravo & #ShawnDean)",
+"3️⃣ Eight Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (w/Big Justice) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #CarlieBravo & #ShawnDean) (w/Christyan XO & #TrishAdora)",
 "4️⃣ AEW TBS Championship Match: #MayaWorld (c) vs #Persephone",
 "5️⃣ AEW World Trios Championship Trios Royale Roulette Match: #AdamPage & #Brodido (#BrodyKing & #Bandido) (c) vs #BangBangGang (#JayWhite, #AustinGunn & #ColtenGunn) vs #TheConglomeration (#OrangeCassidy, #KyleOReilly & #RoderickStrong) vs #TheDeathRiders (#ClaudioCastagnoli, #PAC & #WheelerYuta) vs #TheDemand (#Ricochet, #BishopKaun & #ToaLiona) vs #TheDogs (#DavidFinlay, #ClarkConnors & #GabeKidd)",
 "6️⃣ AEW Women's World Tag Team Championship Match: #DivineDominion (#MeganBayne & #LenaKross) (c) vs #TheBrawlingBirds (#JamieHayter & #AlexWindsor)",
@@ -3076,33 +3076,33 @@ const SEGMENTS = {
 "🔟 AEW World Tag Team Championship Match: #CageNCope (#AdamCopeland & #ChristianCage) (c) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "1️⃣1️⃣ AEW TNT Championship Falls Count Anywhere Match: #KevinKnight (c) vs #DarbyAllin",
 "1️⃣2️⃣ AEW Women's World Championship Match: #WillowNightingale (c) vs #MercedesMone",
-"1️⃣3️⃣ AEW World Championship Match: #KennyOmega (c) vs #WillOspreay"
+"1️⃣3️⃣ AEW World Championship Match: #KennyOmega (c) (w/#BrandonCutler, #MichaelNakazawa, #MattJackson & #NickJackson) vs #WillOspreay (w/#CallumNewman, #FrancescoAkira & #Henare)"
 ],
 "a416": [
 "1️⃣ Singles Match: #JackPerry vs #KatsuyoriShibata",
 "2️⃣ Tag Team Match: #MinaShirakawa & #QueenAminata vs #SistersOfSin (#JuliaHart & #SkyeBlue)",
-"3️⃣ No Disqualification Match: #BangBangGang (#AceAustin, #ColtenGunn, #AustinGunn & #JayWhite) vs #TheDogs (#DavidFinlay & #ClarkConnors) & #TheDeathRiders (#WheelerYuta & #DanielGarcia)",
-"4️⃣ AEW World Championship Match: #WillOspreay (c) vs #JonMoxley",
-"5️⃣ AEW World Tag Team Championship Ladder Match: #CageNCope (#AdamCopeland & #ChristianCage) (c) vs #FTR (#DaxHarwood & #CashWheeler) vs #TheYoungBucks (#MattJackson & #NickJackson)",
+"3️⃣ No Disqualification Match: #BangBangGang (#AceAustin, #ColtenGunn, #AustinGunn & #JayWhite) (w/#JuiceRobinson) vs #TheDogs (#DavidFinlay & #ClarkConnors) & #TheDeathRiders (#WheelerYuta & #DanielGarcia) (w/#MarinaShafir)",
+"4️⃣ AEW World Championship Match: #WillOspreay (c) (w/#FrancescoAkira & #MikeBailey) vs #JonMoxley (w/#DanielGarcia, #MarinaShafir & #WheelerYuta)",
+"5️⃣ AEW World Tag Team Championship Ladder Match: #CageNCope (#AdamCopeland & #ChristianCage) (c) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway) vs #TheYoungBucks (#MattJackson & #NickJackson)",
 "6️⃣ AEW Women's World Tag Team Championship Chicago Street Fight Match: #TheBrawlingBirds (#JamieHayter & #AlexWindsor) (c) vs #DivineDominion (#MeganBayne & #LenaKross)",
-"7️⃣ AEW International Championship Match: #KazuchikaOkada (c) vs #TommasoCiampa",
-"8️⃣ AEW World Trios Championship Match: #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods) (c) vs #AdamPage & #Brodido (#BrodyKing & #Bandido)",
+"7️⃣ AEW International Championship Match: #KazuchikaOkada (c) (w/#DonCallis) vs #TommasoCiampa",
+"8️⃣ AEW World Trios Championship Match: #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods) (c) (w/#PrinceNana) vs #AdamPage & #Brodido (#BrodyKing & #Bandido)",
 "9️⃣ AEW Women's World Championship #1 Contender's Match: #Thekla vs #WillowNightingale",
-"🔟 AEW World Tag Team Championship #1 Contender's Match: #DarbyAllin & #StevenBorden vs #KyleFletcher & #KevinKnight",
-"1️⃣1️⃣ AEW National Championship Match: #AndradeElIdolo (c) vs #PAC"
+"🔟 AEW World Tag Team Championship #1 Contender's Match: #DarbyAllin & #StevenBorden vs #KyleFletcher & #KevinKnight (w/#DonCallis)",
+"1️⃣1️⃣ AEW National Championship Match: #AndradeElIdolo (c) vs #PAC (w/#MarinaShafir)"
 ],
 "a166": [
-"1️⃣ Four Way Tag Team Match: #BangBangGang (#AustinGunn & #JuiceRobinson) vs #BigBill & #BryanKeith vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) vs #TheOutrunners (#TruthMagnum & #TurboFloyd)",
-"2️⃣ Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) vs #RPGVice (#TrentBeretta & #RockyRomero)",
+"1️⃣ $200K Four Way Tag Team Match: #BangBangGang (#AustinGunn & #JuiceRobinson) (w/#AceAustin) vs #BigBill & #BryanKeith vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) vs #TheOutrunners (#TruthMagnum & #TurboFloyd) (w/#DaltonCastle)",
+"2️⃣ Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) (w/#AaronSolo, Big Justice & The Rizzler) vs #RPGVice (#TrentBeretta & #RockyRomero) (w/#DonCallis)",
 "3️⃣ Tag Team Match: #EddieKingston & #HOOK vs #TheWorkHorsemen (#AnthonyHenry & #JDDrake)",
-"4️⃣ CMLL World Trios Championship Match: #ElSkyTeam (#Mistico, #MascaraDorada & #Neon) (c) vs #DonCallisFamily (#KazuchikaOkada, #KonosukeTakeshita & #Hechicero)",
+"4️⃣ CMLL World Trios Championship Match: #ElSkyTeam (#Mistico, #MascaraDorada & #Neon) (c) (w/Alex Abrahantes) vs #DonCallisFamily (#KazuchikaOkada, #KonosukeTakeshita & #Hechicero) (w/#DonCallis)",
 "5️⃣ Singles Match: #DarbyAllin vs #PAC",
-"6️⃣ Four Way Tag Team Match: #BabesOfWrath (#WillowNightingale & #HarleyCameron) vs #MeganBayne & #MarinaShafir vs #SistersOfSin (#JuliaHart & #SkyeBlue) vs #TimelessLoveBombs (#ToniStorm & #MinaShirakawa)",
-"7️⃣ AEW World Tag Team Championship Match: #Brodido (#BrodyKing & #Bandido) (c) vs #FTR (#DaxHarwood & #CashWheeler)",
+"6️⃣ Four Way Tag Team Match: #BabesOfWrath (#WillowNightingale & #HarleyCameron) vs #MeganBayne & #MarinaShafir (w/#PenelopeFord) vs #SistersOfSin (#JuliaHart & #SkyeBlue) vs #TimelessLoveBombs (#ToniStorm & #MinaShirakawa)",
+"7️⃣ AEW World Tag Team Championship Match: #Brodido (#BrodyKing & #Bandido) (c) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway)",
 "8️⃣ Casino Gauntlet Match: #BobbyLashley vs #KevinKnight vs #MikeBailey vs #Ricochet vs #SheltonBenjamin",
-"9️⃣ No Holds Barred Match: #JonMoxley vs #KyleOReilly",
-"🔟 AEW TNT Championship No Disqualification Match: #KyleFletcher (c) vs #MarkBriscoe",
-"1️⃣1️⃣ Six Man Tag Team Match: #JoshAlexander & #TheYoungBucks (#MattJackson & #NickJackson) vs #KennyOmega & #JurassicExpress (#JackPerry & #Luchasaurus)",
+"9️⃣ No Holds Barred Match: #JonMoxley (w/#MarinaShafir) vs #KyleOReilly",
+"🔟 AEW TNT Championship No Disqualification Match: #KyleFletcher (c) (w/#DonCallis) vs #MarkBriscoe",
+"1️⃣1️⃣ $1M Six Man Tag Team Match: #JoshAlexander & #TheYoungBucks (#MattJackson & #NickJackson) (w/#DonCallis) vs #KennyOmega & #JurassicExpress (#JackPerry & #Luchasaurus)",
 "1️⃣2️⃣ AEW Women's World Championship Match: #KrisStatlander (c) vs #MercedesMone",
 "1️⃣3️⃣ AEW World Championship Steel Cage Match: #AdamPage (c) vs #SamoaJoe"
 ],
@@ -3237,7 +3237,7 @@ const SEGMENTS = {
 "Масова бійка: The Hart Foundation, #SteveAustin, #ShawnMichaels, #LegionOfDoom та #Undertaker"
 ],
 "p81": [
-"1️⃣ NXT North American Championship Match: #TylerBate vs #WesLee",
+"1️⃣ NXT North American Championship Match: #TylerBate vs #WesLee (c) — Special Referee: #MustafaAli",
 "#MustafaAli, #WesLee та #TylerBate після матчу",
 "#GigiDolin відео",
 "#KianaJames інтерв'ю",
@@ -3245,7 +3245,7 @@ const SEGMENTS = {
 "#Schism бекстейдж",
 "#TheCreedBrothers та #IvyNile бекстейдж",
 "#LyraValkyria та #JacyJayne бекстейдж",
-"2️⃣ NXT Tag Team Championship #1 Contender's Triple Threat Tag Team Match: #HankWalker & #TankLedger vs #JoshBriggs & #BrooksJensen vs #MalikBlade & #EdrisEnofe",
+"2️⃣ NXT Tag Team Championship #1 Contender's Triple Threat Tag Team Match: #HankWalker & #TankLedger vs #JoshBriggs & #BrooksJensen (w/#FallonHenley) vs #MalikBlade & #EdrisEnofe",
 "#Gallus, #Angel та #Berto бекстейдж",
 "#EddyThorpe та Damon Kemp бекстейдж",
 "#RoxannePerez та #BlairDavenport: сутичка за лаштунками",
@@ -3256,12 +3256,12 @@ const SEGMENTS = {
 "#CarmeloHayes, #TrickWilliams та #BaronCorbin на ринзі",
 "#ValentinaFeroz, #YulisaLeon, #DragonLee та #NathanFrazer бекстейдж",
 "#ChanningLorenzo викрадає #JoeCoffey",
-"4️⃣ Tag Team Match: #TheMetaFour (#LashLegend & #JakaraJackson) vs #ValentinaFeroz & #YulisaLeon",
+"4️⃣ Tag Team Match: #TheMetaFour (#LashLegend & #JakaraJackson) (w/#NoamDar & #OroMensah) vs #ValentinaFeroz & #YulisaLeon",
 "5️⃣ World Heavyweight Championship Match: #SethRollins (c) vs #BronBreakker",
 "#FinnBalor нападає на #SethRollins, виходять #CarmeloHayes та #TrickWilliams"
 ],
 "p83": [
-"1️⃣ NXT Women's Championship Match: #TiffanyStratton (c) vs #TheaHail",
+"1️⃣ NXT Women's Championship Match: #TiffanyStratton (c) vs #TheaHail (w/#DukeHudson)",
 "#AndreChase повертається на допомогу #TheaHail та #DukeHudson",
 "#IljaDragunov промо",
 "#DanaBrooke та #KelaniJordan у медпункті",
@@ -3271,7 +3271,7 @@ const SEGMENTS = {
 "#OTM відео",
 "#HankWalker, #TankLedger, #Axiom та #Scrypts бекстейдж",
 "#TrickWilliams, #CarmeloHayes та #RheaRipley бекстейдж",
-"3️⃣ NXT Heritage Cup Match: #DragonLee vs #NathanFrazer",
+"3️⃣ NXT Heritage Cup Match: #DragonLee (w/#ValentinaFeroz) vs #NathanFrazer (c) (w/#YulisaLeon)",
 "#EddyThorpe та #GableSteveson тренуються",
 "#WesLee, #MylesBorne, #MustafaAli та #TylerBate бекстейдж",
 "#MrStone та #VonWagner бекстейдж",
@@ -3281,7 +3281,7 @@ const SEGMENTS = {
 "#BlairDavenport нападає на #RoxannePerez",
 "#JacyJayne та #RheaRipley бекстейдж",
 "#Schism бекстейдж",
-"5️⃣ NXT Championship Match: #CarmeloHayes (c) vs #BaronCorbin",
+"5️⃣ NXT Championship Match: #CarmeloHayes (c) (w/#TrickWilliams) vs #BaronCorbin",
 "#BronBreakker виходить з кабінету #ShawnMichaels"
 ],
 "p88": [
@@ -3440,10 +3440,10 @@ const SEGMENTS = {
 "1️⃣ Singles Match: #IljaDragunov vs #TrickWilliams",
 "#TylerBate та #NathanFrazer бекстейдж",
 "#MustafaAli, #RheaRipley та #DominikMysterio бекстейдж",
-"2️⃣ Singles Match: #Ava vs #IvyNile",
+"2️⃣ Singles Match: #Ava (w/#JaggerReid, #RipFowler & #JoeGacy) vs #IvyNile",
 "#Schism оточують #IvyNile",
 "#WesLee та #IljaDragunov бекстейдж",
-"3️⃣ NXT Heritage Cup Match: #NathanFrazer vs #NoamDar",
+"3️⃣ NXT Heritage Cup Match: #NathanFrazer (c) (w/#TylerBate) vs #NoamDar (w/#OroMensah, #LashLegend & #JakaraJackson)",
 "#TiffanyStratton на ринзі, виходять #GigiDolin, #KianaJames, #BlairDavenport та #RoxannePerez",
 "#DrewGulak, #CharlieDempsey, Damon Kemp та #MylesBorne тренуються",
 "#IvyNile та #TheCreedBrothers проти #Schism",
@@ -3573,14 +3573,14 @@ const SEGMENTS = {
 "3️⃣ NXT Women's Breakout Tournament Semi Final Match: #AriannaGrace vs #KelaniJordan",
 "#VonWagner та #MrStone бекстейдж",
 "#Shotzi, #Scarlett, #TheCreedBrothers, #Angel та #Berto крутять колесо",
-"4️⃣ NXT Tag Team Championship Match: #TheDAngeloFamily (#TonyDAngelo & #ChanningLorenzo) (c) vs #ChaseU (#AndreChase & #DukeHudson)",
+"4️⃣ NXT Tag Team Championship Match: #TheDAngeloFamily (#TonyDAngelo & #ChanningLorenzo) (c) vs #ChaseU (#AndreChase & #DukeHudson) (w/#TheaHail & #JacyJayne)",
 "Hard-Hitting Home Truths: #NathanFrazer про #DominikMysterio",
 "#BaronCorbin інтерв'ю",
 "5️⃣ Lights Out Match: #BlairDavenport vs #GigiDolin",
 "#IljaDragunov інтерв'ю",
 "#CarmeloHayes, #Shotzi та #Scarlett бекстейдж",
 "#TiffanyStratton та #FallonHenley: сутичка за лаштунками",
-"6️⃣ NXT Women's Breakout Tournament Semi Final Match: #KarmenPetrovic vs #LolaVice",
+"6️⃣ NXT Women's Breakout Tournament Semi Final Match: #KarmenPetrovic vs #LolaVice (w/#ElektraLopez)",
 "#ChaseU святкують, підходять #ChelseaGreen та #PiperNiven",
 "#TheMetaFour шукають Кубок спадщини",
 "#BronBreakker та #CarmeloHayes бекстейдж",
@@ -3589,12 +3589,12 @@ const SEGMENTS = {
 "#BeckyLynch та #LyraValkyria після матчу"
 ],
 "p143": [
-"1️⃣ Tables, Ladders & Scares Match: #Angel & #Berto vs #TheCreedBrothers (#BrutusCreed & #JuliusCreed)",
+"1️⃣ Tables, Ladders & Scares Match: #Angel & #Berto vs #TheCreedBrothers (#BrutusCreed & #JuliusCreed) (w/#IvyNile)",
 "#Shotzi, #Scarlett, #AlbaFyre та #IslaDawn: спіритичний сеанс",
 "#JoeGacy промо",
 "#TiffanyStratton нападає на #FallonHenley, матч не відбувся",
 "#TheMetaFour прибувають до будинку з привидами",
-"2️⃣ NXT North American Championship Match: #DominikMysterio (c) vs #NathanFrazer",
+"2️⃣ NXT North American Championship Match: #DominikMysterio (c) (w/#RheaRipley) vs #NathanFrazer",
 "#WesLee нападає на #DominikMysterio",
 "#ChaseU, #JacyJayne, #TheaHail та #TheDAngeloFamily бекстейдж",
 "#AlbaFyre та #IslaDawn бекстейдж",
@@ -3603,10 +3603,10 @@ const SEGMENTS = {
 "#BronBreakker та #VonWagner після матчу",
 "#LyraValkyria відео",
 "#OTM та #Scrypts промо",
-"4️⃣ WWE Women's Tag Team Championship Match: #ChelseaGreen & #PiperNiven (c) vs #ChaseU (#TheaHail & #JacyJayne)",
+"4️⃣ WWE Women's Tag Team Championship Match: #ChelseaGreen & #PiperNiven (c) vs #ChaseU (#TheaHail & #JacyJayne) (w/#AndreChase & #DukeHudson)",
 "#AlbaFyre та #IslaDawn дивляться на чемпіонок з балкона",
 "#LexisKing інтерв'ю",
-"5️⃣ NXT Women's Breakout Tournament Final Match: #KelaniJordan vs #LolaVice",
+"5️⃣ NXT Women's Breakout Tournament Final Match: #KelaniJordan vs #LolaVice (w/#ElektraLopez)",
 "#NoamDar та #AkiraTozawa у будинку з привидами",
 "#VonWagner та #MrStone бекстейдж",
 "6️⃣ NXT Championship Match: #IljaDragunov (c) vs #CarmeloHayes",
@@ -5750,7 +5750,7 @@ const SEGMENTS = {
 "#TonyDAngelo приймає #LucaCrusifino в родину",
 "Riley Osborne, #FallonHenley та #BlairDavenport бекстейдж",
 "#LyraValkyria та #TatumPaxley бекстейдж",
-"2️⃣ NXT Tag Team Championship Match: #TheWolfDogs (#BronBreakker & #BaronCorbin) (c) vs #ChaseU (#AndreChase & #DukeHudson)",
+"2️⃣ NXT Tag Team Championship Match: #TheWolfDogs (#BronBreakker & #BaronCorbin) (c) vs #ChaseU (#AndreChase & #DukeHudson) (w/Riley Osborne)",
 "Riley Osborne, #TheaHail та #JacyJayne після матчу",
 "#CarmeloHayes інтерв'ю",
 "3️⃣ Singles Match: #ShawnSpears vs #UriahConnors",
@@ -5798,10 +5798,10 @@ const SEGMENTS = {
 "#TheaHail, #FallonHenley, #KelaniJordan та #JacyJayne: сварка в роздягальні",
 "#TysonDupont та #TyriekIgwe промо",
 "#TheCreedBrothers та #IvyNile інтерв'ю",
-"2️⃣ Six Man Tag Team Match: #NoQuarterCatchCrew (#CharlieDempsey, #DamonKemp & #MylesBorne) vs #TheDAngeloFamily (#TonyDAngelo, #ChanningLorenzo & #LucaCrusifino)",
+"2️⃣ Six Man Tag Team Match: #NoQuarterCatchCrew (#CharlieDempsey, #DamonKemp & #MylesBorne) vs #TheDAngeloFamily (#TonyDAngelo, #ChanningLorenzo & #LucaCrusifino) (w/#AdrianaRizzo)",
 "#TonyDAngelo вимагає титульний матч",
 "#BaronCorbin та #LexisKing бекстейдж",
-"3️⃣ Singles Match: #FallonHenley vs #JaidaParker",
+"3️⃣ Singles Match: #FallonHenley vs #JaidaParker (w/#Scrypts, #BroncoNima & #LucienPrice)",
 "#JacyJayne та #JazmynNyx промо",
 "#JDMcDonagh та #NewCatchRepublic про головний матч",
 "#Natalya та #LolaVice підписують контракт, #KarmenPetrovic та #ShaynaBaszler",
@@ -5822,7 +5822,7 @@ const SEGMENTS = {
 "1️⃣ NXT North American Championship Match: #ObaFemi (c) vs #Ivar",
 "#WesLee виходить до #ObaFemi",
 "#TheaHail та #FallonHenley бекстейдж",
-"2️⃣ Singles Match: #JacyJayne vs #TheaHail",
+"2️⃣ Singles Match: #JacyJayne (w/#JazmynNyx) vs #TheaHail (w/#AndreChase, #DukeHudson, Riley Osborne & #FallonHenley)",
 "#FallonHenley нападає на #TheaHail",
 "#TysonDupont та #TyriekIgwe промо",
 "#Natalya та #KarmenPetrovic бекстейдж",
@@ -5834,21 +5834,21 @@ const SEGMENTS = {
 "#JoshBriggs, #Ivar та #WesLee бекстейдж",
 "#PaulEllering промо",
 "#ChanningLorenzo та #TonyDAngelo бекстейдж",
-"5️⃣ NXT Tag Team Championship Match: #Axiom & #NathanFrazer (c) vs #AuthorsOfPain (#Akam & #Rezar)",
+"5️⃣ NXT Tag Team Championship Match: #Axiom & #NathanFrazer (c) vs #AuthorsOfPain (#Akam & #Rezar) (w/#KarrionKross, #Scarlett & #PaulEllering)",
 "#TheaHail, #RidgeHolland та #AndreChase бекстейдж",
 "#NoamDar запрошує #TrickWilliams на своє шоу",
 "#FallonHenley та #KelaniJordan бекстейдж",
 "Malik Blade, Edris Enofe та Brinley Reece бекстейдж",
-"6️⃣ NXT Championship Underground Match: #LolaVice vs #Natalya",
+"6️⃣ NXT Championship Underground Match: #LolaVice (w/#ShaynaBaszler) vs #Natalya (w/#KarmenPetrovic)",
 "#RoxannePerez та #ChelseaGreen в офісі Ava"
 ],
 "p655": [
-"1️⃣ WWE Women's Tag Team Championship Match: #TheUnholyUnion (#AlbaFyre & #IslaDawn) (c) vs #TheMetaFour (#LashLegend & #JakaraJackson)",
+"1️⃣ WWE Women's Tag Team Championship Match: #TheUnholyUnion (#AlbaFyre & #IslaDawn) (c) vs #TheMetaFour (#LashLegend & #JakaraJackson) (w/#OroMensah)",
 "#EthanPage та #OroMensah на рампі",
 "#CedricAlexander, #ShawnSpears та #BrooksJensen бекстейдж",
 "#TavionHeights інтерв'ю",
 "#PeteDunne промо про #TrickWilliams",
-"2️⃣ NXT Heritage Cup Match: #TonyDAngelo (c) vs #TavionHeights",
+"2️⃣ NXT Heritage Cup Match: #TonyDAngelo (c) (w/#ChanningLorenzo, #LucaCrusifino & #AdrianaRizzo) vs #TavionHeights (w/#CharlieDempsey & #MylesBorne)",
 "3️⃣ Singles Match: #BrooksJensen vs #CedricAlexander",
 "#JeVonEvans розповідає про дитинство",
 "#JoeHendry, #AshanteAdonis та дівчата з ростера бекстейдж",
@@ -5856,13 +5856,13 @@ const SEGMENTS = {
 "Концерт #JoeHendry, нападають #Gallus",
 "#RoxannePerez та #JaidaParker бекстейдж",
 "#EthanPage та #OroMensah підписують контракт в офісі Ava",
-"4️⃣ Singles Match: #JaidaParker vs #KendalGrey",
+"4️⃣ Singles Match: #JaidaParker vs #KendalGrey (w/Carlee Bright)",
 "#RidgeHolland, #TheaHail та #ChaseU бекстейдж",
 "#Axiom, #NathanFrazer, #JoaquinWilde, #CruzDelToro та #RobertStone бекстейдж",
 "5️⃣ Six Woman Tag Team Match: #FallonHenley & #JacyJayne & #JazmynNyx vs #LolaVice & #SolRuca & #KarmenPetrovic",
 "#TatumPaxley, #KelaniJordan та #WendyChoo бекстейдж",
 "#JoeHendry викликає #JoeCoffey",
-"6️⃣ NXT Women's Championship Match: #RoxannePerez (c) vs #TheaHail"
+"6️⃣ NXT Women's Championship Match: #RoxannePerez (c) vs #TheaHail (w/#AndreChase, #DukeHudson, #RidgeHolland & Riley Osborne)"
 ],
 "p677": [
 "1️⃣ Singles Match: #PeteDunne vs #TrickWilliams",
@@ -5872,17 +5872,17 @@ const SEGMENTS = {
 "#WendyChoo нападає на #TatumPaxley",
 "#WrenSinclair, #CharlieDempsey та #MylesBorne бекстейдж",
 "#TrickWilliams нападає на #PeteDunne під час інтерв'ю",
-"3️⃣ NXT Championship Match: #EthanPage (c) vs #OroMensah",
+"3️⃣ NXT Championship Match: #EthanPage (c) vs #OroMensah (w/#JakaraJackson & #LashLegend)",
 "#TheRascalz інтерв'ю",
 "Барбекю: бійка #JaidaParker, #LolaVice та #SolRuca",
-"4️⃣ Singles Match: #JoeCoffey vs #JoeHendry",
+"4️⃣ Singles Match: #JoeCoffey (w/#MarkCoffey & #Wolfgang) vs #JoeHendry",
 "#JoeHendry інтерв'ю",
 "#ChaseU у новій аудиторії",
 "Барбекю: #ShawnSpears та #BrooksJensen, бійка з #GoodBrothers",
-"5️⃣ Singles Match: #KendalGrey vs #WrenSinclair",
+"5️⃣ Singles Match: #KendalGrey (w/Carlee Bright) vs #WrenSinclair (w/#CharlieDempsey & #MylesBorne)",
 "#JeVonEvans розповідає свою історію",
 "#ObaFemi оголошує відкритий виклик",
-"6️⃣ NXT Tag Team Championship Match: #Fraxiom (#Axiom & #NathanFrazer) (c) vs #MSK (#WesLee & #ZacharyWentz)",
+"6️⃣ NXT Tag Team Championship Match: #Fraxiom (#Axiom & #NathanFrazer) (c) vs #MSK (#WesLee & #ZacharyWentz) (w/#TreyMiguel)",
 "#WesLee нападає на #TreyMiguel та #ZacharyWentz"
 ],
 "p1158": [
@@ -6999,11 +6999,11 @@ const EXTRA_SEGMENTS = {
 "p932": [[], ["#VinceMcMahon, #JohnCena та #Batista: матч за титул одразу після клітки"], ["#GailKim та #Maryse бекстейдж"], ["#TheMiz інтерв'ю про #NXT", "#WilliamRegal на ринзі, виходить #Edge"], [], []],
 "p1200": [["#MichaelCole про стан #JerryLawler, повертається #JBL", "#TheMiz промо перед матчем"], ["#TitusONeil, #DarrenYoung та #EveTorres бекстейдж", "#Kaitlyn після нападу за лаштунками"], ["#Kane та #DanielBryan сперечаються після матчу"], ["#AlbertoDelRio, #DavidOtunga та Ricardo Rodriguez бекстейдж"], [], ["#Kane, #DanielBryan, Dr. Shelby та #AJLee бекстейдж", "#BookerT: рішення щодо Brogue Kick"], ["#PaulHeyman представляє #CMPunk"], []],
 "p1005": [["#GeneOkerlund виконує гімн США", "#TitoSantana та #TheExecutioner інтерв'ю"], ["#SDJones та #KingKongBundy з #JimmyHart інтерв'ю"], ["#MattBorne та #RickySteamboat інтерв'ю"], ["#DavidSammartino та #BrunoSammartino інтерв'ю", "#BrutusBeefcake та #JohnnyValiant інтерв'ю"], ["#GregValentine, #JimmyHart та #TheJunkyardDog інтерв'ю"], ["#TheIronSheik, #NikolaiVolkoff та #FreddieBlassie інтерв'ю", "#BarryWindham, #MikeRotundo та #CaptainLouAlbano інтерв'ю"], ["#BigJohnStudd та #BobbyHeenan інтерв'ю"], ["#AndreTheGiant інтерв'ю", "#WendiRichter та Cyndi Lauper інтерв'ю", "#LeilaniKai та #TheFabulousMoolah інтерв'ю"], ["#WendiRichter та Cyndi Lauper інтерв'ю", "Billy Martin, Liberace та Muhammad Ali на ринзі"], ["#HulkHogan, #MrT та #JimmySnuka інтерв'ю"]],
-"p512": [[], ["#ShaneMcMahon прибуває на арену"], ["#TrishStratus, Linda McMahon та #StephanieMcMahon бекстейдж"], ["#Edge, #Christian та #KurtAngle бекстейдж"], ["#MickFoley: інтерв'ю з #MichaelCole", "#SteveAustin прибуває на арену"], ["#WilliamRegal та Kamala бекстейдж", "#KurtAngle інтерв'ю, нападає #ChrisBenoit"], ["#VinceMcMahon та #TrishStratus бекстейдж"], [], ["#GeneOkerlund та #BobbyHeenan приєднуються до коментаторів"], ["#SgtSlaughter та #TheIronSheik після матчу"], [], ["#VinceMcMahon та #SteveAustin після матчу"]],
+"p512": [[], ["#ShaneMcMahon прибуває на арену"], ["#TrishStratus, #LindaMcMahon та #StephanieMcMahon бекстейдж"], ["#Edge, #Christian та #KurtAngle бекстейдж"], ["#MickFoley: інтерв'ю з #MichaelCole", "#SteveAustin прибуває на арену"], ["#WilliamRegal та Kamala бекстейдж", "#KurtAngle інтерв'ю, нападає #ChrisBenoit"], ["#VinceMcMahon та #TrishStratus бекстейдж"], [], ["#GeneOkerlund та #BobbyHeenan приєднуються до коментаторів"], ["#SgtSlaughter та #TheIronSheik після матчу"], [], ["#VinceMcMahon та #SteveAustin після матчу"]],
 "p543": [[], ["#JonathanCoachman та #EricBischoff: пошуки #Undertaker", "#RandyOrton промо про #MickFoley та #TheRock"], ["#JonathanCoachman, #GeneOkerlund, #BobbyHeenan, #TheFabulousMoolah та #MaeYoung бекстейдж"], ["#MickFoley інтерв'ю, підходить #TheRock"], ["Зала слави 2004 на сцені"], ["#EddieGuerrero та #ChrisBenoit бекстейдж"], [], ["#VinceMcMahon дякує глядачам"], ["Відео про повернення #Edge", "#JesseVentura бере інтерв'ю у Donald Trump"], [], [], [], ["#EddieGuerrero виходить на ринг після матчу"]],
 "p1564": [["#KurtAngle та #BigShow бекстейдж"], ["#KenzoSuzuki та #Hiroko інтерв'ю", "#JBL, #OrlandoJordan та #AmyWeber бекстейдж, підходять #BigShow та #TeddyLong"], ["#JohnCena промо перед матчем"], ["#JBL та #AmyWeber бекстейдж", "#JoyGiovanni зникла: #BigShow та #TeddyLong бекстейдж"], ["#Carlito та #TeddyLong бекстейдж", "#JBL отримує нагороду «Людина року», виходять #KurtAngle та #BigShow", "#KurtAngle, #MarkJindrak та #LutherReigns бекстейдж"]],
 "p1552": [[], ["#Christian, #TysonTomko та #Edge бекстейдж"], [], ["#MuhammadHassan та #KhosrowDaivari інтерв'ю"], ["#Batista інтерв'ю, підходить #RandyOrton", "#StacyKeibler, #Maria та #ChristyHemme біля басейну"], ["#Batista та #TripleH бекстейдж"], []],
-"p885": [["#AlbertoDelRio, Ricardo Rodriguez та #BretHart бекстейдж"], ["#DolphZiggler, #AJLee та #BigE інтерв'ю"], ["#Kane, #DanielBryan та Vickie Guerrero бекстейдж: номери на Royal Rumble", "#DolphZiggler промо перед матчем"], ["#TheRock інтерв'ю"], []],
+"p885": [["#AlbertoDelRio, Ricardo Rodriguez та #BretHart бекстейдж"], ["#DolphZiggler, #AJLee та #BigE інтерв'ю"], ["#Kane, #DanielBryan та #VickieGuerrero бекстейдж: номери на Royal Rumble", "#DolphZiggler промо перед матчем"], ["#TheRock інтерв'ю"], []],
 "p907": [["#StephanieMcMahon відкриває шоу"], [], [], [], []]
 };
 /* Учасники Royal Rumble / Battle Royal, де в карді автора лише назва матчу (за абеткою; кілька — по черзі в карді) */
@@ -7056,4 +7056,756 @@ const ROYAL_PEOPLE = {
 "a270": [
 "#AnthonyBowens vs #Bandido vs #DanielGarcia vs #ElClon vs #KevinKnight vs #MikeBailey vs #Pac vs #Rush vs #TommasoCiampa vs #WheelerYuta"
 ]
+};
+/* Доповнені рядки матчів автора: id → {hash рядка без часу й номера: повний рядок}. Рядок змінили — діє авторський */
+const MATCH_FIX = {
+"2025-10-11-gfrhtl": {
+"96490955": "Australian Street Fight Match: #BronsonReed (w/#PaulHeyman) vs #RomanReigns"
+},
+"2026-11-07-4n3mba": {
+"1365206874": "The Vision (#AustinTheory & #BronBreakker) w/ #MaxxineDupri & #BronsonReed  (c) vs #JeVonEvans & #Penta w/ #ObaFemi - матч за титули командних чемпіонів світу"
+},
+"p8": {
+"1454263008": "NXT Women's North American Championship Ladder Match: #Michin vs #FallonHenley vs #LashLegend vs #SolRuca vs #JaidaParker vs #KelaniJordan",
+"520463011": "NXT Tag Team Championship Match: #Axiom & #NathanFrazer (c) vs #KarlAnderson & #LukeGallows",
+"1816260669": "NXT Underground Match: #ShaynaBaszler vs #LolaVice",
+"1207212001": "NXT North American Championship Match: #ObaFemi (c) vs #JoeCoffey vs #WesLee",
+"912351371": "NXT Women's Championship Match: #RoxannePerez (c) vs #JordynneGrace",
+"160950293": "NXT Championship Match: #TrickWilliams (c) vs #EthanPage"
+},
+"p17": {
+"262831902": "Undisputed WWE Championship I Quit Match: #AJStyles проти #CodyRhodes (c)",
+"21909479": "WWE Women's Tag Team Championship Match: #AlbaFyre & #IslaDawn проти #BiancaBelair & #JadeCargill (c) проти #ShaynaBaszler & #ZoeyStark",
+"1271689650": "WWE Intercontinental Championship Match: #ChadGable (w/#Otis & #MaxxineDupri) проти #SamiZayn (c)",
+"303867039": "WWE Women's Championship Match: #Bayley (c) проти #PiperNiven (w/#ChelseaGreen)",
+"1343288687": "World Heavyweight Championship Match: #DamianPriest (c) проти #DrewMcIntyre"
+},
+"p45": {
+"1440214879": "Singles Match: #Ava (w/#JaggerReid, #RipFowler & #JoeGacy) vs #IvyNile",
+"187850317": "NXT Heritage Cup Match: #NathanFrazer (c) (w/#TylerBate) vs #NoamDar (w/#OroMensah, #LashLegend & #JakaraJackson)"
+},
+"p81": {
+"2138422279": "NXT North American Championship Match: #TylerBate vs #WesLee (c) — Special Referee: #MustafaAli",
+"1287302066": "NXT Tag Team Championship #1 Contender's Triple Threat Tag Team Match: #HankWalker & #TankLedger vs #JoshBriggs & #BrooksJensen (w/#FallonHenley) vs #MalikBlade & #EdrisEnofe",
+"1132424814": "Tag Team Match: #TheMetaFour (#LashLegend & #JakaraJackson) (w/#NoamDar & #OroMensah) vs #ValentinaFeroz & #YulisaLeon"
+},
+"p83": {
+"1071262495": "NXT Women's Championship Match: #TiffanyStratton (c) vs #TheaHail (w/#DukeHudson)",
+"1990658958": "NXT Heritage Cup Match: #DragonLee (w/#ValentinaFeroz) vs #NathanFrazer (c) (w/#YulisaLeon)",
+"309799459": "NXT Championship Match: #CarmeloHayes (c) (w/#TrickWilliams) vs #BaronCorbin"
+},
+"p411": {
+"1070445611": "Money In The Bank Ladder Match: #ShinsukeNakamura vs #Ricochet vs #LAKnight vs #SantosEscobar vs #PeteDunne vs #DamianPriest vs #LoganPaul",
+"398253937": "WWE Women's Tag Team Championship Match: #RondaRousey & #ShaynaBaszler (c) vs #LivMorgan & #RaquelRodriguez",
+"570693414": "WWE Intercontinental Championship Match: #Gunther (c) vs #MattRiddle",
+"256852902": "#CodyRhodes vs #DominikMysterio (w/#RheaRipley)",
+"1353505627": "Money In The Bank Ladder Match: #TrishStratus vs #BeckyLynch vs #Bayley vs #IYOSKY vs #ZelinaVega vs #ZoeyStark",
+"1688489995": "World Heavyweight Championship Match: #SethRollins (c) vs #FinnBalor",
+"1201807754": "#JeyUso & #JimmyUso vs #RomanReigns & #SoloSikoa (w/#PaulHeyman)"
+},
+"p415": {
+"1915638023": "World Heavyweight Championship Tournament Final Match: #AJStyles vs #SethRollins",
+"1760043181": "WWE Intercontinental Championship Match: #Gunther (c) vs #MustafaAli",
+"678354833": "WWE Raw Women's Championship Match: #BiancaBelair (c) vs #Asuka",
+"43089456": "WWE SmackDown Women's Championship Match: #RheaRipley (c) (w/#DominikMysterio) vs #Natalya",
+"1550628839": "Undisputed WWE Tag Team Championship Match: #KevinOwens & #SamiZayn (c) vs #RomanReigns & #SoloSikoa (w/#PaulHeyman)"
+},
+"p419": {
+"1618693982": "NXT Tag Team Championship Match: #MarkCoffey & #Wolfgang (c) (w/#JoeCoffey) vs #ChanningLorenzo & #TonyDAngelo",
+"1323399251": "Weapons Wild Match: #BlairDavenport vs #RoxannePerez",
+"203181950": "NXT North American Championship Match: #DominikMysterio (c) (w/#RheaRipley) vs #MustafaAli vs #WesLee",
+"1123134551": "NXT Women's Championship Submission Match: #TiffanyStratton (c) vs #TheaHail (w/#AndreChase & #DukeHudson)",
+"2111085907": "NXT Championship Match: #CarmeloHayes (c) (w/#TrickWilliams) vs #Смактунов"
+},
+"p423": {
+"171151789": "MMA Rules Match: #ShaynaBaszler vs #RondaRousey",
+"1233021685": "WWE Intercontinental Championship Match: #Gunther (c) vs #DrewMcIntyre",
+"1688489995": "World Heavyweight Championship Match: #SethRollins (c) vs #FinnBalor",
+"1767609519": "WWE Women's Championship Match: #Asuka (c) vs #CharlotteFlair vs #BiancaBelair",
+"1002612861": "Undisputed WWE Universal Championship Tribal Combat Match: #RomanReigns (c) (w/#PaulHeyman) vs #JeyUso"
+},
+"p428": {
+"743030355": "Steel Cage Match: #TrishStratus vs #BeckyLynch",
+"99818450": "#TheMiz vs #LAKnight — Special Referee: #JohnCena",
+"1042008412": "WWE United States Championship Match: #ReyMysterio (c) vs #AustinTheory",
+"1916351444": "Undisputed WWE Tag Team Championship Pittsburgh Steel City Street Fight Match: #KevinOwens & #SamiZayn (c)  vs #DamianPriest & #FinnBalor",
+"438175965": "Women's World Championship Match: #RheaRipley (c) vs #RaquelRodriguez",
+"1991963666": "World Heavyweight Championship Match: #SethRollins (c) vs #ShinsukeNakamura"
+},
+"p433": {
+"814343469": "King Of The Ring Semi Final Match: #MarcMero (w/#Sable) vs SteveAustin",
+"1973251715": "King Of The Ring Semi Final Match: #JakeRoberts vs #Vader (w/#JimCornette)",
+"1925352187": "WWF Tag Team Championship Match: #BartGunn & #BillyGunn (c) (w/#Sunny) vs #TheGodwinns (w/#HillbillyJim)",
+"540024584": "#Mankind vs #Undertaker (w/#PaulBearer)",
+"98640593": "WWF Intercontinental Championship Match: #Goldust (c) (w/Terri Runnels) vs #AhmedJohnson",
+"1375618454": "King Of The Ring Final Match: #JakeRoberts vs #SteveAustin",
+"2123688882": "WWF Championship Match: #ShawnMichaels (c) (w/Jose Lothario) vs #BritishBulldog (w/#JimCornette & Diana Hart Smith) — Special Enforcer: #CurtHennig (Mr. Perfect)"
+},
+"p439": {
+"831765269": "#BartGunn & #BillyGunn (w/#Sunny) vs #TheBodyDonnas",
+"1214868002": "#Mankind vs #HenryOGodwinn (w/#HillbillyJim)",
+"1285609238": "#MarcMero (w/#Sable) vs #SteveAustin",
+"931835412": "#Undertaker (w/#PaulBearer) vs #Goldust (w/Terri Runnels)",
+"622012852": "#OwenHart, #BritishBulldog & #Vader (w/#JimCornette)  vs #AhmedJohnson, #ShawnMichaels & #SychoSid (w/Jose Lothario)"
+},
+"p443": {
+"475497048": "#SavioVega vs #OwenHart (w/Clarence Mason)",
+"582400112": "WWF Tag Team Championship Elimination Match: #BartGunn & #BillyGunn (c) (w/#Sunny) vs #TheGodwinns (w/#HillbillyJim) vs #TheBodyDonnas vs #LeifCassidy & #MartyJannetty",
+"651474573": "#MarcMero (w/#Sable) vs #Goldust (w/Terri Runnels)",
+"540024584": "Boiler Room Brawl Match: #Mankind vs #Undertaker (w/#PaulBearer)",
+"617727026": "WWF Championship Match: #ShawnMichaels (c) (w/Jose Lothario) vs #Vader (w/#JimCornette)"
+},
+"p449": {
+"770600312": "WWE Intercontinental Championship Match: #Gunther (c) (w/#LudwigKaiser & #GiovanniVinci) vs #Sheamus (w/#RidgeHolland & #Butch)",
+"1633589203": "WWE SmackDown Women's Championship Match: #LivMorgan (c) vs #ShaynaBaszler",
+"1393499388": "#Edge & #ReyMysterio (w/#DominikMysterio) vs #DamianPriest & #FinnBalor (w/#RheaRipley)",
+"874741085": "Undisputed WWE Universal Championship Match: #RomanReigns (c) vs #DrewMcIntyre"
+},
+"p456": {
+"1623569242": "Good Old Fashioned Donnybrook Match: #GiovanniVinci, #Gunther & #LudwigKaiser vs #PeteDunne, #RidgeHolland & #Sheamus",
+"2056919127": "WWE SmackDown Women's Championship Extreme Rules Match: #LivMorgan (c) vs #RondaRousey",
+"1370075840": "Strap Match: #DrewMcIntyre vs #KarrionKross (w/#Scarlett)",
+"457962800": "WWE Raw Women's Championship Ladder Match: #BiancaBelair (c) vs #Bayley",
+"357145453": "I Quit Match: #Edge vs #FinnBalor",
+"1537222500": "Fight Pit Match: #SethRollins vs #MattRiddle — Special Referee: #DanielCormier"
+},
+"p463": {
+"327835255": "Women's WarGames Match: #AlexaBliss, #Asuka, #BeckyLynch, #BiancaBelair & #MiaYim vs #Bayley, #DakotaKai, #IYOSKY, #NikkiCross & #RheaRipley",
+"865383941": "#AJStyles (w/#LukeGallows & #KarlAnderson) vs #FinnBalor (w/#DamianPriest & #DominikMysterio)",
+"1863883761": "WWE SmackDown Women's Championship Match: #RondaRousey (c) (w/#ShaynaBaszler) vs #Shotzi",
+"1061108829": "WWE United States Championship Match: #SethRollins (c) vs #BobbyLashley vs #AustinTheory",
+"1407933303": "Men's WarGames Match: #DrewMcIntyre, #KevinOwens & #PeteDunne, #RidgeHolland & #Sheamus vs #JeyUso, #JimmyUso, #RomanReigns, #SamiZayn & #SoloSikoa (w/#PaulHeyman)"
+},
+"p469": {
+"1527644585": "NXT North American Championship Match: #DominikMysterio (c) vs #TrickWilliams — Special Referee: #DragonLee",
+"372565029": "NXT Tag Team Championship Match: #ChanningLorenzo & #TonyDAngelo (c) vs #Angel & #Berto vs #BrutusCreed & #JuliusCreed (w/#IvyNile) vs #BroncoNima & #LucienPrice (w/#Scrypts)",
+"801371789": "NXT Heritage Cup British Rounds Rules Match: #NoamDar (c) (w/#JakaraJackson, #LashLegend & #OroMensah) vs #PeteDunne (w/#TylerBate)",
+"1297411898": "NXT Championship Match: #CarmeloHayes (c) vs Смактунов",
+"1024414143": "NXT Women's Championship Extreme Rules Match: #BeckyLynch (c) vs #TiffanyStratton"
+},
+"p472": {
+"1768328474": "Undisputed WWE Tag Team Championship Match: #DamianPriest & #FinnBalor (c) vs #CodyRhodes & #JeyUso",
+"1961965857": "#BobbyLashley & #AngeloDawkins & #MontezFord vs LWO #Carlito, #ReyMysterio & #SantosEscobar (w/#ZelinaVega)",
+"862839482": "WWE Women's Championship Match: #IYOSKY (c) vs #Asuka vs #CharlotteFlair",
+"882613590": "#JohnCena & #LAKnight vs #JimmyUso & #SoloSikoa (w/#PaulHeyman)",
+"1991963666": "World Heavyweight Championship Last Man Standing Match: #SethRollins (c) vs #ShinsukeNakamura"
+},
+"p477": {
+"1544575253": "World Heavyweight Championship Match: #SethRollins (c) vs #DrewMcIntyre",
+"2107472937": "Women's World Championship Match: #RheaRipley (c) vs #NiaJax vs #ZoeyStark vs #ShaynaBaszler vs #RaquelRodriguez",
+"1521504540": "WWE United States Championship Match: #ReyMysterio (c) vs #LoganPaul",
+"962296270": "WWE Women's Championship Match: #IYOSKY (c) vs #BiancaBelair",
+"1132181070": "Undisputed WWE Universal Championship Match: #RomanReigns (c) (w/#PaulHeyman) vs #LAKnight"
+},
+"p482": {
+"442778337": "Women's WarGames Match: #BeckyLynch, #BiancaBelair, #CharlotteFlair & #Shotzi vs #Asuka, #Bayley, #IYOSKY & #KairiSane (w/#DakotaKai)",
+"192015215": "WWE Intercontinental Championship Match: #Gunther (c) vs #TheMiz",
+"1405398348": "Women's World Championship Match: #RheaRipley (c) vs #ZoeyStark",
+"871965412": "Men's WarGames Match: #DrewMcIntyre & #DamianPriest, #DominikMysterio, #FinnBalor & #JDMcDonagh vs #CodyRhodes, #JeyUso, #RandyOrton, #SamiZayn & #SethRollins"
+},
+"p486": {
+"2015557535": "NXT North American Championship Match: #DominikMysterio (c) vs #DragonLee (w/#ReyMysterio)",
+"395187488": "NXT Women's Championship #1 Contender's Women's Iron Survivor Challenge Match: #BlairDavenport vs #FallonHenley vs #TiffanyStratton vs #LashLegend vs #KelaniJordan",
+"1565817785": "NXT Championship #1 Contender's Men's Iron Survivor Challenge Match: #TylerBate vs #Dijak vs #JoshBriggs vs #BronBreakker vs #TrickWilliams",
+"2096882280": "Steel Cage Match: #RoxannePerez vs #KianaJames",
+"1298583931": "NXT Championship Match: #Смактунов (c) vs #BaronCorbin"
+},
+"p490": {
+"580148280": "NXT Women's Championship #1 Contender's Women's Iron Survivor Challenge Match: #ZoeyStark vs #IndiHartwell vs #CoraJade vs #RoxannePerez vs #KianaJames",
+"232710857": "NXT Tag Team Championship Match: #EltonPrince & #KitWilson (c) vs #KofiKingston & #XavierWoods",
+"1382707315": "NXT Championship #1 Contender's Men's Iron Survivor Challenge Match: #JDMcDonagh vs #JoeGacy vs #CarmeloHayes vs #Axiom vs #GraysonWaller",
+"970845714": "NXT Championship Match: #BronBreakker (c) vs #ApolloCrews"
+},
+"p493": {
+"268562980": "Mountain Dew Pitch Black Match: #LAKnight vs #BrayWyatt",
+"1155483610": "WWE Raw Women's Championship Match: #BiancaBelair (c) vs #AlexaBliss",
+"58646385": "Undisputed WWE Universal Championship Match: #RomanReigns (c) (w/#PaulHeyman & #SamiZayn) vs #KevinOwens"
+},
+"p498": {
+"2142577436": "Men's Dusty Rhodes Classic Final Match: #BaronCorbin & #BronBreakker vs #CarmeloHayes & #TrickWilliams",
+"941693052": "No Disqualification Match: #JoeGacy vs #Dijak",
+"686428209": "#AdrianaRizzo, #ChanningLorenzo & #TonyDAngelo vs #BroncoNima, #JaidaParker & #LucienPrice (w/#Scrypts)",
+"1604121076": "NXT Women's Championship Match: #LyraValkyria (c) vs #RoxannePerez vs #LolaVice",
+"1666225087": "NXT North American Championship Match: #ObaFemi (c) vs #DragonLee",
+"1093909995": "NXT Championship Match: #Смактунов (c) vs #TrickWilliams (w/#CarmeloHayes)"
+},
+"p502": {
+"1946029936": "Elimination Chamber Match: #BeckyLynch vs #Naomi vs #LivMorgan vs #BiancaBelair vs #RaquelRodriguez vs #TiffanyStratton",
+"1636358289": "Undisputed WWE Tag Team Championship Match: #DamianPriest & #FinnBalor (c) (w/#DominikMysterio) vs #PeteDunne & #TylerBate",
+"512109016": "Elimination Chamber Match: #LoganPaul vs #KevinOwens vs #RandyOrton vs #BobbyLashley vs #DrewMcIntyre vs #LAKnight",
+"1809304991": "Women's World Championship Match: #RheaRipley (c) vs #NiaJax"
+},
+"p507": {
+"1142403639": "Elimination Chamber Match: #RaquelRodriguez vs #Natalya vs #Asuka vs #NikkiCross vs #LivMorgan vs #Carmella",
+"1364607434": "#BethPhoenix & #Edge vs #FinnBalor & #RheaRipley (w/#DominikMysterio)",
+"1813162862": "WWE United States Championship Elimination Chamber Match: #AustinTheory (c) vs #SethRollins vs #JohnnyGargano vs #BronsonReed vs #DamianPriest vs #MontezFord",
+"1781224822": "Undisputed WWE Universal Championship Match: #RomanReigns (c) (w/#PaulHeyman) vs #SamiZayn"
+},
+"p512": {
+"424042344": "WWF Intercontinental Championship Match: #ChrisJericho (c) vs #WilliamRegal",
+"811558146": "#Tazz & #JBL & #Faarooq (w/#Jacqueline) vs #BullBuchanan, #TheGodfather & #ValVenis (w/#StevieRichards)",
+"895361123": "WWF Hardcore Championship Hardcore Match: #Raven (c) vs #Kane vs #BigShow",
+"2040205503": "WWF European Championship Match: #Test (c) vs #EddieGuerrero (w/#PerrySaturn)",
+"839139949": "WWF Women's Championship Match: #Ivory (c) vs #Chyna",
+"1045777923": "Street Fight Match: #ShaneMcMahon (w/#LindaMcMahon) vs #VinceMcMahon (w/#StephanieMcMahon & #TrishStratus) — Special Referee: #MickFoley",
+"15455999": "WWF Tag Team Championship Tables, Ladders & Chairs Match: #DudleyBoyz (c) vs #Christian & #Edge vs #JeffHardy & #MattHardy",
+"596923200": "WWF Championship No Disqualification Match: #TheRock (c) vs #SteveAustin",
+"1433328817": "Gimmick Battle Royal: #BrotherLove vs #BushwhackerButch vs #BushwhackerLuke vs #DoinkTheClown vs #DukeDroese vs #Earthquake vs #GobbledyGooker vs #TheGoon vs #HillbillyJim vs #TheIronSheik vs #JimCornette vs #Kamala vs #KimChee vs #MichaelHayes vs #NikolaiVolkoff vs #OneManGang vs #RepoMan vs #SgtSlaughter vs #Tugboat"
+},
+"p517": {
+"1927949694": "WWE United States Championship Match: #AustinTheory (c) vs #JohnCena",
+"1822956911": "Men's WrestleMania Showcase Match: #BraunStrowman & #Ricochet vs #Erik & #Ivar (w/#Valhalla) vs #AngeloDawkins & #MontezFord vs #ChadGable & #Otis",
+"31006815": "#SethRollins vs #LoganPaul (w/KSI)",
+"608395394": "WWE SmackDown Women's Championship Match: #CharlotteFlair (c) vs #RheaRipley",
+"704373382": "Undisputed WWE Tag Team Championship Match: #JeyUso & #JimmyUso (c) vs #KevinOwens & #SamiZayn"
+},
+"p522": {
+"1844431911": "#BrockLesnar vs #Omos (w/#MVP)",
+"53058217": "Women's WrestleMania Showcase Match: #Natalya & #Shotzi vs #ChelseaGreen & #SonyaDeville vs #LivMorgan & #RaquelRodriguez vs #RondaRousey & #ShaynaBaszler",
+"227648123": "WWE Intercontinental Championship Match: #Gunther (c) vs #Sheamus vs #DrewMcIntyre",
+"678354833": "WWE Raw Women's Championship Match: #BiancaBelair (c) vs #Asuka",
+"357145453": "Hell In A Cell Match: #Edge vs #FinnBalor",
+"1113191696": "Undisputed WWE Universal Championship Match: #CodyRhodes vs #RomanReigns (c) (w/#PaulHeyman & #SoloSikoa)"
+},
+"p527": {
+"454094403": "WWE Intercontinental Championship Ladder Match: #WadeBarrett (c)  vs #DanielBryan vs #RTruth vs #DolphZiggler vs #Stardust vs #DeanAmbrose vs #LukeHarper",
+"313949260": "#SethRollins (w/#JamieNoble & #JoeyMercury) vs #RandyOrton",
+"1361329768": "No Disqualification Match: #Sting vs #TripleH",
+"1827393310": "WWE United States Championship Match: #Rusev (c) (w/Lana) vs #JohnCena",
+"1664996604": "WWE World Heavyweight Championship Match: #BrockLesnar (c) (w/#PaulHeyman) vs #RomanReigns"
+},
+"p533": {
+"1451681870": "World Heavyweight Championship Match: #DanielBryan (c) (w/#AJLee) vs #Sheamus",
+"751385798": "WWE Intercontinental Championship Match: #CodyRhodes (c) vs #BigShow",
+"1726076238": "#TripleH vs #Undertaker — Hell in a Cell Match — Special Referee: #ShawnMichaels",
+"1700103843": "#DavidOtunga, #DolphZiggler, #DrewMcIntyre, #JackSwagger, #MarkHenry & #TheMiz (w/#JohnLaurinaitis, #NikkiBella & #VickieGuerrero) vs #BookerT, #KofiKingston, #RTruth, #SantinoMarella, #TheGreatKhali & #ZackRyder (w/#TeddyLong, Aksana, #EveTorres, Hornswoggle & #BrieBella) — Twelve Man Tag Team Match",
+"1363405870": "WWE Championship Match: #CMPunk (c) vs #ChrisJericho"
+},
+"p538": {
+"504538881": "Undisputed WWE Universal Championship Match: #RomanReigns (c) (w/#PaulHeyman) vs #AJStyles vs #RandyOrton vs #LAKnight",
+"1989216651": "WWE United States Championship Match: #LoganPaul (c) vs #KevinOwens"
+},
+"p543": {
+"334266992": "WWE United States Championship Match: #BigShow (c) проти #JohnCena",
+"1603808720": "World Tag Team Championship Match: #BookerT & #RVD (c) проти  #GarrisonCade & #MarkJindrak проти #DudleyBoyz проти #LaResistance",
+"1093359917": "3-on-2 Handicap Match: #MickFoley & #TheRock проти #Batista, #RandyOrton & #RicFlair",
+"882433852": "Playboy Evening Gown Tag Team Match: #MissJackie & #StacyKeibler проти #Sable & #TorrieWilson",
+"2008605183": "WWE Cruiserweight Championship Cruiserweight Open Match: #ChavoGuerrero (c) (w/Chavo Guerrero Sr.) vs #Tajiri vs #Nunzio vs #Akio vs #ReyMysterio vs #JamieNoble vs #BillyKidman vs #Funaki vs #ShannonMoore vs #UltimoDragon",
+"832464709": "#Goldberg проти #BrockLesnar — Special Referee: #SteveAustin",
+"1451717495": "WWE Tag Team Championship Match: #Rikishi & #Scotty2Hotty (c) vs #JBL & #Faarooq vs #BashamBrothers vs #CharlieHaas & #SheltonBenjamin",
+"2040889005": "WWE Women's Championship Hair vs. Title Match: #Victoria (c) проти #MollyHolly",
+"2102582616": "WWE Championship Match: #EddieGuerrero (c) проти #KurtAngle",
+"975827577": "#Kane проти #Undertaker (w/#PaulBearer)",
+"2026612624": "World Heavyweight Championship Match: #TripleH (c) проти #ChrisBenoit проти #ShawnMichaels"
+},
+"p548": {
+"651100704": "NXT Tag Team Championship Match: #BaronCorbin & #BronBreakker (c) vs #Axiom & #NathanFrazer",
+"187408961": "NXT North American Championship Match: #ObaFemi (c) vs #Dijak vs #JoshBriggs",
+"275581877": "#IzziDame, #JacyJayne & #KianaJames (w/#JazmynNyx) vs #FallonHenley, #KelaniJordan & #TheaHail (w/#AndreChase, #DukeHudson & Riley Osborne)",
+"864992487": "NXT Women's Championship Match: #LyraValkyria (c) vs #RoxannePerez",
+"771170708": "NXT Championship Match: #Смактунов (c) vs #TonyDAngelo (w/#AdrianaRizzo, #ChanningLorenzo & #LucaCrusifino)"
+},
+"p552": {
+"1895056278": "Women's World Championship Match: #RheaRipley (c) проти #BeckyLynch",
+"717476641": "Undisputed WWE Tag Team Championship Ladder Match: #DamianPriest & #FinnBalor (c) проти #RTruth & #TheMiz проти #JohnnyGargano & #TommasoCiampa проти #KofiKingston & #XavierWoods проти #AustinTheory & #GraysonWaller проти #PeteDunne & #TylerBate",
+"714433118": "#Andrade & #ReyMysterio (w/#Carlito, #CruzDelToro, #JoaquinWilde & #ZelinaVega) проти #DominikMysterio & #SantosEscobar (w/#Angel, #Berto & #ElektraLopez)",
+"1831866246": "WWE Intercontinental Championship Match: #Gunther (c) проти #SamiZayn",
+"168279883": "#CodyRhodes & #SethRollins проти #RomanReigns & #TheRock (w/#PaulHeyman)"
+},
+"p558": {
+"634982307": "Falls Count Anywhere Match: #Crush (w/#MrFuji) проти #RandySavage",
+"1646313442": "WWF Women's Championship Match: #AlundraBlayze (c) проти #LeilaniKai",
+"554656465": "WWF Tag Team Championship Match: #TheQuebecers (c) (w/#Raven) проти #MenOnAMission (w/Oscar)",
+"1412227987": "WWF Championship Match: #Yokozuna (c) (w/#MrFuji & #JimCornette) проти #LexLuger — Special Referee: #CurtHennig (Mr. Perfect)",
+"729056967": "Undisputed WWF Intercontinental Championship Ladder Match: #RazorRamon (c) проти #ShawnMichaels (w/Diesel)",
+"778792123": "WWF Championship Match: #Yokozuna (c) (w/#MrFuji & #JimCornette) проти #BretHart — Special Referee: #RoddyPiper"
+},
+"p562": {
+"1016995360": "#DanielBryan проти #TripleH (w/#StephanieMcMahon)",
+"2115611458": "#JohnCena проти #BrayWyatt (w/#ErickRowan & #LukeHarper)",
+"82322896": "#AJLee (c) in Vickie Guerrero Invitational Match — WWE Divas Championship Match",
+"1177476342": "WWE World Heavyweight Championship Match: #RandyOrton (c) проти #Batista проти #DanielBryan"
+},
+"p567": {
+"1036443054": "WWE Raw Women's Championship Match: #BiancaBelair (c) проти #IYOSKY",
+"826595072": "#SethRollins проти #Omos (w/#MVP)",
+"1178293661": "WWE United States Championship Match: #AustinTheory (c) проти #BobbyLashley проти #BronsonReed",
+"1587607274": "WWE SmackDown Women's Championship Match: #RheaRipley (c) проти #ZelinaVega",
+"222448863": "San Juan Street Fight Match: #DamianPriest проти #BadBunny"
+},
+"p571": {
+"1914636294": "Street Fight Match: #RandyOrton & #KevinOwens проти #SoloSikoa & #TamaTonga (w/#PaulHeyman)",
+"152866935": "WWE Women's Championship Match: #Bayley (c) проти #Naomi проти #TiffanyStratton",
+"1424496143": "World Heavyweight Championship Match: #DamianPriest (c) проти #JeyUso",
+"97337540": "WWE Women's Tag Team Championship Match: #Asuka & #KairiSane (c) проти #BiancaBelair & #JadeCargill",
+"1502362974": "Undisputed WWE Championship Match: #CodyRhodes (c) проти #AJStyles"
+},
+"p576": {
+"962257244": "World Tag Team Championship Match: #JeffHardy & #MattHardy (c) проти #LanceCade & #TrevorMurdoch",
+"1539803613": "WWE Women's Championship Match: #Melina (c) проти #MickieJames",
+"234755278": "WWE United States Championship Match: #ChrisBenoit (c) проти #MVP",
+"799689382": "ECW World Championship 3-on-2 Handicap Match: #BobbyLashley (c) проти #ShaneMcMahon & #Umaga & #VinceMcMahon",
+"1719363328": "World Heavyweight Championship Last Man Standing Match: #Undertaker (c) проти #Batista",
+"646520677": "WWE Championship Match: #JohnCena (c) проти #ShawnMichaels проти #Edge проти #RandyOrton"
+},
+"p579": {
+"760391142": "WWE SmackDown Women's Championship Six-pack Elimination Challenge Match: #Natalya проти #BeckyLynch проти #NikkiBella проти #Naomi проти #AlexaBliss проти #Carmella",
+"148020359": "WWE SmackDown Tag Team Championship Tournament Second Chance Match: #JeyUso & #JimmyUso проти #MojoRawley & #ZackRyder",
+"1353652247": "WWE Intercontinental Championship Match: #TheMiz (c) (w/#Maryse) проти #DolphZiggler",
+"297840273": "No Holds Barred Match: #Kane проти #BrayWyatt",
+"2081711984": "WWE SmackDown Tag Team Championship Tournament Final Match: #HeathSlater & #Rhyno проти #JeyUso #JimmyUso",
+"326051989": "WWE World Championship Match: #DeanAmbrose (c) проти #AJStyles"
+},
+"p583": {
+"1780790257": "World Heavyweight Championship Match: #SethRollins (c) проти #DrewMcIntyre",
+"578412260": "Philadelphia Street Fight Match: #AngeloDawkins & #BobbyLashley & #MontezFord (w/#BFab) проти #Akam & #KarrionKross & #Rezar (w/#Scarlett & #PaulEllering) — Special Referee: #BubbaRayDudley",
+"1821887699": "WWE United States Championship Match: #RandyOrton проти #KevinOwens проти #LoganPaul (c) (w/IShowSpeed)",
+"131948705": "WWE Women's Championship Match: #IYOSKY (c) проти #Bayley",
+"1498542944": "Undisputed WWE Universal Championship Bloodline Rules Match: #RomanReigns (c) (w/#PaulHeyman) проти #CodyRhodes"
+},
+"p587": {
+"1189930235": "ECW Championship Match: #JackSwagger (c) проти #Christian",
+"666594996": "I Quit Match: #JeffHardy проти #MattHardy",
+"16197452": "WWE Championship Match: #CodyRhodes #RandyOrton #TedDiBiase (#Legacy) проти #Batista #ShaneMcMahon #TripleH (c)",
+"1198377078": "World Heavyweight Championship Last Chance Last Man Standing Match: #Edge проти #JohnCena (c)"
+},
+"p591": {
+"2006177512": "Women's World Championship Match: #LivMorgan проти #BeckyLynch (c)",
+"855887949": "WWE Intercontinental Championship Match: #ChadGable (w/#Otis) проти #SamiZayn (c) проти #BronsonReed",
+"248542293": "Queen Of The Ring Tournament Final Match: #LyraValkyria проти #NiaJax",
+"1114384528": "King Of The Ring Tournament Final Match: #Gunther проти #RandyOrton",
+"996176294": "Undisputed WWE Championship Match: #CodyRhodes (c) проти #LoganPaul"
+},
+"p1146": {
+"178263197": "#CodyRhodes, #KevinOwens & #RandyOrton vs #SoloSikoa, #TamaTonga & #JacobFatu (w/#TongaLoa) — Six Man Tag Team Match"
+},
+"p620": {
+"667601249": "NXT North American Championship Last Chance Match: #ObaFemi (c) vs #WesLee",
+"94639710": "NXT Women's North American Championship Match: #KelaniJordan (c) vs #SolRuca",
+"1378588311": "NXT Tag Team Championship Match: #Axiom & #NathanFrazer (c) vs #AndreChase & #DukeHudson (w/Riley Osborne & #TheaHail)",
+"253191575": "NXT Women's Championship Match: #RoxannePerez (c) vs #LolaVice",
+"2070071273": "NXT Championship Match: #TrickWilliams (c) vs #ShawnSpears vs #EthanPage vs #JeVonEvans"
+},
+"p632": {
+"1923838094": "WWE Intercontinental Championship Match: #ReyMysterio (c) vs #DolphZiggler",
+"1936402322": "Unified WWE Tag Team Championship Match: #ChrisJericho & #BigShow (c) vs #JTG & #ShadGaspard",
+"351336331": "#Kane vs #TheGreatKhali (w/Ranjin Singh)",
+"698221350": "ECW Championship Match: #Christian (c) vs #WilliamRegal (w/#EzekielJackson & #VladimirKozlov)",
+"712372511": "WWE Championship Match: #RandyOrton (c) vs #JohnCena",
+"1487814116": "World Heavyweight Championship Tables, Ladders & Chairs Match: #JeffHardy (c) vs #CMPunk"
+},
+"p645": {
+"755423057": "Money In The Bank Ladder Match: #Sheamus vs #Kane vs #WadeBarrett vs #SinCara vs #DanielBryan vs #HeathSlater vs #CodyRhodes vs #JustinGabriel",
+"1283255179": "WWE Divas Championship Match: #KellyKelly (c) (w/#EveTorres) vs #BrieBella (w/#NikkiBella)",
+"368318968": "Money In The Bank Ladder Match: #RTruth vs #ReyMysterio vs #AlbertoDelRio vs #EvanBourne vs #TheMiz vs #KofiKingston vs #JackSwagger vs #AlexRiley",
+"30525176": "World Heavyweight Championship Match: #RandyOrton (c) vs #Christian",
+"1839143095": "WWE Championship Match: #JohnCena (c) vs #CMPunk"
+},
+"p671": {
+"1742478849": "Women's World Championship Match: #LivMorgan (c) vs #RheaRipley (w/#DominikMysterio)",
+"1917096415": "WWE Intercontinental Championship Match: #SamiZayn (c) vs #BronBreakker",
+"40776268": "WWE United States Championship Match: #LoganPaul (c) (w/Machine Gun Kelly) vs #LAKnight",
+"919480466": "WWE Women's Championship Match: #Bayley (c) vs #NiaJax",
+"898339612": "#CMPunk vs #DrewMcIntyre — Special Referee: #SethRollins",
+"550413543": "World Heavyweight Championship Match: #DamianPriest (c)  vs #Gunther",
+"1602313125": "Undisputed WWE Championship Bloodline Rules Match: #CodyRhodes (c) vs #SoloSikoa"
+},
+"p713": {
+"566386116": "Undisputed WWE Championship Match: #CodyRhodes (c) vs #KevinOwens",
+"396555343": "WWE Women's Tag Team Championship Match: #AlbaFyre & #IslaDawn (c) vs #BiancaBelair & #JadeCargill",
+"898339612": "Strap Match: #CMPunk vs #DrewMcIntyre",
+"1793966654": "World Heavyweight Championship Match: #Gunther (c) vs #RandyOrton"
+},
+"p719": {
+"1818911732": "NXT Tag Team Championship Match: #AndreChase & #RidgeHolland (c) (w/#DukeHudson, Riley Osborne & #TheaHail) vs #Axiom & #NathanFrazer",
+"1644449685": "NXT Women's North American Championship Match: #KelaniJordan (c) vs #WendyChoo",
+"1539068870": "NXT North American Championship Match: #ObaFemi (c)  vs #TonyDAngelo (w/#ChanningLorenzo, #LucaCrusifino & #AdrianaRizzo)",
+"1139179484": "NXT Women's Championship Match: #RoxannePerez (c) vs #JaidaParker",
+"965064724": "NXT Championship Match: #EthanPage (c) vs #JoeHendry — Special Referee: #TrickWilliams"
+},
+"p758": {
+"898339612": "Hell In A Cell Match: #CMPunk vs #DrewMcIntyre",
+"928020344": "WWE Women's Championship Match: #NiaJax (c) vs #Bayley",
+"1742478849": "Women's World Championship Match: #LivMorgan (c) (w/#DominikMysterio) vs #RheaRipley"
+},
+"p778": {
+"860864754": "NXT North American Championship Spin The Wheel, Make The Deal: Tables, Ladders & Scares Match: #TonyDAngelo (c) vs #ObaFemi",
+"268905250": "Ambulance Match: #AndreChase vs #RidgeHolland",
+"101931122": "NXT Women's North American Championship Spin The Wheel, Make The Deal: Spinner's Choice Match: #KelaniJordan (c) vs #FallonHenley vs #JacyJayne vs #JazmynNyx",
+"160950293": "NXT Championship Spin The Wheel, Make The Deal: Devil's Playground Match: #TrickWilliams (c) vs #EthanPage"
+},
+"p789": {
+"145407141": "#JacobFatu, #SoloSikoa & #TamaTonga (w/#TongaLoa) vs #JeyUso, #JimmyUso & #RomanReigns",
+"1962156805": "WWE Women's Tag Team Championship Match: #BiancaBelair & #JadeCargill (c) vs #ChelseaGreen & #PiperNiven vs #IYOSKY & #KairiSane vs #JakaraJackson & #LashLegend",
+"53153369": "WWE United States Championship Match: #Andrade vs #CarmeloHayes vs #LAKnight (c)"
+},
+"p797": {
+"546247478": "Hardcore Match: #LolaVice vs #JaidaParker — Special Referee: #DawnMarie",
+"398517040": "NXT North American Championship Match: #TonyDAngelo (c) (w/#AdrianaRizzo, #ChanningLorenzo & #LucaCrusifino) vs #Nunzio (w/#TonyMamaluke)"
+},
+"p821": {
+"106022382": "Women's WarGames Match: #CandiceLeRae, #LivMorgan, #NiaJax, #RaquelRodriguez & #TiffanyStratton vs #Bayley, #BiancaBelair, #IYOSKY, #Naomi & #RheaRipley",
+"1830699409": "WWE United States Championship Match: #LAKnight (c) vs #ShinsukeNakamura",
+"594602398": "WWE Intercontinental Championship Match: #BronBreakker (c) vs #Sheamus vs #LudwigKaiser",
+"1551699879": "World Heavyweight Championship Match: #Gunther (c) vs #DamianPriest",
+"788795711": "Men's WarGames Match: #CMPunk & #JeyUso, #JimmyUso, #RomanReigns & #SamiZayn (w/#PaulHeyman) vs #BronsonReed, #JacobFatu, #SoloSikoa, #TamaTonga & #TongaLoa"
+},
+"p834": {
+"655087245": "NXT Championship #1 Contender's Men's Iron Survivor Challenge Match: #EthanPage vs #WesLee vs #NathanFrazer vs #JeVonEvans vs #ObaFemi",
+"546247478": "NXT Underground Match: #LolaVice vs #JaidaParker",
+"118840046": "NXT Tag Team Championship Match: #Axiom & #NathanFrazer (c) vs #MylesBorne & #TavionHeights",
+"717112923": "NXT Championship Match: #TrickWilliams (c) vs #RidgeHolland",
+"1732039410": "NXT Women's Championship #1 Contender's Women's Iron Survivor Challenge Match: #StephanieVaquer vs #Giulia vs #WrenSinclair vs #Zaria vs #SolRuca"
+},
+"p842": {
+"1597791736": "Women's World Championship Match: #LivMorgan (c) vs #IYOSKY",
+"2025547558": "World Heavyweight Championship Match: #Gunther (c) vs #FinnBalor vs #DamianPriest",
+"1593957193": "WWE Women's United States Championship Match: #Michin vs #ChelseaGreen (w/#PiperNiven)",
+"566386116": "Undisputed WWE Championship Match: #CodyRhodes (c) vs #KevinOwens"
+},
+"p869": {
+"1287807685": "NXT Women's Championship Match: #RoxannePerez (c) vs #Giulia",
+"362149226": "NXT Women's North American Championship #1 Contender's Match: #StephanieVaquer vs #CoraJade vs #LolaVice vs #KelaniJordan",
+"1839980276": "NXT Heritage Cup Sudden Death Rules Match: #LexisKing (c) vs #CharlieDempsey (w/#TavionHeights, #MylesBorne & #WrenSinclair)",
+"1811595735": "NXT Championship Match: #TrickWilliams (c) vs #EddyThorpe vs #ObaFemi"
+},
+"p885": {
+"782177434": "World Heavyweight Championship Last Man Standing Match: #AlbertoDelRio (c) (w/Ricardo Rodriguez) vs #BigShow",
+"1893152383": "WWE Tag Team Championship Match: #CodyRhodes & #DamienSandow vs #DanielBryan & #Kane (c)",
+"1143742757": "WWE Championship Match: #CMPunk (c) (w/#PaulHeyman) vs #TheRock"
+},
+"p898": {
+"722014747": "Women's World Championship Match: #NiaJax vs #RheaRipley (c)",
+"1453710405": "WWE Intercontinental Championship Match: #BronBreakker (c) vs #Sheamus",
+"96443051": "World Heavyweight Championship Match: #Gunther (c) vs #JeyUso"
+},
+"p907": {
+"991186561": "WWE Tag Team Championship Two Out Of Three Falls Match: #AlexShelley, #ChrisSabin vs #JohnnyGargano, #TommasoCiampa (c)",
+"566386116": "Undisputed WWE Championship Ladder Match: #CodyRhodes (c) vs #KevinOwens"
+},
+"p914": {
+"1619229912": "ECW Championship Match: #Christian (c) vs #EzekielJackson (w/#WilliamRegal)",
+"1581961385": "WWE United States Championship Match: #MVP vs #TheMiz (c)",
+"833665721": "WWE Championship Match: #RandyOrton vs #Sheamus (c)",
+"161774713": "WWE Women's Championship Match: #MichelleMcCool (c) (w/#Layla) vs #MickieJames",
+"1569829232": "World Heavyweight Championship Match: #ReyMysterio vs #Undertaker (c)"
+},
+"p932": {
+"137255925": "WWE Championship Elimination Chamber Match: #JohnCena vs #KofiKingston vs #RandyOrton vs #Sheamus (c) vs #TedDiBiaseJr vs #TripleH",
+"1576714519": "WWE Intercontinental Championship Match: #DrewMcIntyre (c) vs #Kane",
+"1581961385": "WWE United States Championship Match: #MVP vs #TheMiz (c) (w/#BigShow & #MarkHenry)",
+"1474004766": "World Heavyweight Championship Elimination Chamber Match: #ChrisJericho vs #CMPunk (w/#LukeGallows & #SerenaDeeb) vs #JohnMorrison vs #RTruth vs #ReyMysterio vs #Undertaker (c)"
+},
+"p938": {
+"702855469": "NXT Women's North American Championship Match: #FallonHenley (c) (w/#JacyJayne & #JazmynNyx) vs #StephanieVaquer",
+"2004067912": "NXT Tag Team Championship Match: #Axiom & #NathanFrazer (c) vs #JoshBriggs & #YoshikiInamura",
+"2004236250": "Strap Match: #EddyThorpe vs #TrickWilliams",
+"871611247": "NXT Championship Match: #AustinTheory vs #GraysonWaller vs #ObaFemi (c)",
+"822738708": "NXT Women's Championship Match: #Bayley vs #CoraJade vs #Giulia (c) vs #RoxannePerez"
+},
+"p957": {
+"2005931378": "Elimination Chamber Match: #AlexaBliss vs #Bayley vs #BiancaBelair vs #LivMorgan vs #Naomi vs #RoxannePerez",
+"851627970": "Unsanctioned Match: #KevinOwens vs #SamiZayn",
+"104885959": "Elimination Chamber Match: #CMPunk vs #DamianPriest vs #DrewMcIntyre vs #JohnCena vs #LoganPaul vs #SethRollins"
+},
+"p974": {
+"1406598850": "TNA World Tag Team Championship Match: #Axiom & #NathanFrazer vs #JeffHardy & #MattHardy (c)",
+"2005764443": "NXT Championship Match: #Moose vs #ObaFemi (c)",
+"1143311689": "New York City Street Fight Match: #EthanPage vs #JeVonEvans",
+"1094421355": "NXT Women's Championship and NXT Women's North American Championship Winner Takes All Match: #Giulia vs #StephanieVaquer"
+},
+"p1005": {
+"347734079": "#KingKongBundy (w/#JimmyHart) vs #SDJones",
+"876320587": "#BrutusBeefcake (w/#JohnnyValiant) vs #DavidSammartino (w/#BrunoSammartino)",
+"708268387": "WWF Intercontinental Championship Match: #GregValentine (c) (w/#JimmyHart) vs #TheJunkyardDog",
+"443939005": "WWF Tag Team Championship Match: #BarryWindham & #MikeRotundo (c) (w/#CaptainLouAlbano) vs #NikolaiVolkoff & #TheIronSheik (w/#FreddieBlassie)",
+"1891479922": "Career vs. $15,000 Body Slam Challenge Match: #AndreTheGiant vs #BigJohnStudd (w/#BobbyHeenan)",
+"2049052266": "WWF Women's Championship Match: #LeilaniKai (c) (w/#TheFabulousMoolah) vs #WendiRichter (w/Cyndi Lauper)",
+"949286291": "#HulkHogan & #MrT (w/#JimmySnuka) vs #PaulOrndorff & #RoddyPiper (w/#BobOrton) — Special Referee: Muhammad Ali & #PatPatterson"
+},
+"p1042": {
+"1580197913": "#Vader vs #Goldust (w/#LunaVachon)",
+"1882685104": "#MaxMini, #Mosaic & #Nova vs #Battalion, #ElTorito & #Tarantula — Special Referee: #Sunny",
+"60580525": "WWF Intercontinental Championship Match: #TheRock (c) vs #KenShamrock",
+"630098175": "WWF Tag Team Championship Match: #BillyGunn & #RoadDogg (c) vs #Animal & #Hawk",
+"1698981433": "WWF Championship Casket Match: #ShawnMichaels (c) (w/#Chyna & #TripleH) vs #Undertaker"
+},
+"p1062": {
+"1929476770": "NXT North American Championship Match: #RickySaints (c) vs #EthanPage",
+"1730644300": "NXT Tag Team Championship Match: #Axiom & #NathanFrazer (c) vs #HankWalker & #TankLedger",
+"676304867": "NXT Women's North American Championship Ladder Match: #IzziDame vs #Zaria vs #TheaHail vs #SolRuca vs #LolaVice vs #KelaniJordan",
+"1958767539": "#ChanningLorenzo, #LucaCrusifino & #TonyDAngelo (w/#AdrianaRizzo) vs #DionLennox, #OsirisGriffin & #SaquonShugars (w/#CutlerJames)",
+"1057422044": "NXT Women's Championship Match: #StephanieVaquer (c) vs #JordynneGrace vs #Giulia vs #JaidaParker",
+"665579278": "NXT Championship Match: #ObaFemi (c) vs #TrickWilliams vs #JeVonEvans"
+},
+"p1787": {
+"323847804": "#Gunther (c) vs #JeyUso — WWE World Heavyweight Title Match",
+"2059469754": "#Erik & #Ivar (c) vs #KofiKingston & #XavierWoods — WWE World Tag Team Title Match",
+"390774677": "#LAKnight (c) vs #JacobFatu — WWE United States Title Match",
+"1064250397": "#TiffanyStratton (c) vs #CharlotteFlair — WWE Women’s Title Match",
+"1525546814": "#CMPunk (w/#PaulHeyman) vs #SethRollins vs #RomanReigns — Triple Threat Match"
+},
+"p1794": {
+"1952864754": "#IYOSKY (c) vs #RheaRipley vs #BiancaBelair — WWE Women’s World Title – Triple Threat Match",
+"1567364285": "#BronBreakker (c) vs #FinnBalor vs #Penta vs #DominikMysterio — WWE Intercontinental Title – Fatal Four Way",
+"1860828869": "#LivMorgan & #RaquelRodriguez (c) vs #BeckyLynch & #LyraValkyria — WWE Women’s Tag Team Title Match",
+"1793202172": "#CodyRhodes (c) vs #JohnCena — Undisputed WWE Title Match"
+},
+"p1131": {
+"615119780": "#CMPunk & #SamiZayn vs #BronBreakker & #SethRollins (w/#PaulHeyman) — Tag Team Match",
+"1684132246": "#ZelinaVega (c) vs #ChelseaGreen (w/#AlbaFyre & #PiperNiven) — WWE Women's United States Title Match"
+},
+"p1133": {
+"1649596167": "#SolRuca (c) (w/#Zaria) vs #KelaniJordan — WWE NXT Women's North American Title Match"
+},
+"p1152": {
+"187182386": "#TheNewDay (c) vs #BigCass & #EnzoAmore vs #TheVaudevillains vs #TheClub — WWE Tag Team Title Fatal Four Way Match",
+"1833706397": "#Rusev (c) (w/Lana) vs #TitusONeil — WWE United States Title Match",
+"1071493602": "#RomanReigns (c) vs #SethRollins — WWE World Heavyweight Title Match"
+},
+"p1169": {
+"820232204": "#DominikMysterio (c) (w/#LivMorgan) vs #OctagonJr — WWE Intercontinental Title Match",
+"1761003713": "#LyraValkyria (c) vs #BeckyLynch — WWE Women's Intercontinental Title Last Chance Match",
+"190006959": "#SethRollins (w/#PaulHeyman) vs #LAKnight vs #Andrade vs #Penta vs #ElGrandeAmericano vs #SoloSikoa — Money In The Bank Ladder Match"
+},
+"p1182": {
+"1422282745": "#MarcMero & #Goldust (w/#LunaVachon & #Sable) vs #TheHeadBangers — Tag Team Match",
+"1085351254": "#AhmedJohnson, #KenShamrock & #8Ball, #Chainz & #Skull vs #TheRock & #DLoBrown, #Faarooq, #Kama, #MarkHenry — War of Attrition Ten Man Tag Team Match",
+"2011906442": "#Vader vs #Kane (w/#PaulBearer)",
+"866095065": "#CactusJack, #ChainsawCharlie, #OwenHart & #SteveAustin vs #SavioVega, #BillyGunn & #RoadDogg & #TripleH (w/#Chyna) — No Disqualification Eight Man Tag Team Match"
+},
+"p1200": {
+"361557198": "#Cesaro (c) (w/Aksana) vs #ZackRyder — WWE United States Title Match",
+"1398681426": "#RandyOrton vs #DolphZiggler (w/#VickieGuerrero)",
+"235072915": "#Sheamus (c) vs #AlbertoDelRio (w/#DavidOtunga & Ricardo Rodriguez) — World Heavyweight Title Match",
+"1864578904": "#CMPunk (c) (w/#PaulHeyman) vs #JohnCena — WWE Heavyweight Title Match"
+},
+"p1221": {
+"1157992141": "#SamiZayn vs #KarrionKross (w/#Scarlett)"
+},
+"p1253": {
+"44550891": "(4:40) #RandyOrton (w/Jelly Roll) vs #DrewMcIntyre (w/#LoganPaul)",
+"1320212013": "(24:54) #SoloSikoa (c) (w/#JCMateo, #TallaTonga & #TongaLoa) vs #JimmyUso — WWE United States Title Match",
+"1235830072": "(40:49) #SethRollins (w/#PaulHeyman) vs #LAKnight"
+},
+"p1256": {
+"1391330396": "(28:31) #JacyJayne (c) (w/#FallonHenley & #JazmynNyx) vs #JordynneGrace (w/#BlakeMonroe) — NXT Women's Title Match",
+"29345569": "(01:06:39) #TiffanyStratton (c) vs #TrishStratus — WWE Women's Title Match",
+"690888457": "(01:24:41) #Naomi vs #JadeCargill — No Hold's Barred Match — Special Referee: #BiancaBelair"
+},
+"p1292": {
+"39335685": "#TripleH (c) (w/#Chyna) vs #OwenHart — WWF European Title Match",
+"162901589": "#TheRock (c) (w/The Nation of Domination) vs #KenShamrock — WWF Intercontinental Title Match",
+"360265117": "#Kane (w/#PaulBearer) vs #Undertaker",
+"66116785": "WWF Tag Team Championship #1 Contender's Tag Team Battle Royal: #Bradshaw & #Chainz vs #FlashFunk & #SteveBlackman vs #HenryOGodwinn & #PhineasIGodwinn vs #Mosh & #Thrasher vs #RoadWarriorAnimal & #RoadWarriorHawk (w/#Sunny) vs #Jacques & #Pierre vs #RickyMorton & #RobertGibson vs #BrianChristopher & #ScottTaylor vs #8Ball & #Skull vs #BodaciousBart & #BombasticBob (w/#JimCornette) vs #Recon & #Sniper vs #MiguelPerez & #SavioVega vs #JesusCastillo & #JoseEstrada vs #DLoBrown & #MarkHenry vs #Faarooq & #Kama — 15 Tag Team Battle Royal"
+},
+"p1300": {
+"1494677916": "#JeyUso & #RomanReigns vs #BronBreakker & #BronsonReed (w/#PaulHeyman) — Tag Team Match",
+"1157992141": "#SamiZayn vs #KarrionKross (w/#Scarlett)"
+},
+"p1348": {
+"802750907": "#RomanReigns vs #BronsonReed (w/#PaulHeyman)",
+"957481373": "#DexterLumis & #JoeGacy (c) (w/#UncleHowdy, #ErickRowan & #NikkiCross) vs #AngeloDawkins & #MontezFord (w/#BFab) — WWE Tag Team Title Match"
+},
+"p1384": {
+"521302809": "#JeyUso & #JimmyUso vs #BronBreakker & #BronsonReed (w/#PaulHeyman) — Tag Team Match – Special Referee: #LAKnight"
+},
+"p1394": {
+"1841809676": "#Faarooq & #KenShamrock & #SteveBlackman vs #DLoBrown & #MarkHenry & #TheRock (w/#Kama) — Six Man Tag Team Match",
+"1351740957": "#TripleH (c) (w/#Chyna) vs #OwenHart — WWF European Title Chyna In A Cage Over The Ring Match",
+"1002926154": "#Sable vs #Luna (w/#Goldust) — Evening Gown Match",
+"876413727": "#BillyGunn & #RoadDogg (c) vs #Animal & #Hawk (w/#Sunny) — WWF World Tag Team Title Match",
+"329525739": "#Kane (w/#PaulBearer) vs #Undertaker — Inferno Match"
+},
+"p1463": {
+"1487551074": "#SteveBlackman vs #JeffJarrett (w/#TennesseeLee)",
+"266364340": "#Bradshaw & #TakaMichinoku vs #DickTogo & #MensTeioh & #ShoFunaki (w/#Yamaguchisan) — Three On Two Handicap Match",
+"944600286": "#Vader vs #Kane (w/#PaulBearer) — Mask vs Mask Match",
+"1592666380": "#BillyGunn & #RoadDogg & #TripleH (w/#Chyna & #XPac) vs #DLoBrown & #OwenHart & #TheGodfather (w/#MarkHenry) — Six Man Tag Team Match"
+},
+"p1508": {
+"1200484745": "#CMPunk, #CodyRhodes, #RomanReigns & #JeyUso, #JimmyUso vs #BrockLesnar, #DrewMcIntyre, #BronBreakker, #BronsonReed & #LoganPaul (w/#PaulHeyman) — WarGames Ten Man Tag Team Match"
+},
+"p1539": {
+"1989892038": "Champion vs. Champion Match: #CodyRhodes vs #ObaFemi"
+},
+"p1552": {
+"95881237": "#TripleH (w/#RicFlair) vs #ChrisBenoit vs #ChrisJericho vs #Edge vs #Batista vs #RandyOrton — World Heavyweight Title Elimination Chamber Match (vakant) (Special Referee: #ShawnMichaels)"
+},
+"p1655": {
+"499362088": "#Funaki (c) vs #SpikeDudley vs #Akio vs #ChavoGuerrero vs #ShannonMoore vs #PaulLondon — WWE Cruiserweight Title Six Way Elimination Match (Cruiserweight Open)"
+},
+"p1684": {
+"880357528": "Elimination Chamber Match: #AlexaBliss vs #RheaRipley vs #Asuka vs #KianaJames vs #RaquelRodriguez vs #TiffanyStratton",
+"744963788": "WWE Women's Intercontinental Championship Match: #BeckyLynch (c) vs #AJLee",
+"1312445750": "World Heavyweight Championship Match: #CMPunk (c) vs #FinnBalor",
+"1390992930": "Elimination Chamber Match: #CodyRhodes vs #JeVonEvans vs #LAKnight vs #LoganPaul (w/#AustinTheory & #PaulHeyman) vs #RandyOrton vs #TrickWilliams"
+},
+"p1724": {
+"436868509": "WWE Intercontinental Title Seven Way Ladder Match: #KevinOwens (c) vs #SamiZayn vs #TheMiz vs #DolphZiggler vs #ZackRyder vs #SinCara vs #Stardust",
+"1013988494": "Six Man Tag Team Match: #TheNewDay (#BigE #XavierWoods #KofiKingston) vs #TheLeagueOfNations (#Sheamus #AlbertoDelRio #Rusev) (w/#WadeBarrett)",
+"657313812": "WWE Women's Title Triple Threat Match: #BeckyLynch vs #SashaBanks vs #CharlotteFlair (w/#RicFlair)",
+"686276432": "#TheRock vs #ErickRowan (w/#BraunStrowman & #BrayWyatt)",
+"564662495": "WWE World Heavyweight Title Match: #TripleH (c) (w/#StephanieMcMahon) vs #RomanReigns"
+},
+"p1743": {
+"555477761": "Money in the Bank Ladder Match: #Edge vs #ChrisJericho vs #SheltonBenjamin vs #ChrisBenoit vs #Christian (w/#TysonTomko) vs #Kane",
+"717007477": "WWE Women's Title Match: #TrishStratus (c) vs #ChristyHemme (w/#Lita)",
+"1260433913": "WWE Title Match: #JohnCena vs #JBL (c) w/ #OrlandoJordan",
+"813575556": "World Heavyweight Title Match: #Batista vs #TripleH (c) /w #RicFlair"
+},
+"p1754": {
+"65324080": "Money in the Bank Ladder Match: #CMPunk vs #Finlay (w/Hornswoggle) vs #Kane vs #MarkHenry (w/#TonyAtlas) vs #MVP vs #Christian vs #SheltonBenjamin vs #KofiKingston",
+"924987873": "#ChrisJericho vs  #JimmySnuka, #RickySteamboat & #RoddyPiper (w/#RicFlair) — три проти одного - матч на знищення",
+"178690974": "#Edge (ч) (w/#VickieGuerrero & #ChavoGuerrero) vs #JohnCena vs #BigShow — матч за титул чемпіона світу у важкій вазі"
+},
+"p1771": {
+"69683627": "#JacyJayne (ч) (w/#FallonHenley & #LaineyReid) vs #LolaVice vs #KendalGrey (w/#WrenSinclair) — матч потрійної загрози за титул чемпіонки NXT",
+"1301444525": "#VanityProject (ч) (w/#JacksonDrake) vs #LosAmericanos (w/#ElGrandeAmericano) — матч за командні титули чемпіонів NXT",
+"1019743470": "#MylesBorne (ч) vs #JohnnyGargano (w/#CandiceLeRae) — матч за титул Північноамериканського чемпіона NXT"
+},
+"p1833": {
+"1764284875": "#IrresistibleForces (ч) vs #BrieBella & #Paige (w/#NikkiBella) vs #AlexaBliss & #CharlotteFlair vs #Bayley & #LyraValkyria — фатальна четвірка за титули чемпіонок у командних змаганнях"
+},
+"p1820": {
+"2011434418": "#BrockLesnar (w/#PaulHeyman) vs #ObaFemi",
+"323518087": "#SamiZayn (ч) vs #TrickWilliams (w/#LilYachty) — матч за титул чемпіона США"
+},
+"a123": {
+"1662295226": "Fatal Four Way Match: #AwesomeKong (w/Brandi Rhodes) vs #BrittBaker vs #KylieRae vs #NylaRose",
+"1943899689": "Brother vs. Brother Match: #CodyRhodes (w/Brandi Rhodes) vs #DustinRhodes"
+},
+"a487": {
+"78781775": "Singles Match: #Allie vs #LevaBates (w/#PeterAvalon)",
+"529643766": "Fatal Four Way Match: #AdamPage vs #JimmyHavoc vs #JungleBoy (w/#Luchasaurus) vs #MJF",
+"1372919565": "Singles Match: #CodyRhodes (w/Brandi Rhodes) vs #DarbyAllin"
+},
+"a119": {
+"1183410196": "FTW Championship FTW Rules Match: #JackPerry (c) vs #HOOK",
+"1303638405": "Six Man Tag Team Match: #BulletClubGold (#JayWhite & #JuiceRobinson) & #KonosukeTakeshita (w/#AustinGunn, #ColtenGunn & #DonCallis) vs #TheGoldenElite (#KennyOmega, #KotaIbushi & #AdamPage)",
+"884975686": "Coffin Match: #ChristianCage & #SwerveStrickland (w/#PrinceNana) vs #Sting & #DarbyAllin",
+"1716366093": "Singles Match: #ChrisJericho (w/#SammyGuevara) vs #WillOspreay (w/#DonCallis)",
+"358117890": "AEW World Trios Championship House Rules Match: #HouseOfBlack (#MalakaiBlack, #BrodyKing & #BuddyMatthews) (c) (w/#JuliaHart) vs #TheAcclaimed (#MaxCaster & #AnthonyBowens) & #BillyGunn"
+},
+"a109": {
+"793317709": "Singles Match: #ClaudioCastagnoli (w/#JonMoxley) vs #JoshBarnett",
+"1408392106": "AEW TBS Championship Match: #KrisStatlander (c) vs #JuliaHart (w/#BrodyKing)",
+"78067064": "AEW World Tag Team Championship #1 Contender's Four Way Tag Team Match: #OrangeCassidy & #HOOK vs #TheGunns (#AustinGunn & #ColtenGunn) vs #TheLuchaBrothers (#Penta & #ReyFenix) vs #TheYoungBucks (#MattJackson & #NickJackson) (w/Alex Abrahantes)",
+"1130378912": "Singles Match: #AdamPage vs #SwerveStrickland (w/#PrinceNana)",
+"1143084616": "Six Man Tag Team Match: #ChrisJericho & #KennyOmega & #KotaIbushi vs #DonCallisFamily (#WillOspreay, #KonosukeTakeshita & #SammyGuevara) (w/#DonCallis)"
+},
+"a83": {
+"40119109": "AEW International Championship Match: #RoderickStrong (c) (w/#MattTaven & #MikeBennett) vs #WillOspreay",
+"1759289874": "Unified World Trios Championship Match: #BangBangGang (#JayWhite & #TheGunns (#AustinGunn & #ColtenGunn)) (c) vs #DeathTriangle (#PAC, #Penta & #ReyFenix) (w/Alex Abrahantes)",
+"1610488631": "AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther & #MariahMay) vs #SerenaDeeb",
+"459155523": "IWGP World Heavyweight Championship Eliminator Match: #JonMoxley vs #KonosukeTakeshita (w/#DonCallis)",
+"1256653098": "AEW TBS Championship Match: #WillowNightingale (c) (w/#StokelyHathaway & #KrisStatlander) vs #MercedesMone",
+"187899718": "AEW World Championship Match: #SwerveStrickland (c) (w/#PrinceNana) vs #ChristianCage (w/#Luchasaurus, #NickWayne & #MotherWayne)"
+},
+"a65": {
+"2038259951": "Singles Match: #AnnaJay vs #DeonnaPurrazzo (w/#TayaValkyrie)",
+"473559804": "Fatal Four Way Match: #BuddyMatthews vs #DanteMartin vs #Komander (w/Alex Abrahantes) vs #TheBeastMortos",
+"412630538": "Singles Match: #BigBoomAJ (w/Big Justice & The Rizzler) vs #QTMarshall (w/The Ace of Space Academy)",
+"1405462132": "Singles Match: #BobbyLashley (w/#MVP & #SheltonBenjamin) vs #SwerveStrickland (w/#PrinceNana)",
+"259849051": "AEW World Championship Match: #JonMoxley (c) (w/#MarinaShafir) vs #OrangeCassidy"
+},
+"a713": {
+"1725840653": "International Women's Cup Final Match: #Athena vs #MomoWatanabe (w/#Thekla) vs #Persephone vs #WillowNightingale",
+"269316939": "Singles Match: #BrodyKing vs #DavidFinlay (w/Gedo)",
+"1144009291": "AEW International Championship & NEVER Openweight Championship Match: #KonosukeTakeshita (c) (w/#DonCallis) vs #TomohiroIshii",
+"1062121190": "Singles Match: #GabeKidd (w/#ClarkConnors & #DrillaMoloney) vs #KennyOmega",
+"480563836": "IWGP World Heavyweight Championship Match: #ZackSabreJr (c) (w/Hartley Jackson, #KoseiFujita, Robbie Eagles & Ryohei Oiwa) vs #Ricochet"
+},
+"a46": {
+"1695586892": "Tag Team Match: #DanielGarcia & #NigelMcGuinness (w/#MattMenard) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway)",
+"116831822": "AEW World Tag Team Championship Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) (w/#MVP & #MJF) vs #DustinRhodes & #SammyGuevara",
+"365964819": "AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther) vs #MinaShirakawa",
+"463419119": "Six Man Tag Team Match: #DonCallisFamily (#KonosukeTakeshita, #KyleFletcher & #JoshAlexander) (w/#DonCallis & #LanceArcher) vs #TheParagon (#AdamCole, #KyleOReilly & #RoderickStrong)"
+},
+"a39": {
+"1369685037": "Eight Man Tag Team Match: #DustinRhodes & #SammyGuevara & #TheVonErichs (#MarshallVonErich & #RossVonErich) (w/#KevinVonErich) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #CarlieBravo & #ShawnDean) (w/#AnthonyOgogo & #TrishAdora)",
+"2136399784": "Eight Man Tag Team Match: #BigBoomAJ & #TheConglomeration (#KyleOReilly, #Hologram & #TomohiroIshii) (w/Big Justice & The Rizzler) vs #DonCallisFamily (#LanceArcher & #RPGVice (#TrentBeretta & #RockyRomero) & #Hechicero)",
+"385335379": "Tag Team Match: #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway) vs #TheOutrunners (#TruthMagnum & #TurboFloyd)",
+"1456525365": "AEW TNT Championship Four Way Match: #DanielGarcia (w/#MattMenard) vs #DustinRhodes vs #KyleFletcher (w/#DonCallis) vs #SammyGuevara",
+"100625811": "Tag Team Match: #SwerveStrickland & #WillOspreay (w/#PrinceNana) vs #TheYoungBucks (#MattJackson & #NickJackson)",
+"1677323306": "AEW World Tag Team Championship Triple Threat Tag Team Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) (w/#MJF & #MVP) vs #JetSpeed (#MikeBailey & #KevinKnight) vs #ThePatriarchy (#ChristianCage & #NickWayne) (w/#KipSabian & #MotherWayne)",
+"855905360": "AEW Women's World Championship Match: #ToniStorm (c) (w/#Luther) vs #MercedesMone",
+"928973294": "AEW Continental Championship & AEW International Championship Winner Takes All Match: #KazuchikaOkada (c) (w/#DonCallis) vs #KennyOmega (c) (w/#KotaIbushi)",
+"813936248": "AEW World Championship Texas Death Match: #JonMoxley (c) (w/#MarinaShafir) vs #AdamPage"
+},
+"a32": {
+"1624845155": "Eight Man Tag Team Match: #CRU (#ActionAndretti & #LioRush) & #DonCallisFamily (#Hechicero & #JoshAlexander) (w/#LanceArcher & #RockyRomero) vs #ElDesperado & #YuyaUemura & #TheParagon (#RoderickStrong & #KyleOReilly)",
+"328729845": "Six Man Tag Team Match: #MichaelOku & #JetSpeed (#MikeBailey & #KevinKnight) (w/Amira Blair) vs #TheDemand (#Ricochet, #BishopKaun & #ToaLiona)",
+"1772656346": "Eight Woman Tag Team Match: #HarleyCameron & #KrisStatlander & #QueenAminata & #WillowNightingale vs #MeganBayne & #TriangleOfMadness (#Thekla, #JuliaHart & #SkyeBlue) (w/#PenelopeFord)",
+"434294371": "AEW World Trios Championship Match: #TheOpps (#SamoaJoe, #KatsuyoriShibata & #PowerhouseHobbs) (c) vs #BulletClubWarDogs (#DrillaMoloney, #ClarkConnors & #RobbieX) (w/Gedo)",
+"501687418": "Tag Team Match: #CageNCope (#AdamCopeland & #ChristianCage) vs #Luchasaurus & #KipSabian (w/#MotherWayne)",
+"1965248242": "AEW TNT Championship Match: #KyleFletcher (c) (w/#DonCallis & #LanceArcher) vs #HiromuTakahashi",
+"825852858": "IWGP World Heavyweight Championship Match: #ZackSabreJr (c) vs #NigelMcGuinness (w/#DanielGarcia)",
+"1716470397": "AEW World Tag Team Championship Triple Threat Tag Team Match: #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (c) vs #Brodido (#BrodyKing & #Bandido) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway)",
+"997572148": "AEW Unified Championship Match: #KazuchikaOkada (c) (w/#DonCallis) vs #SwerveStrickland",
+"968013724": "AEW Women's World Championship Match: #ToniStorm (c) vs #Athena (w/#BillieStarkz)",
+"1443136137": "Lights Out Steel Cage Match: #GabeKidd & #TheDeathRiders (#JonMoxley & #ClaudioCastagnoli) & #TheYoungBucks (#MattJackson & #NickJackson) (w/#MarinaShafir & #WheelerYuta) vs #WillOspreay & #HiroshiTanahashi & #DarbyAllin & #GoldenLovers (#KennyOmega & #KotaIbushi)"
+},
+"a23": {
+"123505668": "Singles Match: #DanielGarcia (w/#MarinaShafir) vs #KatsuyoriShibata",
+"408154645": "Six Man Tag Team Match: #Hologram & #TheParagon (#KyleOReilly & #RoderickStrong) vs #TheFratHouse (#ColeKarter, #GriffGarrison & #PrestonVance) (w/#JackedJameson)",
+"343854806": "Tag Team Match: #CageNCope (#AdamCopeland & #ChristianCage) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway)",
+"1503066254": "Singles Match: #BigBill (w/#BryanKeith) vs #EddieKingston",
+"879919532": "Coffin Match: #DarbyAllin vs #JonMoxley (w/#MarinaShafir)"
+},
+"a141": {
+"1307316427": "Tag Team Match: #EddieKingston & #HOOK vs #TheFratHouse (#ColeKarter & #GriffGarrison) (w/#JackedJameson)",
+"185241905": "Tag Team Match: #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway) vs #JetSpeed (#MikeBailey & #KevinKnight)",
+"1731593550": "AEW TNT Championship Match: #KyleFletcher (c) (w/#DonCallis) vs #MarkBriscoe",
+"190843377": "AEW World Tag Team Championship Match: #Brodido (#BrodyKing & #Bandido) (c) vs #DonCallisFamily (#KazuchikaOkada & #KonosukeTakeshita) (w/#DonCallis)",
+"449020287": "I Quit Match: #DarbyAllin vs #JonMoxley (w/#MarinaShafir)"
+},
+"a200": {
+"2130914966": "Singles Match: #EddieKingston vs #ZackGibson (w/James Drake)",
+"1079697906": "Tag Team Match: #DonCallisFamily (#MarkDavis & #RockyRomero) vs #MascaraDorada & #Bandido (w/Alex Abrahantes)",
+"837108981": "AEW World Tag Team Championship Chicago Street Fight Match: #FTR (#DaxHarwood & #CashWheeler) (c) (w/#StokelyHathaway) vs #BangBangGang (#JuiceRobinson & #AustinGunn)",
+"2131576836": "AEW World Championship Four Way Match: #SamoaJoe (c) vs #AdamPage vs #MJF vs #SwerveStrickland (w/#PrinceNana)"
+},
+"a228": {
+"1043000803": "#AndradeElIdolo (w/#DonCallis) vs #AdamPage — The winner received an AEW World Championship match at Revolution 🎶",
+"1282758785": "Mixed Tornado Tag Team Hair vs. Hair Match: #OrangeCassidy and #ToniStorm vs #DeathRiders (#WheelerYuta and #MarinaShafir) — Loser lose hair"
+},
+"a249": {
+"162810950": "Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) (w/#AaronSolo, Big Justice & The Rizzler) vs #TheInfantry (#ShawnDean & #CarlieBravo) (w/Christyan XO, #ShaneTaylor & #TrishAdora)",
+"1969398283": "AEW World Tag Team Championship Match: #FTR (#DaxHarwood & #CashWheeler) (c) (w/#StokelyHathaway) vs #TheYoungBucks (#MattJackson & #NickJackson)",
+"86290957": "Singles Match: #BrodyKing vs #SwerveStrickland (w/#PrinceNana)",
+"1079342581": "Singles Match: #AndradeElIdolo (w/#DonCallis) vs #Bandido",
+"873989778": "AEW World Championship Last Chance Texas Death Match: #MJF (c) vs #AdamPage"
+},
+"a270": {
+"1566951262": "#YoungBucks vs #KonosukeTakeshita & #KazuchikaOkada (w/#DonCallis)",
+"843984275": "#ChrisJericho vs #Ricochet (w/#BishopKaun & #ToaLiona)",
+"90948878": "#FTR (ч) (w/#StokelyHathaway) vs #CageNCope — матч за титули чемпіонів світу у командних змаганнях 5️⃣;"
+},
+"a299": {
+"1223892831": "AEW Women's World Tag Team Championship Five Minute Eliminator Match: #DivineDominion (#MeganBayne & #LenaKross) (c) vs #ZaydaSteel & #VivaVan (w/#ChristopherDaniels)",
+"712495148": "Six Man Tag Team Match: #TheDeathRiders (#ClaudioCastagnoli, #WheelerYuta & #DanielGarcia) (w/#MarinaShafir) vs #TheOpps (#HOOK, #AnthonyBowens & #KatsuyoriShibata)",
+"905745572": "Ten Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #TheConglomeration (#MarkBriscoe, #OrangeCassidy & #RoderickStrong) (w/Big Justice, #HarleyCameron & The Rizzler) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #AnthonyOgogo, #CarlieBravo & #ShawnDean) (w/Christyan XO)",
+"1433706730": "AEW World Tag Team Championship New York Street Fight I Quit Match: #FTR (#DaxHarwood & #CashWheeler) (c) (w/#StokelyHathaway) vs #CageNCope (#AdamCopeland & #ChristianCage)",
+"2081487712": "Men's Owen Hart Foundation Tournament Quarter Final Match: #Bandido vs #SwerveStrickland (w/#PrinceNana)"
+},
+"a327": {
+"174713008": "Men's Owen Hart Foundation Tournament Final Match: #SwerveStrickland (w/#PrinceNana) vs #WillOspreay"
+},
+"a353": {
+"743541571": "Tag Team Match: #TheYoungBucks (#MattJackson & #NickJackson) vs #WillOspreay & #JonMoxley (w/#MarinaShafir)"
+},
+"a390": {
+"244539809": "Eight Man Tag Team Match: #BoomAndDoom (#BigBoomAJ & #QTMarshall) & #TheHurtSyndicate (#BobbyLashley & #SheltonBenjamin) (w/Big Justice) vs #ShaneTaylorPromotions (#ShaneTaylor, #LeeMoriarty, #CarlieBravo & #ShawnDean) (w/Christyan XO & #TrishAdora)",
+"1213134611": "AEW World Championship Match: #KennyOmega (c) (w/#BrandonCutler, #MichaelNakazawa, #MattJackson & #NickJackson) vs #WillOspreay (w/#CallumNewman, #FrancescoAkira & #Henare)"
+},
+"a416": {
+"1665215791": "No Disqualification Match: #BangBangGang (#AceAustin, #ColtenGunn, #AustinGunn & #JayWhite) (w/#JuiceRobinson) vs #TheDogs (#DavidFinlay & #ClarkConnors) & #TheDeathRiders (#WheelerYuta & #DanielGarcia) (w/#MarinaShafir)",
+"275668178": "AEW World Championship Match: #WillOspreay (c) (w/#FrancescoAkira & #MikeBailey) vs #JonMoxley (w/#DanielGarcia, #MarinaShafir & #WheelerYuta)",
+"1157885845": "AEW World Tag Team Championship Ladder Match: #CageNCope (#AdamCopeland & #ChristianCage) (c) vs #FTR (#DaxHarwood & #CashWheeler) (w/#StokelyHathaway) vs #TheYoungBucks (#MattJackson & #NickJackson)",
+"613414208": "AEW International Championship Match: #KazuchikaOkada (c) (w/#DonCallis) vs #TommasoCiampa",
+"384165933": "AEW World Trios Championship Match: #SwerveStrickland & #TheNewLevel (#KofiKingston & #XavierWoods) (c) (w/#PrinceNana) vs #AdamPage & #Brodido (#BrodyKing & #Bandido)",
+"162841428": "AEW World Tag Team Championship #1 Contender's Match: #DarbyAllin & #StevenBorden vs #KyleFletcher & #KevinKnight (w/#DonCallis)",
+"505991003": "AEW National Championship Match: #AndradeElIdolo (c) vs #PAC (w/#MarinaShafir)"
+}
 };

@@ -441,9 +441,17 @@ if (typeof ROYAL_PEOPLE === 'object') for (const v of VIDEOS) {
   if (at.length === x.length) { v.segments = [...v.segments]; at.forEach((i, k) => {
     const [, a, b] = v.segments[i].match(/^(.*?)(\s*(?:[0-9]️?⃣|\p{Extended_Pictographic}️?)\s*;)?$/u); v.segments[i] = `${a}: ${x[k]}${b || ''}`; }); }
 }
+/* Умови, титули, менеджери й рефері, яких автор у рядку матчу не вказав (MATCH_FIX, збирається зі stips.txt).
+   Рядок звіряється дослівно, без часу й номера: щойно його змінять у каналі чи адмінці — діє авторський. */
+const MATCH_CORE = /^(?:\d{1,2}:\d\d(?::\d\d)?\s*[—–-]?\s*)?(?:(?:[0-9]️?⃣)+|🔟)?\s*/;
+function fullMatch(v, s) {
+  const fix = typeof MATCH_FIX === 'object' && MATCH_FIX[vidOf(v)]; if (!fix) return s;
+  const pre = s.match(MATCH_CORE)[0], now = fix[hash(s.slice(pre.length).trim())];
+  return now ? pre + now : s;
+}
 VIDEOS.forEach(v => {
   if (v.title) v.title = camelNames(TITLE_FIX[v.title] || v.title);
-  if (v.segments) v.segments = v.segments.map(tidyText);
+  if (v.segments) v.segments = v.segments.map(s => fullMatch(v, tidyText(s)));
   for (const f of ['title', 'subtitle', 'description']) if (v[f]) v[f] = tidyText(v[f]);
   if (v.quality) v.quality = cleanQuality(v.quality);
   if (v.description && FILE_RE.test(v.description)) v.description = noFileLinks(v.description) || undefined;
