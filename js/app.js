@@ -4083,12 +4083,24 @@ function closeOverlay() {
   updateBack();
 }
 // номер кроку в історії — щоб «Назад» не виводив за межі сайту
-let idx = 0, replacing = false;
-try { history.replaceState({ i: 0 }, ''); } catch (e) {}
+let idx = history.state && history.state.i || 0, replacing = false;      // після перезавантаження номер лишається
+try { history.replaceState({ i: idx }, ''); } catch (e) {}
 function goBack() {
   const open = detail.classList.contains('open');
   if (idx > 0) history.back();
   else location.hash = open ? (TAB_HASH[tab] || '') : '';
+}
+/* Хрестик, Esc і клік повз сторінку закривають усе одразу — до вкладки, з якої почали (Головна, Випуски…), скільки б сторінок не відкрили;
+   крок назад — кнопка «← Назад» і стрілка Telegram / браузера. steps[i] — чи була на кроці i відкрита сторінка. Редактори адміна — крок назад, до того, що правили. */
+const steps = [];
+const markStep = () => { steps[idx] = detail.classList.contains('open'); steps.length = idx + 1; };
+function closeAll() {
+  if (!detail.classList.contains('open')) return;
+  if (/^#(edit-|import)/.test(location.hash)) return goBack();
+  let j = idx - 1; while (j >= 0 && steps[j] !== false) j--;
+  if (j >= 0) return history.go(j - idx);
+  replacing = true;                          // прийшли одразу за посиланням — вкладки під сторінкою в історії нема
+  location.replace(tab === 'ratings' && kSec === 'champs' ? champsHash() : TAB_HASH[tab] || '#');
 }
 function route() {
   const h = decodeURIComponent(location.hash);
@@ -4137,12 +4149,12 @@ window.addEventListener('hashchange', () => {
   if (replacing) { replacing = false; try { history.replaceState({ i: idx }, ''); } catch (e) {} }
   else if (st && typeof st.i === 'number') idx = st.i;
   else { idx++; try { history.replaceState({ i: idx }, ''); } catch (e) {} }
-  route();
+  route(); markStep();
   if (!detail.classList.contains('open')) renderTab();
 });
 
 detail.addEventListener('click', e => {
-  if (e.target === detail || e.target.closest('.close')) { e.preventDefault(); goBack(); return; }
+  if (e.target === detail || e.target.closest('.close')) { e.preventDefault(); closeAll(); return; }
 
   if (current && e.target.closest('[data-pathnext]')) {
     const x = pathInfo(current); if (!isWatched(current)) { setWatched(current, true); render(); }
@@ -4240,7 +4252,7 @@ detail.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (!detail.classList.contains('open')) return;
-  if (e.key === 'Escape') goBack();
+  if (e.key === 'Escape') closeAll();
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     if (current) goNeighbour(e.key === 'ArrowLeft' ? 'prev' : 'next');
   }
@@ -4249,7 +4261,7 @@ if (inTelegram) tg.BackButton.onClick(goBack);
 $('backFab').addEventListener('click', goBack);
 
 setTab(tabOfHash(location.hash));
-route();
+route(); markStep();
 gcHit('/', SITE.name);
 loadChamps();
 loadCloud(() => { renderTab(); if (current) openVideo(current); else if (/^#[pw]-/.test(location.hash)) route(); });
