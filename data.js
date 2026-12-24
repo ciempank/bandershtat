@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798027401806,
+ "updatedAt": 1798087987051,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5165,6 +5165,38 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/2127"
+    }
+   ]
+  },
+  "a505": {
+   "title": "Dynamite — 20.09.2023",
+   "category": "AEW",
+   "date": "2023-09-20",
+   "poster": "posters/aew/507.webp",
+   "link": "https://t.me/c/3010870480/505",
+   "subtitle": "Запис стріму · Grand Slam",
+   "hosts": "Андрєєв Влад, Нікіфоров Влад, Олеже",
+   "quality": "1080p",
+   "description": "Дивились 😠 : AEW Dynamite : Панський Прочухан\n———————————\nAEW Looks 💎 Поділитися з друзями",
+   "segments": [
+    "1️⃣ ROH World Championship & NJPW STRONG Openweight Championship Winner Takes All Match: #EddieKingston (c) vs #ClaudioCastagnoli (c)",
+    "#RoderickStrong у лікарні з #MattTaven та #MikeBennett, приходить #AdamCole",
+    "#ChristianCage та #Luchasaurus звертаються до #DarbyAllin",
+    "2️⃣ Singles Match: #ChrisJericho vs #SammyGuevara",
+    "#SammyGuevara та #ChrisJericho після матчу, виходить #DonCallis",
+    "#MJF та #AdamCole прибувають на арену",
+    "#SammyGuevara та #DonCallis зустрічають #DanielGarcia",
+    "3️⃣ AEW International Championship Match: #JonMoxley (c) vs #ReyFenix",
+    "#SamoaJoe звертається до #MJF",
+    "4️⃣ AEW Women's World Championship Match: #Saraya (c) vs #ToniStorm",
+    "#MJF зустрічає юного прихильника",
+    "5️⃣ AEW World Championship Match: #MJF (c) vs #SamoaJoe",
+    "#SamoaJoe та #MJF після матчу, поруч #AdamCole"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/3010870480/507"
     }
    ]
   }
