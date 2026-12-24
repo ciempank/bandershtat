@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798113370871,
+ "updatedAt": 1798113451568,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -297,6 +297,11 @@ window.CAT_DATA = {
   },
   "ApolloCrews": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/03/Apollo_PROFILE.png"
+  },
+  "TravisScott": {
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/f93c7dd1-057f-44a2-b7d6-a57152289672/djnkxc7-005a25af-47d9-4912-a1f6-6dbb005fd565.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9mOTNjN2RkMS0wNTdmLTQ0YTItYjdkNi1hNTcxNTIyODk2NzIvZGpua3hjNy0wMDVhMjVhZi00N2Q5LTQ5MTItYTFmNi02ZGJiMDA1ZmQ1NjUucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.T4u1NsPzOHbQj3Ltlv29WW6MKpf8CdwaWGPR6F7Qt8E",
+   "born": "1991-04-30",
+   "name": "Travis Scott"
   }
  },
  "videos": {
