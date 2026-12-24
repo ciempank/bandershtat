@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120833121,
+ "updatedAt": 1798121462999,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -2481,9 +2481,17 @@ window.CAT_DATA = {
    "quality": "1080p · 60fps",
    "age": "10+",
    "segments": [
-    "3:55 — 1️⃣ #GraysonWaller vs. #JeyUso",
-    "28:55 — 2️⃣ #DragonLee & #ReyMysterio vs. #KofiKingston & #XavierWoods",
-    "1:08:38 — 3️⃣ #CMPunk vs. #SethRollins"
+    "3:55 — 1️⃣ #GraysonWaller vs #JeyUso",
+    "#AustinTheory та #GraysonWaller нападають на #JeyUso, виходить #Gunther",
+    "#AlphaAcademy та #JeyUso у медпункті",
+    "#LoganPaul на ринзі, виходить #AJStyles",
+    "28:55 — 2️⃣ #DragonLee & #ReyMysterio vs #KofiKingston & #XavierWoods",
+    "#TheJudgmentDay та #AdamPearce бекстейдж",
+    "#CodyRhodes на ринзі: про #JohnCena",
+    "#ChadGable інтерв'ю",
+    "#IyoSky інтерв'ю на ринзі, виходять #BiancaBelair та #RheaRipley",
+    "1:08:38 — 3️⃣ #CMPunk vs #SethRollins Steel Cage Match",
+    "#RomanReigns, #PaulHeyman, #CMPunk та #SethRollins після матчу"
    ],
    "extraLinks": [
     {
