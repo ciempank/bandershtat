@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798115148713,
+ "updatedAt": 1798116921818,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -328,6 +328,9 @@ window.CAT_DATA = {
   },
   "MarcMero": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/39997cad-7165-432c-8d55-c08dc7c7b86a/dmwmlkn-9f45994a-0858-4981-9d1e-09d8e764f2d4.png/v1/fit/w_740,h_912/wwf_marc_mero_by_federationphil_dmwmlkn-375w-2x.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9OTEyIiwicGF0aCI6Ii9mLzM5OTk3Y2FkLTcxNjUtNDMyYy04ZDU1LWMwOGRjN2M3Yjg2YS9kbXdtbGtuLTlmNDU5OTRhLTA4NTgtNDk4MS05ZDFlLTA5ZDhlNzY0ZjJkNC5wbmciLCJ3aWR0aCI6Ijw9NzQwIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmltYWdlLm9wZXJhdGlvbnMiXX0.fl5JdJWysCwvgy8o6NP6Bujoa4KYnziJKYCPxdZt16E"
+  },
+  "BigGuido": {
+   "weight": 159
   }
  },
  "videos": {
