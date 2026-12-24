@@ -1247,9 +1247,9 @@
 .hc-h { justify-content: flex-start; gap: 10px 16px; } .hc-h .sec-more { text-decoration: none; }
 .hc-s { margin-left: auto; padding: 7px 0; border: 0; background: none; color: #a3a7b1; font-size: 13px; font-weight: 700; cursor: pointer; } .hc-s:hover { color: #fff; }
 .hc { --w: 100px; --h: 124px; --o: 250px; display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; } .hc::-webkit-scrollbar { display: none; }
-.hc-i { position: relative; flex: 0 0 var(--o); height: var(--h); overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); text-decoration: none; }
+.hc-i { position: relative; flex: 0 0 var(--o); height: var(--h); overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: #08090c; color: var(--text); text-decoration: none; }
 .hc-i:focus-visible { outline: 2px solid #ffd966; outline-offset: -2px; }
-.hc-b { position: absolute; left: -46px; top: 50%; width: 190px; height: auto; transform: translateY(-50%); opacity: .5; -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 80%); mask-image: linear-gradient(90deg, #000 45%, transparent 80%); }
+.hc-b { position: absolute; left: -46px; top: 50%; width: 190px; height: auto; transform: translateY(-50%); opacity: .32; -webkit-mask-image: linear-gradient(90deg, #000 45%, transparent 80%); mask-image: linear-gradient(90deg, #000 45%, transparent 80%); }
 .hc-i.vac .hc-b { left: 4px; width: calc(min(100%, var(--w)) - 8px); opacity: 1; -webkit-mask-image: none; mask-image: none; }
 .hc-f.ch-p { position: absolute; left: 0; top: 0; width: min(100%, var(--w)); height: 100%; aspect-ratio: auto; border-radius: 0; background: none; box-shadow: none; } .hc-f.ch-p::after { display: none; } .hc-f .ch-ph { display: block; } .hc-f .ch-ini { display: grid; height: 100%; }
 /* команди: без згасання знизу (воно лише для підпису на плакатах), фото до нижнього краю */
