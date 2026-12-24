@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120742009,
+ "updatedAt": 1798120757942,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5477,7 +5477,7 @@ window.CAT_DATA = {
     "#SantosEscobar та #DominikMysterio на ринзі, виходять #ReyMysterio та #LWO",
     "#BiancaBelair та #Naomi бекстейдж",
     "#TheJudgmentDay бекстейдж",
-    "3️⃣ Undisputed WWE Tag Team Championship Six Pack Ladder Match Qualifying Match: #LegadoDelFantasma (#Angel & #Berto) vs #NewCatchRepublic (#PeteDunne & #TylerBate)",
+    "3️⃣ Undisputed WWE Tag Team Championship Qualifying Match: #LegadoDelFantasma (#Angel & #Berto) vs #NewCatchRepublic (#PeteDunne & #TylerBate)",
     "#PaulHeyman, #JimmyUso та #SoloSikoa промо",
     "#AJStyles на ринзі, виходить #LAKnight",
     "#TiffanyStratton відео",
