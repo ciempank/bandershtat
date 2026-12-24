@@ -34,7 +34,7 @@ const GROUPS = ['TeamMexico', 'TeamUSA', 'TheBloodline', 'The946', 'FatalInfluen
   'BulletClubWarDogs', 'CageOfAgony', 'DeathTriangle', 'GoldenLovers', 'HouseOfTorture', 'LosAmericanos', 'LosIngobernablesDeJapon', 'SoCalUncensored', 'StrongHearts', 'TheFratHouse', 'TheGoldenJets', 'TheInfantry', 'TheLethalTwist', 'TheRougeauBrothers', 'TheVendetta', 'TheVonErichs', 'UnboundCo'];
 
 /* Не рестлери: генменеджери, інтерв'юери, коментатори — у ростері окремо, «Інші». */
-const STAFF = ['AdamPearce', 'JackieRedmond', 'VicJoseph', 'NickAldis', 'ReneePaquette', 'TonyKhan', 'JeremyBorash', 'TonySchiavone', 'MichaelCole'];
+const STAFF = ['AdamPearce', 'JackieRedmond', 'VicJoseph', 'NickAldis', 'ReneePaquette', 'TonyKhan', 'JeremyBorash', 'TonySchiavone', 'MichaelCole', 'LilianGarcia', 'JoshMathews', 'JoeyStyles', 'JoelGertner', 'KevinKelly', 'MikeTyson'];
 
 /* Картинки поясів (з wwe.com). Ключ — назва титулу як у базі. Можна правити/додавати. */
 /* TITLE_IMAGES → js/catalog-data.js */
@@ -321,9 +321,14 @@ const NAME_ALIASES = {
   StokelyHathaway: 'Stokely', MalcolmBivens: 'Stokely', TheJackyl: 'DonCallis', Jackyl: 'DonCallis',
   // 24.12.2026: профілі вже були під іншим іменем; TopDolls — описка
   BigBill: 'BigCass', Athena: 'EmberMoon', TopDolls: 'TopDolla', BlackTaurus: 'TheBeastMortos', CJParker: 'JuiceRobinson', VanceArcher: 'LanceArcher', ReneeYoung: 'ReneePaquette',
+  // від власника 24.12.2026
+  Tensai: 'Albert', LordTensai: 'Albert', ATrain: 'Albert', PrinceAlbert: 'Albert', JeffCobb: 'JCMateo', Matanza: 'JCMateo', MatanzaCueto: 'JCMateo', LeifCassidy: 'AlSnow', Avatar: 'AlSnow',
+  // люди з випусків 1998 і 2005 років (24.12.2026)
+  Recon: 'BullBuchanan', Golga: 'Earthquake', LittleGuido: 'Nunzio', MarkCanterbury: 'HenryOGodwinn', Luna: 'LunaVachon', Pantera: 'ElPantera', Aguila: 'EssaRios', PapiChulo: 'EssaRios',
+  RobEckos: 'RobertStone', RobbieE: 'RobertStone', LanceDiamond: 'SimonDiamond', MariaKanellis: 'Maria', TheHeadbangers: 'Headbangers', TheGodwinns: 'Godwinns',
 };
 /* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
-   Учасник — ключ профілю або [ключ, з дати, до дати] (порожньо — без межі). Команди зі складом, що часто мінявся, сюди не вносимо. */
+   Учасник — ключ профілю або [ключ, з дати, до дати, роль] (порожньо — без межі; з роллю, напр. «менеджерка», — лише поява, не матч). Команди зі складом, що часто мінявся, сюди не вносимо. */
 const TEAMS = {
   TheUsos: ['JeyUso', 'JimmyUso'], TheStreetProfits: ['AngeloDawkins', 'MontezFord'], TheNewDay: ['KofiKingston', 'XavierWoods', ['BigE', '', '2022-03-12']],
   DudleyBoyz: ['BubbaRayDudley', 'DVonDudley'], LosGarza: ['Angel', 'Berto'], TheBashamBrothers: ['DannyBasham', 'DougBasham'],
@@ -332,9 +337,10 @@ const TEAMS = {
   BellaTwins: ['BrieBella', 'NikkiBella'], TheIrresistibleForces: ['LashLegend', 'NiaJax'], KabukiWarriors: ['Asuka', 'KairiSane'],
   PrettyDeadly: ['EltonPrince', 'KitWilson'], TheBrawlingBrutes: ['Butch', 'RidgeHolland'], NewAgeOutlaws: ['RoadDogg', 'BillyGunn'],
   IndusSher: ['Sanga', 'VeerMahaan'], CageNCope: ['Edge', 'ChristianCage'], LOD2000: ['RoadWarriorAnimal', 'RoadWarriorHawk'],
+  OTM: ['BroncoNima', 'LucienPrice', ['JaidaParker', '2024-01-09', '', 'менеджерка']],
 };
 const TEAM_LOW = {}; for (const t in TEAMS) TEAM_LOW[t.toLowerCase()] = TEAMS[t];
-const teamOn = (low, date) => (TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? m[0] : m);
+const teamOn = (low, date) => (TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? [m[0], !!m[3]] : [m, false]);   // [ключ, чи менеджер]
 /* Під одним іменем у різні роки виступали різні люди: [ім'я, основний профіль, лише випуски до цієї дати]. */
 const DATED_ALIASES = { sincara: ['Mistico', '2014-01-01'] };   // пізніший Sin Cara — це Hunico
 const tagFor = (raw, v) => { const a = DATED_ALIASES[String(raw).toLowerCase()]; return a && v && v.date && v.date < a[1] ? a[0] : raw; };
@@ -362,8 +368,8 @@ const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'i
   'cathykelly', 'mohamedhassan', 'nattie', 'judgmentday', 'judgementday', 'thedudleyboyz', 'lanight', 'lajnight', 'tricwilliams', 'mollymolly', 'trasher',
   'shofunaki', 'yoshihirotajiri', 'rvd', 'price', 'nima', 'bashambrothers', 'streetprofits', 'newday',
   'warraiders', 'wyattsicks', 'thedisciplesofapocalypse', 'vision', 'mfts', 'irresistibleforces', 'usos', 'thekabukiwarriors', 'thevanityproject',
-  'thejunkyarddog', 'honkytonkman', 'sandman', 'topdolls']);
-const RING_LABEL = { fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster', nikkiash: 'Nikki A.S.H.' };
+  'thejunkyarddog', 'honkytonkman', 'sandman', 'topdolls', 'luna', 'pantera', 'mariakanellis', 'theheadbangers', 'thegodwinns']);
+const RING_LABEL = { atrain: 'A-Train', aguila: 'Águila', fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster', nikkiash: 'Nikki A.S.H.' };
 const RING_THEN = [['Lucha Underground', '2016', 'penta', 'Pentagón Jr.'], ['Lucha Underground', '2016', 'reyfenix', 'Fénix']];
 const ALIAS_KEY = Object.fromEntries(Object.keys(NAME_ALIASES).map(a => [a.toLowerCase(), a]));
 function ringLabel(raw, v) {
@@ -455,11 +461,11 @@ VIDEOS.forEach(v => {
       person(raw).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: inRing.has(low), tags: seen });
     }
     // команда без складу в рядку → учасникам (TEAMS)
-    for (const t of [...seen]) for (const m of teamOn(t, v.date)) {
+    for (const t of [...seen]) for (const [m, mgr] of teamOn(t, v.date)) {
       const ml = aliasLow(m); if (seen.has(ml)) continue;
       seen.add(ml); v._tags.add(ml);
       const tm = String(s).match(TIME_RE);
-      person(m).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: inRing.has(t), tags: seen });
+      person(m).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: inRing.has(t) && !mgr, tags: seen });
     }
   }
   v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
@@ -2581,8 +2587,8 @@ function openWrestler(p) {
     // усе, що видає результати, — в одному блоці, який ховає кнопка «Спойлери» (клас .no-t на панелі)
     if (info) info = `<div class="t-sp">${info}</div><div class="t-sp-n muted-note">Титули, рекорди й статистику сховано, щоб не було спойлерів. <button type="button" class="chip" data-notitles>👁 Показати</button></div>`;
   } else if (TEAM_LOW[p.low]) {               // команда: склад із TEAMS (хто був лише певний час — з роками)
-    info = `<div class="d-h">Склад</div><div class="rels">${TEAM_LOW[p.low].map(m => { const [k, a, b] = [].concat(m), q = person(k), nm = nameLabel(q.raw);
-      return `<a class="rel" href="#w-${esc(q.raw)}"><div class="td-av">${avatarHTML(q, nm)}</div><div><b>${esc(nm)}</b>${a || b ? `<small>${a ? `з ${a.slice(0, 4)}` : ''} ${b ? `до ${b.slice(0, 4)}` : ''}</small>` : ''}</div></a>`; }).join('')}</div>`;
+    info = `<div class="d-h">Склад</div><div class="rels">${TEAM_LOW[p.low].map(m => { const [k, a, b, role] = [].concat(m), q = person(k), nm = nameLabel(q.raw);
+      return `<a class="rel" href="#w-${esc(q.raw)}"><div class="td-av">${avatarHTML(q, nm)}</div><div><b>${esc(nm)}</b>${a || b || role ? `<small>${role ? `${role} ` : ''}${a ? `з ${a.slice(0, 4)}` : ''} ${b ? `до ${b.slice(0, 4)}` : ''}</small>` : ''}</div></a>`; }).join('')}</div>`;
   } else if (!isGroup && !STAFF_SET.has(p.low)) {
     info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
   }
