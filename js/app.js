@@ -3027,6 +3027,104 @@ detail.addEventListener('click', e => {
   detail.querySelectorAll('[data-thp]').forEach(x => { x.hidden = x.dataset.thp !== b.dataset.th; });
 });
 
+/* ---------- «Матчі між собою» в «Порівняти» ----------
+   База js/matches-data.js (генерує tools/h2h/build.py у notes) важить ~0,5 МБ стиснутою, тому вантажиться лише тут.
+   MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
+   M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
+   Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
+const MATCH_DB_V = 'fbe0f123';
+let mdbWait = null, mdbIdx = null;
+const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
+function loadMatchDB() {
+  if (window.MATCH_DB) return Promise.resolve(window.MATCH_DB);
+  return mdbWait ||= new Promise((ok, no) => {
+    const s = document.createElement('script'); s.src = 'js/matches-data.js?v=' + MATCH_DB_V;
+    s.onload = () => window.MATCH_DB ? ok(window.MATCH_DB) : no(); s.onerror = no; document.head.append(s);
+  }).catch(() => { mdbWait = null; throw new Error('db'); });
+}
+function mdbPerson(k) {                       // профіль → людина в базі; нові профілі знаходяться за іменем
+  const D = window.MATCH_DB, w = WRESTLERS[k] || {};
+  if (!mdbIdx) { mdbIdx = new Map(); D.P.forEach((p, i) => p.split('|').forEach(n => { const x = n[0] === '?' ? '' : mnz(n); if (x && !mdbIdx.has(x)) mdbIdx.set(x, i); })); }
+  const find = n => { const x = mnz(n); return x ? mdbIdx.get(x) ?? mdbIdx.get('the' + x) ?? mdbIdx.get(x.replace(/^the/, '')) : null; };
+  if (w.mdb) return find(w.mdb) ?? null;
+  if (D.who[k] != null) return D.who[k] < 0 ? null : D.who[k];
+  for (const n of [w.name, k, ...Object.keys(NAME_ALIASES).filter(a => NAME_ALIASES[a] === k)]) { const i = find(n); if (i != null) return i; }
+  return null;
+}
+/* Те саме з наших кардів: рядки, де вони по різні боки «vs» */
+function cardSides(s, v) {
+  return fightersText(s).replace(/#[\p{L}\p{N}_]+\s*\((?=[^()]*#)/gu, ' (').split(/\bvs\b\.?|проти/i).map(x => {   // «#Команда (#A & #B)» — лише A і B
+    const o = new Set();
+    for (const m of x.matchAll(TAG_RE)) { const l = aliasLow(tagFor(m[1], v)), t = teamOn(l, v.date); if (t.length) t.forEach(y => y[1] || o.add(y[0].toLowerCase())); else o.add(l); }
+    return [...o];
+  }).filter(x => x.length);
+}
+function cardDuels(a, b) {
+  const A = a.toLowerCase(), B = b.toLowerCase(), out = [];
+  for (const v of VIDEOS) {
+    if (!v.date || !v._tags.has(A) || !v._tags.has(B)) continue;
+    for (const s of v.segments || []) {
+      if (!IS_MATCH.test(s) || !/\bvs\b|проти/i.test(s)) continue;
+      const S = cardSides(s, v), i = S.findIndex(x => x.includes(A)), j = S.findIndex(x => x.includes(B));
+      if (i < 0 || j < 0 || i === j || S.flat().length > 16) continue;
+      out.push({ v, S, one: S.length === 2 && S[0].length === 1 && S[1].length === 1 });
+    }
+  }
+  return out;
+}
+const dayDiff = (a, b) => (Date.parse(a) - Date.parse(b)) / 864e5;
+function duels(a, b) {
+  const D = window.MATCH_DB, ia = mdbPerson(a), ib = mdbPerson(b), L = [];
+  if (ia != null && ib != null && ia !== ib) for (const m of D.M) {
+    let sa = -1, sb = -1;
+    for (let i = 4; i < m.length; i++) { if (m[i].includes(ia)) sa = i; if (m[i].includes(ib)) sb = i; }
+    if (sa < 0 || sb < 0 || sa === sb) continue;
+    const [d, ev, fl] = D.E[m[0]], S = m.slice(4), win = m[1] & 7;
+    L.push({ d, ev, ple: !!(fl & 1), tape: !!(fl & 2), win, chg: !!(m[1] & 8), type: D.T[m[2]], title: D.T[m[3]], S: S.map(s => s.map(i => i === ia ? a : i === ib ? b : D.P[i].split('|')[0].replace(/^\?/, ''))),
+      one: S.length === 2 && S[0].length === 1 && S[1].length === 1, who: win === 4 ? '' : sa === 4 ? 'a' : sb === 4 ? 'b' : 'x' });
+  }
+  for (const c of cardDuels(a, b)) {          // наш випуск: підставляємо кнопку й дату ефіру; нема в базі — додаємо рядок
+    const r = L.filter(x => !x.v && x.one === c.one && dayDiff(c.v.date, x.d) >= -1 && dayDiff(c.v.date, x.d) <= (x.tape ? 30 : 2))
+      .sort((x, y) => Math.abs(dayDiff(c.v.date, x.d)) - Math.abs(dayDiff(c.v.date, y.d)))[0];
+    if (r) { r.v = c.v; if (r.tape) { r.d = c.v.date; r.tape = false; } }
+    else L.push({ d: c.v.date, ev: '', v: c.v, ple: c.v.category === 'PLE' || isPPV(c.v), win: -1, type: '', title: '', S: c.S.map(s => s.map(x => x === a.toLowerCase() ? a : x === b.toLowerCase() ? b : x)), one: c.one, who: '?' });
+  }
+  return L.sort((x, y) => y.d.localeCompare(x.d));
+}
+const HOW = ['', 'дискваліфікація', 'відлік', 'здача'];
+function duelRow(r, a, b) {
+  const nm = x => WRESTLERS[x] ? WRESTLERS[x].name : PEOPLE[x] ? nameLabel(PEOPLE[x].raw) : x;
+  const side = s => s.map(x => x === a || x === b ? `<b>${esc(nm(x))}</b>` : esc(nm(x))).join(', ');
+  const res = r.who === '?' ? '<i>переможця ще не вписано</i>' : r.win === 4 ? 'Без переможця'
+    : `Перемога: ${r.one ? `<b>${esc(nm(r.S[0][0]))}</b>` : side(r.S[0])}${HOW[r.win] ? ` · ${HOW[r.win]}` : ''}`;
+  const more = [r.title && r.title !== '*' ? `🏆 ${esc(r.title)}${r.chg ? ' — новий чемпіон' : ''}` : r.title ? '🏆 Титульний матч' : '', esc(r.type)].filter(Boolean).join(' · ');
+  return `<li class="h2-r ${r.who === 'a' || r.who === 'b' ? r.who : 'n'}"><div class="h2-d">${fmtDate(r.d)}${r.tape ? '<span title="Дата зйомки: в ефір вийшло пізніше">зйомка</span>' : ''}</div>
+    <div class="h2-m"><div class="h2-e">${esc(r.v ? r.v.title.replace(/\s*[—–-]\s*\d\d\.\d\d\.\d{4}$/, '') : r.ev)}${r.ple ? '<em>PLE</em>' : ''}</div>
+    ${r.one ? '' : `<div class="h2-s">${r.S.map(side).join(' <u>vs</u> ')}</div>`}<div class="h2-w">${res}</div>${more ? `<div class="h2-t">${more}</div>` : ''}</div>${r.v ? watchLink(r.v) : ''}</li>`;
+}
+const H2_SHOWN = 6;
+function duelsHTML(a, b, open) {
+  const L = duels(a, b), one = L.filter(r => r.one), rest = L.filter(r => !r.one), n = w => one.filter(r => r.who === w).length, wa = n('a'), wb = n('b');
+  const D = window.MATCH_DB, none = [a, b].filter(k => mdbPerson(k) == null), dr = one.filter(r => r.win === 4).length, un = n('?');
+  const note = `<div class="h2-n">За нашими даними: телешоу й PLE WWE, NXT, AEW, WCW, ECW і TNA з 1980 року, без хаус-шоу. Повна історія — до ${fmtDate(D.hist)}, далі дописуємо; за частину років TNA та ECW даних нема.</div>`;
+  if (!L.length) return `<div class="d-h">Матчі між собою</div><div class="muted-note">${none.length ? `Не знайшли в базі матчів: ${esc(none.map(k => WRESTLERS[k].name).join(', '))}.` : 'На ТБ і PLE вони між собою не билися.'}</div>${note}`;
+  if (!open && (saved.noTitles || saved.noSpoilers)) return `<div class="d-h">Матчі між собою · ${L.length}</div><button type="button" class="chip h2-open">👁 Показати рахунок і переможців</button>`;
+  const list = (R, id) => `<ul class="h2-l" data-n="${id}">${R.map((r, i) => duelRow(r, a, b).replace('<li ', i >= H2_SHOWN ? '<li hidden ' : '<li ')).join('')}</ul>${R.length > H2_SHOWN ? `<button type="button" class="chip h2-all">Показати всі · ${R.length}</button>` : ''}`;
+  return `<div class="d-h">Матчі між собою</div>
+    ${one.length ? `<div class="cmp-score h2-sc"><b class="${wa > wb ? 'lead' : ''}">${wa}</b><span>сам на сам${dr ? `<small>без переможця: ${dr}</small>` : ''}${un ? `<small>ще не вписано: ${un}</small>` : ''}</span><b class="${wb > wa ? 'lead' : ''}">${wb}</b></div>${list(one, 'one')}`
+      : '<div class="muted-note">Сам на сам на ТБ і PLE не билися.</div>'}
+    ${rest.length ? `<details class="h2-x"><summary>Командні та на трьох і більше · ${rest.length}</summary><div class="h2-n">У рахунок не входять.</div>${list(rest, 'rest')}</details>` : ''}${note}`;
+}
+function fillDuels(a, b, open) {
+  const put = h => { const x = $('h2h'); if (x && x.dataset.a === a && x.dataset.b === b) x.innerHTML = h; };
+  loadMatchDB().then(() => put(duelsHTML(a, b, open))).catch(() => put('<div class="d-h">Матчі між собою</div><div class="muted-note">Не вдалося завантажити матчі. Перевір інтернет і відкрий порівняння ще раз.</div>'));
+}
+document.addEventListener('click', e => {
+  const x = e.target.closest('#h2h'); if (!x) return;
+  if (e.target.closest('.h2-open')) fillDuels(x.dataset.a, x.dataset.b, true);
+  const all = e.target.closest('.h2-all'); if (all) { all.previousElementSibling.querySelectorAll('li[hidden]').forEach(l => { l.hidden = false; }); all.remove(); }
+});
+
 /* ---------- Порівняння 1 на 1 ---------- */
 function cmpPicker(a, b, side) {
   const other = side === 'a' ? b : a;
@@ -3122,6 +3220,8 @@ function openCompare(a, b) {
       : `<div class="muted-note">У каталозі поки немає сегментів, де вони разом.</div>`;
 
     body = `
+      <section id="h2h" class="h2h" data-a="${esc(a)}" data-b="${esc(b)}"><div class="d-h">Матчі між собою</div><div class="muted-note">Завантажую матчі…</div></section>
+      <div class="d-h">Показники</div>
       <div class="cmp-score"><b class="${sa > sb ? 'lead' : ''}">${sa}</b><span>перевага за показниками</span><b class="${sb > sa ? 'lead' : ''}">${sb}</b></div>
       <div class="cmp-table">${rows}</div>
       ${sharedHTML}`;
@@ -3137,6 +3237,7 @@ function openCompare(a, b) {
       <div class="body">${body}</div>
     </div>`;
   showOverlay();
+  if (A && B) fillDuels(a, b);
   const inp = $('cmpSearch');
   if (inp) inp.addEventListener('input', () => {
     const box = $('cmpPick');
@@ -3659,6 +3760,7 @@ function openWrestlerEditor(arg) {
         <label>Вага, кг<input id="ewW" type="number" value="${esc(w.weight || '')}"></label>
       </div>
       <label>Cagematch<input id="ewCage" value="${esc(w.cagematch || '')}" placeholder="https://www.cagematch.net/…"></label>
+      <label>Ім'я в базі матчів (лише якщо «Матчі між собою» не знаходять або плутають з тезкою)<input id="ewMdb" value="${esc(w.mdb || '')}" placeholder="напр. Bob Orton Jr."></label>
       <label>Родина та зв'язки (кожен з нового рядка: Ім'я — хто)<textarea id="ewLinks" rows="4" placeholder="Rey Mysterio — батько">${esc(parseLinks(w.links).map(x => `${x.name} — ${x.role}`).join('\n'))}</textarea></label>
       <div class="d-hint">У другої людини зв'язок з'явиться сам. Щоб прибрати зовсім — прибери в обох профілях.</div>
       <label>Титули (назва · скільки разів)</label>
@@ -3688,7 +3790,7 @@ function openWrestlerEditor(arg) {
     if (isNew && WRESTLERS[k]) return admMsg($('ewMsg'), 'err', 'Профіль з таким ім\'ям уже є — відкрий його і натисни «Редагувати».');
     const num = id => { const n = parseInt(fval(id), 10); return n > 0 ? n : ''; };
     const f = { name, photo: fval('ewPhoto'), brand: fval('ewBrand'), from: fval('ewFrom'), born: fval('ewBorn'), debut: fval('ewDebut'), died: fval('ewDied'),
-      height: num('ewH'), weight: num('ewW'), cagematch: fval('ewCage'), links: parseLinks($('ewLinks').value).map(x => `${x.name} — ${x.role}`).join('; '), titles: readRows('ewTitles'), awards: readRows('ewAwards') };
+      height: num('ewH'), weight: num('ewW'), cagematch: fval('ewCage'), mdb: fval('ewMdb'), links: parseLinks($('ewLinks').value).map(x => `${x.name} — ${x.role}`).join('; '), titles: readRows('ewTitles'), awards: readRows('ewAwards') };
     const badLink = $('ewLinks').value.split(/[;\n]/).find(x => x.trim() && !parseLinks(x).length);
     if (badLink) return admMsg($('ewMsg'), 'err', `Не зрозумів зв'язок «${esc(badLink.trim())}». Потрібно: Ім'я — хто.`);
     // різниця з поточними даними: змінене → значення, очищене → null

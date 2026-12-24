@@ -654,6 +654,15 @@
   .cmp-score b { font-size: 28px; font-weight: 900; color: var(--muted); min-width: 40px; text-align: center; }
   .cmp-score b.lead { color: var(--ok); }
   .cmp-score span { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; font-weight: 700; }
+  /* «Матчі між собою» */
+  .h2h { margin-bottom: 22px; } .h2h > .d-h, .h2h + .d-h { margin-bottom: 8px; } .h2-sc span { text-align: center; } .h2-sc small { display: block; font-size: 11px; font-weight: 500; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+  .h2-l { list-style: none; margin: 10px 0; padding: 0; }
+  .h2-r { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 9px 10px; border-bottom: 1px solid var(--line); border-left: 3px solid transparent; border-right: 3px solid transparent; font-size: 14px; }
+  .h2-r[hidden] { display: none; } .h2-r.a { border-left-color: var(--ok); } .h2-r.b { border-right-color: var(--ok); }
+  .h2-d { color: var(--muted); font-size: 12px; } .h2-d span { display: block; font-size: 11px; opacity: .8; }
+  .h2-e { font-weight: 800; } .h2-e em { font-style: normal; font-size: 10px; font-weight: 800; margin-left: 6px; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--line); color: var(--muted); vertical-align: 1px; }
+  .h2-s, .h2-t { color: var(--muted); font-size: 12px; line-height: 1.4; } .h2-s b { color: var(--text); } .h2-s u { text-decoration: none; opacity: .7; } .h2-w i { color: var(--muted); font-style: normal; }
+  .h2-n { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 8px 0; } .h2-x { margin-top: 12px; } .h2-x summary { cursor: pointer; font-weight: 800; padding: 8px 0; }
   .cmp-table { margin-top: 10px; }
   .cmp-row { display: grid; grid-template-columns: 1fr minmax(110px, 1.2fr) 1fr; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .cl { text-align: center; color: var(--muted); font-size: 12px; }
