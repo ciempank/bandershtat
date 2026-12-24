@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798113939612,
+ "updatedAt": 1798114047079,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -317,6 +317,9 @@ window.CAT_DATA = {
   },
   "Samu": {
    "photo": "https://wrestlingprofiles.com/wp-content/uploads/2026/08/Samu.webp"
+  },
+  "Rosey": {
+   "photo": "https://i.namu.wiki/i/jEVQ83KB6KFfy4rZFS3RfwL_A9G2DWT5Uo4VEhcVeB5OjpSxsb9zVsD3Poa2m8iENg3SI9dZwOHRybJ5V0DYzA.webp"
   }
  },
  "videos": {
