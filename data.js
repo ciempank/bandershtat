@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798120258415,
+ "updatedAt": 1798120405346,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5439,6 +5439,16 @@ window.CAT_DATA = {
    "subtitle": "Королівська Битва",
    "poster": "https://image.tmdb.org/t/p/original/eJ8IpyW5pWxmQWZioVvDwgHBSWV.jpg",
    "loc": "state-farm-stadium"
+  },
+  "2027-04-11-macn4c": {
+   "title": "Wrestlemani 43",
+   "cat": "PLE",
+   "date": "2027-04-11",
+   "time": "00:00",
+   "tz": "ny",
+   "subtitle": "Реслманія 43",
+   "poster": "https://www.wwe.com/f/styles/og_image/public/2026/12/20261214_WM43_DATE_Announcement_16x9.jpg",
+   "loc": "@riyadh"
   }
  },
  "arenas": {
