@@ -676,8 +676,8 @@
   .h2-f { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; text-align: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); } .h2-f .th-w { background: #3a3e4a; flex: none; margin: 4px calc(50% - 60px) 0; }
   .h2-t { font-size: 13px; line-height: 1.4; color: var(--muted); } .h2-t.gold { color: #e6c25a; font-weight: 700; } .h2-t.gold b { margin-left: 8px; padding: 1px 7px; border-radius: 5px; background: rgba(230,194,90,.18); font-size: 12px; white-space: nowrap; }
   .h2-n { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 8px 0; } .h2-x { margin-top: 12px; } .h2-x summary { cursor: pointer; font-weight: 800; padding: 8px 0; }
-  .h2-was { display: block; margin-top: 6px; font-size: 13px; font-weight: 500; line-height: 1.4; } .h2-was[hidden] { display: none; }
-  .h2-was > summary { display: grid; place-items: center; width: 44px; height: 30px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--muted); cursor: pointer; list-style: none; }
+  .h2-was { display: inline; font-size: 13px; font-weight: 500; line-height: 1.4; } .h2-was[hidden] { display: none; }
+  .h2-was > summary { display: inline-grid; place-items: center; width: 40px; height: 26px; margin-left: 8px; vertical-align: middle; box-sizing: border-box; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--muted); cursor: pointer; list-style: none; }
   .h2-was > summary::-webkit-details-marker { display: none; } .h2-was > summary:hover, .h2-was[open] > summary { color: var(--text); border-color: var(--muted); }
   .h2-was > summary::after { content: ''; width: 8px; height: 8px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; } .h2-was[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
   .h2-wi { margin-top: 10px; font-size: 14px; line-height: 1.45; color: var(--text); }
