@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798113451568,
+ "updatedAt": 1798113550252,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -626,12 +626,19 @@ window.CAT_DATA = {
    "quality": "1080p · 30fps",
    "age": "10+",
    "segments": [
-    "5:38 — 1️⃣ #Christian vs. #EzekielJackson",
-    "26:01 — 2️⃣ #MVP vs. #TheMiz",
-    "45:38 — 3️⃣ #RandyOrton vs. #Sheamus",
-    "1:09:01 — 4️⃣ #MichelleMcCool vs. #MickieJames",
-    "1:22:38 — 5️⃣ #ReyMysterio vs. #Undertaker",
-    "1:44:01 — Королівська Битва"
+    "5:38 — 1️⃣ #Christian vs #EzekielJackson",
+    "#RandyOrton та #CodyRhodes бекстейдж",
+    "26:01 — 2️⃣ #MVP vs #TheMiz",
+    "#ChrisJericho та #BigShow бекстейдж, підходить #RTruth",
+    "#RandyOrton та #TedDiBiase бекстейдж",
+    "45:38 — 3️⃣ #RandyOrton vs #Sheamus",
+    "#RandyOrton, #CodyRhodes, #TedDiBiaseJr та #Sheamus після матчу",
+    "#MichelleMcCool промо перед матчем",
+    "1:09:01 — 4️⃣ #MichelleMcCool vs #MickieJames",
+    "#MickieJames, #MichelleMcCool та #Layla після матчу: торт",
+    "1:22:38 — 5️⃣ #ReyMysterio vs #Undertaker",
+    "#ShawnMichaels, #Kane та #TripleH бекстейдж",
+    "1:44:01 — Королівська Битва: #Batista vs #BethPhoenix vs #BigShow vs #Carlito vs #ChrisJericho vs #ChrisMasters vs #CMPunk vs #CodyRhodes vs #DolphZiggler vs #DrewMcIntyre vs #Edge vs #EvanBourne vs #TheGreatKhali vs #JackSwagger vs #JohnCena vs #JohnMorrison vs #JTG vs #Kane vs #KofiKingston vs #MarkHenry vs #MattHardy vs #TheMiz vs #MVP vs #RTruth vs #ShawnMichaels vs #SheltonBenjamin vs #TedDiBiaseJr vs #TripleH vs #YoshiTatsu vs #ZackRyder"
    ],
    "extraLinks": [
     {
