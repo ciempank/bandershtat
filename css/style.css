@@ -1099,7 +1099,8 @@
 .wp.has-rel { grid-template-columns: 300px minmax(0, 1fr) 236px; grid-template-areas: "ph info rel" "ph aw aw" "ph last last"; }
 .wp-photo { grid-area: ph; position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
 .wp-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; } .wp-photo .initials { font-size: 72px; }
-.wp-tags { grid-area: tags; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding-top: 12px; } .wp-tags .tag { margin: 0; }
+.wp-side { grid-area: tags; min-width: 0; padding-top: 12px; display: grid; gap: 12px; } .wp-side .wp-path { justify-content: center; }
+.wp-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } .wp-tags .tag { margin: 0; }
 .wp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(14,15,19,.96) 0%, rgba(14,15,19,.82) 18%, rgba(14,15,19,.35) 38%, transparent 56%); animation: wpDark 1s ease .35s both; }
 .wp-photo img { animation: wpZoom 1.5s cubic-bezier(.2,.7,.2,1) both; transform-origin: 50% 20%; }
 /* накладка того ж розміру, що й фото: ім'я тримається його низу, навіть коли права колонка вища */
@@ -1121,7 +1122,7 @@
 .wp-share { position: absolute; top: 17px; right: 66px; z-index: 2; height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(0,0,0,.45); color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1; cursor: pointer; }
 .wp-share:hover { border-color: var(--accent); } .wp .close { top: 17px; right: 18px; }
 .wpanel .body { padding: 6px 28px 26px; }
-@media (min-width: 901px) { .wp-tags { grid-area: ph; align-self: start; margin-top: 400px; } .wp:not(.many-rel):has(.wp-tags) .wp-last { margin-bottom: 34px; } }   /* 400 — висота фото (300 × 4/3) */
+@media (min-width: 901px) { .wp-side { grid-area: ph; align-self: start; margin-top: 400px; } .wp:not(.many-rel):has(.wp-tags):not(:has(.wp-path)) .wp-last { margin-bottom: 34px; } }   /* 400 — висота фото (300 × 4/3) */
 /* праворуч від фото лише зріст / вага / звідки / дебют (ні нагород каналу, ні родини) — по центру вільного місця, а не під самим верхом */
 @media (min-width: 601px) {
   .wp:not(:has(.wp-aw, .wp-rel)) { grid-template-rows: 1fr auto auto; }
@@ -1147,12 +1148,13 @@
 @media (max-width: 900px) and (min-width: 601px) { .wp, .wp.has-rel, .wp.many-rel { grid-template-columns: 250px minmax(0, 1fr); column-gap: 22px; padding: 20px 20px 0; grid-template-areas: "ph info" "tags info" "aw aw" "last last" "rel rel"; grid-template-rows: auto; }
   .wp.has-rel .wp-rel { padding-top: 0; } .wp.has-rel .wp-rel .d-h { margin-top: 22px; } .wp-info, .wp.has-rel .wp-info { padding: 52px 0 0; } .wpanel .body { padding: 6px 20px 24px; } }
 @media (max-width: 600px) {
-  .wp, .wp.has-rel, .wp.many-rel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto auto auto; padding: 0; column-gap: 0; grid-template-areas: "name" "facts" "aw" "last" "rel"; }
-  .wp-photo { grid-area: 1 / 1 / 3 / 2; width: 100%; aspect-ratio: auto; height: min(132vw, 78vh); height: min(132vw, 78svh); border-radius: 0; box-shadow: none; }
+  .wp, .wp.has-rel, .wp.many-rel { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto auto auto auto auto; padding: 0; column-gap: 0; grid-template-areas: "name" "facts" "path" "aw" "last" "rel"; }
+  .wp-photo { grid-area: 1 / 1 / 4 / 2; width: 100%; aspect-ratio: auto; height: min(132vw, 78vh); height: min(132vw, 78svh); border-radius: 0; box-shadow: none; }
   .wp-photo:has(.initials) { height: 92vw; } .wp-photo .initials { font-size: 108px; padding-bottom: 34vw; }
   .wp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--card) 0%, rgba(24,26,33,.94) 22%, rgba(24,26,33,.72) 42%, rgba(24,26,33,.12) 70%, transparent 82%); }
   .wp-over { grid-area: name; align-self: end; aspect-ratio: auto; padding: 0 16px; align-items: stretch; text-align: left; }
   .wp-info, .wp.has-rel .wp-info { grid-area: facts; position: relative; z-index: 1; padding: 0 16px 8px; animation: wpUp .7s ease .6s both; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+  .wp-side { display: contents; } .wp-side .wp-path { grid-area: path; position: relative; z-index: 1; margin: 0 16px 8px; animation: wpUp .7s ease .6s both; }
   .wp-tags { grid-area: name; align-self: start; justify-self: start; z-index: 1; padding: 17px 120px 0 14px; justify-content: flex-start; }
   .wpanel .w-name { font-size: 34px; } .wp-age { margin-top: 6px; justify-content: flex-start; } .wp-age small, .wp-f small, .wp-f span { color: #d2d5dc; }
   .wp-info { padding-top: 10px !important; } .wp-nums { gap: 8px 26px; } .wp-f b { font-size: 18px; }
@@ -1166,7 +1168,7 @@
 @keyframes wpDark { from { opacity: 0; } to { opacity: 1; } }
 @keyframes wpZoom { from { transform: scale(1.08); } to { transform: none; } }
 @keyframes wpUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .wp-photo::after, .wp-photo img, .wp-over, .wp-info { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .wp-photo::after, .wp-photo img, .wp-over, .wp-info, .wp-side .wp-path { animation: none !important; } }
 /* «×3» після назви титулу — біла плашка на темному: золотою лишається тільки сума групи, щоб не плуталися */
 .tb-n, .ach b, .ach.noimg b { padding: 3px 6px; border-radius: 999px; background: rgba(8,9,12,.82); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; text-shadow: none; }
 /* text-box обрізає порожнечу шрифту над і під цифрами — вони рівно посередині рамки в будь-якому шрифті */

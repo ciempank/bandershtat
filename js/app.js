@@ -2603,8 +2603,9 @@ function openWrestler(p) {
     <a class="alt" href="#" data-filter="${esc(p.low)}">Показати всі випуски в каталозі · ${c.eps}</a>`
     : '<div class="muted-note">У каталозі поки немає випусків з цим рестлером.</div>';
 
+  let pathBtn = '';   // «Дивитися по порядку»: на ПК — під брендом, на телефоні — під фактами
   if (c.eps > 1) { const n = pathList(p).filter(isWatched).length;
-    facts += `<a class="wp-path" href="${esc(pathHash(p))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Дивитися по порядку<small>${c.eps} ${pEp(c.eps)}${n ? ` · переглянуто ${n}` : ''}</small></span></a>`; }
+    pathBtn = `<a class="wp-path" href="${esc(pathHash(p))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Дивитися по порядку<small>${c.eps} ${pEp(c.eps)}${n ? ` · переглянуто ${n}` : ''}</small></span></a>`; }
   // шапка: фото плавно темніє знизу, ім'я й вік — поверх нього; решта даних на ПК праворуч, на телефоні теж поверх фото на всю ширину (css .wp)
   const rel = w ? relationsHTML(WKEY[p.low]) : '', relN = w ? relationsOf(WKEY[p.low]).length : 0;
   const tags = [isGroup ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
@@ -2615,7 +2616,7 @@ function openWrestler(p) {
         <div class="wp-photo">${avatarHTML(p, name)}</div>
         <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
         <div class="wp-info">${facts}</div>
-        ${tags.length ? `<div class="wp-tags">${tags.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}
+        ${tags.length || pathBtn ? `<div class="wp-side">${tags.length ? `<div class="wp-tags">${tags.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
         ${rel ? `<div class="wp-rel">${rel}</div>` : ''}
         ${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
