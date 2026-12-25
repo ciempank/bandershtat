@@ -1,0 +1,63 @@
+/* «Засвітка»: світло кольору відкритого шоу, поява карток і кнопка вимкнення внизу. Стилі — кінець css/style.css, картинки — posters/site/leak.
+   Стан бере з app.js (tab, activeCat, VIDEOS, WRESTLERS…); якщо чогось нема — лишається темно-червоне світло. */
+(() => {
+  const R = document.documentElement, $q = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)'), on = () => R.dataset.look === 'leak';
+  // [колір світла r,g,b, бік: l — зліва, r — справа, b — з обох]
+  const T = { home: ['178,16,18', 'l'], Raw: ['226,26,22', 'l'], SmackDown: ['44,146,240', 'r'], 'Безкоштовно': ['26,168,88', 'r'], PLE: ['136,52,236', 'b'], NXT: ['236,158,16', 'l'],
+    AEW: ['158,164,176', 'r'], 'Класика': ['222,98,18', 'l'], legend: ['128,48,214', 'l'], 'Спецвипуски': ['230,92,36', 'b'], 'Lucha Underground': ['214,34,84', 'r'], roster: ['168,14,20', 'r'], ratings: ['190,20,18', 'l'] };
+  document.body.insertAdjacentHTML('beforeend', '<div class="lk-fx" aria-hidden="true"><div class="lk-side lk-sl"><u></u></div><div class="lk-side lk-sr"><u></u></div><div class="lk-film"></div><div class="lk-burn"><u></u></div></div>');
+  const byBrand = b => T[b] ? b : /^legend|легенд|зала слави/i.test(b || '') ? 'legend' : null;
+  function page() {   // що видно у списку під відкритою карткою
+    if (tab === 'videos') return T[activeCat] ? activeCat : 'home';
+    if (tab === 'roster') { const c = $q('#rFilters .chip.active'); return byBrand(c && c.textContent.trim()) || 'roster'; }
+    if (tab === 'ratings') return kSec === 'champs' && T[kChOrg] ? kChOrg : 'ratings';
+    return 'home';
+  }
+  function open() {   // бренд відкритого випуску чи рестлера
+    if (!detail.classList.contains('open')) return null;
+    let h = location.hash, m; try { h = decodeURIComponent(h); } catch (e) {}
+    if ((m = h.match(/^#(?:pv-[^-]+-[amp]|v)-(.+)$/))) { const v = VIDEOS.find(x => x._id === m[1]); return v ? T[v.category] ? v.category : byBrand((v.categories || [])[0]) || page() : null; }
+    if ((m = h.match(/^#p-([^-]+)/) || h.match(/^#w-(.+)$/))) { const p = PEOPLE[aliasLow(m[1])], w = p && WRESTLERS[WKEY[p.low]]; return byBrand(w && w.brand) || 'home'; }
+    return null;
+  }
+  let cur = '', base = '', raf = 0;
+  function sweep(t) {
+    if (!on() || calm.matches) return;
+    document.querySelectorAll('.lk-sweep').forEach(x => x.remove());
+    const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'lk-sweep' + (t[1] === 'r' ? ' rev' : ''); d.innerHTML = '<u></u>'; document.body.append(d); d.addEventListener('animationend', e => { if (e.animationName === 'lkHold') d.remove(); });
+  }
+  function apply() {
+    raf = 0; let b, k; try { b = page(); k = open() || b; } catch (e) { b = k = 'home'; }
+    const pageKey = tab + '|' + b, moved = base && pageKey !== base && !detail.classList.contains('open'); base = pageKey;
+    if (k !== cur) { cur = k; const t = T[k]; R.style.setProperty('--lk', t[0]); R.dataset.side = t[1]; R.dataset.light = k; }
+    if (moved) sweep(T[k]);
+    document.querySelectorAll('.hb-tile').forEach(x => { if (x._g) return; x._g = 1; const n = (x.querySelector('.hb-name') || x).textContent.trim().toLowerCase(), g = Object.keys(T).find(z => n.startsWith(z.toLowerCase())); if (g) x.style.setProperty('--glow', T[g][0]); });
+  }
+  const ask = () => { raf = raf || requestAnimationFrame(apply); };
+  // картки з'являються, коли до них догортали
+  const SEL = '.hb-tile, .sf, .item, .hc-i, .sch-i, .td-item, .sec-h, .section-h, .k-list li, .roster > *, .pt-i, .pt-y';
+  let seen = new Set(), n = 0, t0 = 0;
+  const key = e => e.className.split(' ')[0] + (e.closest('.pane, #detail') || {}).id + e.textContent.slice(0, 70);
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (!x.isIntersecting) return; const e = x.target, now = performance.now(); io.unobserve(e); if (now - t0 > 120) n = 0; t0 = now;
+    e.style.setProperty('--d', Math.min(n++, 14) * 45 + 'ms'); e.classList.replace('lk-w', 'lk-a');
+    e.addEventListener('animationend', ev => { if (ev.target === e) e.classList.remove('lk-a'); });
+  }), { rootMargin: '0px 0px -20px' });
+  function scan() {
+    if (!on() || calm.matches) return;
+    document.querySelectorAll(SEL).forEach(e => { if (e._lk) return; e._lk = 1; const k = key(e); if (seen.has(k)) return; seen.add(k); e.classList.add('lk-w'); io.observe(e); });
+  }
+  // кнопка внизу сторінки: вимикає оформлення й рух, вибір запам'ятовується
+  $('footer').insertAdjacentHTML('beforeend', '<div class="lk-off"><button type="button"></button></div>');
+  const off = $q('.lk-off button'), mark = () => { off.textContent = on() ? 'Вимкнути ефекти' : 'Увімкнути ефекти'; };
+  off.addEventListener('click', () => {
+    const v = on() ? 'off' : 'leak'; if (v === 'off') delete R.dataset.look; else R.dataset.look = v; try { localStorage.setItem('look', v); } catch (e) {} mark();
+    seen = new Set(); document.querySelectorAll('.lk-w').forEach(x => { io.unobserve(x); x.classList.remove('lk-w'); }); document.querySelectorAll(SEL).forEach(x => { x._lk = 0; }); scan();
+  });
+  addEventListener('hashchange', ask); addEventListener('click', () => setTimeout(ask, 0));
+  new MutationObserver(ask).observe($q('main'), { childList: true, subtree: true }); new MutationObserver(ask).observe(detail, { attributes: true, attributeFilter: ['class'], childList: true });
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+  // пил і верхня смуга стрибають в один такт, як кадри плівки
+  try { const A = document.getAnimations(), f = k => A.find(x => x.animationName === k), d = f('lkDust'), b = f('lkBurn'); if (d && b) b.startTime = d.startTime = document.timeline.currentTime; } catch (e) {}
+  mark(); apply(); scan();
+})();
