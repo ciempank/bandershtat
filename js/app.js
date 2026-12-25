@@ -2185,7 +2185,7 @@ const TITLE_RULES = [
   [/aew women'?s.*\btag\b/, "AEW Women's Tag Team Championship"], [/aew women'?s/, "AEW Women's Championship"], [/aew (world )?tag/, 'AEW Tag Team Championship'], [/aew (world )?trios/, 'AEW Trios Championship'], [/aew unified/, 'AEW Unified Championship'],
   [/\btnt\b/, 'AEW TNT Championship'], [/\btbs\b/, 'AEW TBS Championship'], [/aew international/, 'AEW International Championship'], [/aew continental/, 'AEW Continental Championship'], [/aew national/, 'AEW National Championship'], [/\baew\b/, 'AEW World Championship'],
   [/wcw.*tag/, 'WCW World Tag Team Championship'], [/wcw.*(united states|u\.?s\.? )/, 'WCW United States Championship'], [/wcw.*television|wcw.*\btv\b/, 'WCW World Television Championship'],
-  [/wcw.*cruiserweight/, 'WCW Cruiserweight Championship'], [/wcw/, 'WCW World Heavyweight Championship'],
+  [/wcw.*cruiserweight/, 'WCW Cruiserweight Championship'], [/wcw.*hardcore/, 'WCW Hardcore Championship'], [/wcw/, 'WCW World Heavyweight Championship'],
   [/ecw.*tag/, 'ECW World Tag Team Championship'], [/ecw.*(television|\btv\b)/, 'ECW World Television Championship'], [/\becw\b/, 'ECW Heavyweight Championship'],
   [/women'?s intercontinental|жіноч\S* інтерконтинент/, "Women's Intercontinental Championship"], [/intercontinental|інтерконтинент/, 'Intercontinental Championship'],
   [/women'?s united states|united states women'?s|жіноч\S* .*сша/, "United States Women's Championship"], [/united states|\bu\.?s\.? title|\bсша\b/, 'United States Championship'],
@@ -2709,7 +2709,7 @@ function titleReigns(t) {
   const n = {}, out = []; let no = 0;
   rows.forEach((x, i) => {
     const next = rows[i + 1], end = next ? next[0] : isoDay(today);
-    if (!Array.isArray(x[1])) { out.push({ d: x[0], gap: x[1] ? 'end' : 'vac', days: next ? thDays(x[0], end) : null, open: !next }); return; }
+    if (!Array.isArray(x[1])) { out.push({ d: x[0], gap: x[1] === 2 ? 'wwe' : x[1] ? 'end' : 'vac', days: next ? thDays(x[0], end) : null, open: !next }); return; }
     const who = x[1].map(nm => { const [k, b] = TITLE_PEOPLE[nm] || ['', '']; const id = k || nm; n[id] = (n[id] || 0) + 1;
       return { nm, k, id, born: (k && WRESTLERS[k] && WRESTLERS[k].born) || b, n: n[id] }; });
     out.push({ d: x[0], ev: x[2] || '', who, no: ++no, days: thDays(x[0], end), now: !next });
@@ -2733,18 +2733,20 @@ function reignEpisode(t, r) {
 }
 const watchLink = v => v ? `<a class="th-w" href="#v-${esc(v._id)}" title="${esc(v.title)}">▶ Дивитися</a>` : '';
 const thName = w => w.k && WRESTLERS[w.k] ? `<a class="name" href="#w-${esc(w.k)}">${esc(w.nm)}</a>` : `<span>${esc(w.nm)}</span>`;
+// наймолодший / найстарший — лише коли дати народження відомі майже для всіх чемпіонів, інакше це неправда
+const agesKnown = rs => { const w = rs.flatMap(r => r.who); return w.filter(x => x.born).length >= w.length * .9; };
 function titleHistoryHTML(t) {
   const all = titleReigns(t); if (!all) return '';
   const rs = all.filter(r => r.who), max = rs.reduce((a, b) => b.days > a.days ? b : a), done = rs.filter(r => !r.now), min = done.length && done.reduce((a, b) => b.days < a.days ? b : a);
   let young = null, old = null;
-  for (const r of rs) for (const w of r.who) { if (!w.born) continue; const a = thAge(w.born, r.d), v = a[0] * 366 + a[1], x = { w, r, a, v }; if (!young || v < young.v) young = x; if (!old || v > old.v) old = x; }
+  if (agesKnown(rs)) for (const r of rs) for (const w of r.who) { if (!w.born) continue; const a = thAge(w.born, r.d), v = a[0] * 366 + a[1], x = { w, r, a, v }; if (!young || v < young.v) young = x; if (!old || v > old.v) old = x; }
   const fem = /women|divas|tbs/i.test(t);
   const names = r => r.who.map(thName).join(' & '), dn = r => r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби';
   const st = (h, b, s) => `<div class="stat"><small>${h}</small><b>${b}</b><span>${s}</span></div>`;
   const ageS = x => `${x.a[0]} ${pYears(x.a[0])} ${x.a[1]} ${pDays(x.a[1])}`;
   const uniq = new Set(rs.flatMap(r => r.who.map(w => w.id))).size;
   const row = r => {
-    if (r.gap) return `<li class="th-gap"><span>${r.gap === 'end' ? 'Титул скасовано' : 'Титул вакантний'}</span><small>${fmtDate(r.d)}${r.gap === 'vac' && r.days ? ` · ${r.days} ${pDays(r.days)}` : ''}</small></li>`;
+    if (r.gap) return `<li class="th-gap"><span>${r.gap === 'wwe' ? 'Далі — титул WWE' : r.gap === 'end' ? 'Титул скасовано' : 'Титул вакантний'}</span><small>${fmtDate(r.d)}${r.gap === 'vac' && r.days ? ` · ${r.days} ${pDays(r.days)}` : ''}</small></li>`;
     const w0 = r.who[0], p = w0.k && PEOPLE[w0.k.toLowerCase()];
     const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
     return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm)}</div>
@@ -2758,7 +2760,7 @@ function titleHistoryHTML(t) {
       ${young ? st(fem ? 'Наймолодша' : 'Наймолодший', ageS(young), thName(young.w) + ' · ' + young.r.d.slice(0, 4)) : ''}
       ${old ? st(fem ? 'Найстарша' : 'Найстарший', ageS(old), thName(old.w) + ' · ' + old.r.d.slice(0, 4)) : ''}
     </div>
-    <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. Вік — на день перемоги.</div>
+    <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. ${young ? 'Вік — на день перемоги.' : ''}</div>
     <ul class="th">${list.slice(0, TH_SHOWN).map(row).join('')}</ul>
     ${list.length > TH_SHOWN ? `<details class="more-l"><summary>Показати всю історію (ще ${list.length - TH_SHOWN})</summary><ul class="th">${list.slice(TH_SHOWN).map(row).join('')}</ul></details>` : ''}`;
 }
@@ -2822,7 +2824,7 @@ function wikiRows(html) {                    // таблиці сторінки 
 function applyChamps(rows) {
   let n = 0; const now = isoDay(today);
   for (const [t, d, who, ev] of rows) {
-    const h = TITLE_HISTORY[t], last = h && h[h.length - 1]; if (!last || last[1] === 1 || !/^\d{4}-\d\d-\d\d$/.test(d) || d <= last[0] || d > now) continue;
+    const h = TITLE_HISTORY[t], last = h && h[h.length - 1]; if (!last || last[1] === 1 || last[1] === 2 || !/^\d{4}-\d\d-\d\d$/.test(d) || d <= last[0] || d > now) continue;
     if (!who) { if (last[1]) { h.push([d, 0]); n++; } continue; }
     if (who.some(k => !WRESTLERS[k])) continue;
     const had = Array.isArray(last[1]) ? last[1].map(x => (TITLE_PEOPLE[x] || [x])[0]).sort().join() : '';
@@ -2924,7 +2926,7 @@ function buildRecords() {
     const ps = Object.values(P);
     tops(ps, p => p.d).forEach(p => p.n > 1 && put(p.id, { type: 'total', t, sub: `${days(p.d)} за ${p.n} ${plural(p.n, 'чемпіонство', 'чемпіонства', 'чемпіонств')}` }));
     tops(ps, p => p.gap).forEach(p => p.gap > 365 && put(p.id, { type: 'gap', t, sub: `${Math.floor(p.gap / 365.25)} ${pYears(Math.floor(p.gap / 365.25))} · ${p.g}` }));
-    const old = []; for (const r of rs) for (const w of r.who) if (w.born) { const a = thAge(w.born, r.d); old.push({ w, r, a, v: a[0] * 366 + a[1] }); }
+    const old = []; if (agesKnown(rs)) for (const r of rs) for (const w of r.who) if (w.born) { const a = thAge(w.born, r.d); old.push({ w, r, a, v: a[0] * 366 + a[1] }); }
     tops(old, x => x.v).forEach(x => put(x.w.id, { type: 'old', t, sub: `${x.a[0]} ${pYears(x.a[0])} · ${y(x.r)}` }));
     const cnt = Object.keys(WRESTLERS).map(k => ({ k, n: (WRESTLERS[k].titles || {})[t] || 0 })), top = tops(cnt, x => x.n);
     top.forEach(x => x.n > 1 && put(x.k, { type: 'most', t, sub: `×${x.n}`, tie: top.filter(o => o !== x).map(o => WRESTLERS[o.k].name) }));
