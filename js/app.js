@@ -2192,7 +2192,7 @@ function typeRows(id) {
 const pMatch = n => plural(n, 'матч', 'матчі', 'матчів');
 /* Уся історія типу — js/types-data.js (генерує tools/h2h/build.py): матчі, яких у каталозі нема, і всі їхні учасники, навіть без профілю.
    TYPE_DB.P — «#Ключ профілю» або ім'я; M[тип] — [номер шоу, 0 невідомо | 1 виграла перша сторона | 2 без переможця, сторона, сторона…]; W — переможці матчів, що є лише в наших таймлайнах. Вантажиться лише в «Типах матчів». */
-const TYPE_DB_V = '77d3824b';
+const TYPE_DB_V = '26c8ada2';
 let typeWait = null;
 const loadTypes = () => window.TYPE_DB ? Promise.resolve() : typeWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/types-data.js?v=' + TYPE_DB_V; s.onload = () => window.TYPE_DB ? ok() : no(); s.onerror = no; document.head.append(s);
@@ -3264,7 +3264,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = 'a57dbd5d';
+const MATCH_DB_V = 'e0bfe375';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3392,7 +3392,7 @@ document.addEventListener('click', e => {
 /* ---------- Статистика з бази матчів: «Кар'єра на ТБ і PLE» в профілі й «Рейтинги → Перемоги» ----------
    js/stats-data.js (генерує tools/h2h/build.py). STATS[ключ] = [серія, з, по, перший матч, [[рік, компанія, П, Н, б/п, П1, Н1, б/п1, серія року], …]]
    Це не те саме, що record у профілі (Cagematch: ще й онлайн-шоу та інші компанії), — числа не змішувати. */
-const STATS_V = 'dc81c14b', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
+const STATS_V = '2d1a3206', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
 let statWait = null;
 const loadStats = () => window.STATS ? Promise.resolve() : statWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/stats-data.js?v=' + STATS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3606,10 +3606,10 @@ function openCompare(a, b) {
     const pct1 = r => r && (r[2] || r[3]) ? Math.round((r[2] || 0) / ((r[2] || 0) + (r[3] || 0)) * 100) : null;
     let rows = '';
     rows += row('Вік', age(A) != null ? `${age(A)} ${pYears(age(A))}${A.died ? ' †' : ''}` : null, age(B) != null ? `${age(B)} ${pYears(age(B))}${B.died ? ' †' : ''}` : null, age(A), age(B), 0);
-    rows += row('Зріст', A.height ? A.height + ' см' : null, B.height ? B.height + ' см' : null, A.height, B.height);
-    rows += row('Вага', A.weight ? A.weight + ' кг' : null, B.weight ? B.weight + ' кг' : null, A.weight, B.weight);
+    rows += row('Зріст', A.height ? A.height + ' см' : null, B.height ? B.height + ' см' : null, null, null, 0);   // тіло й стаж — не заслуга: без бала й підсвітки, як вік
+    rows += row('Вага', A.weight ? A.weight + ' кг' : null, B.weight ? B.weight + ' кг' : null, null, null, 0);
     rows += row('У WWE', deb(A) != null ? (deb(A) ? `${deb(A)} ${pYears(deb(A))}` : '< року') : null,
-                         deb(B) != null ? (deb(B) ? `${deb(B)} ${pYears(deb(B))}` : '< року') : null, deb(A), deb(B));
+                         deb(B) != null ? (deb(B) ? `${deb(B)} ${pYears(deb(B))}` : '< року') : null, null, null, 0);
     rows += row('Звідки', A.from ? esc(A.from) : null, B.from ? esc(B.from) : null, null, null, 0);
 
     rows += `<div class="cmp-sec">🏆 Чемпіонства</div>`;
@@ -3654,17 +3654,21 @@ function openCompare(a, b) {
     rows += row('Випусків', ca.eps, cb.eps, ca.eps, cb.eps);
 
     const shared = pa.apps.filter(x => x.tags.has(b.toLowerCase())).sort((x, y) => byDate(y.v, x.v));
+    // спершу те, що можна дивитися: кілька найновіших, решта — згорнуто, щоб не відсувати рахунок
+    const SH = 3, shLi = l => `<ul class="apps">${l.map(x => appRow(x, fmtDate(x.v.date), appText(x))).join('')}</ul>`;
     const sharedHTML = shared.length ? `
       <div class="d-h">Разом у випусках · ${shared.length}</div>
-      <ul class="apps">${shared.map(x => appRow(x, fmtDate(x.v.date), appText(x))).join('')}</ul>`
+      ${shLi(shared.slice(0, SH))}
+      ${shared.length > SH ? `<details class="more-l"><summary>Показати всі (ще ${shared.length - SH})</summary>${shLi(shared.slice(SH))}</details>` : ''}`
       : `<div class="muted-note">У каталозі поки немає сегментів, де вони разом.</div>`;
 
     body = `
+      ${shared.length ? sharedHTML : ''}
       <section id="h2h" class="h2h" data-a="${esc(a)}" data-b="${esc(b)}"><div class="d-h">Матчі між собою</div><div class="muted-note">Завантажую матчі…</div></section>
       <div class="d-h">Показники</div>
       <div class="cmp-score"><b class="${sa > sb ? 'lead' : ''}">${sa}</b><span>перевага за показниками</span><b class="${sb > sa ? 'lead' : ''}">${sb}</b></div>
       <div class="cmp-table">${rows}</div>
-      ${sharedHTML}`;
+      ${shared.length ? '' : sharedHTML}`;
   }
   detail.innerHTML = `
     <div class="panel">
