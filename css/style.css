@@ -1382,9 +1382,9 @@
 
 
 /* --- 25.12.2026: типи матчів — уся історія й усі учасники --- */
-.belt.no-p { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--muted); } .belt.no-p b { color: inherit; }
+.ty-t td:first-child { font-weight: 700; } .ty-t td:first-child span { color: var(--muted); } .filters.ty-s { margin: 10px 0 0; } #tyWho [data-tyspoil] { margin-top: 10px; }
 .apps li.ty-r { padding: 10px 12px; } .apps li.ty-r:hover { border-color: var(--line); }
 .ty-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; } .ty-h small { color: var(--muted); white-space: nowrap; font-weight: 600; font-size: 12px; }
 .ty-m { margin-top: 4px; font-size: 14px; line-height: 1.5; font-weight: 700; } .ty-m i { color: var(--muted); font-style: normal; font-weight: 600; margin: 0 2px; }
 .ty-all { margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--muted); } .ty-all b { color: var(--text); }
-.filters.ty-f { margin: 20px 0 0; } .belts + .more-l > .belts { margin-top: 0; }
+.filters.ty-f { margin: 20px 0 0; }
