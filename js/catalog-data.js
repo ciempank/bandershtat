@@ -495,6 +495,7 @@ const WRESTLERS = {
     weight: 135,
     from: "Buffalo, New York, USA",
     brand: "Помер",
+    debut: "1981-10-13",
     died: "1988-07-04",
     titles: {"World Tag Team Championship 1971–2010": 1},
   },
@@ -571,6 +572,7 @@ const WRESTLERS = {
     height: 190,
     weight: 132,
     from: "Abbotsford, British Columbia, Canada",
+    debut: "2016-06-08",
     titles: {"NXT Tag Team Championship": 1, "World Tag Team Championship": 1},
     awards: {"Dusty Rhodes Classic": 1},
   },
@@ -805,6 +807,7 @@ const WRESTLERS = {
     height: 188,
     weight: 101,
     from: "Eden, North Carolina, USA",
+    debut: "2021-07-02",
     titles: {"NXT Tag Team Championship": 2},
   },
   AndreTheGiant: {
@@ -1495,6 +1498,7 @@ const WRESTLERS = {
     height: 185,
     weight: 147,
     from: "Philadelphia, Pennsylvania, USA",
+    debut: "1998-11-29",
     cagematch: "https://www.cagematch.net/?id=2&nr=435",
     updated: "2026-12-24",
   },
@@ -1733,6 +1737,7 @@ const WRESTLERS = {
     height: 170,
     weight: 79,
     from: "Fairfax, Virginia, USA",
+    debut: "2003-01-11",
     titles: {"World Tag Team Championship": 1, "World Tag Team Championship 1971–2010": 1, "TNA X-Division Championship": 1, "NXT Cruiserweight Championship": 1},
   },
   BrianKnobbs: {
@@ -2032,6 +2037,7 @@ const WRESTLERS = {
     height: 183,
     weight: 100,
     from: "Cameron, North Carolina, USA",
+    debut: "2019-07-03",
     titles: {"NXT North American Championship": 1, "PWG World Tag Team Championship": 1, "TNA X-Division Championship": 3, "TNA World Tag Team Championship": 1, "Million Dollar Championship": 1},
   },
   CandiceLeRae: {
@@ -2320,6 +2326,7 @@ const WRESTLERS = {
     weight: 102,
     from: "Edison, New Jersey, USA",
     brand: "Помер",
+    debut: "1995-05-16",
     died: "2005-04-28",
     titles: {"World Tag Team Championship 1971–2010": 1, "NWA Worlds Heavyweight Championship": 1, "WCW Cruiserweight Championship": 1},
   },
@@ -2398,6 +2405,7 @@ const WRESTLERS = {
     height: 196,
     weight: 122,
     from: "Oak Park, Illinois, USA",
+    debut: "2002-06-10",
     titles: {"Hardcore Championship": 2},
   },
   ChristyHemme: {
@@ -2445,6 +2453,7 @@ const WRESTLERS = {
     height: 201,
     weight: 127,
     from: "West Warwick, Rhode Island, USA",
+    debut: "2001-06-28",
     titles: {"World Tag Team Championship 1971–2010": 2, "WCW World Tag Team Championship": 4},
   },
   Chyna: {
@@ -2554,6 +2563,7 @@ const WRESTLERS = {
     height: 178,
     from: "San Francisco, California, USA",
     brand: "Помер",
+    debut: "1999-08-16",
     died: "2003-11-06",
     titles: {"European Championship": 1, "Hardcore Championship": 22, "World Tag Team Championship 1971–2010": 1, "Light Heavyweight Championship": 1},
   },
@@ -2565,6 +2575,7 @@ const WRESTLERS = {
     weight: 143,
     from: "Kona, Hawaii, USA",
     brand: "Помер",
+    debut: "1990-06-05",
     died: "2007-08-13",
     titles: {"World Tag Team Championship 1971–2010": 1, "AJPW World Tag Team Championship": 1, "WCW World Tag Team Championship": 2},
   },
@@ -2602,6 +2613,7 @@ const WRESTLERS = {
     height: 185,
     weight: 101,
     from: "Glen Cove, New York, USA",
+    debut: "2007-05-01",
     titles: {"World Tag Team Championship": 2, "TNA Digital Media Championship": 1, "TNA World Tag Team Championship": 4},
   },
   CurtHennig: {
@@ -2759,6 +2771,7 @@ const WRESTLERS = {
     height: 196,
     weight: 118,
     from: "Calgary, Alberta, Canada",
+    debut: "2007-10-22",
     titles: {"World Tag Team Championship": 1, "World Tag Team Championship 1971–2010": 1, "NWA World Tag Team Championship": 3, "IWGP Tag Team Championship": 3},
   },
   DavidOtunga: {
@@ -2768,6 +2781,7 @@ const WRESTLERS = {
     height: 183,
     weight: 104,
     from: "Elgin, Illinois, USA",
+    debut: "2010-02-23",
     titles: {"World Tag Team Championship": 2},
   },
   DawnMarie: {
@@ -2815,6 +2829,7 @@ const WRESTLERS = {
     weight: 81,
     from: "Dayton, Ohio, USA",
     brand: "AEW",
+    debut: "2021-01-13",
     titles: {"NXT North American Championship": 1, "NXT Tag Team Championship": 2, "PWG World Tag Team Championship": 1},
     awards: {"Dusty Rhodes Classic": 1},
   },
@@ -2857,6 +2872,7 @@ const WRESTLERS = {
     weight: 112,
     from: "Italy, Campobasso",
     brand: "Помер",
+    debut: "1978-01-31",
     died: "1993-03-10",
     titles: {"World Tag Team Championship 1971–2010": 1, "WCW World Tag Team Championship": 1},
   },
@@ -2892,6 +2908,7 @@ const WRESTLERS = {
     height: 188,
     weight: 100,
     from: "Nassau County, New York, USA",
+    debut: "2007-01-19",
     titles: {"World Tag Team Championship": 1, "OVW Heavyweight Championship": 3},
   },
   DougBasham: {
@@ -2922,6 +2939,7 @@ const WRESTLERS = {
     height: 196,
     weight: 122,
     from: "Adelaide, South Australia, Australia",
+    debut: "2020-03-25",
     titles: {"NXT Tag Team Championship": 1},
   },
   DVonDudley: {
@@ -3405,6 +3423,7 @@ const WRESTLERS = {
     height: 183,
     weight: 101,
     from: "Reno, Nevada, USA",
+    debut: "2023-02-17",
   },
   Edge: {
     name: "Edge",
@@ -3560,6 +3579,7 @@ const WRESTLERS = {
     height: 183,
     weight: 104,
     from: "Puerto Rico, San Juan",
+    debut: "2011-11-04",
     titles: {"World Tag Team Championship": 1},
   },
   EricBischoff: {
@@ -3710,6 +3730,7 @@ const WRESTLERS = {
     height: 193,
     weight: 111,
     from: "Portland, Maine, USA",
+    debut: "2010-12-07",
     titles: {"NXT Tag Team Championship": 1},
     awards: {"NXT (реаліті)": 1},
   },
@@ -4046,6 +4067,7 @@ const WRESTLERS = {
     height: 185,
     weight: 125,
     from: "Nukuʻalofa, Tonga",
+    debut: "1985-08-20",
     titles: {"World Tag Team Championship 1971–2010": 1, "WCW Hardcore Championship": 1},
   },
   HankWalker: {
@@ -4262,6 +4284,7 @@ const WRESTLERS = {
     photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2023/06/INDI_HARTWELL_04012023sb0113_profile--afa30887c9b8d2c3ba7529396a6f7a2c.png",
     born: "1996-08-17",
     from: "Melbourne, Victoria, Australia",
+    debut: "2020-01-15",
     titles: {"NXT Women's Championship": 1, "NXT Women's Tag Team Championship": 1, "TNA Knockouts World Championship": 1},
   },
   IsiahKassidy: {
@@ -4677,6 +4700,7 @@ const WRESTLERS = {
     born: "1973-08-27",
     height: 163,
     from: "New Orleans, Louisiana, USA",
+    debut: "2001-11-18",
     titles: {"Women's Championship 1956–2010": 2},
     updated: "2026-12-18",
   },
@@ -5072,6 +5096,7 @@ const WRESTLERS = {
     height: 190,
     weight: 126,
     from: "Carthage, North Carolina, USA",
+    debut: "1999-06-21",
     titles: {"Hardcore Championship": 1},
   },
   JoeyMercury: {
@@ -6813,6 +6838,7 @@ const WRESTLERS = {
     weight: 75,
     from: "St. Louis, Missouri, USA",
     brand: "AEW",
+    debut: "2008-06-03",
     titles: {"World Tag Team Championship": 1, "TNA Grand Championship": 1, "TNA X-Division Championship": 1, "IWGP Junior Heavyweight Tag Team Championship": 2, "NEVER Openweight Six Man Tag Team Championship": 1, "OVW Heavyweight Championship": 1, "ROH World Tag Team Championship": 1},
   },
   Maven: {
@@ -7514,6 +7540,7 @@ const WRESTLERS = {
     height: 188,
     weight: 113,
     from: "Magnolia, Texas, USA",
+    debut: "2006-01-23",
     titles: {"World Tag Team Championship 1971–2010": 1},
   },
   NickWayne: {
@@ -7536,6 +7563,7 @@ const WRESTLERS = {
     height: 168,
     weight: 57,
     from: "Puerto Rico, Mayagüez",
+    debut: "2002-06-06",
     awards: {"Tough Enough": 1},
   },
   NikitaKoloff: {
@@ -7675,6 +7703,7 @@ const WRESTLERS = {
     height: 221,
     weight: 189,
     from: "Lagos, Nigeria",
+    debut: "2020-06-15",
     titles: {"World Tag Team Championship": 1},
   },
   OneManGang: {
@@ -7778,6 +7807,7 @@ const WRESTLERS = {
     weight: 88,
     from: "England, Newcastle upon Tyne, UK",
     brand: "Помер",
+    debut: "2013-01-16",
     died: "2026-09-27",
     titles: {"AEW Trios Championship": 2, "AEW International Championship": 1, "NXT Championship": 1, "NXT Tag Team Championship": 2, "PWG World Tag Team Championship": 1, "NXT Cruiserweight Championship": 2},
   },
@@ -7995,6 +8025,7 @@ const WRESTLERS = {
     weight: 136,
     from: "Sainte-Catherine, Quebec, Canada",
     brand: "Вільний агент",
+    debut: "1993-07-06",
     titles: {"World Tag Team Championship 1971–2010": 3, "NWA World Tag Team Championship": 1, "ROH World Championship": 1, "ROH World Six Man Tag Team Championship": 1, "ROH World Tag Team Championship": 1, "TNA Digital Media Championship": 1, "WCW Hardcore Championship": 1},
     cagematch: "https://www.cagematch.net/?id=2&nr=97",
     updated: "2026-12-24",
@@ -8146,6 +8177,7 @@ const WRESTLERS = {
     height: 193,
     weight: 150,
     from: "Amsterdam, Netherlands",
+    debut: "2016-06-08",
     titles: {"NXT Tag Team Championship": 1, "World Tag Team Championship": 1},
     awards: {"Dusty Rhodes Classic": 1},
   },
@@ -8165,6 +8197,7 @@ const WRESTLERS = {
     height: 183,
     weight: 104,
     from: "Las Vegas, Nevada, USA",
+    debut: "2002-03-21",
     titles: {"World Tag Team Championship": 1, "World Tag Team Championship 1971–2010": 1, "AJPW All Asia Tag Team Championship": 1, "OVW Heavyweight Championship": 3},
   },
   RidgeHolland: {
@@ -8238,6 +8271,7 @@ const WRESTLERS = {
     height: 183,
     weight: 104,
     from: "Greenwich, Connecticut, USA",
+    debut: "1999-03-22",
     titles: {"Hardcore Championship": 1},
   },
   Romeo: {
@@ -8258,6 +8292,7 @@ const WRESTLERS = {
     weight: 191,
     from: "San Francisco, California, USA",
     brand: "Помер",
+    debut: "2002-07-22",
     died: "2017-04-17",
     titles: {"World Tag Team Championship 1971–2010": 1},
     cagematch: "https://www.cagematch.net/?id=2&nr=424",
@@ -8426,6 +8461,7 @@ const WRESTLERS = {
     height: 183,
     weight: 104,
     from: "Quebec City, Quebec, Canada",
+    debut: "1980-07-08",
     titles: {"World Tag Team Championship 1971–2010": 3, "WCW World Television Championship": 1},
   },
   RickRude: {
@@ -9143,6 +9179,7 @@ const WRESTLERS = {
     height: 193,
     weight: 113,
     from: "Hayward, California, USA",
+    debut: "1999-04-18",
     titles: {"Hardcore Championship": 15, "WCW World Tag Team Championship": 3},
   },
   ShaynaBaszler: {
@@ -9152,6 +9189,7 @@ const WRESTLERS = {
     height: 170,
     weight: 62,
     from: "Sioux Falls, South Dakota, USA",
+    debut: "2017-08-28",
     titles: {"NXT Women's Championship": 2, "Women's Tag Team Championship": 3, "TNA Knockouts World Tag Team Championship": 1},
     awards: {"Women Elimination Chamber": 1},
   },
@@ -9247,6 +9285,7 @@ const WRESTLERS = {
     height: 168,
     weight: 57,
     from: "Santa Clara County, California, USA",
+    debut: "2019-12-25",
     titles: {"NXT Women's Tag Team Championship": 1},
   },
   Sid: {
@@ -9306,6 +9345,7 @@ const WRESTLERS = {
     height: 185,
     weight: 100,
     from: "Santa Rosa, California, USA",
+    debut: "2014-06-19",
     titles: {"NXT Tag Team Championship": 1},
   },
   SinCara: {
@@ -9791,6 +9831,7 @@ const WRESTLERS = {
     height: 175,
     weight: 77,
     from: "Vancouver, Washington, USA",
+    debut: "2010-05-24",
     titles: {"Women's Tag Team Championship": 1, "24/7 Championship": 9},
   },
   TankLedger: {
@@ -10448,6 +10489,7 @@ const WRESTLERS = {
     height: 185,
     weight: 111,
     from: "Auckland, New Zealand",
+    debut: "1972-09-20",
     titles: {"World Tag Team Championship 1971–2010": 5},
   },
   TonyMamaluke: {
@@ -10924,6 +10966,7 @@ const WRESTLERS = {
     height: 203,
     weight: 137,
     from: "Kyiv, Ukraine",
+    debut: "2008-04-04",
     titles: {"World Tag Team Championship": 1, "OVW Heavyweight Championship": 1},
   },
   VonWagner: {
@@ -11160,6 +11203,7 @@ const WRESTLERS = {
     weight: 80,
     from: "Lima, Ohio, USA",
     brand: "AEW",
+    debut: "2021-01-13",
     titles: {"NXT Tag Team Championship": 2, "TNA X-Division Championship": 1, "TNA World Tag Team Championship": 1, "PWG World Tag Team Championship": 1},
     awards: {"Dusty Rhodes Classic": 1},
   },
