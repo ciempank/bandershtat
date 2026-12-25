@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798177058764,
+ "updatedAt": 1798181298721,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5669,6 +5669,26 @@ window.CAT_DATA = {
      "url": "https://t.me/c/2154937311/171"
     }
    ]
+  },
+  "2026-12-25-e9r735": {
+   "title": "SMACKDOWN — 25.12.2026",
+   "category": "SmackDown",
+   "date": "2026-12-25",
+   "poster": "",
+   "link": "",
+   "draft": true,
+   "segments": [
+    "Ось відформатований матчкард:",
+    "### 📝 Ваш Відформатований Матчкард",
+    "1️⃣ \\#NiaJax (w/\\#LashLegend) vs. \\#TatumPaxley (w/\\#CharlotteFlair)",
+    "2️⃣ \\#TiffanyStratton (c) vs. \\#Paige",
+    "(WWE Women's Title Match)",
+    "3️⃣ \\#RickySaints vs. \\#Danhausen",
+    "(Very Naughty, Very Nice Street Fight)",
+    "4️⃣ \\#CodyRhodes, \\#FinnBalor, \\#KevinOwens, \\#AngeloDawkins, \\#MontezFord & \\#TrickWilliams vs. \\#BaronCorbin, \\#DamianPriest, \\#Gunther, \\#JohnnyGargano, \\#Erik & \\#Ivar",
+    "(12 Man Tag Team Match)"
+   ],
+   "place": "capital-one"
   }
  },
  "videosDeleted": [
