@@ -2798,8 +2798,8 @@ function achievementsHTML(awards, part = [], key = '') {
   const aw = Object.entries(awards || {}).filter(([, n]) => n > 0); if (!aw.length && !part.length) return '';
   const link = t => `href="#t-${encodeURIComponent(t)}" title="${esc(t)}" aria-label="${esc(t)}"`;
   return `<div class="d-h">Досягнення</div>
-    ${aw.length ? `<div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><b>×${n}</b></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
-      `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>${n === 1 && awardNote(t, key) ? esc(awardNote(t, key)) : '×' + n}</b></a>`).join('')}</div>` : ''}${part.length ? `<ul class="ach-part">${part.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
+    ${aw.length ? `<div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><span class="ach-n"><b>×${n}</b>${awardNote(t, key) ? `<small>${esc(awardNote(t, key))}</small>` : ''}</span></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
+      `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>${n === 1 && awardNote(t, key) ? esc(awardNote(t, key)) : '×' + n + (awardNote(t, key) ? ' · ' + esc(awardNote(t, key)) : '')}</b></a>`).join('')}</div>` : ''}${part.length ? `<ul class="ach-part">${part.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
 }
 const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
 for (const k in WRESTLERS) {

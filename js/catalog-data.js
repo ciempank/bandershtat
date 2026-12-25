@@ -11641,8 +11641,12 @@ const LOOKS_AWARDS = {
   ],
 };
 
-/* Уточнення до нагороди: який сезон виграно або з якого дня звання (AEW Triple Crown / Grand Slam). Нагорода → ключ рестлера → текст */
+/* Уточнення до нагороди: роки перемог (Royal Rumble, Elimination Chamber — через кому, стільки ж, скільки в awards), який сезон виграно або з якого дня звання (AEW Triple Crown / Grand Slam). Нагорода → ключ рестлера → текст */
 const AWARD_NOTES = {
+  "Royal Rumble": {"JimDuggan":"1988","BigJohnStudd":"1989","HulkHogan":"1990, 1991","RicFlair":"1992","Yokozuna":"1993","LexLuger":"1994","BretHart":"1994","ShawnMichaels":"1995, 1996","SteveAustin":"1997, 1998, 2001","VinceMcMahon":"1999","TheRock":"2000","TripleH":"2002, 2016","BrockLesnar":"2003, 2022","ChrisBenoit":"2004","Batista":"2005, 2014","ReyMysterio":"2006","Undertaker":"2007","JohnCena":"2008, 2013","RandyOrton":"2009, 2017","Edge":"2010, 2021","AlbertoDelRio":"2011","Sheamus":"2012","RomanReigns":"2015, 2026","ShinsukeNakamura":"2018","SethRollins":"2019","DrewMcIntyre":"2020","CodyRhodes":"2023, 2024","JeyUso":"2025"},
+  "Women Royal Rumble": {"Asuka":"2018","BeckyLynch":"2019","CharlotteFlair":"2020, 2025","BiancaBelair":"2021","RondaRousey":"2022","RheaRipley":"2023","Bayley":"2024","LivMorgan":"2026"},
+  "Elimination Chamber": {"ShawnMichaels":"2002","TripleH":"2003, 2005, 2008, 2009","JohnCena":"2006, 2010, 2011, 2025","BobbyLashley":"2006","Undertaker":"2008","Edge":"2009, 2011","ChrisJericho":"2010","CMPunk":"2012","DanielBryan":"2012, 2019, 2021","JackSwagger":"2013","RandyOrton":"2014, 2026","BigE":"2015","KofiKingston":"2015","XavierWoods":"2015","Ryback":"2015","BrayWyatt":"2017","RomanReigns":"2018","TheMiz":"2020","JohnMorrison":"2020","DrewMcIntyre":"2021, 2024","BrockLesnar":"2022","AustinTheory":"2023"},
+  "Women Elimination Chamber": {"AlexaBliss":"2018","Bayley":"2019","MercedesMone":"2019","ShaynaBaszler":"2020","BiancaBelair":"2022, 2025","Asuka":"2023","BeckyLynch":"2024","RheaRipley":"2026"},
   "Tough Enough": {"Maven":"сезон 1 (2001)","Nidia":"сезон 1 (2001)","LindaMiles":"сезон 2 (2002)","JackieGayda":"сезон 2 (2002)","JohnMorrison":"сезон 3 (2003)","MattCappotelli":"сезон 3 (2003)","DanielPuder":"сезон 4 (2004)","AndyLeavine":"сезон 5 (2011)","JoshBredl":"сезон 6 (2015)","SaraLee":"сезон 6 (2015)"},
   "NXT (реаліті)": {"WadeBarrett":"сезон 1 (2010)","Kaval":"сезон 2 (2010)","Kaitlyn":"сезон 3 (2010)","Fandango":"сезон 4 (2010–2011)"},
   "AEW Triple Crown": {"KennyOmega":"з 04.09.2022","AdamPage":"з 14.01.2026","SwerveStrickland":"з 30.08.2026"},

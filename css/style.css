@@ -1369,9 +1369,12 @@
 
 /* --- 25.12.2026: пояс на фоні плашок «Коли виграв титули», лого бренду на фоні шапки профілю --- */
 .th > li:has(> .th-bg) { position: relative; overflow: hidden; } .th > li:has(> .th-bg) > :not(.th-bg) { position: relative; }
-.th-bg { position: absolute; left: 0; top: 50%; width: 100%; height: auto; transform: translateY(-50%); opacity: .14; pointer-events: none; }
-.wp-brand { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: center; width: min(88%, 560px); text-align: center; opacity: .1; pointer-events: none; }
+.th-bg { position: absolute; right: 0; top: 50%; width: 68%; height: auto; transform: translateY(-50%); opacity: .12; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 48%, #000 72%, transparent 98%); mask-image: linear-gradient(90deg, transparent 4%, #000 48%, #000 72%, transparent 98%); }
+/* назви титулів чергуються: золотий / світло-золотий; напарники — світло-сірі, щоб не зливалися з назвою */
+.th > li:has(> .th-bg) .nm .name { color: #efb93f; text-decoration-color: rgba(239,185,63,.35); } .th > li:has(> .th-bg):nth-child(even) .nm .name { color: #ffe7a8; text-decoration-color: rgba(255,231,168,.35); } .th > li:has(> .th-bg) small .name { color: #d2d5dc; text-decoration-color: rgba(210,213,220,.35); } .th > li:has(> .th-bg) .name:hover, .th > li:has(> .th-bg) .nm .name:hover { color: #fff; }
+.ach-n { display: grid; justify-items: start; align-content: start; gap: 7px; } .ach-n small { max-width: 80px; color: var(--muted); font-size: 13px; font-weight: 700; line-height: 1.3; }
+.wp-brand { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: center; width: min(88%, 560px); text-align: center; opacity: .1; transform: skewY(-7deg); pointer-events: none; }
 .wp-brand img { width: 100%; height: auto; display: block; } .wp-brand span { font-size: 150px; font-weight: 900; font-style: italic; line-height: 1; letter-spacing: -2px; }
 .wp-mid, .wp-last, .wp > .wp-rel { position: relative; }
 @media (max-width: 900px) and (min-width: 601px) { .wp-brand { grid-area: info; } .wp-info { position: relative; } .wp-brand span { font-size: 90px; } }
-@media (max-width: 600px) { .wp-brand { grid-area: facts; z-index: 1; width: 78%; opacity: .13; } .wp-brand span { font-size: 84px; } }
+@media (max-width: 600px) { .wp-brand { grid-area: facts; z-index: 1; width: 78%; opacity: .13; } .th-bg { width: 82%; } .wp-brand span { font-size: 84px; } }
