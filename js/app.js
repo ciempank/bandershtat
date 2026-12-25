@@ -2453,18 +2453,29 @@ function openPath(p, f) {
       if (y && Y - y > 1) html += `<li class="pt-gap">${Y - y === 2 ? y + 1 : `${y + 1}–${Y - 1}`}: появ у каталозі нема</li>`;
       const n = L.filter(x => (x.date || '').startsWith(Y + '-')).length; html += `<li class="pt-y"><b>${Y}</b><small>${n} ${pEp(n)}</small></li>`; y = Y; }
     html += `<li class="ap pt-i${w ? ' seen' : ''}${v === nx ? ' cur' : ''}"><a class="ap-p" href="${esc(h)}" tabindex="-1" aria-hidden="true">${posterHTML(v)}${w ? '<span class="pt-ok">✓</span>' : ''}</a><div class="ap-b">
-      <a class="ep" href="${esc(h)}"><span>${i + 1}. ${titleHTML(v)}</span><small>${vDate(v)}</small></a>${line(v)}</div></li>`; });
+      <a class="ep" href="${esc(h)}"><span>${v === nx ? '<i class="pt-now">Далі</i>' : ''}${i + 1}. ${titleHTML(v)}</span><small>${vDate(v)}</small></a>${line(v)}</div></li>`; });
   const ys = L.length ? [L[0], L[L.length - 1]].map(v => v.date.slice(0, 4)) : [];
-  detail.innerHTML = `<div class="panel pt">
-      <div class="pt-h"><a class="avatar" href="#w-${esc(p.raw)}">${avatarHTML(p, name)}</a><div><small>Дивитися по порядку</small><h1 class="w-name">${esc(name)}</h1>
-        <span>${L.length} ${pEp(L.length)}${ys.length ? ` · ${ys[0] === ys[1] ? ys[0] : ys.join('–')}` : ''}</span></div><button class="close" aria-label="Закрити">×</button></div>
+  const card = nx && `<a class="pt-go" href="${esc(pathVHash(p, f, nx))}"><span class="pt-gp">${posterHTML(nx)}</span>
+          <span class="pt-gt"><small>${done || st ? 'Далі за порядком' : 'Почни з цього'} · ${L.indexOf(nx) + 1} із ${L.length}</small><b>${esc(nx.title)}</b><small>${vDate(nx)}</small></span>
+          <span class="pt-gb"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${done || st ? 'Продовжити' : 'Почати'}</span></a>`;
+  // шапка — та сама, що в профілі (.wp): фото з ім'ям поверх, лого бренду на фоні; на телефоні прогрес і «Продовжити» теж поверх фото
+  detail.innerHTML = `<div class="panel wpanel pt${detail.classList.contains('open') && detail.querySelector('.pt') ? ' still' : ''}">
+      <div class="wp">
+        <a class="wp-photo" href="#w-${esc(p.raw)}" tabindex="-1" aria-hidden="true">${avatarHTML(p, name)}</a>
+        <div class="wp-over"><h1 class="w-name">${esc(name)}</h1><span class="pt-sub"><i>По порядку · </i>${L.length} ${pEp(L.length)}${ys.length ? ` · ${ys[0] === ys[1] ? ys[0] : ys.join('–')}` : ''}</span><a class="pt-prof" href="#w-${esc(p.raw)}">Відкрити профіль ›</a></div>
+        ${brandParts(p).html}
+        <div class="wp-mid">
+          <div class="pt-pr"><h2>Дивитися по порядку</h2><div class="pt-n"><span>Переглянуто <b>${done}</b> із ${L.length}</span><span>${L.length ? Math.round(done / L.length * 100) : 0} %</span></div>${pathBar(done, L.length)}</div>
+          <div class="pt-nxt">${card || (L.length ? '<div class="muted-note">✓ Переглянуто все, що є в каталозі.</div>' : '')}</div>
+          <div class="pt-fw"><div class="pt-ft">Що показувати</div><div class="pt-f">${Object.keys(PATH_F).map(k => { const n = pathList(p, k).length; return n ? `<a class="pt-fb${k === f ? ' active' : ''}"${k === f ? ' aria-current="true"' : ''} href="${esc(pathHash(p, k))}" data-pathf><b>${PATH_F[k]}</b><small>${n} ${pEp(n)}</small></a>` : ''; }).join('')}</div></div>
+        </div>
+        ${shareBtnHTML(pathHash(p, f), 'Дивитися по порядку: ' + name, 'wp-share')}
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
       <div class="body">
-        <div class="pt-pr"><span>Переглянуто <b>${done}</b> із ${L.length}</span>${pathBar(done, L.length)}</div>
-        ${nx ? `<a class="watch pt-go" href="${esc(pathVHash(p, f, nx))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg><span>${done || st ? 'Продовжити' : 'Почати'}<small>${esc(nx.title)}</small></span></a>` : L.length ? '<div class="muted-note">Переглянуто все, що є в каталозі.</div>' : ''}
-        <div class="pt-f">${Object.keys(PATH_F).map(k => { const n = pathList(p, k).length; return n ? `<a class="chip${k === f ? ' active' : ''}" href="${esc(pathHash(p, k))}" data-pathf>${PATH_F[k]} · ${n}</a>` : ''; }).join('')}</div>
         <div class="d-hint">Цілі випуски, від найстарішого. Це все, що є в нашому каталозі, а не вся кар'єра.</div>
         <ul class="apps pt-l">${html}</ul>
-        <div class="actions">${shareBtnHTML(pathHash(p, f), 'Дивитися по порядку: ' + name)}${st ? `<button type="button" class="alt" data-pathdel="${esc(p.raw)}">Прибрати з головної</button>` : ''}</div>
+        ${st ? `<div class="actions"><button type="button" class="alt" data-pathdel="${esc(p.raw)}">Прибрати з головної</button></div>` : ''}
       </div></div>`;
   showOverlay();
 }
@@ -2757,6 +2768,12 @@ function lastSeenHTML(apps) {
 
 /* ---------- Сторінка рестлера ---------- */
 const BRAND_LOGO = { Raw: 'raw', SmackDown: 'smackdown', NXT: 'nxt', AEW: 'aew', 'Зала слави': 'hof' };   // posters/brands/*.webp — tools/brand_logos.py (notes)
+// бренд — прозорим лого на фоні шапки (профіль і «Дивитися по порядку»); бренд без лого (TNA, AAA…) — так само назвою. Під фото лишаються тільки статуси (Легенда, Команда…)
+function brandParts(p) {
+  const w = WRESTLERS[WKEY[p.low]], HOF = 'Зала слави', tags = [GROUP_SET.has(p.low) ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
+  const brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF);   // лого Зали слави — коли нема діючого бренду; позначка — лише коли на фоні лого іншого бренду
+  return { marks: tags.filter(b => b !== brand), html: !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>` };
+}
 function openWrestler(p) {
   current = null;
   gcHit('/w/' + p.raw, nameLabel(p.raw));
@@ -2820,10 +2837,7 @@ function openWrestler(p) {
     pathBtn = `<a class="wp-path" href="${esc(pathHash(p))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Дивитися по порядку<small>${c.eps} ${pEp(c.eps)}${n ? ` · переглянуто ${n}` : ''}</small></span></a>`; }
   // шапка: фото плавно темніє знизу, ім'я й вік — поверх нього; решта даних на ПК праворуч, на телефоні теж поверх фото на всю ширину (css .wp)
   const rel = w ? relationsHTML(WKEY[p.low]) : '', relN = w ? relationsOf(WKEY[p.low]).length : 0;
-  const tags = [isGroup ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
-  // бренд — прозорим лого на фоні шапки; бренд без лого (TNA, AAA…) — так само назвою. Під фото лишаються тільки статуси (Легенда, Зала слави, Команда…)
-  const HOF = 'Зала слави', brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF), marks = tags.filter(b => b !== brand);   // лого Зали слави — коли нема діючого бренду; позначка — лише коли на фоні лого іншого бренду
-  const brandHTML = !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>`;
+  const { html: brandHTML, marks } = brandParts(p);
   const hasT = !!w || info.includes('class="t-sp"');
   detail.innerHTML = `
     <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}">
