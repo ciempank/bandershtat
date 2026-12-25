@@ -2115,6 +2115,7 @@ const MATCH_TYPES = [
   ['royal-rumble', 'Royal Rumble', 'Королівська битва з виходом за таймером', 'royal rumble(?= match)|корол\\S*ська битва'],
   ['money-in-the-bank', 'Money in the Bank', 'Матч із драбинами за кейс', 'money in the bank(?= (?:ladder )?match)'],
   ['ladder', 'Ladder Match', 'Трофей висить над рингом, дістати — драбиною', '\\bladder\\b|money in the bank(?= (?:ladder )?match)'],
+  ['ultimate-x', 'Ultimate X', 'Трофей висить на схрещених канатах над рингом', 'ultimate x\\b'],
   ['tables', 'Tables Match', 'Перемагає той, хто проб’є суперником стіл', '\\btables?(?= match)'],
   ['tlc', 'Tables, Ladders & Chairs', 'Столи, драбини й стільці — усе дозволено', 'tables?,? ladders?,?(?: and| &amp;| &)? (?:chairs|scares)|\\btlc\\b'],
   ['steel-cage', 'Steel Cage', 'Бій у сталевій клітці', '(?:barbed wire )?steel cage'],
@@ -2127,6 +2128,7 @@ const MATCH_TYPES = [
   ['no-holds-barred', 'No Holds Barred', 'Дозволено все', 'no hold' + QT + 's?' + QT + ' barred'],
   ['extreme-rules', 'Extreme Rules', 'Правил немає, предмети дозволено', 'extreme rules(?= match)'],
   ['ecw-rules', 'ECW Rules', 'Хардкорні правила в стилі ECW', 'ecw rules(?= match)'],
+  ['hardcore', 'Hardcore Match', 'Без правил, у хід іде будь-що', 'hardcore(?= (?:rules )?match)'],
   ['falls-count-anywhere', 'Falls Count Anywhere', 'Утримання зараховується будь-де', 'falls count anywhere'],
   ['2-out-of-3-falls', '2 out of 3 Falls', 'Бій до двох перемог', '(?:best )?(?:two|2) out of (?:three|3) falls'],
   ['three-stages-of-hell', 'Three Stages of Hell', 'До двох перемог, кожен етап — за своїми правилами', 'three stages of hell'],
@@ -2140,6 +2142,7 @@ const MATCH_TYPES = [
   ['casket', 'Casket Match', 'Суперника треба закрити в труні', 'casket'],
   ['buried-alive', 'Buried Alive', 'Суперника треба поховати', 'buried alive'],
   ['ambulance', 'Ambulance Match', 'Суперника треба закрити в швидкій', 'ambulance'],
+  ['stretcher', 'Stretcher Match', 'Суперника треба вивезти на ношах', 'stretcher'],
   ['inferno', 'Inferno Match', 'Ринг у вогні, програє той, хто загорівся', 'inferno'],
   ['first-blood', 'First Blood', 'Програє той, у кого першого піде кров', 'first blood'],
   ['lumberjack', 'Lumberjack Match', 'Навколо рингу — рестлери, які не дають утекти', 'lumberjack'],
@@ -2147,13 +2150,17 @@ const MATCH_TYPES = [
   ['mask-vs-mask', 'Mask vs Mask', 'Переможений знімає маску', 'mask vs\\.? mask'],
   ['chain', 'Chain Match', 'Суперники скуті ланцюгом', '\\bchain\\b'],
   ['strap', 'Strap Match', 'Суперники зв’язані ременем', '\\bstrap\\b'],
+  ['dog-collar', 'Dog Collar Match', 'Суперники з’єднані ланцюгом за нашийники', 'dog collar'],
+  ['bullrope', 'Bullrope Match', 'Суперники зв’язані ковбойською мотузкою', 'bull ?rope'],
   ['pole', 'On a Pole', 'Предмет висить на жердині в кутку рингу', '(?:human monies )?on a pole'],
   ['dumpster', 'Dumpster Match', 'Суперників треба закинути в сміттєвий контейнер', 'dumpster(?: rules)?'],
+  ['monsters-ball', 'Monster’s Ball', 'Хардкорний бій TNA: перед ним суперників добу тримають у темряві', 'monster' + QT + 's ball'],
   ['donnybrook', 'Donnybrook', 'Бійка в стилі ірландського пабу', '(?:good ol' + QT + ' fashioned )?donnybrook'],
   ['demon-rules', 'Demon Rules', 'Бій за правилами Демона Фінна Балора', 'demon rules'],
   ['double-jeopardy', 'Double Jeopardy', 'Один проти двох із подвійним ризиком', 'double jeopardy'],
   ['brawl-for-all', 'Brawl for All', 'Турнір зі справжніх боїв 1998 року', 'brawl (?:4|for) all'],
   ['evening-gown', 'Evening Gown Match', 'Зірвати із суперниці вечірню сукню', 'evening gown'],
+  ['bra-and-panties', 'Bra and Panties', 'Роздягнути суперницю до білизни', 'bra (?:and|&(?:amp;)?|&#38;) panties'],
   ['kimono', 'Kimono Match', 'Зірвати із суперниці кімоно', 'kimono'],
   ['lingerie-pillow-fight', 'Lingerie Pillow Fight', 'Бій подушками', 'lingerie pillow fight'],
   ['cat-fight', 'Cat Fight', 'Жіноча бійка без рестлінгових правил', 'cat fight'],
@@ -2185,7 +2192,7 @@ function typeRows(id) {
 const pMatch = n => plural(n, 'матч', 'матчі', 'матчів');
 /* Уся історія типу — js/types-data.js (генерує tools/h2h/build.py): матчі, яких у каталозі нема, і всі їхні учасники, навіть без профілю.
    TYPE_DB.P — «#Ключ профілю» або ім'я; M[тип] — [номер шоу, сторона, сторона…]. Вантажиться лише в «Типах матчів». */
-const TYPE_DB_V = 'c23ec76d';
+const TYPE_DB_V = 'fa5916f1';
 let typeWait = null;
 const loadTypes = () => window.TYPE_DB ? Promise.resolve() : typeWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/types-data.js?v=' + TYPE_DB_V; s.onload = () => window.TYPE_DB ? ok() : no(); s.onerror = no; document.head.append(s);
