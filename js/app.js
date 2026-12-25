@@ -2578,21 +2578,6 @@ function openWrestler(p) {
     info += recordsHTML(wk);
     info += achievementsHTML(w.awards, TOOK_PART[wk], wk);
     info += youngProfileHTML(wk);
-    const rec = Object.entries(w.record || {}).sort((a, b) => b[0].localeCompare(a[0]));
-    if (rec.length) {
-      const cell = (wn, ls) => {
-        if (wn == null && ls == null) return '<td colspan="2" class="sub">—</td>';
-        const W = wn || 0, L = ls || 0, pct = W + L ? Math.round(W / (W + L) * 100) : 0;
-        return `<td><span class="w">${W}</span> / <span class="l">${L}</span></td>
-                <td>${pct}%<div class="wl"><div style="width:${pct}%"></div></div></td>`;
-      };
-      info += `<div class="d-h">Статистика</div>
-        <table class="rec">
-          <tr><th>Рік</th><th>Усі матчі</th><th>% перемог</th><th>1 на 1</th><th>%</th></tr>
-          ${rec.map(([y, r]) => `<tr><td class="y">${esc(y)}</td>${cell(r[0], r[1])}${cell(r[2], r[3])}</tr>`).join('')}
-        </table>
-        <div class="d-hint">Перемоги / поразки за Cagematch: телешоу, PLE, онлайн-шоу й інші компанії.</div>`;
-    }
     // усе, що видає результати, — в одному блоці, який ховає кнопка «Спойлери» (клас .no-t на панелі)
     if (info) info = `<div class="t-sp">${info}</div><div class="t-sp-n muted-note">Титули, рекорди й статистику сховано, щоб не було спойлерів. <button type="button" class="chip" data-notitles>👁 Показати</button></div>`;
   } else if (TEAM_LOW[p.low]) {               // команда: склад із TEAMS (хто був лише певний час — з роками)
@@ -3037,7 +3022,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = 'b1bc4811';
+const MATCH_DB_V = '97608f64';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3090,7 +3075,7 @@ function duels(a, b, same) {
     if (sa < 0 || sb < 0 || (sa === sb) !== !!same) continue;
     const [d, ev, fl] = D.E[m[0]], S = m.slice(4), win = m[1] & 7;
     L.push({ d, ev, ple: !!(fl & 1), tape: !!(fl & 2), win, chg: !!(m[1] & 8), type: D.T[m[2]], title: D.T[m[3]], S: S.map(s => s.map(i => i === ia ? a : i === ib ? b : D.P[i].split('|')[0].replace(/^\?/, ''))),
-      one: S.length === 2 && S[0].length === 1 && S[1].length === 1, who: win === 4 ? '' : sa === 4 ? 'a' : sb === 4 ? 'b' : 'x' });
+      one: S.length === 2 && S[0].length === 1 && S[1].length === 1, who: win === 7 ? '?' : win === 4 ? '' : sa === 4 ? 'a' : sb === 4 ? 'b' : 'x' });
   }
   // наші випуски: підставляємо кнопку й дату ефіру; нема в базі — додаємо рядок
   const link = (c, r) => { r.v = c.v; if (r.tape || dayDiff(c.v.date, r.d) > 2) { r.d = c.v.date; r.tape = false; } return true; }, close = (c, L) => L.sort((x, y) => Math.abs(dayDiff(c.v.date, x.d)) - Math.abs(dayDiff(c.v.date, y.d)));
@@ -3165,7 +3150,7 @@ document.addEventListener('click', e => {
 /* ---------- Статистика з бази матчів: «Кар'єра на ТБ і PLE» в профілі й «Рейтинги → Перемоги» ----------
    js/stats-data.js (генерує tools/h2h/build.py). STATS[ключ] = [серія, з, по, перший матч, [[рік, компанія, П, Н, б/п, П1, Н1, б/п1, серія року], …]]
    Це не те саме, що record у профілі (Cagematch: ще й онлайн-шоу та інші компанії), — числа не змішувати. */
-const STATS_V = '946ffa86', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
+const STATS_V = '3e3fc12c', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
 let statWait = null;
 const loadStats = () => window.STATS ? Promise.resolve() : statWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/stats-data.js?v=' + STATS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3177,21 +3162,37 @@ function stSum(k, year, org) {               // сума за рік (0 — ус
   if (!year && org < 0) t[6] = S[0];
   return t;
 }
+const recTable = L => `<table class="rec"><tr><th>Рік</th><th>Усі матчі</th><th>% перемог</th><th>1 на 1</th><th>%</th></tr>${L.map(([y, w, l, w1, l1]) => {
+  const c = (a, b) => a + b ? `<td><span class="w">${a}</span> / <span class="l">${b}</span></td><td>${stPct(a, b)}%<div class="wl"><div style="width:${stPct(a, b)}%"></div></div></td>` : '<td colspan="2" class="sub">—</td>';
+  return `<tr><td class="y">${y}</td>${c(w, l)}${c(w1, l1)}</tr>`; }).join('')}</table>`;
+/* Роки в компанії: перерва понад рік — новий відрізок */
+function stints(k) {
+  const by = {}, out = [];
+  for (const r of window.STATS[k][4]) (by[r[1]] ||= []).push(r);
+  for (const o in by) { let c = null; for (const r of by[o]) { if (!c || r[0] - c.b > 1) out.push(c = { o: +o, a: r[0], b: r[0], n: 0, w: 0, l: 0 }); c.b = r[0]; c.n += r[2] + r[3] + r[4]; c.w += r[2]; c.l += r[3]; } }
+  return out.sort((x, y) => x.a - y.a || x.b - y.b);
+}
+/* Єдиний блок статистики в профілі: підсумок, роки, шлях кар'єри — усе з бази матчів. record (Cagematch) — лише якщо людини в базі нема */
 function statsHTML(k) {
-  const S = window.STATS[k]; if (!S) return '';
-  const T = stSum(k, 0, -1), n = T[0] + T[1] + T[2], n1 = T[3] + T[4] + T[5]; if (n < 3) return '';
-  const ys = [...new Set(S[4].map(r => r[0]))].reverse(), own = Object.keys(WRESTLERS[k].record || {}).filter(y => ys.includes(+y)), list = ys.filter(y => !own.includes(String(y)));
+  const S = window.STATS && window.STATS[k];
+  if (!S) { const L = Object.entries(WRESTLERS[k].record || {}).filter(([, r]) => r.some(x => x)).sort((a, b) => b[0].localeCompare(a[0]));
+    return L.length ? `<div class="d-h">Статистика</div>${recTable(L.map(([y, r]) => [esc(y), ...[0, 1, 2, 3].map(i => r[i] || 0)]))}<div class="d-hint">Перемоги / поразки</div>` : ''; }
+  const T = stSum(k, 0, -1), n = T[0] + T[1] + T[2], ys = [...new Set(S[4].map(r => r[0]))].reverse();
   const tile = (l, v, sub, u) => `<div class="stat"><small>${l}</small><b>${v}</b><span>${sub}</span>${u == null ? '' : `<div class="wl"><div style="width:${u}%"></div></div>`}</div>`;
-  const cell = (w, l) => w + l ? `<td><span class="w">${w}</span> / <span class="l">${l}</span></td><td>${stPct(w, l)}%<div class="wl"><div style="width:${stPct(w, l)}%"></div></div></td>` : '<td colspan="2" class="sub">—</td>';
-  const row = y => { const r = stSum(k, y, -1); return `<tr><td class="y"><a href="#ratings" data-gostats="${y}~${esc(k)}" title="Рейтинг за ${y} рік">${y}</a></td>${cell(r[0], r[1])}${cell(r[3], r[4])}</tr>`; };
-  const table = L => `<table class="rec"><tr><th>Рік</th><th>Усі матчі</th><th>% перемог</th><th>1 на 1</th><th>%</th></tr>${L.map(row).join('')}</table>`;
-  return `<div class="d-h">Кар'єра на ТБ і PLE</div>
-    <div class="stats st-t">${tile('Матчів', n.toLocaleString('uk-UA'), ys.length > 1 ? `${ys[ys.length - 1]}–${ys[0]}` : ys[0])}
+  const rows = ys.map(y => { const r = stSum(k, y, -1); return [`<a href="#ratings" data-gostats="${y}~${esc(k)}" title="Рейтинг за ${y} рік">${y}</a>`, r[0], r[1], r[3], r[4]]; });
+  const way = stints(k), seen = new Set(), yy = (a, b) => a === b ? a : a + '–' + b;
+  const first = o => { const f = S[5].find(x => x[0] === o); if (!f || seen.has(o)) return ''; seen.add(o); const [, d, ev, res, x] = f, own = WRESTLERS[x];
+    const vs = x ? (own ? `<a class="name" href="#w-${esc(x)}">${esc(own.name)}</a>` : esc(x.replace(/^=/, ''))) : '';
+    return `<small>Перший матч: ${fmtDate(d)}, ${esc(ev.replace(/^(raw|smackdown)\b/i, t => t.toUpperCase()))}${vs ? ` — ${{ w: 'перемога над', l: 'поразка від', d: 'без переможця з' }[res]} ${vs}` : ` — ${{ w: 'перемога', l: 'поразка', d: 'без переможця' }[res]} в матчі на кількох`}</small>`; };
+  return `<div class="d-h">Статистика</div>
+    <div class="stats st-t">${tile('Матчів', n.toLocaleString('uk-UA'), yy(ys[ys.length - 1], ys[0]))}
       ${tile('Перемог', `${stPct(T[0], T[1])}%`, `${T[0]} – ${T[1]}`, stPct(T[0], T[1]))}
-      ${n1 ? tile('Сам на сам', `${stPct(T[3], T[4])}%`, `${T[3]} – ${T[4]}`, stPct(T[3], T[4])) : ''}
-      ${S[0] > 2 ? tile('Найдовша серія', `${S[0]} ${plural(S[0], 'перемога', 'перемоги', 'перемог')}`, `сам на сам, ${S[1].slice(0, 4) === S[2].slice(0, 4) ? S[1].slice(0, 4) : S[1].slice(0, 4) + '–' + S[2].slice(0, 4)}`) : ''}</div>
-    ${list.length > 6 ? `<details class="more-l"><summary>Рік за роком (${list.length})</summary>${table(list)}</details>` : list.length ? table(list) : ''}
-    <div class="d-hint">За відомими телематчами WWE, NXT, AEW, WCW, ECW і TNA. Перший — ${fmtDate(S[3])}. Матчі без переможця (${T[2]}) у відсоток не входять.${own.length && list.length ? ` ${own.sort().join(' і ')} — у таблиці вище: там рахуються й онлайн-шоу.` : ''}</div>`;
+      ${T[3] + T[4] ? tile('Сам на сам', `${stPct(T[3], T[4])}%`, `${T[3]} – ${T[4]}`, stPct(T[3], T[4])) : ''}
+      ${S[0] > 2 ? tile('Найдовша серія', `${S[0]} ${plural(S[0], 'перемога', 'перемоги', 'перемог')}`, `сам на сам, ${yy(S[1].slice(0, 4), S[2].slice(0, 4))}`) : ''}</div>
+    ${rows.length > 4 ? `${recTable(rows.slice(0, 3))}<details class="more-l"><summary>Попередні роки (${rows.length - 3})</summary>${recTable(rows.slice(3))}</details>` : recTable(rows)}
+    <div class="d-h">Шлях кар'єри</div>
+    <ol class="way">${way.map(x => `<li><span class="h2-e ${['ple', 'aew', 'tna', 'wcw'][x.o] && x.o ? ['', 'aew', 'tna', 'wcw'][x.o] : x.o ? '' : 'raw'}">${ST_ORGS[x.o]}</span><div><b>${yy(x.a, x.b)}</b> · ${x.n} ${pMatch(x.n)}, <span class="w">${x.w}</span> – <span class="l">${x.l}</span>${first(x.o)}</div></li>`).join('')}</ol>
+    <div class="d-hint">Перемоги / поразки на ТБ і PLE: WWE разом із NXT, AEW, TNA, WCW, ECW. Без онлайн-шоу, Royal Rumble і Battle Royal.${T[2] ? ` Ще ${T[2]} ${pMatch(T[2])} — без переможця.` : ''}</div>`;
 }
 function fillStats(k) {
   loadStats().then(() => { const x = $('stBox'); if (x && x.dataset.k === k) x.innerHTML = statsHTML(k); }).catch(() => {});
@@ -3229,7 +3230,7 @@ function statsRating(q) {
 /* ---------- «Головні суперники» й «Головні партнери» в профілі ----------
    js/rivals-data.js — готові підсумки з бази матчів (генерує tools/h2h/build.py), щоб не вантажити в профілі всю базу.
    RIVALS: { ключ: [суперники сам на сам, партнери] }, рядок — [ключ профілю або «=Ім'я» без профілю, матчів, перемог, поразок] */
-const RIVALS_V = '4d38889b';
+const RIVALS_V = 'cc5a79f4';
 let rivWait = null;
 const loadRivals = () => window.RIVALS ? Promise.resolve() : rivWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/rivals-data.js?v=' + RIVALS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3256,7 +3257,7 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = '967ddaa3';
+const PAIRS_V = '205b3084';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3370,12 +3371,16 @@ function openCompare(a, b) {
         rows += row(`<a href="#t-${encodeURIComponent(t)}">${esc(t)}</a>`, x ? '×' + x : '—', y ? '×' + y : '—', x, y);
       }
     }
-    const years = [...new Set([...Object.keys(A.record || {}), ...Object.keys(B.record || {})])].sort().reverse();
+    // ті самі числа, що й у профілі: уся кар'єра й роки, коли виступали обоє
+    const st = (k, y) => { const t = stSum(k, y, -1); return [t[0], t[1], t[3], t[4]]; }, yrs = k => new Set(window.STATS[k][4].map(r => r[0]));
+    const both = window.STATS && window.STATS[a] && window.STATS[b];
+    if (!window.STATS) loadStats().then(() => { const x = $('h2h'); if (x && x.dataset.a === a && x.dataset.b === b) openCompare(a, b); }).catch(() => {});
+    const years = both ? [0, ...[...yrs(a)].filter(y => yrs(b).has(y)).sort((x, y) => y - x).slice(0, 3)] : [];
     for (const y of years) {
-      const ra = (A.record || {})[y], rb = (B.record || {})[y];
+      const ra = st(a, y), rb = st(b, y);
       const wl = r => r ? `<span class="w">${r[0] || 0}</span>/<span class="l">${r[1] || 0}</span>` : null;
       const wl1 = r => r && (r[2] != null || r[3] != null) ? `<span class="w">${r[2] || 0}</span>/<span class="l">${r[3] || 0}</span>` : null;
-      rows += `<div class="cmp-sec">📊 Статистика ${esc(y)}</div>`;
+      rows += `<div class="cmp-sec">📊 ${y ? `Статистика ${y}` : 'Уся кар\'єра на ТБ і PLE'}</div>`;
       rows += row('Перемоги / поразки', wl(ra), wl(rb), null, null, 0);
       rows += row('% перемог', pct(ra) != null ? pct(ra) + '%' : null, pct(rb) != null ? pct(rb) + '%' : null, pct(ra), pct(rb));
       rows += row('1 на 1', wl1(ra), wl1(rb), null, null, 0);

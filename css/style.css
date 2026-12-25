@@ -684,6 +684,8 @@
   .h2-f .th-w:hover { background: #4c5162; }
   .h2-wb { margin-top: 8px; } .h2-wf { display: flex; flex-wrap: wrap; gap: 8px; } .h2-wf .chip { text-decoration: none; }
   .seg .h2-l li.h2-r { display: block; padding: 12px 14px; border: 1px solid var(--line); line-height: inherit; } .seg .h2-l li.h2-r[hidden] { display: none; }
+  .way { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 8px; } .way li { display: flex; align-items: flex-start; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); } .way .h2-e { flex: none; min-width: 44px; text-align: center; }
+  .way div { min-width: 0; font-size: 14px; line-height: 1.45; } .way small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); } .way .w, #detail .way .w { color: var(--ok); } .way .l { color: #ff7a7a; }
   .st-t { margin: 8px 0 10px; } .st-t .wl { margin-top: 7px; } .rec td.y a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .st-w { flex: 1; min-width: 0; } .st-w .wl { max-width: 220px; } .st-w .w { color: var(--ok); } .st-w .l { color: #ff7a7a; } .k-cnt small { display: block; font-size: 11px; font-weight: 600; color: var(--muted); text-align: right; }
   .rvs { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 0 18px; } .rv-l { display: grid; gap: 6px; margin: 8px 0; }
