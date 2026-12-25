@@ -2820,7 +2820,7 @@ function openWrestler(p) {
   const rel = w ? relationsHTML(WKEY[p.low]) : '', relN = w ? relationsOf(WKEY[p.low]).length : 0;
   const tags = [isGroup ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
   // бренд — прозорим лого на фоні шапки; бренд без лого (TNA, AAA…) — так само назвою. Під фото лишаються тільки статуси (Легенда, Зала слави, Команда…)
-  const HOF = 'Зала слави', brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF), marks = tags.filter(b => b !== brand || b === HOF);   // лого Зали слави — коли нема діючого бренду; її позначка лишається
+  const HOF = 'Зала слави', brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF), marks = tags.filter(b => b !== brand);   // лого Зали слави — коли нема діючого бренду; позначка — лише коли на фоні лого іншого бренду
   const brandHTML = !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>`;
   const hasT = !!w || info.includes('class="t-sp"');
   detail.innerHTML = `
