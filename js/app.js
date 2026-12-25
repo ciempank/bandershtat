@@ -2294,10 +2294,11 @@ detail.addEventListener('click', e => {
   if (f) { tyOnly = f.dataset.tyf === '1'; tyShown = TY_STEP; } else tyShown += TY_STEP;
   $('tyList').innerHTML = typeListHTML(tyFor);
 });
-function openMatchType(t) {
+function openMatchType(t, man) {               // man — ключ профілю: одразу лише його матчі (#m-тип~Ключ)
   current = null;
   gcHit('/m/' + t.id, t.name);
   if (tyFor !== t.id) { tyFor = t.id; tyOnly = false; tyShown = TY_STEP; tyAll = false; tySpoil = false; tyMan = ''; }
+  if (man) { tyMan = man; tyShown = TY_STEP; tyOnly = false; }
   const draw = err => {
     const rows = typeFull(t.id), who = typeLeaders(t.id), nCat = rows.filter(x => x.v).length;
     detail.innerHTML = `
@@ -2316,8 +2317,9 @@ function openMatchType(t) {
         <div class="belts">${typesAll().filter(x => x.id !== t.id).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map(x => `<a class="belt aw" href="#m-${x.id}">${esc(x.name)}<b>${x.n}</b></a>`).join('')}</div>
       </div>
     </div>`; };
-  draw();
-  if (!window.TYPE_DB) { const here = () => detail.querySelector(`.panel[data-type="${t.id}"]`); loadTypes().then(() => here() && draw(), () => here() && draw(true)); }
+  const go = () => { if (man && window.TYPE_DB) requestAnimationFrame(() => $('tyList') && $('tyList').scrollIntoView({ block: 'start' })); };
+  draw(); setTimeout(go, 0);
+  if (!window.TYPE_DB) { const here = () => detail.querySelector(`.panel[data-type="${t.id}"]`); loadTypes().then(() => { if (here()) { draw(); go(); } }, () => here() && draw(true)); }
   showOverlay();
 }
 
@@ -3365,7 +3367,7 @@ document.addEventListener('click', e => {
 /* ---------- Статистика з бази матчів: «Кар'єра на ТБ і PLE» в профілі й «Рейтинги → Перемоги» ----------
    js/stats-data.js (генерує tools/h2h/build.py). STATS[ключ] = [серія, з, по, перший матч, [[рік, компанія, П, Н, б/п, П1, Н1, б/п1, серія року], …]]
    Це не те саме, що record у профілі (Cagematch: ще й онлайн-шоу та інші компанії), — числа не змішувати. */
-const STATS_V = '1eef0ddf', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
+const STATS_V = '90506c1c', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
 let statWait = null;
 const loadStats = () => window.STATS ? Promise.resolve() : statWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/stats-data.js?v=' + STATS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3388,6 +3390,21 @@ function stints(k) {
   for (const o in by) { let c = null; for (const r of by[o]) { if (!c || gapY(c.b, r[0]) > 1) out.push(c = { o: +o, a: r[0], b: r[0], n: 0, w: 0, l: 0 }); c.b = r[0]; c.n += r[2] + r[3] + r[4]; c.w += r[2]; c.l += r[3]; } }
   return out.sort((x, y) => x.a - y.a || x.b - y.b);
 }
+/* «Фірмовий тип матчу»: 1–2 місце за кількістю таких матчів або всі виграно (більше ніж один). Рахує build.py тими ж signTypes() → SIGN у stats-data.js */
+function signTypes() {
+  const out = {};
+  for (const t of typesAll()) { const L = typeLeaders(t.id); for (const x of L) { if (!WRESTLERS[x.id] || x.n < 2) continue;
+    const pl = 1 + L.filter(y => y.n > x.n).length; if (pl <= 2 || (x.w > 1 && !x.l)) (out[x.id] ||= []).push([t.id, x.n, x.w, x.l, pl <= 2 ? pl : 0]); } }
+  for (const k in out) out[k].sort((a, b) => (a[4] || 9) - (b[4] || 9) || b[1] - a[1]);
+  return out;
+}
+const SIGN_SHOWN = 4;
+function signHTML(k) {
+  const L = ((window.SIGN || {})[k] || []).map(x => [MATCH_TYPES.find(t => t.id === x[0]), ...x.slice(1)]).filter(x => x[0]); if (!L.length) return '';
+  const row = ([t, n, w, l, pl]) => `<li><a href="#m-${t.id}~${esc(k)}" title="Усі ці матчі"><span class="sg-p${pl ? ' p' + pl : ''}">${pl ? medalOf(pl) : '100%'}</span><span class="sg-n"><b>${esc(t.name)}</b><small>${[pl ? `${pl} місце за кількістю матчів` : '', w > 1 && !l ? 'жодної поразки' : ''].filter(Boolean).join(' · ')}</small></span>
+    <span class="sg-r"><b>${n} ${pMatch(n)}</b><small>${w + l ? `<i>${w}</i> – <u>${l}</u> · ${stPct(w, l)}%` : ''}</small></span></a></li>`;
+  return `<div class="d-h">Фірмовий тип матчу</div><ul class="sg">${L.slice(0, SIGN_SHOWN).map(row).join('')}</ul>${L.length > SIGN_SHOWN ? `<details class="more-l"><summary>Показати ще ${L.length - SIGN_SHOWN}</summary><ul class="sg">${L.slice(SIGN_SHOWN).map(row).join('')}</ul></details>` : ''}`;
+}
 /* Єдиний блок статистики в профілі: підсумок, роки, шлях кар'єри — усе з бази матчів. record (Cagematch) — лише якщо людини в базі нема */
 function statsHTML(k) {
   const S = window.STATS && window.STATS[k];
@@ -3400,7 +3417,7 @@ function statsHTML(k) {
   const first = o => { const f = S[5].find(x => x[0] === o); if (!f || seen.has(o)) return ''; seen.add(o); const [, d, ev, res, x] = f, own = WRESTLERS[x];
     const vs = x ? (own ? `<a class="name" href="#w-${esc(x)}">${esc(own.name)}</a>` : esc(x.replace(/^=/, ''))) : '';
     return `<small>Перший матч: ${fmtDate(d)}, ${esc(ev.replace(/^(raw|smackdown)\b/i, t => t.toUpperCase()))}${vs ? ` — ${{ w: 'перемога над', l: 'поразка від', d: 'без переможця з' }[res]} ${vs}` : ` — ${{ w: 'перемога', l: 'поразка', d: 'без переможця' }[res]} в матчі на кількох`}</small>`; };
-  return `<div class="d-h">Статистика</div>
+  return `${signHTML(k)}<div class="d-h">Статистика</div>
     <div class="stats st-t">${tile('Матчів', n.toLocaleString('uk-UA'), yy(ys[ys.length - 1], ys[0]))}
       ${tile('Перемог', `${stPct(T[0], T[1])}%`, `${T[0]} – ${T[1]}`, stPct(T[0], T[1]))}
       ${T[3] + T[4] ? tile('Сам на сам', `${stPct(T[3], T[4])}%`, `${T[3]} – ${T[4]}`, stPct(T[3], T[4])) : ''}
@@ -4687,8 +4704,8 @@ function route() {
     if (ALL_TITLES[m[1]]) return openTitle(m[1]);
   }
   if ((m = h.match(/^#m-(.+)$/))) {
-    const t = MATCH_TYPES.find(x => x.id === m[1]);
-    if (t) return openMatchType(t);
+    const [id, man] = decodeURIComponent(m[1]).split('~'), t = MATCH_TYPES.find(x => x.id === id);
+    if (t) return openMatchType(t, man);
   }
   if ((m = h.match(/^#w-(.+)$/))) {
     const p = PEOPLE[aliasLow(m[1])];

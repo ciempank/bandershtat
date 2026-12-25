@@ -1390,3 +1390,10 @@
 .ty-m { margin-top: 4px; font-size: 14px; line-height: 1.5; font-weight: 700; } .ty-m i { color: var(--muted); font-style: normal; font-weight: 600; margin: 0 2px; }
 .ty-all { margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--muted); } .ty-all b { color: var(--text); }
 .filters.ty-f { margin: 20px 0 0; }
+
+/* --- 25.12.2026: «Фірмовий тип матчу» в профілі --- */
+.sg { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .more-l .sg { margin-top: 0; }
+.sg a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: inherit; text-decoration: none; transition: .15s; } .sg a:hover { border-color: var(--accent); }
+.sg-p { flex: none; width: 40px; text-align: center; font-size: 12px; font-weight: 900; color: var(--ok); } .sg-p.p1, .sg-p.p2 { font-size: 22px; } .sg-p svg { width: 24px; height: 24px; vertical-align: middle; }
+.sg-n { flex: 1; min-width: 0; display: grid; gap: 1px; } .sg-n b { font-size: 15px; } .sg small { color: var(--muted); font-size: 12px; }
+.sg-r { flex: none; text-align: right; display: grid; gap: 1px; font-variant-numeric: tabular-nums; } .sg-r b { font-size: 14px; } .sg-r i { color: var(--ok); font-style: normal; } .sg-r u { color: #ff7a7a; text-decoration: none; }
