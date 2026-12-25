@@ -1379,3 +1379,13 @@
 .wp-mid, .wp-last, .wp > .wp-rel { position: relative; }
 @media (max-width: 900px) and (min-width: 601px) { .wp-brand { grid-area: info; } .wp-info { position: relative; } .wp-brand span { font-size: 90px; } }
 @media (max-width: 600px) { .wp-brand { grid-area: facts; z-index: 1; width: 78%; opacity: .068; } .wp-brand.hof { opacity: .12; } .th-bg { width: 82%; } .wp-brand span { font-size: 84px; } }
+
+@media (max-width: 600px) { .wp-brand { grid-area: facts; z-index: 1; width: 78%; opacity: .068; } .th-bg { width: 82%; } .wp-brand span { font-size: 84px; } }
+
+/* --- 25.12.2026: типи матчів — уся історія й усі учасники --- */
+.belt.no-p { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--muted); } .belt.no-p b { color: inherit; }
+.apps li.ty-r { padding: 10px 12px; } .apps li.ty-r:hover { border-color: var(--line); }
+.ty-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 14px; } .ty-h small { color: var(--muted); white-space: nowrap; font-weight: 600; font-size: 12px; }
+.ty-m { margin-top: 4px; font-size: 14px; line-height: 1.5; font-weight: 700; } .ty-m i { color: var(--muted); font-style: normal; font-weight: 600; margin: 0 2px; }
+.ty-all { margin-top: 5px; font-size: 13px; line-height: 1.6; color: var(--muted); } .ty-all b { color: var(--text); }
+.filters.ty-f { margin: 20px 0 0; } .belts + .more-l > .belts { margin-top: 0; }

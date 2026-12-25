@@ -2114,7 +2114,7 @@ const MATCH_TYPES = [
   ['wargames', 'WarGames', 'Дві команди, два ринги, одна клітка', 'war ?games(?= (?:[\\w-]+ man tag team )?match)'],
   ['royal-rumble', 'Royal Rumble', 'Королівська битва з виходом за таймером', 'royal rumble(?= match)|корол\\S*ська битва'],
   ['money-in-the-bank', 'Money in the Bank', 'Матч із драбинами за кейс', 'money in the bank(?= (?:ladder )?match)'],
-  ['ladder', 'Ladder Match', 'Трофей висить над рингом, дістати — драбиною', '\\bladder\\b'],
+  ['ladder', 'Ladder Match', 'Трофей висить над рингом, дістати — драбиною', '\\bladder\\b|money in the bank(?= (?:ladder )?match)'],
   ['tables', 'Tables Match', 'Перемагає той, хто проб’є суперником стіл', '\\btables?(?= match)'],
   ['tlc', 'Tables, Ladders & Chairs', 'Столи, драбини й стільці — усе дозволено', 'tables?,? ladders?,?(?: and| &amp;| &)? (?:chairs|scares)|\\btlc\\b'],
   ['steel-cage', 'Steel Cage', 'Бій у сталевій клітці', '(?:barbed wire )?steel cage'],
@@ -2160,7 +2160,7 @@ const MATCH_TYPES = [
 ].map(([id, name, about, re]) => ({ id, name, about, re: new RegExp(`(?:${re})(?:\\s+match\\b)?`, 'i') }));
 // «Money In The Bank Qualifying Match» — це ще не сам Money in the Bank
 const typesOf = raw => { let t = String(raw).replace(TAG_RE, '#');
-  if (/qualif|advantage|кваліф/i.test(t)) t = t.replace(/elimination chamber|money in the bank|royal rumble|war ?games/gi, '');
+  if (/qualif|advantage|кваліф/i.test(t)) t = t.replace(/elimination chamber|money in the bank|royal rumble|war ?games|gauntlet(?= (?:match )?qualif)/gi, '');
   return MATCH_TYPES.filter(x => x.re.test(t)); };
 function linkTypes(html, raw) {
   for (const t of typesOf(raw)) {
@@ -2182,40 +2182,111 @@ function typeRows(id) {
   }
   return TYPE_ROWS[id] || [];
 }
-const typesAll = () => MATCH_TYPES.map(t => ({ ...t, n: typeRows(t.id).length })).filter(t => t.n);
 const pMatch = n => plural(n, 'матч', 'матчі', 'матчів');
-function typeLeaders(id) {                 // хто найчастіше бився в таких матчах (менеджери, рефері й втручання не рахуються — fightersText)
-  const c = {};
-  for (const x of typeRows(id)) {
-    const t = fightersText(x.text);
-    for (const low of new Set([...t.matchAll(TAG_RE)].filter(m => !/^\d+$/.test(m[1])).map(m => aliasLow(tagFor(m[1], x.v)))))
-      if (PEOPLE[low] && !GROUP_SET.has(low) && !STAFF_SET.has(low)) c[low] = (c[low] || 0) + 1;
+/* Уся історія типу — js/types-data.js (генерує tools/h2h/build.py): матчі, яких у каталозі нема, і всі їхні учасники, навіть без профілю.
+   TYPE_DB.P — «#Ключ профілю» або ім'я; M[тип] — [номер шоу, сторона, сторона…]. Вантажиться лише в «Типах матчів». */
+const TYPE_DB_V = 'c23ec76d';
+let typeWait = null;
+const loadTypes = () => window.TYPE_DB ? Promise.resolve() : typeWait ||= new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'js/types-data.js?v=' + TYPE_DB_V; s.onload = () => window.TYPE_DB ? ok() : no(); s.onerror = no; document.head.append(s);
+}).catch(() => { typeWait = null; throw new Error('types'); });
+const typeWho = low => WKEY[low] || (PEOPLE[low] && WRESTLERS[PEOPLE[low].raw] ? PEOPLE[low].raw : '') || '=' + mnz(PEOPLE[low] ? nameLabel(PEOPLE[low].raw) : low);   // людина: ключ профілю або «=ім'я»
+const typeSides = (text, v) => cardSides(text, v).map(S => S.filter(l => !GROUP_SET.has(l) && !STAFF_SET.has(l)));
+const dayN = d => Math.round(Date.parse(d) / 864e5);
+let SEG_MATCH = null, TYPE_ALL = {};           // SEG_MATCH: день → матчі з наших таймлайнів
+/* Матчі типу разом: каталог + база. Рядок: {d, ev, v?, text?, time?, ids: Set, S?: [[ім'я, ключ]…]} — від новіших до старіших */
+function typeFull(id) {
+  const db = window.TYPE_DB, key = id + (db ? '+' : '');
+  if (TYPE_ALL[key]) return TYPE_ALL[key];
+  const cat = typeRows(id).map(x => ({ ...x, d: x.v.date || '', ev: x.v.title, ids: new Set(typeSides(x.text, x.v).flat().map(typeWho)) }));
+  if (!db) return TYPE_ALL[key] = cat;
+  const base = (db.M[id] || []).map(([e, ...S]) => {
+    const P = S.map(s => s.map(i => { const p = i < 0 ? '' : db.P[i]; return p[0] === '#' ? [WRESTLERS[p.slice(1)]?.name || splitTag(p.slice(1)), p.slice(1)] : [p || 'невідомий', '']; }));
+    return { d: db.E[e][0], ev: db.E[e][1], ple: !!(db.E[e][2] & 1), tape: !!(db.E[e][2] & 2), S: P, ids: new Set(P.flat().filter(p => p[0] !== 'невідомий').map(p => p[1] || '=' + mnz(p[0]))) }; });
+  for (const b of base) b.day = dayN(b.d);
+  const share = (a, b) => { let n = 0; for (const x of a) if (b.has(x)) n++; return n / Math.max(1, Math.min(a.size, b.size)); };
+  const put = (b, c) => { Object.assign(b, { v: c.v, text: c.text, time: c.time }); if (c.ids && c.ids.size > b.ids.size) b.ids = c.ids; if (b.tape || dayDiff(c.v.date, b.d) > 2) { b.d = c.v.date; b.tape = false; } };
+  const near = (b, g) => g >= -1 && g <= (b.tape ? 30 : 7), old = v => v.category === 'Спецвипуски' || RECAPS.has(v.title), out = [];
+  for (const c of cat) {
+    if (!c.d) { out.push(c); continue; }
+    const D = dayN(c.d), fit = base.filter(b => (old(c.v) ? b.day <= D : near(b, D - b.day)) && (c.ids.size ? share(c.ids, b.ids) >= .6 && Math.min(c.ids.size, b.ids.size) * 4 >= Math.min(b.ids.size, 8) : Math.abs(D - b.day) <= 1));
+    const b = fit.filter(b => near(b, D - b.day)).sort((x, y) => Math.abs(D - x.day) - Math.abs(D - y.day))[0]
+      || (old(c.v) ? fit.find(b => b.d < c.d && share(c.ids, b.ids) === 1) : null);
+    if (!b) out.push(c); else if (!b.v) { if (old(c.v)) Object.assign(b, { v: c.v, text: c.text, time: c.time }); else put(b, c); }
   }
-  return Object.entries(c).map(([low, n]) => ({ p: PEOPLE[low], n, name: nameLabel(PEOPLE[low].raw) })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+  // матч є в наших випусках, але тип у таймлайні не підписано — теж даємо «Дивитися»
+  if (!SEG_MATCH) { SEG_MATCH = new Map(); for (const v of VIDEOS) if (v.date && !old(v)) for (const s of v.segments || []) if ((IS_MATCH.test(s) || s.split(' vs ').length > 8) && !NOT_MATCH.test(s)) { const n = dayN(v.date); (SEG_MATCH.get(n) || SEG_MATCH.set(n, []).get(n)).push({ v, s }); } }
+  for (const b of base) if (!b.v) {
+    let hit = null;
+    for (let g = b.ids.size > 1 ? -1 : 99; g <= (b.tape ? 8 : 1) && !hit; g++) hit = (SEG_MATCH.get(b.day + g) || []).find(x => {
+      x.ids ||= new Set(typeSides(x.s, x.v).flat().map(typeWho)); return x.ids.size > 1 && x.ids.size >= b.ids.size * .6 && share(x.ids, b.ids) >= (b.ids.size < 3 ? 1 : .8); });
+    if (hit) { const tm = hit.s.match(TIME_RE); put(b, { v: hit.v, text: tm ? hit.s.slice(tm[0].length) : hit.s, time: tm ? tm[1] : '' }); }
+  }
+  return TYPE_ALL[key] = [...out, ...base].sort((a, b) => b.d.localeCompare(a.d));
 }
+const typesAll = () => MATCH_TYPES.map(t => ({ ...t, n: window.TYPE_DB ? typeFull(t.id).length : typeRows(t.id).length })).filter(t => t.n);
+const TYPE_TOP = {};
+function typeLeaders(id) {                 // учасники типу: хто скільки разів (менеджери, рефері й втручання не рахуються)
+  const key = id + (window.TYPE_DB ? '+' : ''); if (TYPE_TOP[key]) return TYPE_TOP[key];
+  const c = {}, nm = {};
+  for (const x of typeFull(id)) {
+    for (const [n, k] of (x.S || []).flat()) if (!k) nm['=' + mnz(n)] = n;
+    for (const w of x.ids) c[w] = (c[w] || 0) + 1;
+  }
+  const tag = {}; for (const l in PEOPLE) if (!WKEY[l]) tag['=' + mnz(nameLabel(PEOPLE[l].raw))] ||= PEOPLE[l];
+  return TYPE_TOP[key] = Object.entries(c).map(([w, n]) => w[0] === '=' ? { n, name: nm[w] || (tag[w] ? nameLabel(tag[w].raw) : w.slice(1)), href: tag[w] ? '#w-' + tag[w].raw : '' } : { n, name: WRESTLERS[w]?.name || splitTag(w), href: '#w-' + w })
+    .sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
+}
+/* Рядок матчу, якого в каталозі нема (або повний склад великого матчу). Сторони — за абеткою, щоб порядок не видавав переможця */
+function typeNames(S) {
+  const one = ([n, k]) => k ? `<a class="name" href="#w-${esc(k)}">${esc(n)}</a>` : `<span>${esc(n)}</span>`, L = S.map(s => [...s].sort((a, b) => a[0].localeCompare(b[0]))).sort((a, b) => a[0][0].localeCompare(b[0][0]));
+  return L.map(s => s.map(one).join(L.length > 4 && s.length > 1 ? ' &amp; ' : L.length > 4 ? '' : ' &amp; ')).join(L.length > 4 ? ', ' : ' <i>vs</i> ');
+}
+function typeRow(x) {
+  const n = x.S ? x.S.flat().length : 0, full = n > 6 ? `<div class="ty-all"><b>${n} ${plural(n, 'учасник', 'учасники', 'учасників')}:</b> ${typeNames(x.S)}</div>` : '';
+  if (x.v) return appRow({ ...x, match: true }, vDate(x.v), withNames(x.text, x.v)).replace(/<\/div><\/li>$/, '') + (full && x.ids.size > typeSides(x.text, x.v).flat().length ? `<div class="${spoilOn(x.v) ? 'spoil' : ''}">${full}</div>` : '') + '</div></li>';
+  const ev = x.ev.replace(/^(raw|smackdown)\b/i, t => t.toUpperCase());
+  return `<li class="ty-r"><div class="ty-h"><b>${esc(ev)}</b><small>${fmtDate(x.d)}${x.tape ? ' · зйомка' : ''}</small></div>${full || `<div class="ty-m">${typeNames(x.S)}</div>`}</li>`;
+}
+const TY_STEP = 40;
+let tyOnly = false, tyShown = TY_STEP, tyFor = '';
+function typeListHTML(id) {
+  const all = typeFull(id), have = all.filter(x => x.v), L = tyOnly ? have : all, part = L.slice(0, tyShown), yr = x => (x.d || '').slice(0, 4) || yearOf(x.v);
+  return `${have.length && have.length < all.length ? `<div class="filters small ty-f"><button class="chip ${tyOnly ? '' : 'active'}" data-tyf="0">Усі ${all.length}</button><button class="chip ${tyOnly ? 'active' : ''}" data-tyf="1">Є в каталозі ${have.length}</button></div>` : ''}
+    ${[...new Set(part.map(yr))].map(y => `<div class="d-h">${esc(y)}</div><ul class="apps">${part.filter(x => yr(x) === y).map(typeRow).join('')}</ul>`).join('')}
+    ${L.length > part.length ? `<button class="rg-b" data-tymore>Показати ще ${Math.min(TY_STEP, L.length - part.length)} із ${L.length - part.length}</button>` : ''}`;
+}
+detail.addEventListener('click', e => {
+  const f = e.target.closest('[data-tyf]'), m = e.target.closest('[data-tymore]'); if (!f && !m) return;
+  if (f) { tyOnly = f.dataset.tyf === '1'; tyShown = TY_STEP; } else tyShown += TY_STEP;
+  $('tyList').innerHTML = typeListHTML(tyFor);
+});
 function openMatchType(t) {
   current = null;
   gcHit('/m/' + t.id, t.name);
-  const rows = typeRows(t.id), top = typeLeaders(t.id).filter(x => x.n > 1).slice(0, 8);
-  const years = [...new Set(rows.map(x => yearOf(x.v)))];
-  detail.innerHTML = `
-    <div class="panel">
+  if (tyFor !== t.id) { tyFor = t.id; tyOnly = false; tyShown = TY_STEP; }
+  const draw = err => {
+    const rows = typeFull(t.id), who = typeLeaders(t.id), nCat = rows.filter(x => x.v).length, chip = x => x.href ? `<a class="belt" href="${esc(x.href)}">${esc(x.name)}<b>×${x.n}</b></a>` : `<span class="belt no-p">${esc(x.name)}<b>×${x.n}</b></span>`;
+    detail.innerHTML = `
+    <div class="panel" data-type="${t.id}">
       <div class="t-head">
         <div class="t-icon">⚔</div>
         <div class="t-name">${esc(t.name)}</div>
-        <div class="t-sub">${esc(t.about)}<br>${rows.length} ${pMatch(rows.length)} у каталозі</div>
+        <div class="t-sub">${esc(t.about)}<br>${rows.length} ${pMatch(rows.length)}${window.TYPE_DB ? ` · ${nCat} у каталозі` : ' у каталозі'}</div>
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">
-        ${top.length ? `<div class="d-h">Найчастіші учасники</div>
-          <div class="belts">${top.map(x => `<a class="belt" href="#w-${esc(x.p.raw)}">${esc(x.name)}<b>×${x.n}</b></a>`).join('')}</div>` : ''}
-        ${years.map(y => `<div class="d-h">${esc(y)}</div>
-          <ul class="apps">${rows.filter(x => yearOf(x.v) === y).map(x => appRow({ ...x, match: true }, vDate(x.v), withNames(x.text, x.v))).join('')}</ul>`).join('')}
-        <div class="d-hint" style="margin-top:14px">Рахуються матчі, у яких тип підписано в таймлайні випуску.</div>
+        ${who.length ? `<div class="d-h">Учасники <small>${who.length}</small></div>
+          <div class="belts">${who.slice(0, 12).map(chip).join('')}</div>
+          ${who.length > 12 ? `<details class="more-l"><summary>Усі учасники (${who.length})</summary><div class="belts">${who.slice(12).map(chip).join('')}</div></details>` : ''}` : ''}
+        <div id="tyList">${typeListHTML(t.id)}</div>
+        <div class="d-hint" style="margin-top:14px">${err ? 'Не вдалося завантажити всю історію — показано лише матчі з каталогу.' : window.TYPE_DB ? `Матчі з телешоу й PLE до ${fmtDate(TYPE_DB.hist)}, у яких відомо тип; новіші — з наших таймлайнів. Для AEW типи відомі не всюди.` : 'Завантажую всю історію…'}</div>
         <div class="d-h">Інші типи матчів</div>
         <div class="belts">${typesAll().filter(x => x.id !== t.id).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).map(x => `<a class="belt aw" href="#m-${x.id}">${esc(x.name)}<b>${x.n}</b></a>`).join('')}</div>
       </div>
-    </div>`;
+    </div>`; };
+  draw();
+  if (!window.TYPE_DB) { const here = () => detail.querySelector(`.panel[data-type="${t.id}"]`); loadTypes().then(() => here() && draw(), () => here() && draw(true)); }
   showOverlay();
 }
 
@@ -3135,7 +3206,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = '2cb68a10';
+const MATCH_DB_V = 'a57dbd5d';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -4416,9 +4487,10 @@ function renderRatings() {
           <div class="k-who"><div class="k-av">${p ? avatarHTML(p, r[0]) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(r[0]))}</div>`}</div><div><div class="k-nm">${nm}</div><div class="k-sub">чемпіон${t.fem ? 'ка' : ''} з ${fmtDate(r[3])} · нар. ${fmtDate(r[2])}</div></div></div>
           <span class="k-cnt">${ydShort(r[4], r[5])}</span></li>`; }).join('') || '<li class="k-empty">Нікого не знайдено</li>'}</ul></section>`;
   } else if (kSec === 'types') {
+    if (!window.TYPE_DB) loadTypes().then(() => { if (tab === 'ratings' && kSec === 'types') renderRatings(); }).catch(() => {});
     const list = typesAll().filter(t => !q || qMatch(normQ(t.name + ' ' + t.about + ' ' + lat2cyr(t.name)), q)).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
     html = `<section class="sec"><div class="sec-h"><h2>Типи матчів <small>${list.length}</small></h2></div>
-      <div class="k-note">Натисни на тип — відкриються всі такі матчі з каталогу. Під назвою — хто бився в них найчастіше.</div>
+      <div class="k-note">Натисни на тип — відкриються всі такі матчі й усі їхні учасники. Під назвою — хто бився в них найчастіше.</div>
       <div class="k-titles">${list.map(t => `<a class="k-title" href="#m-${t.id}">
         <div class="k-th k-ty"><div><b>${esc(t.name)}</b><small>${esc(t.about)}</small></div></div>
         ${typeLeaders(t.id).filter(x => x.n > 1).slice(0, 3).map((x, i) => `<div class="k-row"><span class="m">${['🥇', '🥈', '🥉'][i]}</span><span class="n">${esc(x.name)}</span><span class="c">×${x.n}</span></div>`).join('')}
