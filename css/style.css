@@ -1244,9 +1244,15 @@
 /* Стрічка випусків: кадри пірамідкою (reelSection / initReels) */
 .reel { position: relative; --w: 340px; margin-top: -20px; }
 .reel-s { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; } .reel-s::-webkit-scrollbar { display: none; }
+/* запас --e по боках: інакше крайня картка, збільшена під мишкою, обрізається краєм стрічки. У спокої запас сховано */
+@media (min-width: 601px) {
+  .reel { --e: 20px; } .reel-s { margin: 0 calc(-1 * var(--e)); padding: 0 var(--e); scroll-padding-left: var(--e); clip-path: inset(0 var(--e)); transition: clip-path .25s; }
+  .reel-s:has(.fr:first-child:hover) { clip-path: inset(0 var(--e) 0 0); } .reel-s:has(.fr:last-child:hover) { clip-path: inset(0 0 0 var(--e)); }
+}
+@media (min-width: 1300px) { .reel { --e: 44px; } }
 .reel-s.free { scroll-snap-type: none; user-select: none; }
 .reel-t { position: relative; } .reel-p { position: absolute; top: 0; width: 1px; height: 1px; scroll-snap-align: start; }
-.reel-v { position: sticky; left: 0; }
+.reel-v { position: sticky; left: var(--e, 0px); }
 .fr { position: absolute; left: 0; top: 34px; width: var(--w); will-change: transform; transform-origin: 50% 0; }
 .fr .item, .fr .item:hover, .fr .item:active { transform: none; transition: none; }
 .fr .poster, .fr .item:hover .poster, .fr-all { border-radius: 14px; box-shadow: 0 14px 34px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.1); }
@@ -1481,6 +1487,9 @@ html[data-look="leak"][data-side="r"] { --pl: 0; --pr: .34; } html[data-look="le
 
 /* заголовки: темно-червоний мазок із розпеченим кінцем */
 @media (max-width: 600px) { [data-look="leak"] .sec-h h2 { flex-wrap: wrap; gap: 0 10px; min-width: 0; font-size: 17px; padding: 6px 34px 6px 16px; white-space: normal; } [data-look="leak"] .sec-h h2:has(small) { padding-bottom: 0; } [data-look="leak"] .sec-h h2 small { flex: 0 0 100%; margin-top: 9px; color: var(--muted); } [data-look="leak"] .sec-h h2::before { inset: 0; } [data-look="leak"] .sec-h h2:has(small)::before { inset: 0 0 auto; height: 34px; } }
+/* назва завжди одним рядком на скотчі; якщо кнопки не влазять поруч — ідуть нижче */
+@media (max-width: 600px) { [data-look="leak"] .sec-h h2 { white-space: nowrap; } [data-look="leak"] :is(.pk-sec .sec-h, .sec-h:not(:has(h2 small))) { flex-wrap: wrap; row-gap: 8px; } [data-look="leak"] .pk-sec .sec-h h2:has(small) { padding-bottom: 6px; } [data-look="leak"] .pk-sec .sec-h h2:has(small)::before { inset: 0; height: auto; } }
+@media (max-width: 374px) { [data-look="leak"] .sec-h h2 { font-size: 15px; } [data-look="leak"] .sec-h h2 svg.ic { display: none; } }
 /* кнопки: темно-червоні, як метал, що розжарюється */
 [data-look="leak"] :is(.tb-don, .watch, .wp-path, .pt-gb, .chip.active, .pt-yb.active) { background: linear-gradient(100deg, var(--b1), var(--b2) 58%, var(--b3)); box-shadow: 0 0 22px rgba(var(--ar),.3); }
 [data-look="leak"] .section-h { text-shadow: 0 0 26px rgba(var(--lk),.8); }
