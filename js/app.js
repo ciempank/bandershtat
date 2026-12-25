@@ -3262,7 +3262,7 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = '8455ab8d';
+const PAIRS_V = 'cd010541';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
