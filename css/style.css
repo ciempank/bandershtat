@@ -1380,7 +1380,6 @@
 @media (max-width: 900px) and (min-width: 601px) { .wp-brand { grid-area: info; } .wp-info { position: relative; } .wp-brand span { font-size: 90px; } }
 @media (max-width: 600px) { .wp-brand { grid-area: facts; z-index: 1; width: 78%; opacity: .068; } .wp-brand.hof { opacity: .12; } .th-bg { width: 82%; } .wp-brand span { font-size: 84px; } }
 
-@media (max-width: 600px) { .wp-brand { grid-area: facts; z-index: 1; width: 78%; opacity: .068; } .th-bg { width: 82%; } .wp-brand span { font-size: 84px; } }
 
 /* --- 25.12.2026: типи матчів — уся історія й усі учасники --- */
 .belt.no-p { background: rgba(255,255,255,.04); border-color: var(--line); color: var(--muted); } .belt.no-p b { color: inherit; }
