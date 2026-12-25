@@ -45,6 +45,8 @@ const TITLE_IMAGES = {
   "WCW World Television Championship": "posters/titles/WCW_World_Television_Championship.webp",
   "TNA World Tag Team Championship": "posters/titles/TNA_World_Tag_Team_Championship.webp",
   "TNA King of the Mountain Championship": "posters/titles/TNA_King_of_the_Mountain_Championship.webp",
+  "TNA Knockouts Television Championship": "posters/titles/TNA_Knockouts_Television_Championship.webp",
+  "WCW Hardcore Championship": "posters/titles/WCW_Hardcore_Championship.webp",
   "TNA World Championship": "posters/titles/TNA_World_Championship.webp",
   "ROH World Six Man Tag Team Championship": "posters/titles/ROH_World_Six_Man_Tag_Team_Championship.webp",
   "IWGP Tag Team Championship": "posters/titles/IWGP_Tag_Team_Championship.webp",

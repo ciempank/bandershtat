@@ -45,6 +45,8 @@ NXT_Womens_Tag_Team_Championship.webp  ->  NXT Women's Tag Team Championship
 WCW_United_States_Championship.webp  ->  WCW United States Championship
 WCW_World_Television_Championship.webp  ->  WCW World Television Championship
 TNA_World_Tag_Team_Championship.webp  ->  TNA World Tag Team Championship
+TNA_Knockouts_Television_Championship.webp  ->  TNA Knockouts Television Championship
+WCW_Hardcore_Championship.webp  ->  WCW Hardcore Championship
 TNA_King_of_the_Mountain_Championship.webp  ->  TNA King of the Mountain Championship
 TNA_World_Championship.webp  ->  TNA World Championship
 ROH_World_Six_Man_Tag_Team_Championship.webp  ->  ROH World Six Man Tag Team Championship
