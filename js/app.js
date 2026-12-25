@@ -2717,7 +2717,7 @@ function titleReigns(t) {
   return out;
 }
 /* Зміна титулу → випуск у каталозі: та сама дата, те саме шоу (два шоу в один день не плутаються) бажано — новий чемпіон є в карді */
-const TITLE_ORG = t => /^NXT/.test(t) ? 'NXT' : /^AEW/.test(t) ? 'AEW' : 'WWE';
+const TITLE_ORG = t => /^NXT/.test(t) ? 'NXT' : /^AEW/.test(t) ? 'AEW' : /^TNA/.test(t) ? 'TNA' : 'WWE';
 let V_BY_DATE = null;
 function reignEpisode(t, r) {
   if (!r.who) return null;
@@ -2790,6 +2790,7 @@ const CHAMP_ORGS = {
   NXT: ['NXT Championship', 'NXT Women\'s Championship', 'NXT North American Championship', 'NXT Women\'s North American Championship', 'NXT Tag Team Championship'],
   AEW: ['AEW World Championship', 'AEW Women\'s Championship', 'AEW International Championship', 'AEW Continental Championship', 'AEW National Championship', 'AEW TNT Championship', 'AEW TBS Championship',
     'AEW Tag Team Championship', 'AEW Women\'s Tag Team Championship', 'AEW Trios Championship'],
+  TNA: ['TNA World Championship', 'TNA Knockouts World Championship', 'TNA International Championship', 'TNA X-Division Championship', 'TNA Knockouts Television Championship', 'TNA World Tag Team Championship', 'TNA Knockouts World Tag Team Championship'],   // без Вікіпедії: там зміни до ефіру
 };
 const WIKI_CHAMPS = ['List_of_current_champions_in_WWE', 'List_of_current_champions_in_All_Elite_Wrestling'], WIKI_LS = 'champsWiki1', WIKI_TTL = 6 * 36e5;
 const WIKI_TITLE = { 'Undisputed WWE Championship': 'WWE Championship', 'WWE Intercontinental Championship': 'Intercontinental Championship', 'WWE United States Championship': 'United States Championship',
@@ -2879,12 +2880,14 @@ const CHAMP_UA = {
   'AEW World Championship': 'Чемпіон світу AEW', "AEW Women's Championship": 'Чемпіонка світу AEW', 'AEW International Championship': 'Міжнародний чемпіон AEW', 'AEW Continental Championship': 'Континентальний чемпіон AEW',
   'AEW National Championship': 'Національний чемпіон AEW', 'AEW TNT Championship': 'Чемпіон TNT', 'AEW TBS Championship': 'Чемпіонка TBS', 'AEW Tag Team Championship': 'Командні чемпіони AEW',
   "AEW Women's Tag Team Championship": 'Командні чемпіонки AEW', 'AEW Trios Championship': 'Чемпіони тріо AEW',
+  'TNA World Championship': 'Чемпіон світу TNA', 'TNA Knockouts World Championship': 'Чемпіонка світу TNA', 'TNA International Championship': 'Міжнародний чемпіон TNA', 'TNA X-Division Championship': 'Чемпіон X-Division', 'TNA Knockouts Television Championship': 'Телевізійна чемпіонка TNA',
+  'TNA World Tag Team Championship': 'Командні чемпіони TNA', 'TNA Knockouts World Tag Team Championship': 'Командні чемпіонки TNA',
 };
 function champPoster(t, r) {
   const hid = saved.noTitles, who = hid ? [] : r.who || [], belt = TITLE_IMAGES[t], cut = w => /\.png(\?|$)/i.test((WRESTLERS[w.k] || {}).photo || '');
   const ph = who.map(w => { const u = (WRESTLERS[w.k] || {}).photo || '', ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
-    return `<a class="ch-ph${cut(w) ? '' : ' solid'}" href="#w-${esc(w.k)}" tabindex="-1" aria-hidden="true">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</a>`; }).join('');
-  const nm = who.length ? who.map(w => `<a class="ch-w" href="#w-${esc(w.k)}">${esc(w.nm)}</a>`).reduce((a, x, i) => a + (i === who.length - 1 ? ' <i>&amp;</i> ' : ', ') + x) : `<span class="ch-vac">${hid ? 'Чемпіона сховано' : 'Титул вакантний'}</span>`;
+    return `<a class="ch-ph${cut(w) ? '' : ' solid'}" href="${w.k ? '#w-' + esc(w.k) : '#t-' + encodeURIComponent(t)}" tabindex="-1" aria-hidden="true">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</a>`; }).join('');
+  const nm = who.length ? who.map(w => w.k ? `<a class="ch-w" href="#w-${esc(w.k)}">${esc(w.nm)}</a>` : `<span class="ch-w">${esc(w.nm)}</span>`).reduce((a, x, i) => a + (i === who.length - 1 ? ' <i>&amp;</i> ' : ', ') + x) : `<span class="ch-vac">${hid ? 'Чемпіона сховано' : 'Титул вакантний'}</span>`;
   return `<div class="ch-c ch-p${who.length > 1 ? (who.length === 2 && who.every(cut) ? ' two' : ' cols') + (who.length > 2 ? ' tri' : '') : ''}">
     ${belt ? `<div class="ch-bg"><img src="${esc(belt)}" alt="" loading="lazy"></div>` : ''}${ph || (belt ? `<a class="ch-belt" href="#t-${encodeURIComponent(t)}" tabindex="-1" aria-hidden="true">${beltImg(t, '')}</a>` : '')}
     ${hid ? '' : `<div class="ch-go">${watchLink(reignEpisode(t, r))}</div>`}
@@ -2896,7 +2899,7 @@ function champsHTML(org, q) {
   }).join('');
   const at = champsAt && new Date(champsAt);
   return `<section class="sec"><div class="sec-h"><h2>Чинні чемпіони <small>${org}</small></h2>${spoilBtn()}</div>
-    <div class="k-note">Обережно, спойлери: тут може бути чемпіон із шоу, яке ми ще не переклали. Список оновлюється сам${at ? `, звірено ${fmtDate(isoDay(at))} о ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}` : ''}.</div>
+    <div class="k-note">Обережно, спойлери: тут може бути чемпіон із шоу, яке ми ще не переклали. ${org === 'TNA' ? 'Зміни додаємо після ефіру' : 'Список оновлюється сам'}${org !== 'TNA' && at ? `, звірено ${fmtDate(isoDay(at))} о ${String(at.getHours()).padStart(2, '0')}:${String(at.getMinutes()).padStart(2, '0')}` : ''}.</div>
     <div class="${cards ? 'ch-grid' : 'k-titles'}">${cards || '<div class="muted-note">Нічого не знайдено</div>'}</div></section>`;
 }
 /* Рекорди за титулами в профілі: рахуються самі з історії титулів (js/title-history.js) і кількості чемпіонств у базі.
@@ -4474,7 +4477,7 @@ function route() {
     const p = PEOPLE[aliasLow(m[1])];
     if (p) return openWrestler(p);
   }
-  if ((m = h.match(/^#champions(?:-(wwe|nxt|aew))?$/i))) { kSec = 'champs'; kChOrg = (m[1] || 'wwe').toUpperCase(); }
+  if ((m = h.match(/^#champions(?:-(wwe|nxt|aew|tna))?$/i))) { kSec = 'champs'; kChOrg = (m[1] || 'wwe').toUpperCase(); }
   closeOverlay();
   setTab(tabOfHash(h));
 }
@@ -4620,7 +4623,7 @@ const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул поя
   [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/king of the ring/i, 'король рингу'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
 let SG = null;
 /* Запити про чемпіонів: «чемпіон WWE», «хто зараз чемпіон», «чемпіонка AEW», «чемпіон США» → слова для пошуку серед титулів */
-const SG_ORG = { wwe: 'WWE', 'вве': 'WWE', aew: 'AEW', 'аев': 'AEW', nxt: 'NXT', 'нгт': 'NXT', 'некст': 'NXT', 'никст': 'NXT' };
+const SG_ORG = { wwe: 'WWE', 'вве': 'WWE', aew: 'AEW', 'аев': 'AEW', nxt: 'NXT', 'нгт': 'NXT', 'некст': 'NXT', 'никст': 'NXT', tna: 'TNA', 'тна': 'TNA' };
 function champQuery(q) {
   const ws = normQ(q.replace(/[?!.,]/g, ' ')).split(/\s+/).filter(Boolean); if (!ws.some(w => /^чемпион|^champions?$/.test(w))) return null;
   const out = [];
@@ -4640,8 +4643,8 @@ function sgBuild() {
     const ua = SG_TITLE_UA.filter(([re]) => re.test(t)).map(([, u]) => normQ(u)).join(' ');
     L.push({ kind: m.award ? 'Нагорода' : 'Титул', ic: m.award ? 'star' : 'trophy', icc: 'gold', label: t, sub: m.holders ? `${m.holders} ${m.award ? plural(m.holders, 'переможець', 'переможці', 'переможців') : plural(m.holders, 'чемпіон', 'чемпіони', 'чемпіонів')}` : '',
       href: '#t-' + encodeURIComponent(t), keys: [low(t), cy(t), ua], id: 't:' + t, w: 2,
-      ch: m.award ? '' : ` ${normQ(low(t))} ${ua} ${champPos(t) >= 0 ? { WWE: 'wwe вве', NXT: 'nxt нгт', AEW: 'aew аев' }[TITLE_ORG(t)] : ''}`, pos: champPos(t) }); }
-  for (const o of ['', ...Object.keys(CHAMP_ORGS)]) L.push({ kind: 'Чемпіони', ic: 'trophy', icc: 'gold', label: 'Чинні чемпіони' + (o ? ' ' + o : ''), sub: o ? 'Хто тримає титули зараз' : 'WWE · NXT · AEW', href: '#champions' + (!o || o === 'WWE' ? '' : '-' + o.toLowerCase()), keys: [normQ('чинні чемпіони ' + o).trim()], org: o || '*', w: 3 });
+      ch: m.award ? '' : ` ${normQ(low(t))} ${ua} ${champPos(t) >= 0 ? { WWE: 'wwe вве', NXT: 'nxt нгт', AEW: 'aew аев', TNA: 'tna тна' }[TITLE_ORG(t)] : ''}`, pos: champPos(t) }); }
+  for (const o of ['', ...Object.keys(CHAMP_ORGS)]) L.push({ kind: 'Чемпіони', ic: 'trophy', icc: 'gold', label: 'Чинні чемпіони' + (o ? ' ' + o : ''), sub: o ? 'Хто тримає титули зараз' : 'WWE · NXT · AEW · TNA', href: '#champions' + (!o || o === 'WWE' ? '' : '-' + o.toLowerCase()), keys: [normQ('чинні чемпіони ' + o).trim()], org: o || '*', w: 3 });
   for (const t of typesAll()) L.push({ kind: 'Тип матчу', ic: 'swords', label: t.name, sub: `${t.n} ${pMatch(t.n)}`, href: '#m-' + t.id, keys: [low(t.name), cy(t.name)], id: 'm:' + t.id, w: 1.5 });
   const shows = {};
   for (const v of VIDEOS) if (v.category === 'PLE' || /^NXT [A-Z]/.test(v.title) && !/^NXT( 2300)? —/.test(v.title)) {

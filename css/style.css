@@ -1314,7 +1314,7 @@
 .ch-ph { position: absolute; left: 0; right: 0; top: 0; height: 112%; } .ch-ph img { width: 100%; height: 100%; object-fit: cover; object-position: 48% 0; display: block; filter: drop-shadow(0 0 14px rgba(0,0,0,.45)); transition: transform .35s; transform-origin: 50% 30%; }
 .ch-ph.solid { height: 100%; } .ch-ph.solid img { object-position: 50% 0; filter: none; }
 .cols { display: flex; } .cols .ch-ph { position: relative; flex: 1 1 0; min-width: 0; height: 86%; } .cols .ch-ph + .ch-ph { box-shadow: -2px 0 0 #07080a; } .cols.tri .ch-ph { height: 74%; } .cols .ch-ph img { transform: none !important; -webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent); }
-.cols .ch-w, .two .ch-w { white-space: nowrap; }
+.cols .ch-w, .two .ch-w { white-space: nowrap; } a.ch-ph { text-decoration: none; }
 .cols .ch-n { font-size: clamp(16px, 7.6cqw, 27px); } .cols.tri .ch-n { font-size: clamp(14px, 6.4cqw, 22px); } .cols .ch-ini { font-size: 14cqw; }
 .ch-ini { display: grid; place-items: center; height: 80%; font-size: 30cqw; font-weight: 800; color: rgba(255,255,255,.85); }
 /* команда: фото від верхнього краю картки, боки виходять за неї — тож ніде не видно зрізу; низ розчиняється під підписом */
