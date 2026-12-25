@@ -2666,7 +2666,7 @@ function openWrestler(p) {
   let info = '', facts = '', who = '';      // who — вік: разом з іменем поверх фото
   if (w) {
     const age = yearsSince(w.born), wk = WKEY[p.low];
-    if (w.born && w.died) { const a = age - yearsSince(w.died) - (w.died.slice(5) < w.born.slice(5) ? 1 : 0); who += `<div class="wp-age"><b>${a} ${pYears(a)}</b><small>${fmtDate(w.born)} — ${fmtDate(w.died)}</small></div>`; }
+    if (w.born && w.died) { const a = ageOf(w); who += `<div class="wp-age"><b>${a} ${pYears(a)}</b><small>${fmtDate(w.born)} — ${fmtDate(w.died)}</small></div>`; }
     else if (w.born && /Помер/.test(w.brand || '')) who += `<div class="wp-age"><b>${fmtDate(w.born)}</b><small>дата народження</small></div>`;
     else if (w.born) { const t = `<b>${age} ${pYears(age)}</b><small>${fmtDate(w.born)}</small>`;
       who += ageList().some(x => x.k === wk) ? `<a class="wp-age" href="#ratings" data-goage="${esc(wk)}" title="Рейтинг за віком">${t}</a>` : `<div class="wp-age">${t}</div>`; }
@@ -3453,13 +3453,13 @@ function openCompare(a, b) {
       }
       return `<div class="cmp-row"><div class="cv l ${ca}">${va ?? '—'}</div><div class="cl">${label}</div><div class="cv r ${cb}">${vb ?? '—'}</div></div>`;
     };
-    const age = w => w.born ? yearsSince(w.born) : null;
+    const age = ageOf;
     const deb = w => w.debut ? yearsSince(w.debut) : null;
     const sum = o => Object.values(o || {}).reduce((s, n) => s + n, 0);
     const pct = r => r && (r[0] || r[1]) ? Math.round((r[0] || 0) / ((r[0] || 0) + (r[1] || 0)) * 100) : null;
     const pct1 = r => r && (r[2] || r[3]) ? Math.round((r[2] || 0) / ((r[2] || 0) + (r[3] || 0)) * 100) : null;
     let rows = '';
-    rows += row('Вік', age(A) != null ? `${age(A)} ${pYears(age(A))}` : null, age(B) != null ? `${age(B)} ${pYears(age(B))}` : null, age(A), age(B), 0);
+    rows += row('Вік', age(A) != null ? `${age(A)} ${pYears(age(A))}${A.died ? ' †' : ''}` : null, age(B) != null ? `${age(B)} ${pYears(age(B))}${B.died ? ' †' : ''}` : null, age(A), age(B), 0);
     rows += row('Зріст', A.height ? A.height + ' см' : null, B.height ? B.height + ' см' : null, A.height, B.height);
     rows += row('Вага', A.weight ? A.weight + ' кг' : null, B.weight ? B.weight + ' кг' : null, A.weight, B.weight);
     rows += row('У WWE', deb(A) != null ? (deb(A) ? `${deb(A)} ${pYears(deb(A))}` : '< року') : null,
@@ -3543,6 +3543,11 @@ function openCompare(a, b) {
 const MONTHS = { 'січ': '01', 'лют': '02', 'берез': '03', 'квіт': '04', 'трав': '05', 'черв': '06', 'лип': '07', 'серп': '08', 'верес': '09', 'жовт': '10', 'листоп': '11', 'груд': '12' };
 // вікові позначки каналу: 🟢 10+ · ⚠️ 14+ · 🫦/🔴 16+
 const AGE_EMOJI = [[/🔞/u, '18+'], [/🫦|🔴/u, '16+'], [/⚠/u, '14+'], [/🟢/u, '10+']];
+/* Повних років: для померлих — на день смерті; помер, а дати нема — невідомо */
+function ageOf(w) {
+  if (!w.born || (!w.died && /Помер/.test(w.brand || ''))) return null;
+  return w.died ? w.died.slice(0, 4) - w.born.slice(0, 4) - (w.died.slice(5) < w.born.slice(5) ? 1 : 0) : yearsSince(w.born);
+}
 function ageNorm(a) {
   a = String(a || '').trim(); if (!a) return '';
   const n = a.match(/\d+\s*\+/); if (n) return n[0].replace(/\s/g, '');
