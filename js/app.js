@@ -3135,7 +3135,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = 'cbb8536b';
+const MATCH_DB_V = 'fe63a3c3';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3209,7 +3209,7 @@ function duels(a, b, same) {
 }
 const HOW = ['', 'дискваліфікація', 'відлік', 'здача'];
 /* Бренд шоу для кольору назви: PLE — фіолетовий, тижневі — кольором бренду */
-const showBrand = (n, ple) => ple ? 'ple' : /^raw\b/i.test(n) ? 'raw' : /^smackdown/i.test(n) ? 'sd' : /^nxt/i.test(n) ? 'nxt' : /^(aew|dynamite|collision|rampage)/i.test(n) ? 'aew' : /nitro|thunder|^wcw/i.test(n) ? 'wcw' : /impact|^tna/i.test(n) ? 'tna' : '';
+const showBrand = (n, ple) => ple ? 'ple' : /^raw\b/i.test(n) ? 'raw' : /^smackdown/i.test(n) ? 'sd' : /^nxt/i.test(n) ? 'nxt' : /^(aew|dynamite|collision|rampage)/i.test(n) ? 'aew' : /nitro|thunder|^wcw|^worldwide|^power hour|^world championship wrestling|^saturday night$|^clash of the champions/i.test(n) ? 'wcw' : /impact|^tna/i.test(n) ? 'tna' : '';
 /* Картка матчу: зверху шоу й дата, посередині сторони (a — ліворуч, b — праворуч, як у шапці), унизу титул, тип і «Дивитися».
    Зелений градієнт — з боку переможця. same — вони в одній команді: зліва вони, справа суперники */
 function duelRow(r, a, b, same) {
@@ -3231,7 +3231,7 @@ const H2_SHOWN = 6;
 function duelsHTML(a, b, open) {
   const L = duels(a, b), T = duels(a, b, true), one = L.filter(r => r.one), rest = L.filter(r => !r.one), n = w => one.filter(r => r.who === w).length, wa = n('a'), wb = n('b');
   const D = window.MATCH_DB, none = [a, b].filter(k => mdbPerson(k) == null), dr = one.filter(r => r.win === 4).length, un = n('?');
-  const note = `<div class="h2-n">За нашими даними: телешоу й PLE WWE, NXT, AEW, WCW, ECW і TNA з 1985 року, без хаус-шоу. Повна історія — до ${fmtDate(D.hist)}, далі дописуємо; за частину років TNA та ECW даних нема.</div>`;
+  const note = `<div class="h2-n">За нашими даними: телешоу й PLE WWE, NXT, AEW, WCW, ECW і TNA з 1985 року, без хаус-шоу. Повна історія — до ${fmtDate(D.hist)}, далі дописуємо; WWE до 1987 року — лише частина матчів.</div>`;
   const head = '<div class="d-h">Матчі між собою</div>';
   if (!L.length && !T.length) return `${head}<div class="muted-note">${none.length ? `Не знайшли в базі матчів: ${esc(none.map(k => WRESTLERS[k].name).join(', '))}.` : 'На ТБ і PLE вони не билися між собою і не виступали в одній команді.'}</div>${note}`;
   if (!open && (saved.noTitles || saved.noSpoilers)) return `${head}<div class="muted-note">Між собою: ${L.length} · В одній команді: ${T.length}</div><button type="button" class="chip h2-open">👁 Показати рахунок і переможців</button>`;
@@ -3263,7 +3263,7 @@ document.addEventListener('click', e => {
 /* ---------- Статистика з бази матчів: «Кар'єра на ТБ і PLE» в профілі й «Рейтинги → Перемоги» ----------
    js/stats-data.js (генерує tools/h2h/build.py). STATS[ключ] = [серія, з, по, перший матч, [[рік, компанія, П, Н, б/п, П1, Н1, б/п1, серія року], …]]
    Це не те саме, що record у профілі (Cagematch: ще й онлайн-шоу та інші компанії), — числа не змішувати. */
-const STATS_V = '98bd0490', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
+const STATS_V = '6a22cabb', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
 let statWait = null;
 const loadStats = () => window.STATS ? Promise.resolve() : statWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/stats-data.js?v=' + STATS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3343,7 +3343,7 @@ function statsRating(q) {
 /* ---------- «Головні суперники» й «Головні партнери» в профілі ----------
    js/rivals-data.js — готові підсумки з бази матчів (генерує tools/h2h/build.py), щоб не вантажити в профілі всю базу.
    RIVALS: { ключ: [суперники сам на сам, партнери] }, рядок — [ключ профілю або «=Ім'я» без профілю, матчів, перемог, поразок] */
-const RIVALS_V = '1851b41e';
+const RIVALS_V = '3415fc83';
 let rivWait = null;
 const loadRivals = () => window.RIVALS ? Promise.resolve() : rivWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/rivals-data.js?v=' + RIVALS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3370,7 +3370,7 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = '2ca72677';
+const PAIRS_V = 'a31ed11b';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
