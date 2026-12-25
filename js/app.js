@@ -3401,7 +3401,8 @@ function signTypes() {
 const SIGN_SHOWN = 4;
 function signHTML(k) {
   const L = ((window.SIGN || {})[k] || []).map(x => [MATCH_TYPES.find(t => t.id === x[0]), ...x.slice(1)]).filter(x => x[0]); if (!L.length) return '';
-  const row = ([t, n, w, l, pl]) => `<li><a href="#m-${t.id}~${esc(k)}" title="Усі ці матчі"><span class="sg-p${pl ? ' p' + pl : ''}">${pl ? medalOf(pl) : '100%'}</span><span class="sg-n"><b>${esc(t.name)}</b><small>${[pl ? `${pl} місце за кількістю матчів` : '', w > 1 && !l ? 'жодної поразки' : ''].filter(Boolean).join(' · ')}</small></span>
+  const all = x => x[2] > 1 && !x[3], both = x => x[4] && all(x); L.sort((a, b) => !!both(b) - !!both(a));   // і місце, і 100 % — найпочесніше, зверху й з двома значками
+  const row = ([t, n, w, l, pl]) => `<li><a${pl && w > 1 && !l ? ' class="both"' : ''} href="#m-${t.id}~${esc(k)}" title="Усі ці матчі"><span class="sg-p">${pl ? `<span class="sg-m">${medalOf(pl)}</span>` : ''}${w > 1 && !l ? '<em>100%</em>' : ''}</span><span class="sg-n"><b>${esc(t.name)}</b><small>${[pl ? `${pl} місце за кількістю матчів` : '', w > 1 && !l ? 'жодної поразки' : ''].filter(Boolean).join(' · ')}</small></span>
     <span class="sg-r"><b>${n} ${pMatch(n)}</b><small>${w + l ? `<i>${w}</i> – <u>${l}</u> · ${stPct(w, l)}%` : ''}</small></span></a></li>`;
   return `<div class="d-h">Фірмовий тип матчу</div><ul class="sg">${L.slice(0, SIGN_SHOWN).map(row).join('')}</ul>${L.length > SIGN_SHOWN ? `<details class="more-l"><summary>Показати ще ${L.length - SIGN_SHOWN}</summary><ul class="sg">${L.slice(SIGN_SHOWN).map(row).join('')}</ul></details>` : ''}`;
 }
