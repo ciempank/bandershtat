@@ -1504,6 +1504,11 @@ html[data-look="leak"][data-side="r"] { --pl: 0; --pr: .34; } html[data-look="le
 /* профіль і «шлях»: тінь фото без синюватого сірого; на телефоні фото розчиняється в тлі картки, тож тон — завжди від бренду */
 [data-look="leak"] .wp-photo { --gr: 12,6,7; --cr: 12,6,7; --g0: #0c0607; }
 @media (max-width: 600px) { [data-look="leak"] .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.10) 20%, rgba(0,0,0,.34) 42%, rgba(0,0,0,.90) 70%, #000 84%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.10) 20%, rgba(0,0,0,.34) 42%, rgba(0,0,0,.90) 70%, #000 84%); } [data-look="leak"] .wp-photo::after, [data-look="leak"] .pt .wp-photo::after { background: linear-gradient(to top, rgba(12,6,7,.55), rgba(12,6,7,.45) 45%, transparent 78%); } }
+/* ширші екрани: низ фото темніє у відтінок бренду (--lk), а не в чорно-сірий; AEW — тепло-чорний, під їхні чорно-золоті фото */
+@supports (color: color-mix(in srgb, red, blue)) { @media (min-width: 601px) {
+  [data-look="leak"] .wp-photo { --sh: color-mix(in srgb, rgb(var(--lk)) 27%, #070304); } [data-look="leak"][data-light="AEW"] .wp-photo { --sh: #110c07; }
+  [data-look="leak"] .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, var(--sh) 0%, color-mix(in srgb, var(--sh) 86%, transparent) 18%, color-mix(in srgb, var(--sh) 42%, transparent) 38%, transparent 60%); }
+} }
 [data-look="leak"] .pt-go { background: rgba(20,12,13,.9); box-shadow: inset 0 0 0 1px rgba(255,190,180,.09); } [data-look="leak"] .pt-go:hover { background: #2a1a1b; }
 /* плашки чемпіонів: замість холодного сірого — темно-бордовий у тон фону */
 [data-look="leak"] .ch-p:not(.hc-f) { background: linear-gradient(180deg, #3a1719, #0e0506 85%); box-shadow: 0 0 0 1px rgba(255,190,180,.11); } [data-look="leak"] .ch-bg img { filter: blur(5px) saturate(.75); } [data-look="leak"] .ch-bg::after { background: #1f090b; opacity: .8; }
