@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798121530983,
+ "updatedAt": 1798177058764,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5632,6 +5632,41 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/734"
+    }
+   ]
+  },
+  "p169": {
+   "title": "RAW — 04.12.2023",
+   "category": "Raw",
+   "date": "2023-12-04",
+   "poster": "posters/t/169.webp",
+   "link": "https://t.me/c/2154937311/169",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "segments": [
+    "#DrewMcIntyre та #SamiZayn: перепалка перед матчем",
+    "1️⃣ Singles Match: #DrewMcIntyre vs #SamiZayn",
+    "#ShaynaBaszler інтерв'ю",
+    "#DrewMcIntyre нападає на #SamiZayn за лаштунками, втручаються #AdamPearce та #JeyUso",
+    "#BeckyLynch інтерв'ю, підходить #NiaJax",
+    "2️⃣ Singles Match: #NiaJax vs #ShaynaBaszler",
+    "#TheWay та #Imperium бекстейдж",
+    "3️⃣ 2 Out Of 3 Falls Match: #DIY (#JohnnyGargano & #TommasoCiampa) vs #Imperium (#LudwigKaiser & #GiovanniVinci)",
+    "#TheJudgmentDay та #RTruth бекстейдж",
+    "4️⃣ Tag Team Match: #KatanaChance & #KaydenCarter vs #Natalya & #TeganNox",
+    "#ChelseaGreen та #PiperNiven виходять після матчу",
+    "#CodyRhodes на ринзі, відповідь #ShinsukeNakamura",
+    "#AdamPearce, #JeyUso та #Gunther бекстейдж",
+    "5️⃣ Tag Team Match: #TheCreedBrothers (#BrutusCreed & #JuliusCreed) vs #TheJudgmentDay (#DominikMysterio & #JDMcDonagh)",
+    "#AdamPearce, #SethRollins та #JeyUso бекстейдж",
+    "6️⃣ World Heavyweight Championship Match: #SethRollins (c) vs #JeyUso",
+    "#DrewMcIntyre нападає на #SethRollins та #JeyUso"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/171"
     }
    ]
   }
