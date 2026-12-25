@@ -1407,8 +1407,9 @@
 /* --- 25.12.2026: «Фірмовий тип матчу» в профілі --- */
 .sg { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .more-l .sg { margin-top: 0; }
 .sg a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: inherit; text-decoration: none; transition: .15s; } .sg a:hover { border-color: var(--accent); }
-.sg-p { flex: none; width: 44px; display: grid; justify-items: center; gap: 3px; } .sg-m { font-size: 22px; line-height: 1; } .sg-m svg { width: 24px; height: 24px; display: block; }
-.sg-p em { font-style: normal; font-size: 11px; font-weight: 900; line-height: 1; padding: 4px 6px; border-radius: 6px; color: #06180f; background: var(--ok); }
+.sg-b { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; } .sg-b em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 11px; font-weight: 800; line-height: 1; padding: 4px 7px; border-radius: 6px; border: 1px solid; white-space: nowrap; }
+.sg-b em svg { width: 13px; height: 13px; flex: none; } .sg-b .p1 { color: #f0c05a; border-color: rgba(240,192,90,.45); } .sg-b .p2 { color: #c3cad6; border-color: rgba(195,202,214,.4); } .sg-b .tw { color: #ffb08a; border-color: rgba(255,140,90,.45); } .sg-b .pf { color: var(--ok); border-color: rgba(46,182,125,.5); }
 .sg a.both { border-color: rgba(240,192,90,.6); background: linear-gradient(100deg, rgba(240,192,90,.2), rgba(46,182,125,.14) 70%), var(--bg); }
 .sg-n { flex: 1; min-width: 0; display: grid; gap: 1px; } .sg-n b { font-size: 15px; } .sg small { color: var(--muted); font-size: 12px; }
 .sg-r { flex: none; text-align: right; display: grid; gap: 1px; font-variant-numeric: tabular-nums; } .sg-r b { font-size: 14px; } .sg-r i { color: var(--ok); font-style: normal; } .sg-r u { color: #ff7a7a; text-decoration: none; }
+.sg a { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; } .sg-n { display: contents; } .sg-r { grid-column: 2; grid-row: 1; } .sg-b { grid-column: 1 / -1; margin-top: 6px; }

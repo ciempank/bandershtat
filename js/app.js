@@ -3381,7 +3381,7 @@ document.addEventListener('click', e => {
 /* ---------- Статистика з бази матчів: «Кар'єра на ТБ і PLE» в профілі й «Рейтинги → Перемоги» ----------
    js/stats-data.js (генерує tools/h2h/build.py). STATS[ключ] = [серія, з, по, перший матч, [[рік, компанія, П, Н, б/п, П1, Н1, б/п1, серія року], …]]
    Це не те саме, що record у профілі (Cagematch: ще й онлайн-шоу та інші компанії), — числа не змішувати. */
-const STATS_V = '90506c1c', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
+const STATS_V = 'dc81c14b', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
 let statWait = null;
 const loadStats = () => window.STATS ? Promise.resolve() : statWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/stats-data.js?v=' + STATS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3404,20 +3404,21 @@ function stints(k) {
   for (const o in by) { let c = null; for (const r of by[o]) { if (!c || gapY(c.b, r[0]) > 1) out.push(c = { o: +o, a: r[0], b: r[0], n: 0, w: 0, l: 0 }); c.b = r[0]; c.n += r[2] + r[3] + r[4]; c.w += r[2]; c.l += r[3]; } }
   return out.sort((x, y) => x.a - y.a || x.b - y.b);
 }
-/* «Фірмовий тип матчу»: 1–2 місце за кількістю таких матчів або всі виграно (більше ніж один). Рахує build.py тими ж signTypes() → SIGN у stats-data.js */
+/* «Фірмовий тип матчу»: 1–2 місце за кількістю таких матчів, найбільше перемог (від двох) або всі виграно (більше ніж один). Рахує build.py тими ж signTypes() → SIGN у stats-data.js */
 function signTypes() {
   const out = {};
-  for (const t of typesAll()) { const L = typeLeaders(t.id); for (const x of L) { if (!WRESTLERS[x.id] || x.n < 2) continue;
-    const pl = 1 + L.filter(y => y.n > x.n).length; if (pl <= 2 || (x.w > 1 && !x.l)) (out[x.id] ||= []).push([t.id, x.n, x.w, x.l, pl <= 2 ? pl : 0]); } }
-  for (const k in out) out[k].sort((a, b) => (a[4] || 9) - (b[4] || 9) || b[1] - a[1]);
+  for (const t of typesAll()) { const L = typeLeaders(t.id), top = Math.max(2, ...L.map(x => x.w)); for (const x of L) { if (!WRESTLERS[x.id] || x.n < 2) continue;
+    const pl = 1 + L.filter(y => y.n > x.n).length; if (pl <= 2 || x.w === top || (x.w > 1 && !x.l)) (out[x.id] ||= []).push([t.id, x.n, x.w, x.l, pl <= 2 ? pl : 0, x.w === top ? 1 : 0]); } }
+  for (const k in out) out[k].sort((a, b) => (a[4] || 9) - (b[4] || 9) || b[5] - a[5] || b[1] - a[1]);
   return out;
 }
 const SIGN_SHOWN = 4;
 function signHTML(k) {
   const L = ((window.SIGN || {})[k] || []).map(x => [MATCH_TYPES.find(t => t.id === x[0]), ...x.slice(1)]).filter(x => x[0]); if (!L.length) return '';
-  const all = x => x[2] > 1 && !x[3], both = x => x[4] && all(x); L.sort((a, b) => !!both(b) - !!both(a));   // і місце, і 100 % — найпочесніше, зверху й з двома значками
-  const row = ([t, n, w, l, pl]) => `<li><a${pl && w > 1 && !l ? ' class="both"' : ''} href="#m-${t.id}~${esc(k)}" title="Усі ці матчі"><span class="sg-p">${pl ? `<span class="sg-m">${medalOf(pl)}</span>` : ''}${w > 1 && !l ? '<em>100%</em>' : ''}</span><span class="sg-n"><b>${esc(t.name)}</b><small>${[pl ? `${pl} місце за кількістю матчів` : '', w > 1 && !l ? 'жодної поразки' : ''].filter(Boolean).join(' · ')}</small></span>
-    <span class="sg-r"><b>${n} ${pMatch(n)}</b><small>${w + l ? `<i>${w}</i> – <u>${l}</u> · ${stPct(w, l)}%` : ''}</small></span></a></li>`;
+  const perfect = x => x[2] > 1 && !x[3], many = x => !!x[4] + !!x[5] + perfect(x); L.sort((a, b) => many(b) - many(a));   // що більше відзнак, то вище
+  const row = x => { const [t, n, w, l, pl, top] = x, c = many(x);
+    return `<li><a${c > 1 ? ' class="both"' : ''} href="#m-${t.id}~${esc(k)}" title="Усі ці матчі"><span class="sg-n"><b>${esc(t.name)}</b><span class="sg-b">${pl ? `<em class="p${pl}">${medalOf(pl)} ${pl === 1 ? 'Найбільше матчів' : '2 місце за матчами'}</em>` : ''}${top ? '<em class="tw">🏆 Найбільше перемог</em>' : ''}${perfect(x) ? '<em class="pf">100% перемог</em>' : ''}</span></span>
+    <span class="sg-r"><b>${n} ${pMatch(n)}</b><small>${w + l ? `<i>${w}</i> – <u>${l}</u> · ${stPct(w, l)}%` : ''}</small></span></a></li>`; };
   return `<div class="d-h">Фірмовий тип матчу</div><ul class="sg">${L.slice(0, SIGN_SHOWN).map(row).join('')}</ul>${L.length > SIGN_SHOWN ? `<details class="more-l"><summary>Показати ще ${L.length - SIGN_SHOWN}</summary><ul class="sg">${L.slice(SIGN_SHOWN).map(row).join('')}</ul></details>` : ''}`;
 }
 /* Єдиний блок статистики в профілі: підсумок, роки, шлях кар'єри — усе з бази матчів. record (Cagematch) — лише якщо людини в базі нема */
