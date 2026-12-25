@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798181362648,
+ "updatedAt": 1798181376737,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5680,10 +5680,8 @@ window.CAT_DATA = {
    "segments": [
     "1️⃣ #NiaJax (w/#LashLegend) vs #TatumPaxley (w/#CharlotteFlair)",
     "2️⃣ #TiffanyStratton (c) vs #Paige (WWE Women's Title Match)",
-    "3️⃣ #RickySaints vs #Danhausen",
-    "(Very Naughty, Very Nice Street Fight)",
-    "4️⃣ #CodyRhodes, #FinnBalor, #KevinOwens, #AngeloDawkins, #MontezFord & #TrickWilliams vs #BaronCorbin, #DamianPriest, #Gunther, #JohnnyGargano, #Erik & #Ivar",
-    "(12 Man Tag Team Match)"
+    "3️⃣ #RickySaints vs #Danhausen (Very Naughty, Very Nice Street Fight)",
+    "4️⃣ #CodyRhodes, #FinnBalor, #KevinOwens, #AngeloDawkins, #MontezFord & #TrickWilliams vs #BaronCorbin, #DamianPriest, #Gunther, #JohnnyGargano, #Erik & #Ivar (12 Man Tag Team Match)"
    ],
    "place": "capital-one"
   }
