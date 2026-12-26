@@ -37,7 +37,7 @@
   // «Випуски», зміна бренду: старі картки гаснуть услід за світлом, на його піку міняється список (draw), нові з'являються, поки смуга сходить.
   // false — світло не міняється або ефекти вимкнено: список міняє сам app.js, одразу. Кілька натисків поспіль — одна заміна, після останнього
   const PEAK = () => lite.matches ? 380 : 620, lightOf = c => T[c] ? c : 'home', along = e => { const r = e.getBoundingClientRect(), x = Math.min(1, Math.max(0, (r.left + r.width / 2) / innerWidth)); return dir === 'r' ? 1 - x : x; };
-  const fade = e => { if (e.matches('.lk-out, .lk-w')) return; const r = e.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; e.classList.remove('lk-a'); e.style.setProperty('--d', Math.round(along(e) * (lite.matches ? 160 : 240)) + 'ms'); e.classList.add('lk-out'); };
+  const fade = e => { if (lite.matches || e.matches('.lk-out, .lk-w')) return; const r = e.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; e.classList.remove('lk-a'); e.style.setProperty('--d', Math.round(along(e) * (lite.matches ? 160 : 240)) + 'ms'); e.classList.add('lk-out'); };
   let swapT = 0, tabT = 0, fresh = false, dir = 'l';
   window.lkSwap = (box, from, to, draw) => {
     if (!on() || calm.matches || document.hidden || !swapT && lightOf(from) === lightOf(to)) return false;
@@ -73,7 +73,7 @@
     e.addEventListener('animationend', ev => { if (ev.target === e) e.classList.remove('lk-a'); });
   }), { rootMargin: '0px 0px -20px' });
   function scan() {
-    if (!on() || calm.matches) return;
+    if (!on() || calm.matches || lite.matches) return;   // телефон: картки видно одразу
     document.querySelectorAll(SEL).forEach(e => { if (e._lk) return; e._lk = 1; const k = key(e); if (seen.has(k) && !fresh) return; seen.add(k); e._sw = fresh; e.classList.add('lk-w'); io.observe(e); });
   }
   // кнопка внизу сторінки: вимикає оформлення й рух, вибір запам'ятовується

@@ -1564,19 +1564,25 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 
 @media (max-width: 700px) { .lk-side u { left: -78vw; width: 215vw; } [data-look="leak"] body::after { animation: none; } }
 /* Телефон — легша «Засвітка» (26.12.2026): рухається лише одна смуга (transform і opacity, без перемальовування); світло на фоні стоїть і міняє колір
-   за один крок, під смугою; картки з'являються прозорістю, без brightness; у шапці й плашках без розмиття. Умова — та сама, що `lite` у js/leak.js */
+   за один крок, під смугою; картки й сторінки з'являються одразу (будь-яка їхня анімація в Telegram на Android на кадр губить уміст — видно список під сторінкою); у шапці й плашках без розмиття. Умова — та сама, що `lite` у js/leak.js */
 @media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
   [data-look="leak"] :is(.lk-side u, .lk-burn, .lk-film) { animation: none; will-change: auto; }
   [data-look="leak"] :is(.lk-side, .lk-film) { transition: opacity .01s linear .4s; } [data-look="leak"] :is(.lk-side u, .lk-burn u) { transition: background-color .01s linear .4s; }
   [data-look="leak"] :is(.tb-logo img, footer img) { transition: height .3s ease; }
   .lk-sweep { animation-duration: .9s; } .lk-sweep u::after { display: none; }
   .lk-sweep u { width: 150vw; background: linear-gradient(96deg, rgba(var(--lk),0.000) 0.0%, rgba(var(--lk),0.033) 8.3%, rgba(var(--lk),0.125) 16.7%, rgba(var(--lk),0.250) 25.0%, rgba(var(--lk),0.375) 33.3%, rgba(var(--lk),0.467) 41.7%, rgba(var(--lk),0.500) 50.0%, rgba(var(--lk),0.467) 58.3%, rgba(var(--lk),0.375) 66.7%, rgba(var(--lk),0.250) 75.0%, rgba(var(--lk),0.125) 83.3%, rgba(var(--lk),0.033) 91.7%, rgba(var(--lk),0.000) 100.0%); animation: lkSweepS .9s cubic-bezier(.4,.15,.45,.95) both; }
-  [data-look="leak"] .lk-a { animation: lkShow .4s ease-out var(--d, 0ms) both; } [data-look="leak"] .lk-out { animation: lkHide .2s ease-in var(--d, 0ms) both; }
-  [data-look="leak"] .detail.open .panel:not(.still) { animation: lkShow .3s ease-out; }
+  .detail.open, .detail.open .panel, [data-look="leak"] .detail.open .panel:not(.still) { animation: none; }
+  .detail:not(.full), html[data-look="leak"] .detail:not(.full) { background: var(--g0); backdrop-filter: none; -webkit-backdrop-filter: none; }   /* суцільний фон: список під сторінкою не просвічує */
   [data-look="leak"] .topbar::before { background: rgba(var(--gr),.96); } [data-look="leak"] :is(.badge, .detail) { backdrop-filter: none; -webkit-backdrop-filter: none; }
   [data-look="leak"] .topbar::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
-@keyframes lkSweepS { from { transform: translateX(-140vw); } to { transform: translateX(90vw); } } @keyframes lkShow { from { opacity: 0; } } @keyframes lkHide { to { opacity: 0; } }
+@keyframes lkSweepS { from { transform: translateX(-140vw); } to { transform: translateX(90vw); } }
+/* Дотик: без синього спалаху Android і без «наведення», що липне до картки після натиску */
+@media (hover: none) {
+  html { -webkit-tap-highlight-color: rgba(255,255,255,.07); }
+  .item:hover { transform: none; } .item:hover .hover { opacity: 0; } [data-look="leak"] .item:hover .poster img { transform: none; }
+  [data-look="leak"] :is(.item:hover .poster, .hb-tile:hover, .wcard:hover .avatar, .pt-i:hover .ap-p)::after { transition: none; background-position: 100% 0; }
+}
 @media (prefers-reduced-motion: reduce) { [data-look="leak"] .sec-h.lk-a h2::before { animation: none; } [data-look="leak"] body::after, [data-look="leak"] :is(.lk-side u, .lk-burn, .lk-film, .lk-a, .panel) { animation: none !important; } .lk-sweep { display: none; } }
 /* Кілька фото в профілі: кнопки з роками на фото, праворуч угорі */
 .wp-yrs { grid-area: ph; justify-self: end; align-self: start; z-index: 2; display: flex; flex-direction: column; gap: 6px; padding: 12px; }
