@@ -405,7 +405,7 @@ const WRESTLERS = {
   },
   "8Ball": {
     name: "8-Ball",
-    photo: "",
+    photo: "posters/wrestlers/8Ball.webp",
     born: "1961-10-23",
     height: 196,
     from: "Apopka, Florida, USA",
