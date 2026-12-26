@@ -166,14 +166,14 @@ const TITLE_IMAGES = {
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
    Undisputed WWE Universal окремо не рахується: WM38–WM40 це WWE + Universal (два чемпіонства), з WM40 — лише WWE. */
 const TITLE_FAMILIES = [
-  { id: 'world', name: 'Світові', titles: ['WWE Championship', 'Universal Championship', 'World Heavyweight Championship', 'World Heavyweight Championship 2002–2013'] },
-  { id: 'wworld', name: 'Жіночі світові', titles: ["WWE Women's Championship", "Women's World Championship", "Women's Championship 1956–2010", 'Divas Championship'] },
-  { id: 'tag', name: 'Командні', titles: ['World Tag Team Championship', 'WWE Tag Team Championship', 'World Tag Team Championship 1971–2010'] },
-  { id: 'wtag', name: 'Жіночі командні', titles: ["Women's Tag Team Championship"] },
-  { id: 'mid', name: 'Другорядні', titles: ['Intercontinental Championship', 'United States Championship', 'European Championship', 'Hardcore Championship',
+  { id: 'world', name: 'Світові в WWE', titles: ['WWE Championship', 'Universal Championship', 'World Heavyweight Championship', 'World Heavyweight Championship 2002–2013'] },
+  { id: 'wworld', name: 'Жіночі світові в WWE', titles: ["WWE Women's Championship", "Women's World Championship", "Women's Championship 1956–2010", 'Divas Championship'] },
+  { id: 'tag', name: 'Командні в WWE', titles: ['World Tag Team Championship', 'WWE Tag Team Championship', 'World Tag Team Championship 1971–2010'] },
+  { id: 'wtag', name: 'Жіночі командні в WWE', titles: ["Women's Tag Team Championship"] },
+  { id: 'mid', name: 'Другорядні в WWE', titles: ['Intercontinental Championship', 'United States Championship', 'European Championship', 'Hardcore Championship',
       'Cruiserweight Championship', 'Light Heavyweight Championship', 'WWE Speed Championship', '24/7 Championship', 'Million Dollar Championship',
       'WWF North American Heavyweight Championship'] },
-  { id: 'wmid', name: 'Жіночі другорядні', titles: ["Women's Intercontinental Championship", "United States Women's Championship", "WWE Women's Speed Championship"] },
+  { id: 'wmid', name: 'Жіночі другорядні в WWE', titles: ["Women's Intercontinental Championship", "United States Women's Championship", "WWE Women's Speed Championship"] },
   { id: 'nxt', name: 'NXT', titles: ['NXT Championship', 'NXT North American Championship', 'NXT Tag Team Championship', 'NXT Heritage Cup',
       'NXT Cruiserweight Championship', 'NXT United Kingdom Championship', 'NXT UK Tag Team Championship', 'WWE EVOLVE Championship', "WWE ID Men's Championship"] },
   { id: 'wnxt', name: 'Жіночі NXT', titles: ["NXT Women's Championship", "NXT Women's North American Championship", "NXT Women's Tag Team Championship",
