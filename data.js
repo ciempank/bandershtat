@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798314654888,
+ "updatedAt": 1798314676982,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp"
@@ -5779,7 +5779,7 @@ window.CAT_DATA = {
     "1:01:33 — 3️⃣ #LyraValkyria (c) vs #BeckyLynch — WWE Women's Intercontinental Title Last Chance Match",
     "#BeckyLynch та #LyraValkyria: бійка після матчу",
     "1:37:33 — 4️⃣ #SethRollins (w/#PaulHeyman) vs #LAKnight vs #Andrade vs #Penta vs #ElGrandeAmericano vs #SoloSikoa — Money In The Bank Ladder Match",
-    "2:30:33 — 5️⃣ #JohnCena & #LoganPaul vs #CodyRhodes & #JeyUso — Tag Team Match ||#R-Truth повернувся||"
+    "2:30:33 — 5️⃣ #JohnCena & #LoganPaul vs #CodyRhodes & #JeyUso — Tag Team Match ||#RTruth повернувся||"
    ],
    "extraLinks": [
     {
