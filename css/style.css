@@ -1594,7 +1594,7 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 .wp-photo .wp-swap img { animation: wpSwap .35s ease both; } @keyframes wpSwap { from { opacity: 0; transform: translateX(var(--sx, 0)); } }
 @media (prefers-reduced-motion: reduce) { .wp-photo .wp-swap img { animation: none; } }
 /* довгий натиск на фото й посиланнях не показує меню з адресою (решта — dragstart / contextmenu в app.js) */
-a, img { -webkit-touch-callout: none; }
+a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — href сховано на час наведення (кінець app.js) */
 
 /* ---------- «Порівняти» (макет, 26.12.2026): шапка з фото й рахунком лишається вгорі, показники — «число · шкала · число» ---------- */
 .cmp { --ca: #ff5a52; --cb: #4aa3ff; overflow: clip; } .cmp .a { --c: var(--ca); } .cmp .b { --c: var(--cb); }
