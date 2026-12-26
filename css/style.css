@@ -1589,12 +1589,9 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
   [data-look="leak"] :is(.item:hover .poster, .hb-tile:hover, .wcard:hover .avatar, .pt-i:hover .ap-p)::after { transition: none; background-position: 100% 0; }
 }
 @media (prefers-reduced-motion: reduce) { [data-look="leak"] .sec-h.lk-a h2::before { animation: none; } [data-look="leak"] body::after, [data-look="leak"] :is(.lk-side u, .lk-burn, .lk-film, .lk-a, .panel) { animation: none !important; } .lk-sweep { display: none; } }
-/* Кілька фото в профілі: кнопки з роками на фото, праворуч угорі */
-.wp-yrs { grid-area: ph; justify-self: end; align-self: start; z-index: 2; display: flex; flex-direction: column; gap: 6px; padding: 12px; }
-.wp-yrs button { min-height: 32px; padding: 0 12px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(8,9,12,.6); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .15s, border-color .15s; }
-.wp-yrs button:hover { border-color: #fff; } .wp-yrs button:focus-visible { outline: 2px solid #ffd966; outline-offset: 2px; } .wp-yrs button[aria-pressed="true"] { background: #fff; border-color: #fff; color: #111; cursor: default; }
-.wp-photo .wp-swap img { animation: wpSwap .35s ease both; } @keyframes wpSwap { from { opacity: 0; } }
-@media (max-width: 600px) { .wp-yrs { grid-area: 1 / 1 / 4 / 2; padding: 60px 10px 0; gap: 8px; } .wp-yrs button { min-height: 36px; } }
+/* Кілька фото в профілі: кнопки з роками — лише стан для гортання (stepPhoto в app.js), не показуються */
+.wp-yrs { display: none; }
+.wp-photo .wp-swap img { animation: wpSwap .35s ease both; } @keyframes wpSwap { from { opacity: 0; transform: translateX(var(--sx, 0)); } }
 @media (prefers-reduced-motion: reduce) { .wp-photo .wp-swap img { animation: none; } }
 /* довгий натиск на фото й посиланнях не показує меню з адресою (решта — dragstart / contextmenu в app.js) */
 a, img { -webkit-touch-callout: none; }
@@ -1648,3 +1645,34 @@ a, img { -webkit-touch-callout: none; }
   .cmp-head.on.many { padding: calc(var(--tg-top, 0px) + 10px) 20px 8px; gap: 4px; } .cmp-head.on.many .close { top: calc(var(--tg-top, 0px) + 4px); right: 3px; width: 30px; height: 30px; line-height: 30px; font-size: 18px; } .cmp-head.on.many .cmp-nm { font-size: 12px; } .cmp-head.on.many .cmp-side > b { font-size: 17px; } .many .cg { gap: 4px; } .cmp-f .cg b { font-size: 12.5px; } .cmp-r.many.big .cn { font-size: 27px; } }
 /* «Інші титули й досягнення»: пошук і групи */
 .ot-q { width: 100%; margin-top: 10px; } .belt[hidden], .tfam[hidden] { display: none; }
+
+/* Профіль на телефоні: фото вільне (прохання власника, 26.12.2026). Угорі — лише круглі іконки (спойлери, порівняння, закрити), без «Поділитися»;
+   дані — стисло внизу фото: звідки — рядок під віком, зріст / вага / дебют — в один ряд; фото гортаються свайпом і стрілками. Шлях рестлера (.pt) не чіпає */
+@media (max-width: 600px) {
+  .wpanel:not(.pt) .wp, .wpanel:not(.pt) .wp.has-rel, .wpanel:not(.pt) .wp.many-rel { grid-template-areas: "name" "facts" "path" "aw" "last" "rel"; grid-template-rows: 1fr repeat(5, auto); }
+  .wpanel:not(.pt) .wp-bar .wp-share:not(.wp-spoil, .wp-cmp) { display: none; }
+  .wpanel:not(.pt) .wp-spoil { width: 38px; padding: 0; font-size: 0; } .wpanel:not(.pt) .wp-spoil svg { width: 18px; height: 18px; } .wpanel.no-t:not(.pt) .wp-spoil { border: 0; background: var(--accent); }
+  .wpanel:not(.pt) .wp-tags { padding-right: 160px; }
+  .wpanel:not(.pt) .wp-info { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 2px 16px 12px !important; } .wpanel:not(.pt) .wp-info > * + * { margin-top: 0; } .wpanel:not(.pt) .wp-nums { display: contents; }
+  .wpanel:not(.pt) .wp-f { order: 1; } .wpanel:not(.pt) .wp-f b { font-size: 16px; } .wpanel:not(.pt) .wp-f span { display: none; }
+  .wpanel:not(.pt) .wp-f:has(.wp-pl) { order: 0; flex: 0 0 100%; } .wpanel:not(.pt) .wp-f:has(.wp-pl) small { display: none; } .wpanel:not(.pt) .wp-f:has(.wp-pl) b { font-size: 15px; font-weight: 600; }
+  .wpanel:not(.pt) .wp-brand { grid-area: 1 / 1 / 3 / 2; align-self: end; }   /* лого на фоні не піднімає ім'я */
+  [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.10) 13%, rgba(0,0,0,.34) 28%, rgba(0,0,0,.90) 52%, #000 66%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.10) 13%, rgba(0,0,0,.34) 28%, rgba(0,0,0,.90) 52%, #000 66%); }
+  [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, var(--sh) 0%, color-mix(in srgb, var(--sh) 86%, transparent) 13%, color-mix(in srgb, var(--sh) 42%, transparent) 28%, transparent 48%); }
+  /* вік — праворуч у ряді зі зростом і вагою (прохання власника, 26.12.2026): дата дрібно, під нею роки */
+  .wpanel:not(.pt) .wp-over { display: contents; } .wpanel:not(.pt) .w-name { grid-area: name; align-self: end; position: relative; z-index: 1; padding: 0 16px; text-shadow: 0 1px 6px rgba(0,0,0,.7); animation: wpUp .7s ease .6s both; }
+  .wpanel:not(.pt) .wp-age { grid-area: facts; align-self: end; justify-self: end; position: relative; z-index: 2; flex-flow: column-reverse; align-items: flex-end; gap: 0; max-width: 104px; margin: 0; padding: 0 16px 12px 0; text-align: right; text-shadow: 0 1px 6px rgba(0,0,0,.7); animation: wpUp .7s ease .6s both; }
+  .wpanel:not(.pt) .wp:has(.wp-age.two) .wp-f:has(.wp-pl) { box-sizing: border-box; padding-right: 88px; }   /* дві дати не наїжджають на місто */
+  .wpanel:not(.pt) .wp-age small { font-size: 12px; font-weight: 700; } .wpanel:not(.pt) .wp-age b { font-size: 16px; line-height: 1.3; white-space: nowrap; }
+}
+@media (max-width: 600px) and (prefers-reduced-motion: reduce) { .wpanel:not(.pt) :is(.w-name, .wp-age) { animation: none; } }
+
+/* Гортання фото в профілі: невеликі прозорі стрілки по краях; після зміни фото позаду рестлера на кілька секунд спливає рік (прохання власника, 26.12.2026) */
+.wp-nav { grid-area: ph; align-self: start; aspect-ratio: 3 / 4; z-index: 2; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.wp-nav button { display: grid; place-items: center; width: 40px; height: 72px; padding: 0; border: 0; background: none; opacity: .5; cursor: pointer; pointer-events: auto; transition: opacity .15s; } .wp-nav button:hover { opacity: 1; } .wp-nav button:active { opacity: 1; }
+.wp-nav button:focus-visible { opacity: 1; outline: 2px solid #ffd966; outline-offset: -4px; border-radius: 10px; } .wp-nav svg { width: 24px; height: 24px; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); }
+.wp-photo .photo-bg { position: relative; container-type: inline-size; } .wp-photo .photo-bg img { position: relative; }
+.wp-yr { position: absolute; inset: 14% 3% auto; display: flex; justify-content: space-between; color: #fff; font-size: 26cqw; font-weight: 900; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; will-change: transform, opacity; animation: wpYear 2.8s ease both; } .wp-yr i { font-style: normal; }
+@keyframes wpYear { 0% { opacity: 0; transform: translateY(26%); } 16%, 74% { opacity: .82; transform: none; } 100% { opacity: 0; transform: translateY(-10%); } }
+@media (max-width: 600px) { .wp-nav { grid-area: 1 / 1 / 4 / 2; aspect-ratio: auto; height: min(132vw, 78vh); height: min(132vw, 78svh); align-items: flex-start; padding-top: min(52vw, 31vh); } .wp-photo img { will-change: transform, opacity; } .wp:has(.wp-nav) { touch-action: pan-y; } }
+@media (prefers-reduced-motion: reduce) { .wp-yr { animation-name: wpYearCalm; } @keyframes wpYearCalm { 0%, 100% { opacity: 0; } 10%, 85% { opacity: .82; } } }

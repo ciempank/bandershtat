@@ -2004,14 +2004,38 @@ function photoAt(k, d) {
 }
 const photoYearsHTML = k => { const L = photosOf(k); if (L.length < 2) return '';
   const cur = WRESTLERS[k].photo;
-  return `<div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || 'Головне'}</button>`).join('')}</div>`; };
+  return `<div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || 'Головне'}</button>`).join('')}</div>
+    <div class="wp-nav">${[[-1, 'Попереднє фото', 'M15 5l-7 7 7 7'], [1, 'Наступне фото', 'M9 5l7 7-7 7']].map(([d, t, path]) => `<button type="button" data-wstep="${d}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></button>`).join('')}</div>`; };
+/* Гортання фото (26.12.2026): стрілки по краях, на телефоні ще й свайп; по колу. Стан — кнопки з роками (.wp-yrs), самі вони не показуються */
+let wDir = 0;                // звідки «заїжджає» нове фото: 1 — справа, -1 — зліва, 0 — натиснули рік
+function stepPhoto(wp, d) {
+  const L = [...wp.querySelectorAll('[data-wphoto]')]; if (L.length < 2) return;
+  const i = L.findIndex(x => x.getAttribute('aria-pressed') === 'true'); wDir = d; L[(i + d + L.length) % L.length].click(); wDir = 0;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-wstep]'); if (b) stepPhoto(b.closest('.wp'), +b.dataset.wstep); });
+{
+  let wp = null, x0 = 0, y0 = 0;
+  detail.addEventListener('touchstart', e => {
+    const w = e.target.closest('.wp'), t = e.touches[0]; wp = null;
+    if (!w || e.touches.length !== 1 || !w.querySelector('.wp-nav') || t.clientY > w.querySelector('.wp-photo').getBoundingClientRect().bottom) return;
+    wp = w; x0 = t.clientX; y0 = t.clientY;
+    if (!w._pre) { w._pre = 1; w.querySelectorAll('[data-wphoto]').forEach(b => { const im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = b.dataset.wphoto; }); }   // решта фото — наперед, щоб мінялись без паузи
+  }, { passive: true });
+  detail.addEventListener('touchend', e => {
+    if (!wp) return; const t = e.changedTouches[0], x = t.clientX - x0, y = t.clientY - y0, w = wp; wp = null;
+    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.4) stepPhoto(w, x < 0 ? 1 : -1);
+  }, { passive: true });
+  detail.addEventListener('touchcancel', () => { wp = null; }, { passive: true });
+}
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-wphoto]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
-  const box = b.closest('.wp').querySelector('.wp-photo'), p = PEOPLE[box.dataset.low], src = b.dataset.wphoto;
+  const box = b.closest('.wp').querySelector('.wp-photo'), p = PEOPLE[box.dataset.low], src = b.dataset.wphoto, dir = wDir, year = /^\d{4}$/.test(b.textContent) ? b.textContent : '';
   b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   const put = () => { if (b.getAttribute('aria-pressed') !== 'true') return;   // встигли натиснути інший рік
     const old = box.firstElementChild, t = document.createElement('div'); t.innerHTML = avatarHTML(p, nameLabel(p.raw), src);
-    const nw = t.firstElementChild; nw.classList.add('wp-swap'); old.replaceWith(nw); };
+    const nw = t.firstElementChild; nw.classList.add('wp-swap'); nw.style.setProperty('--sx', dir * 34 + 'px');
+    if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
+    old.replaceWith(nw); };
   const im = new Image(); im.referrerPolicy = 'no-referrer'; im.onload = im.onerror = put; im.src = src;
 });
 function avatarHTML(p, name, src) {
@@ -2907,7 +2931,7 @@ function openWrestler(p) {
   let info = '', facts = '', who = '';      // who — вік: разом з іменем поверх фото
   if (w) {
     const age = yearsSince(w.born), wk = WKEY[p.low];
-    if (w.born && w.died) { const a = ageOf(w); who += `<div class="wp-age"><b>${a} ${pYears(a)}</b><small>${fmtDate(w.born)} — ${fmtDate(w.died)}</small></div>`; }
+    if (w.born && w.died) { const a = ageOf(w); who += `<div class="wp-age two"><b>${a} ${pYears(a)}</b><small>${fmtDate(w.born)} — ${fmtDate(w.died)}</small></div>`; }
     else if (w.born && /Помер/.test(w.brand || '')) who += `<div class="wp-age"><b>${fmtDate(w.born)}</b><small>дата народження</small></div>`;
     else if (w.born) { const t = `<b>${age} ${pYears(age)}</b><small>${fmtDate(w.born)}</small>`;
       who += ageList().some(x => x.k === wk) ? `<a class="wp-age" href="#ratings" data-goage="${esc(wk)}" title="Рейтинг за віком">${t}</a>` : `<div class="wp-age">${t}</div>`; }
