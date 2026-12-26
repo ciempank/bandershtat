@@ -3623,73 +3623,56 @@ function openCompare(a, b) {
     if (!w) return `<div class="cmp-side empty"><div class="avatar"><div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">?</div></div><div class="cmp-nm">Не вибрано</div></div>`;
     return `<a class="cmp-side" href="#w-${esc(k)}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()], w.name)}</div><div class="cmp-nm">${esc(w.name)}</div>${w.brand ? `<div class="br">${esc(w.brand)}</div>` : ''}</a>`;
   };
-  let body = '';
+  let body = '', score = '<div class="vs">VS</div>';
   if (!A || !B) {
     body = cmpPicker(a, b, !A ? 'a' : 'b');
   } else {
+    // Кожен показник — рядок «число · шкала · число»: чия частка більша, видно зі шкали; сильніша сторона яскрава, слабша приглушена.
+    // score: false — без бала (родини титулів, приховані «×0»); нема обох чисел — без шкали
     let sa = 0, sb = 0;
-    // row: значення зліва/справа; better: 1 — більше краще, -1 — менше краще, 0 — без переможця
-    const row = (label, va, vb, na, nb, better = 1, score = true) => {   // score: false — лише підсвітка, без бала (родини титулів)
-      let ca = '', cb = '';
-      if (better && na != null && nb != null && na !== nb) {
-        const aWins = better > 0 ? na > nb : na < nb;
-        if (aWins) { ca = 'win'; if (score) sa++; } else { cb = 'win'; if (score) sb++; }
-      }
-      return `<div class="cmp-row"><div class="cv l ${ca}">${va ?? '—'}</div><div class="cl">${label}</div><div class="cv r ${cb}">${vb ?? '—'}</div></div>`;
+    const win = (x, y) => { if (x > y) sa++; else if (y > x) sb++; };
+    const row = (label, x, y, { ta, tb, cls = '', score = true, plain = false } = {}) => {
+      const has = x != null && y != null; if (score && has) win(x, y);
+      const s = has && !plain ? Math.sign(x - y) : 0, sum = (x || 0) + (y || 0), w = sum ? (x || 0) / sum * 100 : 50;
+      const num = (v, txt, c, on) => `<b class="cn ${c}${on > 0 ? ' win' : on < 0 ? ' off' : ''}">${txt ?? v ?? '—'}</b>`;
+      return `<div class="cmp-r ${cls}">${num(x, ta, 'a', s)}<div class="cm"><span class="cl">${label}</span>${has && sum ? `<i class="cb" aria-hidden="true">${x ? `<u class="a${s < 0 ? ' dim' : ''}" style="flex:${w}"></u>` : ''}${y ? `<u class="b${s > 0 ? ' dim' : ''}" style="flex:${100 - w}"></u>` : ''}</i>` : ''}</div>${num(y, tb, 'b', -s)}</div>`;
     };
-    const age = ageOf;
-    const deb = w => w.debut ? yearsSince(w.debut) : null;
-    const sum = o => Object.values(o || {}).reduce((s, n) => s + n, 0);
-    const pct = r => r && (r[0] || r[1]) ? Math.round((r[0] || 0) / ((r[0] || 0) + (r[1] || 0)) * 100) : null;
-    const pct1 = r => r && (r[2] || r[3]) ? Math.round((r[2] || 0) / ((r[2] || 0) + (r[3] || 0)) * 100) : null;
-    let rows = '';
-    rows += row('Вік', age(A) != null ? `${age(A)} ${pYears(age(A))}${A.died ? ' †' : ''}` : null, age(B) != null ? `${age(B)} ${pYears(age(B))}${B.died ? ' †' : ''}` : null, age(A), age(B), 0);
-    rows += row('Зріст', A.height ? A.height + ' см' : null, B.height ? B.height + ' см' : null, null, null, 0);   // тіло й стаж — не заслуга: без бала й підсвітки, як вік
-    rows += row('Вага', A.weight ? A.weight + ' кг' : null, B.weight ? B.weight + ' кг' : null, null, null, 0);
-    rows += row('У WWE', deb(A) != null ? (deb(A) ? `${deb(A)} ${pYears(deb(A))}` : '< року') : null,
-                         deb(B) != null ? (deb(B) ? `${deb(B)} ${pYears(deb(B))}` : '< року') : null, null, null, 0);
-    rows += row('Звідки', A.from ? esc(A.from) : null, B.from ? esc(B.from) : null, null, null, 0);
+    const times = n => n ? '×' + n : '—', tlink = t => `href="#t-${encodeURIComponent(t)}"`;
+    const sec = (h, body) => `<section class="cmp-s"><h3>${h}</h3>${body}</section>`;
+    const deb = w => { const y = w.debut ? yearsSince(w.debut) : null; return y == null ? '—' : y ? `${y} ${pYears(y)}` : '< року'; };
+    const old = w => { const y = ageOf(w); return y == null ? '—' : `${y} ${pYears(y)}${w.died ? ' †' : ''}`; };
+    const body2 = w => [w.height && w.height + ' см', w.weight && w.weight + ' кг'].filter(Boolean).map(x => `<span class="nw">${x}</span>`).join(' · ') || '—';
+    const home = w => { const id = Object.keys(CITY).find(c => fromCity(c, w)); return id ? esc(cityName(id)) : esc(placesOf(w).slice(0, 2).join(', ')) || '—'; };
+    // тіло, вік і стаж — не заслуга: окремою карткою, без шкали й бала
+    let rows = `<div class="cmp-f">${[['Вік', old], ['Зріст, вага', body2], ['У WWE', deb], ['Звідки', home]].map(([l, f]) => `<div><b>${f(A)}</b><span>${l}</span><b>${f(B)}</b></div>`).join('')}</div>`;
 
-    rows += `<div class="cmp-sec">🏆 Чемпіонства</div>`;
-    rows += row('<b>Усього</b>', `<b>${sum(A.titles)}</b>`, `<b>${sum(B.titles)}</b>`, sum(A.titles), sum(B.titles));
-    const fa = Object.fromEntries(titleFamilies(A.titles, a).map(g => [g.f.id, g.n])), fb = Object.fromEntries(titleFamilies(B.titles, b).map(g => [g.f.id, g.n]));
-    for (const f of TITLE_FAMILIES) { const x = fa[f.id] || 0, y = fb[f.id] || 0;
-      if (x || y) rows += row(`<b>${esc(f.name)}</b>`, x ? `<b>${x}</b>` : '—', y ? `<b>${y}</b>` : '—', x, y, 1, false); }
-    const tnames = [...new Set([...Object.keys(A.titles || {}), ...Object.keys(B.titles || {})])]
-      .sort((x, y) => (ALL_TITLES[y].holders - ALL_TITLES[x].holders) || x.localeCompare(y));
-    for (const t of tnames) {
-      const x = (A.titles || {})[t] || 0, y = (B.titles || {})[t] || 0;
-      rows += row(`<a href="#t-${encodeURIComponent(t)}">${esc(t)}</a>`, x ? '×' + x : '—', y ? '×' + y : '—', x, y);
-    }
-    const anames = [...new Set([...Object.keys(A.awards || {}), ...Object.keys(B.awards || {})])];
-    if (anames.length) {
-      rows += `<div class="cmp-sec">⭐ Досягнення</div>`;
-      for (const t of anames) {
-        const x = (A.awards || {})[t] || 0, y = (B.awards || {})[t] || 0;
-        rows += row(`<a href="#t-${encodeURIComponent(t)}">${esc(t)}</a>`, x ? '×' + x : '—', y ? '×' + y : '—', x, y);
-      }
-    }
-    // ті самі числа, що й у профілі: уся кар'єра й роки, коли виступали обоє
-    const st = (k, y) => { const t = stSum(k, y, -1); return [t[0], t[1], t[3], t[4]]; }, yrs = k => new Set(window.STATS[k][4].map(r => r[0]));
-    const both = window.STATS && window.STATS[a] && window.STATS[b];
+    // чемпіонства: сума й родини, титули — у розгортанні своєї родини. Бал — за суму й за кожен титул
+    const sum = o => Object.values(o || {}).reduce((s, n) => s + n, 0), ta = sum(A.titles), tb = sum(B.titles);
+    const ga = Object.fromEntries(titleFamilies(A.titles, a).map(g => [g.f.id, g])), gb = Object.fromEntries(titleFamilies(B.titles, b).map(g => [g.f.id, g]));
+    for (const t of new Set([...Object.keys(A.titles || {}), ...Object.keys(B.titles || {})])) win((A.titles || {})[t] || 0, (B.titles || {})[t] || 0);
+    const fams = TITLE_FAMILIES.filter(f => ga[f.id] || gb[f.id]).sort((x, y) => famRank(x.id) - famRank(y.id)).map(f => {
+      const la = Object.fromEntries(ga[f.id] ? ga[f.id].list : []), lb = Object.fromEntries(gb[f.id] ? gb[f.id].list : []), ts = [...new Set([...Object.keys(la), ...Object.keys(lb)])].sort((x, y) => (TITLE_ORDER[x] ?? 99) - (TITLE_ORDER[y] ?? 99));
+      return `<details class="cmp-d"><summary>${row(esc(f.name), ga[f.id] ? ga[f.id].n : 0, gb[f.id] ? gb[f.id].n : 0, { score: false })}</summary>
+        <div class="cmp-in">${ts.map(t => row(`<a ${tlink(t)}>${beltIcon(t)}${esc(t)}</a>`, la[t] || 0, lb[t] || 0, { ta: times(la[t]), tb: times(lb[t]), cls: 'sm', score: false })).join('')}</div></details>`; }).join('');
+    rows += sec('Чемпіонства', ta + tb ? row('Усього', ta, tb, { cls: 'big' }) + fams : '<div class="d-hint">Титулів у базі нема.</div>');
+
+    const an = [...new Set([...Object.keys(A.awards || {}), ...Object.keys(B.awards || {})])];
+    if (an.length) rows += sec('Досягнення', `<div class="cmp-aw">${an.map(t => { const x = (A.awards || {})[t] || 0, y = (B.awards || {})[t] || 0; win(x, y);
+      return `<a class="cmp-a" ${tlink(t)} title="${esc(t)}" aria-label="${esc(t)}"><b class="cn a${x > y ? ' win' : x < y ? ' off' : ''}">${times(x)}</b><span>${beltPic(t)}<i>${esc(t)}</i></span><b class="cn b${y > x ? ' win' : y < x ? ' off' : ''}">${times(y)}</b></a>`; }).join('')}</div>`);
+
+    // ті самі числа, що й у профілі: уся кар'єра й роки, коли виступали обоє (видно один період, решта — кнопками)
+    const both = window.STATS && window.STATS[a] && window.STATS[b], yrs = k => new Set(window.STATS[k][4].map(r => r[0]));
     if (!window.STATS) loadStats().then(() => { const x = $('h2h'); if (x && x.dataset.a === a && x.dataset.b === b) openCompare(a, b); }).catch(() => {});
     const years = both ? [0, ...[...yrs(a)].filter(y => yrs(b).has(y)).sort((x, y) => y - x).slice(0, 3)] : [];
-    for (const y of years) {
-      const ra = st(a, y), rb = st(b, y);
-      const wl = r => r ? `<span class="w">${r[0] || 0}</span>/<span class="l">${r[1] || 0}</span>` : null;
-      const wl1 = r => r && (r[2] != null || r[3] != null) ? `<span class="w">${r[2] || 0}</span>/<span class="l">${r[3] || 0}</span>` : null;
-      rows += `<div class="cmp-sec">📊 ${y ? `Статистика ${y}` : 'Уся кар\'єра на ТБ і PLE'}</div>`;
-      rows += row('Перемоги / поразки', wl(ra), wl(rb), null, null, 0);
-      rows += row('% перемог', pct(ra) != null ? pct(ra) + '%' : null, pct(rb) != null ? pct(rb) + '%' : null, pct(ra), pct(rb));
-      rows += row('1 на 1', wl1(ra), wl1(rb), null, null, 0);
-      rows += row('% у 1 на 1', pct1(ra) != null ? pct1(ra) + '%' : null, pct1(rb) != null ? pct1(rb) + '%' : null, pct1(ra), pct1(rb));
+    if (years.length) {
+      const pc = (w, l) => w || l ? Math.round(w / (w + l) * 100) : null, tx = p => p == null ? '—' : p + '%';
+      const wl = (w, l) => `<span><i class="w">${w}</i> – <i class="l">${l}</i></span>`;
+      const pair = (l, x, y, o) => row(l, pc(x[o], x[o + 1]), pc(y[o], y[o + 1]), { ta: tx(pc(x[o], x[o + 1])), tb: tx(pc(y[o], y[o + 1])) }) + `<div class="cmp-wl">${wl(x[o], x[o + 1])}<em>перемоги – поразки</em>${wl(y[o], y[o + 1])}</div>`;
+      rows += sec('Статистика <small>ТБ і PLE</small>', `${years.length > 1 ? `<div class="cmp-y">${years.map((y, i) => `<button type="button" class="chip${i ? '' : ' active'}" data-cy="${y}">${y || 'Уся кар\'єра'}</button>`).join('')}</div>` : ''}${years.map((y, i) => { const x = stSum(a, y, -1), z = stSum(b, y, -1); return `<div data-cyp="${y}"${i ? ' hidden' : ''}>${pair('Відсоток перемог', x, z, 0)}${pair('Сам на сам', x, z, 3)}</div>`; }).join('')}`);
     }
-    const pa = PEOPLE[a.toLowerCase()], pb = PEOPLE[b.toLowerCase()];
-    const ca = countApps(pa), cb = countApps(pb);
-    rows += `<div class="cmp-sec">📺 У каталозі</div>`;
-    rows += row('Матчів', ca.matches, cb.matches, ca.matches, cb.matches);
-    rows += row('Появ без матчу', ca.seen, cb.seen, null, null, 0);
-    rows += row('Випусків', ca.eps, cb.eps, ca.eps, cb.eps);
+    const pa = PEOPLE[a.toLowerCase()], pb = PEOPLE[b.toLowerCase()], ca = countApps(pa), cb = countApps(pb);
+    rows += sec('У каталозі', row('Матчів', ca.matches, cb.matches) + row('Появ без матчу', ca.seen, cb.seen, { score: false, plain: true }) + row('Випусків', ca.eps, cb.eps));
+    score = `<div class="cmp-sc"><b class="${sa > sb ? 'a' : ''}">${sa}</b><i>:</i><b class="${sb > sa ? 'b' : ''}">${sb}</b><small>за показниками</small></div>`;
 
     const shared = pa.apps.filter(x => x.tags.has(b.toLowerCase())).sort((x, y) => byDate(y.v, x.v));
     // спершу те, що можна дивитися: кілька найновіших, решта — згорнуто, щоб не відсувати рахунок
@@ -3704,15 +3687,14 @@ function openCompare(a, b) {
       ${shared.length ? sharedHTML : ''}
       <section id="h2h" class="h2h" data-a="${esc(a)}" data-b="${esc(b)}"><div class="d-h">Матчі між собою</div><div class="muted-note">Завантажую матчі…</div></section>
       <div class="d-h">Показники</div>
-      <div class="cmp-score"><b class="${sa > sb ? 'lead' : ''}">${sa}</b><span>перевага за показниками</span><b class="${sb > sa ? 'lead' : ''}">${sb}</b></div>
-      <div class="cmp-table">${rows}</div>
+      <div class="cmp-t">${rows}</div>
       ${shared.length ? '' : sharedHTML}`;
   }
   detail.innerHTML = `
-    <div class="panel">
-      <div class="cmp-head">
+    <div class="panel cmp">
+      <div class="cmp-head${A && B ? ' on' : ''}">
         <div class="cmp-col">${side(a)}${A ? `<button class="cmp-chg" data-chg="a">змінити</button>` : ''}</div>
-        <div class="vs">VS</div>
+        ${score}
         <div class="cmp-col">${side(b)}${B ? `<button class="cmp-chg" data-chg="b">змінити</button>` : ''}</div>
         <button class="close" aria-label="Закрити">×</button>
       </div>
@@ -3726,6 +3708,12 @@ function openCompare(a, b) {
     box.innerHTML = cmpPickList(inp.value.trim().toLowerCase(), box.dataset.side === 'a' ? box.dataset.b : box.dataset.a);
   });
 }
+
+detail.addEventListener('click', e => {        // «Порівняти»: період статистики
+  const b = e.target.closest('[data-cy]'); if (!b) return;
+  b.parentNode.querySelectorAll('[data-cy]').forEach(x => x.classList.toggle('active', x === b));
+  detail.querySelectorAll('[data-cyp]').forEach(x => { x.hidden = x.dataset.cyp !== b.dataset.cy; });
+});
 
 /* ---------- Для авторів: випуск із поста ---------- */
 const MONTHS = { 'січ': '01', 'лют': '02', 'берез': '03', 'квіт': '04', 'трав': '05', 'черв': '06', 'лип': '07', 'серп': '08', 'верес': '09', 'жовт': '10', 'листоп': '11', 'груд': '12' };
