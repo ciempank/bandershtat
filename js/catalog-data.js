@@ -290,6 +290,7 @@ const EXTRA_PHOTOS = {
   BadDudeTito: "posters/wrestlers/BadDudeTito.webp",
   Bael: "posters/wrestlers/Bael.webp",
   BillieStarkz: "posters/wrestlers/BillieStarkz.webp",
+  BrodusClay: "posters/wrestlers/BrodusClay.webp",
   ByronSaxton: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/BYRON_SAXTON_07272026sb_0021_Profile.png",
   CandiceLeRae: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/08/Candice_06122026MM_24123_Profile.png",
   CharlieDempsey: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/Charlie_Dempsey_PROFILE.png",
@@ -301,8 +302,10 @@ const EXTRA_PHOTOS = {
   EliKnight: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/02/Eli-Knight_12172025MP_0068_Profile.png",
   Galeno: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/galeno_PROFILE.png",
   Headbangers: "posters/wrestlers/Headbangers.webp",
+  IShowSpeed: "posters/wrestlers/IShowSpeed.webp",
   JackieRedmond: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2023/07/Jackie_Redmon_PROFILE--5f7185fa4b3948cad626ccc776d75aec.png",
   JaidaParker: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/12/jaida_PROFILE.png",
+  JellyRoll: "posters/wrestlers/JellyRoll.webp",
   JoaquinWilde: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/Joaquin_Wilde_PROFILE.png",
   JoeTessitore: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/09/JoeTessitore_09162024hm_002_Profile--25a8ae315df3a2214185c0319d5fd6cd.png",
   JoshBriggs: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/04/Josh_Briggs_PROFILE--1d2eb377803cab22377ffb4663ac3ceb.png",
@@ -312,6 +315,7 @@ const EXTRA_PHOTOS = {
   KianaJames: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/08/KiannaJames_PROFILE.png",
   LaCatalina: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/la_catalina_PROFILE.png",
   LadyShani: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/Lady_Shani_PROFILE.png",
+  Lana: "posters/wrestlers/Lana.webp",
   LilianGarcia: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/Lillian_PROFILE.png",
   LudwigKaiser: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2022/09/Ludwig_Kaiser_PROFILE--772d2e447b458a0453abc3758fde6732.png",
   Maryse: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2020/01/Maryse_Pro--d7ef6d197c970b03854bb995ac3da332.png",
@@ -320,9 +324,11 @@ const EXTRA_PHOTOS = {
   MeganMorant: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/Megan_Morant_PROFILE%202.png",
   MichaelCole: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2020/01/Michael_Cole_Pro--33d7aea41324f584cc287a616fc4c0a1.png",
   MikeRome: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/08/Mike-Rome_07282026CK_Profile.png",
+  MrIguana: "posters/wrestlers/MrIguana.webp",
   NathanAngel: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/06/Nathan_ANgel_PROFILE.png",
   NickAldis: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2023/10/NickAldis_Profile--46b47aba04960d9566b3857973b9064b.png",
   NikoVance: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/Niko-Vance_05052026CK_4820_Profile.png",
+  OdysseyJones: "posters/wrestlers/OdysseyJones.webp",
   Omos: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2021/09/004_OMOS_05032021jg_0093--b7339ffa67e25dc1769dc685a56d3a76.png",
   PaulHeyman: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/06/Paul_Heyman_10162024ca_104_Profile--7f0d1e9190ec0323b94370f4cf3b5156.png",
   PeteDunne: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/10/Pete_Dunne_PROFILE--a0ab480c2096125726af09aa74c705ec.png",
@@ -331,9 +337,12 @@ const EXTRA_PHOTOS = {
   SarahSchreiber: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/03/Sarah_Schrieber_PROFILE.png",
   ShaneMcMahon: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2022/01/Shane_McMahon_Profile--4ac449d384a48dbf2eccf12d3fbd64ea.png",
   ShawnSpears: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/Shawn_Spears_PROFILE.png",
+  SnoopDogg: "posters/wrestlers/SnoopDogg.webp",
   StephanieMcMahon: "https://www.wwe.com/f/styles/talent_champion_lg/public/2016/03/Stephanie_McMahon_pro--8804ac471e5e27ba3ff4b2b9c62636c0.png",
   Tamina: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2020/01/Tamina_Pro--c9d3386662a2008025f8c7d6e89b8564.png",
   TavionHeights: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/07/Tavion_Heights_PROFILE--4badfe17d2f5af5d25dac84c319871ff.png",
+  TayaValkyrie: "posters/wrestlers/TayaValkyrie.webp",
+  TayMelo: "posters/wrestlers/TayMelo.webp",
   TylerBate: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/04/Tyler_Bate_Profile--53d69e455da72c4fe66586bbe35170b4.png",
   VicJoseph: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2020/01/69640_Vic_11242019rf_020_Profile--f0419f8c3e9423e14ef2695cd4c4412c.png",
   ARFox: "https://www.allelitewrestling.com/imgproxy/3NWtlbIXeDsK0zL1a9yVHjjxuTXa2sWhNdEGAMILn5A/rs:fit:1200:0:0/g:ce/q:90/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL2FsbGVsaXRld3Jlc3RsaW5nLWNvbS1wcm9kLzIwMjYvMDgvMjEvYTgzZjcwZjEtYTk4NC00ZTgxLWE4MTYtYjcwYWYxNzM0NjI3LmpwZw.jpg",
@@ -3512,7 +3521,7 @@ const WRESTLERS = {
   },
   DynamiteKid: {
     name: "Dynamite Kid",
-    photo: "",
+    photo: "posters/wrestlers/DynamiteKid.webp",
     born: "1958-12-05",
     height: 175,
     weight: 102,
@@ -3999,6 +4008,7 @@ const WRESTLERS = {
   },
   GaryWolfe: {
     name: "Gary Wolfe",
+    photo: "posters/wrestlers/GaryWolfe.webp",
     born: "1967-03-11",
     height: 175,
     weight: 107,
@@ -4390,7 +4400,7 @@ const WRESTLERS = {
   },
   HiroshiTanahashi: {
     name: "Hiroshi Tanahashi",
-    photo: "",
+    photo: "posters/wrestlers/HiroshiTanahashi.webp",
     born: "1976-11-13",
     height: 181,
     weight: 101,
@@ -5099,6 +5109,7 @@ const WRESTLERS = {
   },
   JimmyJacobs: {
     name: "Jimmy Jacobs",
+    photo: "posters/wrestlers/JimmyJacobs.webp",
     born: "1984-02-17",
     height: 170,
     from: "Grand Rapids, Michigan, USA",
@@ -5531,6 +5542,7 @@ const WRESTLERS = {
   },
   JoshMathews: {
     name: "Josh Mathews",
+    photo: "posters/wrestlers/JoshMathews.webp",
     born: "1980-11-25",
     height: 175,
     weight: 65,
@@ -5643,7 +5655,7 @@ const WRESTLERS = {
   },
   JuventudGuerrera: {
     name: "Juventud Guerrera",
-    photo: "",
+    photo: "posters/wrestlers/JuventudGuerrera.webp",
     born: "1974-11-23",
     height: 165,
     weight: 75,
@@ -5803,7 +5815,7 @@ const WRESTLERS = {
   },
   Kaval: {
     name: "Kaval",
-    photo: "",
+    photo: "posters/wrestlers/Kaval.webp",
     born: "1979-09-06",
     height: 170,
     weight: 79,
@@ -5870,7 +5882,7 @@ const WRESTLERS = {
   },
   KennyDykstra: {
     name: "Kenny Dykstra",
-    photo: "",
+    photo: "posters/wrestlers/KennyDykstra.webp",
     born: "1986-03-16",
     height: 188,
     weight: 104,
@@ -6351,7 +6363,7 @@ const WRESTLERS = {
   },
   LanceCade: {
     name: "Lance Cade",
-    photo: "",
+    photo: "posters/wrestlers/LanceCade.webp",
     born: "1981-03-02",
     height: 196,
     weight: 119,
@@ -6784,7 +6796,7 @@ const WRESTLERS = {
   },
   MagnumTA: {
     name: "Magnum TA",
-    photo: "",
+    photo: "posters/wrestlers/MagnumTA.webp",
     born: "1959-06-11",
     height: 186,
     weight: 109,
@@ -7100,6 +7112,7 @@ const WRESTLERS = {
   },
   MaxMini: {
     name: "Max Mini",
+    photo: "posters/wrestlers/MaxMini.webp",
     born: "1974-12-31",
     height: 110,
     weight: 42,
@@ -7198,7 +7211,7 @@ const WRESTLERS = {
   },
   MichaelHayes: {
     name: "Michael Hayes",
-    photo: "",
+    photo: "posters/wrestlers/MichaelHayes.webp",
     born: "1959-03-29",
     height: 185,
     weight: 107,
@@ -7286,7 +7299,7 @@ const WRESTLERS = {
   },
   MikeAwesome: {
     name: "Mike Awesome",
-    photo: "",
+    photo: "posters/wrestlers/MikeAwesome.webp",
     born: "1965-01-24",
     height: 198,
     weight: 132,
@@ -7805,7 +7818,7 @@ const WRESTLERS = {
   },
   NikitaKoloff: {
     name: "Nikita Koloff",
-    photo: "",
+    photo: "posters/wrestlers/NikitaKoloff.webp",
     born: "1959-03-09",
     height: 188,
     weight: 122,
@@ -9196,7 +9209,7 @@ const WRESTLERS = {
   },
   SaraLee: {
     name: "Sara Lee",
-    photo: "",
+    photo: "posters/wrestlers/SaraLee.webp",
     born: "1992-06-07",
     height: 168,
     weight: 57,
@@ -10492,7 +10505,7 @@ const WRESTLERS = {
   },
   TheSheik: {
     name: "The Sheik",
-    photo: "",
+    photo: "posters/wrestlers/TheSheik.webp",
     born: "1926-06-07",
     height: 180,
     weight: 110,
@@ -10506,6 +10519,7 @@ const WRESTLERS = {
   },
   TheSinisterMinister: {
     name: "The Sinister Minister",
+    photo: "posters/wrestlers/TheSinisterMinister.webp",
     born: "1965-02-26",
     height: 175,
     weight: 88,
@@ -10771,7 +10785,7 @@ const WRESTLERS = {
   },
   TonyKhan: {
     name: "Tony Khan",
-    photo: "",
+    photo: "posters/wrestlers/TonyKhan.webp",
     born: "1982-10-10",
     from: "Champaign, Illinois, USA",
     brand: "AEW",
@@ -10887,7 +10901,7 @@ const WRESTLERS = {
   },
   TrevorMurdoch: {
     name: "Trevor Murdoch",
-    photo: "",
+    photo: "posters/wrestlers/TrevorMurdoch.webp",
     born: "1980-09-10",
     height: 193,
     weight: 109,
@@ -11136,7 +11150,7 @@ const WRESTLERS = {
   },
   VelveteenDream: {
     name: "Velveteen Dream",
-    photo: "",
+    photo: "posters/wrestlers/VelveteenDream.webp",
     born: "1995-08-19",
     height: 188,
     weight: 103,
@@ -11145,7 +11159,7 @@ const WRESTLERS = {
   },
   VelvetMcIntyre: {
     name: "Velvet McIntyre",
-    photo: "",
+    photo: "posters/wrestlers/VelvetMcIntyre.webp",
     born: "1962-11-24",
     height: 178,
     weight: 68,
@@ -11236,7 +11250,7 @@ const WRESTLERS = {
   },
   VinceRusso: {
     name: "Vince Russo",
-    photo: "",
+    photo: "posters/wrestlers/VinceRusso.webp",
     born: "1961-01-24",
     height: 188,
     weight: 86,
@@ -12182,6 +12196,8 @@ const RELATIONS = {
 /* Українські імена лише для пошуку (23.12.2026): ключ → варіанти, як людину шукають глядачі (зокрема прізвиська й «Гарт / Харт»).
    На відміну від UA_NAMES, на посилання в кардах анонсів і таблицях оцінок не впливають. Написання і / и, г / х, е / є пошук зводить сам. */
 const UA_SEARCH = {
+  Kyoki: "Кіокі|Hiromu Takahashi|Хірому Такахаші",
+  Rusev: "Русев|Miro|Міро",
   HiroshiTanahashi: "Хіроші Танахаші|Танахасі",
   AlexRiley: "Алекс Райлі",
   PatMcAfee: "Пет Макафі|Пат Макафі",

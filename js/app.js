@@ -322,6 +322,7 @@ const NAME_ALIASES = {
   Viscera: 'Mabel', Kama: 'TheGodfather', GrandMasterSexay: 'BrianChristopher', Tazz: 'Taz', EvanBourne: 'MattSydal', PhineasIGodwinn: 'Mideon', ScottTaylor: 'Scotty2Hotty',
   MissJackie: 'JackieGayda', Jacques: 'JacquesRougeau', BillyGraham: 'SuperstarBillyGraham', SychoSid: 'Sid', SensationalSherri: 'SherriMartel', Doudrop: 'PiperNiven', WesLee: 'DezmondXavier', NashCarter: 'ZacharyWentz', Killswitch: 'Luchasaurus',
   BuddyMurphy: 'BuddyMatthews', AdrianNeville: 'PAC', Neville: 'PAC', BillieKay: 'JessieMcKay', PeytonRoyce: 'CassieLee', BrittBakerDMD: 'BrittBaker',
+  CJPerry: 'Lana', HiromuTakahashi: 'Kyoki',   // підтверджено власником 26.12.2026
   Reggie: 'Scrypts', Reginald: 'Scrypts', Swoggle: 'Hornswoggle',
   StokelyHathaway: 'Stokely', MalcolmBivens: 'Stokely', TheJackyl: 'DonCallis', Jackyl: 'DonCallis',
   // 24.12.2026: профілі вже були під іншим іменем; TopDolls — описка
