@@ -407,9 +407,22 @@ const yearOf = v => (v.date || '').slice(0, 4) || '—';
 const PEOPLE = {};   // lower -> { raw, apps: [{v, text, time, match}] }
 function person(raw) {
   const low = aliasLow(raw);
-  if (!PEOPLE[low]) PEOPLE[low] = { low, raw: WKEY[low] || ALIAS_LOW[raw.toLowerCase()] || raw, apps: [] };
+  if (!PEOPLE[low]) PEOPLE[low] = { low, raw: WKEY[low] || ALIAS_LOW[raw.toLowerCase()] || raw, apps: [], hid: [] };
   return PEOPLE[low];
 }
+/* Приховане в карді: «||втручання: #A, #B||» у рядку, а в рядку матчу ще й «(втручання …)» чи « — … втручання …» у кінці.
+   v.segments лишається без цього (тож його не бачать ні пошук, ні рахунок матчів), текст — у v._hid[номер рядка], люди — в p.hid, а не в p.apps.
+   Видно: переглянуто — усе; старше HID_DAYS днів — у профілі, шляху й пошуку є сам випуск, без пояснення; свіже — нічого. У карді непереглянутого — кнопкою (hidOpen) */
+const HID_DAYS = 30, HID_RE = /\s*\|\|\s*(.+?)\s*\|\|/g, hidOpen = {};
+function cutHidden(s) {
+  const h = []; s = s.replace(HID_RE, (_, x) => (h.push(x), ''));
+  if (IS_MATCH.test(s)) s = s.replace(/^(.*?(?:\bvs\b|проти).*?)\s*(?:\(\s*(втручання.*)\)|\s[—–]\s(.*втручання.*))\s*$/i, (_, a, x, y) => (h.push(x || y), a));
+  return [s, h.join('; ')];
+}
+const hidLevel = v => isWatched(v) ? 2 : Date.now() - Date.parse(v.date) > HID_DAYS * 864e5 ? 1 : 0;
+const appsOf = p => !(p.hid || []).length ? p.apps : [...p.apps, ...p.hid.filter(a => hidLevel(a.v)).map(a => hidLevel(a.v) > 1 ? a : { ...a, text: 'Є у цьому випуску', time: '' })];
+const inCardOf = (v, low) => v._tags.has(low) || !!v._hidTags && v._hidTags.has(low) && hidLevel(v) > 0;
+const segRaw = v => (v.segments || []).map((s, i) => v._hid && v._hid[i] ? `${s} ||${v._hid[i]}||` : s);      // для редактора: рядок разом із прихованим
 for (const k in WRESTLERS) person(k);
 /* Посилання на файлообмінники в описи не потрапляють (і з каналу, і з адмінки): рядок прибирається разом із підписом */
 const FILE_RE = /(fex|fax)\.net|gofile\.io/i;
@@ -455,7 +468,7 @@ function fullMatch(v, s) {
 }
 VIDEOS.forEach(v => {
   if (v.title) v.title = camelNames(TITLE_FIX[v.title] || v.title);
-  if (v.segments) v.segments = v.segments.map(s => fullMatch(v, tidyText(s)));
+  if (v.segments) v.segments = v.segments.map((s, i) => { const [a, h] = cutHidden(fullMatch(v, tidyText(s))); if (h) (v._hid ||= {})[i] = h; return a; });
   for (const f of ['title', 'subtitle', 'description']) if (v[f]) v[f] = tidyText(v[f]);
   if (v.quality) v.quality = cleanQuality(v.quality);
   if (v.description && FILE_RE.test(v.description)) v.description = noFileLinks(v.description) || undefined;
@@ -479,6 +492,13 @@ VIDEOS.forEach(v => {
       const tm = String(s).match(TIME_RE);
       person(m).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: inRing.has(t) && !mgr, tags: seen });
     }
+  }
+  for (const i in v._hid || {}) {
+    const s = v.segments[i], tm = s.match(TIME_RE), seen = new Set();
+    const add = (raw, low) => { if (seen.has(low)) return; seen.add(low); (v._hidTags ||= new Set()).add(low);
+      person(raw).hid.push({ v, text: `${tm ? s.slice(tm[0].length) : s} — ${v._hid[i]}`, time: tm ? tm[1] : '', line: false, match: false, tags: new Set() }); };
+    for (const m of v._hid[i].matchAll(TAG_RE)) if (!/^\d+$/.test(m[1])) { const raw = tagFor(m[1], v); add(raw, aliasLow(raw)); }
+    for (const t of [...seen]) for (const [m] of teamOn(t, v.date)) add(m, aliasLow(m));
   }
   v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
     .map(x => plainText(x, v)).join(' ').toLowerCase() + ' ' + [...v._tags].map(nameLabel).join(' ').toLowerCase() + ' ' + (v.segments || []).join(' ').toLowerCase();
@@ -745,7 +765,7 @@ function baseFilter(v, ignoreYear) {
   if (!inCat(v, activeCat)) return false;
   if (!ignoreYear && activeYear !== ALL_YEARS && yearOf(v) !== activeYear) return false;
   if (activeHost && !hostsOf(v).includes(activeHost)) return false;
-  if (activeName && !v._tags.has(activeName)) return false;
+  if (activeName && !inCardOf(v, activeName)) return false;
   if (ppvOnly && activeCat === 'AEW' && !isPPV(v)) return false;
   if (saved.hideWatched && isWatched(v)) return false;
   return true;
@@ -2001,9 +2021,9 @@ function avatarHTML(p, name, src) {
   return ini;
 }
 function countApps(p) {
-  const eps = new Set(p.apps.map(a => a.v));
-  const matches = p.apps.filter(a => a.match).length;
-  return { eps: eps.size, matches, seen: p.apps.length - matches };     // seen — появи без матчу: сегменти, менеджер, рефері, втручання
+  const A = appsOf(p), eps = new Set(A.map(a => a.v));
+  const matches = A.filter(a => a.match).length;
+  return { eps: eps.size, matches, seen: A.length - matches };     // seen — появи без матчу: сегменти, менеджер, рефері, втручання
 }
 function holds(w, t) { return !!w && (((w.titles || {})[t] || 0) + ((w.awards || {})[t] || 0)) > 0; }
 /* Фільтри рестлерів: одразу видно лише 5 головних титулів і 5 найчастіших місць, решта — через пошук у самому фільтрі */
@@ -2100,7 +2120,7 @@ function renderRoster() {
     `<button class="dd-i ${rSort === id ? 'active' : ''}" data-as="${id}">${l}</button>`).join(''), '', 'sort-b');
   const q = $('rSearch').value.trim().toLowerCase();
   const adv = rTitles.size + rPlaces.size + rStatus.size > 0;
-  const list = Object.values(PEOPLE)
+  const list = Object.values(PEOPLE).filter(p => p.apps.length || !p.hid.length || WKEY[p.low] || appsOf(p).length)      // лише прихована поява й профілю нема — у списку не показуємо
     .map(p => ({ p, name: nameLabel(p.raw) }))
     .filter(({ p, name }) => {
       if (rCat !== 'Усі' && !personCats(p).includes(rCat)) return false;
@@ -2487,6 +2507,9 @@ function linkTitle(html, date) {
     if (g && /title|championship/i.test(ph.slice(0, g.index))) return `${lead}${a(ph.slice(0, g.index).trim())} ${ph.slice(g.index)}${tail}`;
     return lead + a(ph) + tail; });
 }
+const hidLine = (v, i) => v && v._hid && v._hid[i] && (isWatched(v) || hidOpen[v._id]) ? `<small class="hid-l">${withNames(v._hid[i].replace(/^./u, x => x.toUpperCase()), v)}</small>` : '';
+// кнопка однакова в кожному непереглянутому випуску, навіть коли ховати нічого: інакше вона сама була б спойлером
+const hidBtnHTML = v => isWatched(v) ? '' : hidOpen[v._id] ? `<div class="d-hint hid-n">${v._hid ? 'Приховані втручання — під матчами' : 'Прихованих втручань тут не вписано'}</div>` : '<button type="button" class="tool hid-b" data-hidopen>👁 Показати спойлери шоу</button>';
 function segmentsHTML(list, spoil, v) {
   const hasTimes = list.some(s => TIME_RE.test(s));
   const mr = (v && (v.matchRatings || byDateR(v).matches)) || [], open = v && ratingsOpen(v);
@@ -2503,7 +2526,7 @@ function segmentsHTML(list, spoil, v) {
     const raw = m ? s.slice(m[0].length) : s;
     const body = withNames(IS_MATCH.test(s) ? raw.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : raw, v);
     const cmp = v ? cardCmp(s, v) : '';
-    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw).replace(IS_MATCH, x => cmp + x) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}${pairSlot(s, v)}</span></li>`;
+    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw).replace(IS_MATCH, x => cmp + x) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}${pairSlot(s, v)}${hidLine(v, i)}</span></li>`;
   }).join('');
 }
 // попередній / наступний — за датою випуску, серед усіх шоу
@@ -2515,7 +2538,7 @@ let curPath = null;                          // { p, f } — поки випус
 const PATH_F = { a: 'Усі появи', m: 'Лише матчі', p: 'Лише PLE' };
 const pathHash = (p, f = 'a', n) => `#p-${p.raw}${f === 'a' ? '' : '-' + f}${n ? '-n' : ''}`, pathVHash = (p, f, v) => `#pv-${p.raw}-${f}-${v._id}`;
 function pathList(p, f = 'a') {
-  const seen = new Set(p.apps.filter(a => f !== 'm' || a.match).map(a => a.v));
+  const seen = new Set(appsOf(p).filter(a => f !== 'm' || a.match).map(a => a.v));
   return [...seen].filter(v => f !== 'p' || v.category === 'PLE' || isPPV(v)).sort((a, b) => byDate(a, b) || a.title.localeCompare(b.title));
 }
 function pathNext(p, L) {                    // з чого продовжити: де зупинились → перший непереглянутий далі → перший непереглянутий узагалі
@@ -2533,7 +2556,7 @@ function openPath(p, f, nw) {
   const was = detail.classList.contains('open') && detail.querySelector('.pt') ? detail.scrollTop : 0;      // перемкнули фільтр чи порядок — лишаємось на місці
   const name = nameLabel(p.raw), L = pathList(p, f), done = L.filter(isWatched).length, nx = pathNext(p, L), st = (saved.paths || {})[p.raw];
   gcHit('/p/' + p.raw, 'Шлях: ' + name);
-  const line = v => { const A = p.apps.filter(a => a.v === v), M = A.filter(a => a.match), show = (M.length ? M : A).slice(0, 2), more = A.length - show.length;
+  const line = v => { const A = appsOf(p).filter(a => a.v === v), M = A.filter(a => a.match), show = (M.length ? M : A).slice(0, 2), more = A.length - show.length;
     return show.map(a => `<div class="line ${a.match ? 'match' : ''} ${spoilOn(v) ? 'spoil' : ''}"><span class="txt">${appText(a)}</span></div>`).join('') + (more ? `<small class="pt-more">і ще ${more} ${plural(more, 'поява', 'появи', 'появ')}</small>` : ''); };
   let y = 0, html = '', years = '';
   const ny = nx && !nw ? +(nx.date || '').slice(0, 4) : 0, num = new Map(L.map((v, i) => [v, i + 1]));
@@ -2627,7 +2650,7 @@ const brandBtnHTML = c => { const [bg, fg] = BRAND_BTN[c] || ['#4a4e5a', '#fff']
 // таймкодів ще немає — показуємо матчі цієї дати з бази оцінок
 const cardBoxHTML = v => !(v.segments && v.segments.length) ? autoMatchesHTML(v) : `${cardHeadHTML(v, 'Що у випуску')}
     ${cardHidden(v) ? '<div class="d-hint">Кард сховано. Натисни на рядок, щоб відкрити лише його</div>' : v._tags.size ? '<div class="d-hint">Натисни на ім\'я, щоб відкрити сторінку рестлера</div>' : ''}
-    <ul class="seg">${segmentsHTML(v.segments, cardHidden(v), v)}</ul>`;
+    <ul class="seg">${segmentsHTML(v.segments, cardHidden(v), v)}</ul>${hidBtnHTML(v)}`;
 function autoMatchesHTML(v) {
   const list = matchList(v); if (!list.length) return '';
   const open = ratingsOpen(v), sp = cardHidden(v);
@@ -2876,8 +2899,8 @@ function openWrestler(p) {
   const w = WRESTLERS[WKEY[p.low]];
   const isGroup = GROUP_SET.has(p.low);
   const c = countApps(p);
-  const apps = [...p.apps].sort((a, b) => byDate(b.v, a.v));
-  const first = [...p.apps].sort((a, b) => byDate(a.v, b.v))[0];
+  const apps = [...appsOf(p)].sort((a, b) => byDate(b.v, a.v));
+  const first = [...appsOf(p)].sort((a, b) => byDate(a.v, b.v))[0];
 
   let info = '', facts = '', who = '';      // who — вік: разом з іменем поверх фото
   if (w) {
@@ -4178,7 +4201,8 @@ function openVideoEditor(id) {
       <label>Найкращий матч на картці (необов'язково — інакше сам за оцінками глядачів)<input id="evBest" value="${esc(v.bestMatch || '')}" placeholder="#CodyRhodes vs #DrewMcIntyre"></label>
       ${placeFieldsHTML(isNew ? null : placeOf(v))}
       <label>Опис<textarea id="evDesc" rows="3">${esc(v.description || '')}</textarea></label>
-      <label>Таймлайн — кожен сегмент з нового рядка (імена через #)<textarea id="evSeg" rows="10" placeholder="00:00:03 — Початок шоу&#10;00:04:53 — 1️⃣ #CMPunk vs #DrewMcIntyre">${esc((v.segments || []).join('\n'))}</textarea></label>
+      <label>Таймлайн — кожен сегмент з нового рядка (імена через #)<textarea id="evSeg" rows="10" placeholder="00:00:03 — Початок шоу&#10;00:04:53 — 1️⃣ #CMPunk vs #DrewMcIntyre">${esc(segRaw(v).join('\n'))}</textarea></label>
+      <div class="d-hint">Втручання й несподівані появи, які не можна видавати, — між ||: «4️⃣ #A vs #B ||втручання: #C, #D||». Глядач побачить їх, коли позначить випуск переглянутим</div>
       <div class="adm-btns"><button class="watch" id="evSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="evDel">🗑 Видалити</button>'}</div>
       <div id="evMsg" hidden></div>
     </div></div>`;
@@ -4500,7 +4524,7 @@ function personHay(low) {
 const V_HAY = new Map();
 function videoHay(v) {
   if (!V_HAY.has(v._id)) V_HAY.set(v._id, normQ(v._hay + ' ' + [...(v._tags || [])].map(personHay).join(' ') + ' ' + lat2cyr(v.title) + ' ' + showAliasHay((v.title || '') + ' ' + (v.subtitle || '')) + (epNo(v) ? ' ' + epNo(v) : '')));
-  return V_HAY.get(v._id);
+  return V_HAY.get(v._id) + (v._hidTags && hidLevel(v) ? ' ' + [...v._hidTags].map(x => normQ(nameLabel(x)) + ' ' + personHay(x)).join(' ') : '');
 }
 // пошук «панк» → CM Punk; кілька слів — усі мають знайтися
 const qMatch = (hay, q) => normQ(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
@@ -4907,9 +4931,9 @@ function route() {
       if (curPath) { (saved.paths ||= {})[p.raw] = { f: m[2], v: v._id, at: Date.now() }; persist(); }
       return openVideo(v); }
   }
-  if ((m = h.match(/^#p-([^-]+)(?:-([mp]))?(-n)?$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && p.apps.length) return openPath(p, m[2] || 'a', !!m[3]); }
+  if ((m = h.match(/^#p-([^-]+)(?:-([mp]))?(-n)?$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && appsOf(p).length) return openPath(p, m[2] || 'a', !!m[3]); }
   // «Випуски» лише з одним рестлером і без інших фільтрів — та сама сторінка, нові спочатку
-  if ((m = h.match(/^#videos\?who=([^&]+)$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && p.apps.length) { activeName = null; try { history.replaceState(history.state, '', pathHash(p, 'a', true)); } catch (e) {} return openPath(p, 'a', true); } }
+  if ((m = h.match(/^#videos\?who=([^&]+)$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && appsOf(p).length) { activeName = null; try { history.replaceState(history.state, '', pathHash(p, 'a', true)); } catch (e) {} return openPath(p, 'a', true); } }
   if (h === '#import') return openImport();
   if (h === '#admin') return openAdmin();
   if ((m = h.match(/^#edit-v-(.+)$/))) return isAdmin() ? openVideoEditor(m[1]) : openAdmin();
@@ -4979,6 +5003,7 @@ detail.addEventListener('click', e => {
   // спойлери: перший клік по рядку лише відкриває його
   const sp = e.target.closest('.spoil:not(.shown)');
   if (sp) { e.preventDefault(); e.stopPropagation(); sp.classList.add('shown'); return; }
+  if (current && e.target.closest('[data-hidopen]')) { hidOpen[current._id] = true; $('cardBox').innerHTML = cardBoxHTML(current); return; }
   if (current && e.target.closest('[data-cardhide]')) {
     cardHid[current._id] = !cardHidden(current); $('cardBox').innerHTML = cardBoxHTML(current); return;
   }

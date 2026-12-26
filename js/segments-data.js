@@ -7361,7 +7361,7 @@ const MATCH_FIX = {
 "578412260": "Philadelphia Street Fight Match: #AngeloDawkins & #BobbyLashley & #MontezFord (w/#BFab) проти #Akam & #KarrionKross & #Rezar (w/#Scarlett & #PaulEllering) — Special Referee: #BubbaRayDudley",
 "1821887699": "WWE United States Championship Match: #RandyOrton проти #KevinOwens проти #LoganPaul (c) (w/IShowSpeed)",
 "131948705": "WWE Women's Championship Match: #IYOSKY (c) проти #Bayley",
-"1498542944": "Undisputed WWE Universal Championship Bloodline Rules Match: #RomanReigns (c) (w/#PaulHeyman) проти #CodyRhodes"
+"1498542944": "Undisputed WWE Universal Championship Bloodline Rules Match: #RomanReigns (c) (w/#PaulHeyman) проти #CodyRhodes ||втручання: #SoloSikoa, #JimmyUso, #JeyUso, #JohnCena, #SethRollins, #TheRock, #Undertaker||"
 },
 "p587": {
 "1189930235": "ECW Championship Match: #JackSwagger (c) проти #Christian",
@@ -7828,5 +7828,8 @@ const MATCH_FIX = {
 },
 "p983": {
 "1449791216": "No Holds Barred Match: #LudwigKaiser vs #Penta"
+},
+"2026-12-25-e9r735": {
+"1821339614": "Very Naughty, Very Nice Street Fight: #RickySaints vs #Danhausen ||втручання: #Minihausen, #Hornswoggle, #TheMiz, #KitWilson, #AkiraTozawa, #Otis, #JimDuggan, #Axiom, #NathanFrazer, #FinnBalor||"
 }
 };
