@@ -33,6 +33,15 @@
     if (moved) { if (lite.matches) { cancelAnimationFrame(late); late = requestAnimationFrame(() => { late = requestAnimationFrame(() => sweep(T[k])); }); } else sweep(T[k]); }   // телефон: смуга рушає, коли нову вкладку вже намальовано
     document.querySelectorAll('.hb-tile').forEach(x => { if (x._g) return; x._g = 1; const n = (x.querySelector('.hb-name') || x).textContent.trim().toLowerCase(), g = Object.keys(T).find(z => n.startsWith(z.toLowerCase())); if (g) x.style.setProperty('--glow', T[g][0]); });
   }
+  // телефон: сторінка відкривається нерухомо, а спалах — окремий шар поверх неї. Один раз на адресу, а не за кожного перемальовування тієї самої сторінки
+  let shown = null;
+  function flash() {
+    const h = detail.classList.contains('open') ? location.hash : null; if (h === shown) return; shown = h;
+    if (h === null || !on() || calm.matches || !lite.matches || detail.querySelector('.panel.still')) return;
+    let t = T.home; try { t = T[open() || page()]; } catch (e) {}
+    document.querySelectorAll('.lk-flash').forEach(x => x.remove());
+    const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'lk-flash' + (t[1] === 'r' ? ' rev' : ''); d.style.setProperty('--f', t[0]); d.addEventListener('animationend', () => d.remove()); document.body.append(d);
+  }
   const ask = () => { raf = raf || requestAnimationFrame(apply); };
   // «Випуски», зміна бренду: старі картки гаснуть услід за світлом, на його піку міняється список (draw), нові з'являються, поки смуга сходить.
   // false — світло не міняється або ефекти вимкнено: список міняє сам app.js, одразу. Кілька натисків поспіль — одна заміна, після останнього
@@ -84,7 +93,7 @@
     seen = new Set(); document.querySelectorAll('.lk-w').forEach(x => { io.unobserve(x); x.classList.remove('lk-w'); }); document.querySelectorAll(SEL).forEach(x => { x._lk = 0; }); scan();
   });
   addEventListener('hashchange', ask); addEventListener('click', () => setTimeout(ask, 0));
-  new MutationObserver(ask).observe($q('main'), { childList: true, subtree: true }); new MutationObserver(ask).observe(detail, { attributes: true, attributeFilter: ['class'], childList: true });
+  new MutationObserver(ask).observe($q('main'), { childList: true, subtree: true }); new MutationObserver(() => { flash(); ask(); }).observe(detail, { attributes: true, attributeFilter: ['class'], childList: true });
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   // пил і верхня смуга стрибають в один такт, як кадри плівки
   try { const A = document.getAnimations(), f = k => A.find(x => x.animationName === k), d = f('lkDust'), b = f('lkBurn'); if (d && b) b.startTime = d.startTime = document.timeline.currentTime; } catch (e) {}

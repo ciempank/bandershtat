@@ -1577,6 +1577,11 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
   [data-look="leak"] .topbar::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 @keyframes lkSweepS { from { transform: translateX(-140vw); } to { transform: translateX(90vw); } }
+/* Телефон: спалах, коли відкривається випуск, рестлер, титул… — окремий шар світла поверх нерухомої сторінки (js/leak.js, flash) */
+.lk-flash { position: fixed; inset: 0; z-index: 85; pointer-events: none; visibility: visible !important; will-change: opacity; animation: lkFlash .6s cubic-bezier(.25,.5,.4,1) both;
+  background: linear-gradient(100deg, rgba(255,236,218,.4), rgba(255,226,200,.16) 38%, rgba(255,226,200,.04) 75%), rgba(var(--f),.42); } .lk-flash.rev { transform: scaleX(-1); }
+@keyframes lkFlash { from { opacity: 1; } to { opacity: 0; } }
+
 /* Дотик: без синього спалаху Android і без «наведення», що липне до картки після натиску */
 @media (hover: none) {
   html { -webkit-tap-highlight-color: rgba(255,255,255,.07); }
