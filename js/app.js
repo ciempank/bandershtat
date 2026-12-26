@@ -9,7 +9,7 @@ const SITE = {
   news: 'https://t.me/TheWWELooks',                    // кнопка «Канал»
   donate: 'https://monobase.com.ua/@wwelooks/donate',  // кнопка «Задонатити»
   newDays: 7,  // скільки днів випуск вважається «НОВЕ»
-  goatcounter: '',  // лічильник переглядів: код з GoatCounter, напр. 'wwelooks' (порожньо — вимкнено)
+  goatcounter: 'ciempank',  // лічильник відвідувань: код з GoatCounter (порожньо — вимкнено); цифри — на ciempank.goatcounter.com, на сайті їх не показуємо
   repo: 'ciempank/bandershtat',  // репозиторій GitHub, де лежить сайт (для режиму адміна)
   branch: 'main',
   miniApp: 'https://t.me/BazaLooksBot/based',  // посилання на Mini App — тоді «Поділитися» відкриває сторінку прямо в Telegram (порожньо — посилання на сайт)
@@ -599,34 +599,34 @@ function setWatched(v, on) {
 function markStarted(v) { if (!isWatched(v)) { saved.started[v._id] = Date.now(); persist(); } }
 
 
-/* ---------- Лічильник переглядів (GoatCounter) ---------- */
-const GC = SITE.goatcounter ? `https://${SITE.goatcounter}.goatcounter.com` : '';
-if (GC) {
-  window.goatcounter = { no_onload: true };
+/* ---------- Лічильник відвідувань (GoatCounter) ----------
+   Сторінки — шляхами (/v/…, /w/…, /t/…), дії — подіями без «/» на початку (watch…, subscribe, search-none…).
+   На пристрої адміна скрипт не вантажиться: свої заходи не рахуємо, і чужий код не працює поруч із ключем GitHub. */
+const gcQueue = []; let gcLast = '';
+function gcStart() {                         // викликається один раз, наприкінці завантаження
+  if (!SITE.goatcounter || isAdmin()) { gcQueue.length = 0; return; }
+  window.goatcounter = { no_onload: true, allow_frame: true };   // allow_frame: Telegram Web відкриває застосунок у фреймі
   const sc = document.createElement('script');
-  sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = GC + '/count';
+  sc.async = true; sc.src = 'https://gc.zgo.at/count.js'; sc.dataset.goatcounter = `https://${SITE.goatcounter}.goatcounter.com/count`;
+  sc.onload = () => gcQueue.splice(0).forEach(gcSend);
   document.head.appendChild(sc);
 }
-const gcQueue = [];
-function gcHit(path, title) {             // зарахувати перегляд сторінки
-  if (!GC) return;
-  const send = () => { try { window.goatcounter.count({ path, title }); } catch (e) {} };
-  if (window.goatcounter && window.goatcounter.count) send(); else gcQueue.push(send);
-}
-setInterval(() => { if (gcQueue.length && window.goatcounter && window.goatcounter.count) gcQueue.splice(0).forEach(f => f()); }, 500);
-const viewsCache = {};
-function views(path) {                      // Promise з кількістю переглядів
-  if (!GC) return Promise.resolve(null);
-  if (!viewsCache[path]) viewsCache[path] = fetch(`${GC}/counter/${encodeURIComponent(path)}.json`)
-    .then(r => r.ok ? r.json() : null).then(j => j ? String(j.count).replace(/[,\s]/g, ' ').trim() : '0')
-    .catch(() => null);
-  return viewsCache[path];
-}
-function fillViews(root) {                  // підставити числа в усі [data-views] всередині root
-  if (!GC) return;
-  root.querySelectorAll('[data-views]').forEach(el => {
-    views(el.dataset.views).then(n => { if (n != null) { el.textContent = `👁 ${n}`; el.hidden = false; } });
-  });
+function gcSend(x) { try { window.goatcounter.count(x); } catch (e) {} }
+function gcCount(x) { if (!SITE.goatcounter || isAdmin()) return; if (window.goatcounter && window.goatcounter.count) gcSend(x); else if (gcQueue.length < 50) gcQueue.push(x); }
+function gcHit(path, title) { if (path === gcLast) return; gcLast = path; gcCount({ path, title }); }       // сторінка; перемальовування тієї самої не рахується
+function gcEvent(path, title) { gcCount({ path, title, event: true }); }
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a, .p-embed'); if (!a) return;
+  if (a.id === 'chanBtn' || a.matches('.sub-hint')) return gcEvent('subscribe', 'Підписка');
+  if (a.id === 'donBtn') return gcEvent('donate', 'Задонатити');
+  if (current && a.closest('#detail') && a.matches('.w-free, .w-paid, .watch, .p-play, .p-embed, .q480')) {
+    const free = a.matches('.w-free, .free480') || current.category === FREE_CAT;
+    gcEvent((free ? 'watch-free-' : 'watch-') + current._id, 'Дивитися: ' + current.title);
+  }
+}, true);
+let gcNone = 0;
+function gcSearch() {                        // пошук, який нічого не знайшов: рахуємо, коли людина перестала друкувати
+  clearTimeout(gcNone); gcNone = setTimeout(() => { const q = search.value.trim().toLowerCase().slice(0, 40); if (q.length > 2 && !sgFind(q).length && !VIDEOS.some(v => qMatch(videoHay(v), q))) gcEvent('search-none-' + q, 'Не знайдено: ' + q); }, 2500);
 }
 
 /* ---------- Вкладки ---------- */
@@ -651,6 +651,7 @@ function setTab(t, over) {                   // over — щойно була в�
   };
   // ПК, «Засвітка»: стара вкладка гасне за світлом, на його піку відкривається нова (js/leak.js)
   if (!(go && from !== t && window.lkTab && window.lkTab(over, () => { show(); window.scrollTo({ top: 0, behavior: 'instant' }); }))) { if (window.lkTab) window.lkTab.cancel(); show(); tabDrawn = true; }
+  if (from !== t && (t === 'videos' || t === 'roster')) gcHit('/' + t, t === 'videos' ? 'Випуски' : 'Рестлери');
   updateBack();
 }
 function renderTab() { tab === 'home' ? renderHome() : tab === 'roster' ? renderRoster() : tab === 'ratings' ? renderRatings() : render(); }
@@ -1291,7 +1292,7 @@ function card(v) {
         <div class="hover">Дивитися</div>
       </div>
       <div class="title">${titleHTML(v)}</div>
-      <div class="meta">${vDate(v)}${ratingChip(v)}${GC ? ` <span class="vw" data-views="/v/${esc(v._id)}" hidden></span>` : ''}</div>
+      <div class="meta">${vDate(v)}${ratingChip(v)}</div>
       ${bestMatchHTML(v)}
     </a>`;
 }
@@ -1571,7 +1572,7 @@ function openPlace(kind, id) {               // kind: 'a' — арена, 'c' �
         ${years.map(y => `<div class="d-h">${esc(y)}</div><div class="grid pl-grid">${list.filter(v => yearOf(v) === y).map(card).join('')}</div>`).join('')}
         ${list.length ? '' : '<div class="muted-note">Шоу звідси в каталозі поки немає.</div>'}
       </div></div>`;
-  showOverlay(); fillViews(detail);
+  showOverlay();
 }
 
 /* Сторінка штату / країни (CITIES[].reg): міста й арени, рестлери родом звідти, усі шоу за роками */
@@ -1599,7 +1600,7 @@ function openRegion(reg) {
         ${[...new Set(list.map(yearOf))].map(y => `<div class="d-h">${esc(y)}</div><div class="grid pl-grid">${list.filter(v => yearOf(v) === y).map(card).join('')}</div>`).join('')}
         ${list.length ? '' : '<div class="muted-note">Шоу звідси в каталозі поки немає.</div>'}
       </div></div>`;
-  showOverlay(); fillViews(detail);
+  showOverlay();
 }
 
 /* ---------- Розклад і майбутні великі шоу ----------
@@ -1684,7 +1685,7 @@ function scheduleHTML(now = Date.now()) {
 function openShow(s) {
   const v = showVideo(s), t = showStart(s), now = Date.now();
   if (v && t <= now) { replacing = true; location.replace('#v-' + v._id); return; }
-  current = null;
+  current = null; gcHit('/s/' + s.id, 'Анонс: ' + (s.title || s.id));
   const ms = (s.matches || []).map(vsFix), fake = { date: s.date, _id: '' };
   const line = m => /#/.test(m) ? linkTypes(withNames(m, fake), m) : linkUA(m);
   detail.innerHTML = `
@@ -1761,7 +1762,6 @@ function renderHome() {
     ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
     ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}`;
   tdSize.disconnect(); const td = document.querySelector('#homeBody .td-list'); if (td) tdSize.observe(td);
-  fillViews($('homeBody'));
 }
 /* «Цей день в історії»: стрілки для миші; видно лише ту, куди ще є що гортати */
 function tdArrows() {
@@ -1864,7 +1864,6 @@ function drawList() {
   grid.innerHTML = html;
   if (!home && list.length) grid.querySelector('.section-h')?.insertAdjacentHTML('beforeend', shareBtnHTML(videosHash(), 'Випуски: ' + ([activeCat !== 'Усі' && activeCat, activeYear !== ALL_YEARS && activeYear, activeName && nameLabel(PEOPLE[activeName].raw), q && vq.trim()].filter(Boolean).join(' · ') || 'усі'), 'tool l-sh'));
   initReels(grid); initPicks(grid);
-  fillViews(grid);
   empty.style.display = list.length ? 'none' : 'block';
 }
 grid.addEventListener('click', e => {
@@ -2738,7 +2737,6 @@ function openVideo(v) {
           ${w ? '<span class="tag ok">✓ Переглянуто</span>' : ''}
           <span>${vDate(v)}</span>
           ${v.dur ? `<span>⏱ ${fmtDur(v.dur)}</span>` : ''}
-          ${GC ? `<span class="vw" data-views="/v/${esc(v._id)}" hidden></span>` : ''}
         </div>
         ${showAwardsHTML(v)}
         ${(hosts.length || v.quality || v.age || placeOf(v)) ? `<dl class="info">
@@ -2779,7 +2777,6 @@ function openVideo(v) {
     </div>`;
   if (enterDir) { detail.querySelector('.panel').classList.add('in-' + enterDir); enterDir = ''; }
   showOverlay();
-  fillViews(detail);
 }
 
 /* ---------- Свайп між випусками (телефон) ---------- */
@@ -3366,7 +3363,7 @@ detail.addEventListener('keydown', e => {      // Enter — перший зна�
 /* Спільний топ (joint у TITLE_FAMILIES, напр. UFC): сторінка будь-якого титулу групи показує чемпіонів усієї групи, під іменем — який саме титул */
 const jointFam = t => TITLE_FAMILIES.find(f => f.joint && f.titles.includes(t));
 function openTitle(t) {
-  current = null;
+  current = null; gcHit('/t/' + t, t);
   const jf = jointFam(t), own = w => jf ? jf.titles.filter(x => (w.titles || {})[x] > 0) : [];
   const meta = ALL_TITLES[t] || { award: false };
   const list = Object.keys(WRESTLERS)
@@ -3832,7 +3829,7 @@ function plainCmp(s) {
   const L = S.map(uaKeys); return L.every(x => x.length) ? cmpIcon(L) : '';
 }
 function openCompare(a, b) {
-  current = null;
+  current = null; gcHit('/vs', 'Порівняти');
   const A = WRESTLERS[a], B = WRESTLERS[b];
   const side = k => {
     const w = WRESTLERS[k];
@@ -4738,6 +4735,7 @@ function youngProfileHTML(k) {
   return h;
 }
 function renderRatings() {
+  gcHit('/ratings/' + kSec, 'Рейтинги: ' + ((K_SECTIONS.find(x => x[0] === kSec) || [])[1] || kSec).replace(/^[^А-яA-z]+/, ''));
   const q = kq.trim().toLowerCase();
   chipsRow($('kFilters'), K_SECTIONS.map(([k, l]) => `<button class="chip ${k === kSec ? 'active' : ''}" data-ks="${k}">${l}</button>`));
   if (!$('kFilters').matches('.has-more')) $('kFilters').children[4].insertAdjacentHTML('afterend', '<i class="k-br"></i>');   // ПК: розділи — рівно у два ряди
@@ -5109,7 +5107,7 @@ $('backFab').addEventListener('click', goBack);
 readFilters(location.hash);
 setTab(tabOfHash(location.hash));
 route(); markStep();
-gcHit('/', SITE.name);
+gcLast = ''; gcHit('/', SITE.name); gcStart();
 loadChamps();
 loadCloud(() => { renderTab(); if (current) openVideo(current); else if (/^#[pw]-/.test(location.hash)) route(); });
 
@@ -5221,7 +5219,7 @@ function sgGo(it) {
   if (it.cat) { sClose(true); activeCat = it.cat; activeYear = ALL_YEARS; activeName = null; vq = ''; location.hash = videosHash(); render(); window.scrollTo(0, 0); return; }
   if (it.q) { search.value = it.q; $('sugg').hidden = true; vq = it.q; showAll = false; activeCat = 'Усі'; activeYear = ALL_YEARS; if (tab !== 'videos') location.hash = videosHash(); render(); sClose(false); window.scrollTo(0, 0); }
 }
-search.addEventListener('input', sgRender);
+search.addEventListener('input', sgRender); search.addEventListener('input', gcSearch);
 $('sugg').addEventListener('pointerdown', e => e.preventDefault());       // не губимо фокус поля
 $('sugg').addEventListener('click', e => { const a = e.target.closest('[data-sg]'); if (!a) return; e.preventDefault(); sgGo(sgList[+a.dataset.sg]); });
 search.addEventListener('keydown', e => {
