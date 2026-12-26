@@ -189,6 +189,7 @@ const EXTRA_PHOTOS = {
   AliciaTaylor: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/ALICIA_TAYLOR_04132026sb_0013_Profile_0.png",
   AndreaBazarte: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/Andrea_Bazarte_PROFILE.png",
   Argenis: "posters/wrestlers/Argenis.webp",
+  Atlantis: "posters/wrestlers/Atlantis.webp",
   ByronSaxton: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/BYRON_SAXTON_07272026sb_0021_Profile.png",
   CandiceLeRae: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/08/Candice_06122026MM_24123_Profile.png",
   CathyKelley: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/Cathy_Kelly_PROFILE.png",
