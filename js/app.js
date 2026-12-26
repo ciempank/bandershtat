@@ -603,18 +603,27 @@ function fillViews(root) {                  // підставити числа �
 }
 
 /* ---------- Вкладки ---------- */
-let tab = 'home';
-function setTab(t) {
+let tab = 'home', tabGo = false;             // tabGo — вкладку міняють натиском (а не «Назад» чи пошуком): на ПК — із «Засвіткою»
+function goTab(h) {
+  const was = location.hash, y = window.scrollY; location.hash = h; if (location.hash === was) return;
+  tabGo = true; if (window.lkTab && window.lkTab.ok()) window.scrollTo({ top: y, behavior: 'instant' });   // стара сторінка гасне на місці; нагору — вже нова
+}
+function setTab(t, over) {                   // over — щойно була відкрита сторінка поверх вкладки
+  const from = tab, go = tabGo; tabGo = false;
   if (t === 'videos' && tab !== t) newPicks();
   tab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
-  $('paneHome').hidden = t !== 'home';
-  $('headVideos').hidden = $('paneVideos').hidden = t !== 'videos';
-  $('headRoster').hidden = $('paneRoster').hidden = t !== 'roster';
-  $('headRatings').hidden = $('paneRatings').hidden = t !== 'ratings';
   search.placeholder = t === 'home' ? 'Пошук: випуск, рестлер, матч…' : t === 'roster' ? 'Пошук рестлера…' : t === 'ratings' ? 'Пошук у рейтингах…' : 'Пошук: випуск, рестлер, матч…';
   search.value = t === 'roster' ? $('rSearch').value : t === 'ratings' ? kq : vq; sDot();
-  renderTab();
+  const show = () => {
+    $('paneHome').hidden = t !== 'home';
+    $('headVideos').hidden = $('paneVideos').hidden = t !== 'videos';
+    $('headRoster').hidden = $('paneRoster').hidden = t !== 'roster';
+    $('headRatings').hidden = $('paneRatings').hidden = t !== 'ratings';
+    renderTab();
+  };
+  // ПК, «Засвітка»: стара вкладка гасне за світлом, на його піку відкривається нова (js/leak.js)
+  if (!(go && from !== t && window.lkTab && window.lkTab(over, () => { show(); window.scrollTo({ top: 0, behavior: 'instant' }); }))) { if (window.lkTab) window.lkTab.cancel(); show(); }
   updateBack();
 }
 function renderTab() { tab === 'home' ? renderHome() : tab === 'roster' ? renderRoster() : tab === 'ratings' ? renderRatings() : render(); }
@@ -624,12 +633,12 @@ const tabOfHash = h => /^#champions/.test(h) ? 'ratings' : /^#(videos(\?|$)|l-)/
 $('homeLink').addEventListener('click', e => {
   e.preventDefault();
   activeCat = 'Усі'; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; search.value = ''; sDot();
-  if (location.hash && location.hash !== '#') location.hash = ''; else setTab('home');
+  if (location.hash && location.hash !== '#') { goTab(''); if (window.lkTab && window.lkTab.ok() && tab !== 'home') return; } else setTab('home');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 document.querySelector('.tb-nav').addEventListener('click', e => {
   const b = e.target.closest('button.tab'); if (!b) return;
-  location.hash = TAB_HASH[b.dataset.tab] || '';
+  goTab(TAB_HASH[b.dataset.tab] || '');
 });
 
 /* ---------- Каталог випусків ---------- */
@@ -1739,9 +1748,9 @@ $('homeBody').addEventListener('click', e => {
   const ar = e.target.closest('[data-td]'); if (ar) { const l = ar.parentElement.querySelector('.td-list'); l.scrollBy({ left: +ar.dataset.td * l.clientWidth * .8, behavior: 'smooth' }); return; }
   const ex = e.target.closest('a[data-ext]'); if (ex) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(ex.href); } return; }
   const b = e.target.closest('[data-brand]'); if (b) e.preventDefault();
-  if (b) { activeCat = b.dataset.brand; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; location.hash = videosHash(); window.scrollTo(0, 0); return; }
+  if (b) { activeCat = b.dataset.brand; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; goTab(videosHash()); if (!(window.lkTab && window.lkTab.ok())) window.scrollTo(0, 0); return; }
   const m = e.target.closest('[data-more]');
-  if (m) { const all = m.dataset.more === 'all'; activeCat = all ? 'Усі' : m.dataset.more.slice(4); activeYear = ALL_YEARS; activeName = null; activeHost = null; vq = ''; showAll = all; location.hash = videosHash(); window.scrollTo(0, 0); return; }
+  if (m) { const all = m.dataset.more === 'all'; activeCat = all ? 'Усі' : m.dataset.more.slice(4); activeYear = ALL_YEARS; activeName = null; activeHost = null; vq = ''; showAll = all; goTab(videosHash()); if (!(window.lkTab && window.lkTab.ok())) window.scrollTo(0, 0); return; }
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; }
 });
 const isBlocks = () => !vq.trim() && !showAll && activeCat === 'Усі' && activeYear === ALL_YEARS && !activeHost && !activeName;
@@ -4914,9 +4923,10 @@ function route() {
     if (p) return openWrestler(p);
   }
   if ((m = h.match(/^#champions(?:-(wwe|nxt|aew|tna))?$/i))) { kSec = 'champs'; kChOrg = (m[1] || 'wwe').toUpperCase(); }
+  const over = detail.classList.contains('open');
   closeOverlay();
   readFilters(location.hash);
-  setTab(tabOfHash(h));
+  setTab(tabOfHash(h), over);
 }
 if (isAdmin()) document.body.insertAdjacentHTML('beforeend', '<div class="adm-bar"><a href="#admin">🛠 Адмін</a><a href="#edit-v-new">➕ Випуск</a></div>');
 window.addEventListener('hashchange', () => {

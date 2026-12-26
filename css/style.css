@@ -1519,7 +1519,7 @@ html[data-look="leak"][data-side="r"] { --pl: 0; --pr: .34; } html[data-look="le
 [data-look="leak"] .hc-i { background: linear-gradient(180deg, #260e10, #0e0506); }
 [data-look="leak"] .sf, [data-look="leak"] .td-item { background-image: linear-gradient(100deg, rgba(var(--lk),.16), transparent 46%); } [data-look="leak"] .sf:hover { border-color: rgba(var(--lk),.9); }
 [data-look="leak"] .lk-a { animation: lkExpose .75s ease-out var(--d, 0ms) both; } [data-look="leak"] .sec-h.lk-a { animation: none; } [data-look="leak"] .sec-h.lk-a h2::before { animation: lkPaint .6s cubic-bezier(.3,.7,.2,1) both; } @keyframes lkPaint { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 0); } }
-[data-look="leak"] .lk-g { animation: lkGone .3s ease-in var(--d, 0ms) both; } @keyframes lkGone { 40% { opacity: 1; filter: brightness(1.8) saturate(1.5); } 100% { opacity: 0; filter: brightness(2.6) saturate(1.8); } }
+[data-look="leak"] .lk-out { animation: lkGone .3s ease-in var(--d, 0ms) both; } @keyframes lkGone { 40% { opacity: 1; filter: brightness(1.8) saturate(1.5); } 100% { opacity: 0; filter: brightness(2.6) saturate(1.8); } }
 @keyframes lkExpose { 0% { opacity: 0; filter: brightness(3) saturate(1.8); } 40% { opacity: 1; filter: brightness(1.9) saturate(1.5); } 100% { opacity: 1; filter: none; } }
 
 /* випуск і профіль: світло кольору шоу всередині картки й довкола */
