@@ -890,6 +890,7 @@ const WRESTLERS = {
   },
   Antonio: {
     name: "Antonio",
+    photo: "posters/wrestlers/Antonio.webp",
     born: "1978-12-13",
     height: 185,
     weight: 107,
