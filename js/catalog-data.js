@@ -829,7 +829,7 @@ const WRESTLERS = {
   },
   AndyLeavine: {
     name: "Andy Leavine",
-    photo: "",
+    photo: "posters/wrestlers/AndyLeavine.webp",
     born: "1987-12-27",
     height: 196,
     weight: 132,
