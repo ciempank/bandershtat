@@ -281,6 +281,10 @@ const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
 for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
 /* Псевдоніми: та сама людина під іншим іменем → один профіль. Хештег-псевдонім: ключ основного профілю. */
 const NAME_ALIASES = {
+  AdamOBrien: 'AdamPearce',                 // WWF, 1997
+  // 26.12.2026, звірено з базою матчів. SuperNova / Nova (1997–98) і Magnus (2024) — інші люди, не Simon Dean і не Nick Aldis
+  MrStone: 'RobertStone', FreddieJoeFloyd: 'TracySmothers', SalvatoreSincere: 'TomBrandi', RepoMan: 'Smash', Tugboat: 'Typhoon', GarrisonCade: 'LanceCade', Fatu: 'Rikishi',
+  VincentWiney: 'HarlemLewis', DrakeThompson: 'JacksonDrake', BrianPillmanJr: 'LexisKing', JungleBoy: 'JackPerry', Miro: 'Rusev', LaceyLane: 'KaydenCarter',
   Christian: 'ChristianCage',
   RonKillings: 'RTruth',
   StoneCold: 'SteveAustin',
@@ -369,7 +373,7 @@ const SAME_NAME = new Set(['stonecold', 'смактунов', 'maxxinedupri', 'i
   'shofunaki', 'yoshihirotajiri', 'rvd', 'price', 'nima', 'bashambrothers', 'streetprofits', 'newday',
   'warraiders', 'wyattsicks', 'thedisciplesofapocalypse', 'vision', 'mfts', 'irresistibleforces', 'usos', 'thekabukiwarriors', 'thevanityproject',
   'thejunkyarddog', 'honkytonkman', 'sandman', 'topdolls', 'luna', 'pantera', 'mariakanellis', 'theheadbangers', 'thegodwinns']);
-const RING_LABEL = { atrain: 'A-Train', aguila: 'Águila', fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster', nikkiash: 'Nikki A.S.H.' };
+const RING_LABEL = { adamobrien: "Adam O'Brien", brianpillmanjr: 'Brian Pillman Jr.', mrstone: 'Mr. Stone', atrain: 'A-Train', aguila: 'Águila', fenix: 'Fénix', irwinrschyster: 'Irwin R. Schyster', nikkiash: 'Nikki A.S.H.' };
 const RING_THEN = [['Lucha Underground', '2016', 'penta', 'Pentagón Jr.'], ['Lucha Underground', '2016', 'reyfenix', 'Fénix']];
 const ALIAS_KEY = Object.fromEntries(Object.keys(NAME_ALIASES).map(a => [a.toLowerCase(), a]));
 function ringLabel(raw, v) {
@@ -3624,7 +3628,7 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = 'a1db5b6f';
+const PAIRS_V = '94e4ceeb';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
