@@ -1,9 +1,9 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798310098855,
+ "updatedAt": 1798314676982,
  "wrestlers": {
   "AJStyles": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
+   "photo": "posters/wrestlers/AJStyles.webp"
   },
   "AlbaFyre": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/04/SECRET_HERVICE_04112025sb_0013_Profile--4f496c462c77c1d73d90b5bcffc427f5.png"
@@ -5729,6 +5729,63 @@ window.CAT_DATA = {
     "Особливий вихід #CodyRhodes з Brandi Rhodes",
     "6️⃣ Undisputed WWE Universal Championship Bloodline Rules Match: #RomanReigns (c) (w/#PaulHeyman) проти #CodyRhodes ||втручання: #SoloSikoa, #JimmyUso, #JeyUso, #JohnCena, #SethRollins, #TheRock, #Undertaker||",
     "Святкування #CodyRhodes на ринзі"
+   ]
+  },
+  "p1348": {
+   "title": "Clash in Paris 2025",
+   "category": "PLE",
+   "date": "2025-08-31",
+   "poster": "posters/t/1348.webp",
+   "link": "https://t.me/c/2154937311/1348",
+   "subtitle": "Забив у Парижі",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "description": "Оновлено на 60 фпс та вирізанна реклама",
+   "segments": [
+    "13:38 — 1️⃣ #RomanReigns vs #BronsonReed (w/#PaulHeyman)",
+    "#PaulHeyman, #BronsonReed та #BronBreakker проти #RomanReigns, виходить #JeyUso",
+    "#AdamPearce бекстейдж",
+    "1:00:35 — 2️⃣ #DexterLumis & #JoeGacy (c) (w/#UncleHowdy, #ErickRowan & #NikkiCross) vs #AngeloDawkins & #MontezFord (w/#BFab) — WWE Tag Team Title Match",
+    "1:20:44 — 3️⃣ #BeckyLynch (c) vs #NikkiBella — WWE Women's Intercontinental Title Match",
+    "#JeyUso та #AdamPearce бекстейдж",
+    "1:43:38 — 4️⃣ #Sheamus vs #Rusev — Good Ol' Fashioned Donnybrook Match",
+    "2:13:44 — 5️⃣ #JohnCena vs #LoganPaul",
+    "#JohnCena святкує з глядачами",
+    "#SethRollins інтерв'ю",
+    "2:55:00 — 6️⃣ #SethRollins (c) vs #CMPunk vs #LAKnight vs #JeyUso — WWE World Heavyweight Title Fatal Four Way Match ||#BeckyLynch допомогла Сету||"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1347"
+    }
+   ]
+  },
+  "p1169": {
+   "title": "Money in the Bank 2025",
+   "category": "PLE",
+   "date": "2025-06-07",
+   "poster": "posters/t/1169.webp",
+   "link": "https://t.me/c/2154937311/1169",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "description": "ОНОВЛЕНО (вирізана реклама, та оновлено на 60 fps)",
+   "segments": [
+    "13:46 — 1️⃣ #Naomi vs #StephanieVaquer vs #AlexaBliss vs #RheaRipley vs #Giulia vs #RoxannePerez — Money In The Bank Ladder Match",
+    "45:33 — 2️⃣ #DominikMysterio (c) (w/#LivMorgan) vs #OctagonJr — WWE Intercontinental Title Match",
+    "#ChadGable, #BrutusCreed та #JuliusCreed бекстейдж",
+    "1:01:33 — 3️⃣ #LyraValkyria (c) vs #BeckyLynch — WWE Women's Intercontinental Title Last Chance Match",
+    "#BeckyLynch та #LyraValkyria: бійка після матчу",
+    "1:37:33 — 4️⃣ #SethRollins (w/#PaulHeyman) vs #LAKnight vs #Andrade vs #Penta vs #ElGrandeAmericano vs #SoloSikoa — Money In The Bank Ladder Match",
+    "2:30:33 — 5️⃣ #JohnCena & #LoganPaul vs #CodyRhodes & #JeyUso — Tag Team Match ||#RTruth повернувся||"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1168"
+    }
    ]
   }
  },
