@@ -49,7 +49,7 @@
   /* Вкладки на ПК (Головна, Випуски, Рестлери, Рейтинги; 26.12.2026) — так само: усе видиме на старій гасне за світлом, на піку draw показує нову.
      over — поверх старої щойно була відкрита сторінка: стару не показуємо зовсім. cancel — вкладку вже міняє хтось інший, без ефекту */
   const parts = (e, out = []) => { if (e.matches(SEL) || !e.querySelector(SEL)) out.push(e); else [...e.children].forEach(x => parts(x, out)); return out; };
-  const panes = () => [...document.querySelectorAll('.pane:not([hidden])')], tidy = () => { document.querySelectorAll('.pane').forEach(p => { p.style.visibility = ''; }); document.querySelectorAll('.pane .lk-out').forEach(e => e.classList.remove('lk-out')); };
+  const panes = () => [...document.querySelectorAll('.pane:not([hidden])')], tidy = () => { document.querySelectorAll('.pane').forEach(p => { p.style.visibility = ''; }); document.querySelectorAll('.pane.lk-out, .pane .lk-out').forEach(e => e.classList.remove('lk-out')); };
   window.lkTab = (over, draw) => {
     if (!window.lkTab.ok()) return false;
     window.lkSwap.cancel(); dir = T[page()][1];
