@@ -2820,7 +2820,7 @@ function openWrestler(p) {
     info = `<div class="d-h">Склад</div><div class="rels">${TEAM_LOW[p.low].map(m => { const [k, a, b, role] = [].concat(m), q = person(k), nm = nameLabel(q.raw);
       return `<a class="rel" href="#w-${esc(q.raw)}"><div class="td-av">${avatarHTML(q, nm)}</div><div><b>${esc(nm)}</b>${a || b || role ? `<small>${role ? `${role} ` : ''}${a ? `з ${a.slice(0, 4)}` : ''} ${b ? `до ${b.slice(0, 4)}` : ''}</small>` : ''}</div></a>`; }).join('')}</div>`;
   } else if (!isGroup && !STAFF_SET.has(p.low)) {
-    info = `<div class="muted-note">Профілю поки немає — додай його в список WRESTLERS, і тут з'являться вік, зріст, титули та статистика.</div>`;
+    info = `<div class="muted-note">Даних про цього рестлера поки немає.</div>`;
   }
 
   if (w) info += `<div id="stBox" data-k="${esc(WKEY[p.low])}"></div>`;
