@@ -705,6 +705,14 @@ function chipsRow(box, list) {
     + `<div class="dd">${ddHTML(on ? on.replace(/^<button[^>]*>|<\/button>$/g, '') : 'Ще', rest.map(x => x.replace('class="chip', 'class="dd-i')).join(''), '', `chip${on ? ' active' : ''}`)}</div>`;
 }
 PHONE.addEventListener('change', () => { if (!$('headRoster').hidden) renderRoster(); if (!$('headRatings').hidden) renderRatings(); if (!$('headVideos').hidden) render(); });
+/* Роки: «усі», кілька останніх — кнопками, решта — у списку «Інші роки» (вибраний зі списку видно на самій кнопці). all — [значення, напис], attr — data-… кнопки */
+function yearsRow(box, all, years, cur, attr) {
+  const n = PHONE.matches ? 2 : 4, main = years.length > n + 1 ? years.slice(0, n) : years, rest = years.slice(main.length), on = rest.includes(cur);
+  const b = (v, l, c) => `<button class="${c}${v === cur ? ' active' : ''}" ${attr}="${esc(v)}">${esc(l)}</button>`;
+  box.classList.add('has-more');
+  box.innerHTML = b(all[0], all[1], 'chip') + main.map(y => b(y, y, 'chip')).join('')
+    + (rest.length ? `<div class="dd">${ddHTML(on ? esc(cur) : 'Інші роки', rest.map(y => b(y, y, 'dd-i')).join(''), 'years only', `chip${on ? ' active' : ''}`)}</div>` : '');
+}
 function ddClose() {
   document.querySelectorAll('.dd-m:not([hidden])').forEach(m => { m.hidden = true; m.parentElement.querySelector('.dd-b').setAttribute('aria-expanded', 'false'); });
 }
@@ -1363,7 +1371,7 @@ function initReels(root) {
    Щоразу, як відкривають «Випуски» (або «Перемішати»), картки тасуються, і перша — більша: «твій переможець».
    Порядок тримається, доки людина у «Випусках»: позначки, фільтри й перегляд його не міняють. */
 let PICKS = null, pickWin = '';            // { r: id → випадкове число, spun: чи вже показали тасування }
-const newPicks = () => { PICKS = { r: {}, spun: false }; };
+const newPicks = now => { PICKS = { r: {}, spun: false, now: !!now, pool: [] }; };   // now — натиснули «Перемішати»: чекати, доки догортають, не треба
 function picksSection(items, more) {
   if (!items.length) return '';
   if (!PICKS) newPicks();
@@ -1371,32 +1379,56 @@ function picksSection(items, more) {
   items.forEach(v => { r[v._id] ??= Math.random(); });
   const by = () => [...items].sort((a, b) => r[a._id] - r[b._id]);
   if (fresh) { if (items.length > 1 && by()[0]._id === pickWin) r[pickWin] = 1 + Math.random(); pickWin = by()[0]._id; }   // двічі поспіль той самий не випадає
-  const l = by().slice(0, 4), one = l.length < 2;
+  const l = by().slice(0, 4), one = l.length < 2; PICKS.pool = by().slice(4, 15).concat(l);      // обкладинки, що миготять під час тасування: до 15 різних
   return `<section class="sec pk-sec">
     <div class="sec-h"><h2>🔥 Вибір авторів <small>маст вотч</small></h2><span class="pk-b">${one ? '' : `<button class="sec-more" data-shuffle>🔀 Перемішати</button>`}${more ? `<button class="sec-more" data-more="${esc(more)}">Усі →</button>` : ''}</span></div>
     <div class="row4 pk" style="--n:${Math.max(2, l.length - 1)}">${l.map((v, i) => i || one ? card(v) : card(v).replace(/(<div class="pickb"[^>]*>)[^<]*/, '$1<span class="pk-w">👑 Твій переможець</span><span class="pk-o">🔥 Вибір авторів</span>')).join('')}</div>
   </section>`;
 }
 let pickSeen = null;
+const PK_FRAMES = [110, 110, 110, 110, 110, 120, 130, 140, 160, 180, 210, 250, 300];   // скільки мс видно кожну обкладинку: наприкінці — повільніше
 function initPicks(root) {
-  if (pickSeen) { pickSeen.disconnect(); pickSeen = null; }
+  if (pickSeen) { pickSeen(); pickSeen = null; }
   const el = root.querySelector('.pk'); if (!el || PICKS.spun) return;
-  const C = [...el.children], P = PICKS;
-  if (C.length < 2 || CALM.matches || !C[0].animate) { P.spun = true; return; }
+  const C = [...el.children], P = PICKS, n = C.length;
+  if (n < 2 || CALM.matches || !C[0].animate) { P.spun = true; return; }
   el.style.minHeight = el.offsetHeight + 'px'; el.classList.add('roll');      // до тасування всі однакові; висота — кінцева, щоб сторінка не стрибала
-  pickSeen = new IntersectionObserver(es => {
-    if (!es.some(e => e.isIntersecting)) return;
-    pickSeen.disconnect(); pickSeen = null; el.scrollLeft = 0;
-    const X = C.map(c => c.offsetLeft), n = C.length, T = 6, rows = C.map(() => []);
+  // поверх кожної картки — стос обкладинок з добірки; до початку його не видно (картки звичайні), назви ховаються лише на час тасування
+  const F = P.pool.length > n ? C.map((c, i) => {
+    const s = document.createElement('div'); s.className = 'pk-sl'; s.innerHTML = P.pool.map((v, j) => `<div class="pk-f${j === i ? ' on' : ''}">${posterHTML(v)}</div>`).join('');
+    c.querySelector('.poster').append(s); return [...s.children];
+  }) : null;
+  const ready = f => { const m = f.querySelector('img'); return !m || m.complete && m.naturalWidth > 0; };
+  let started = false, seenAt = 0, near = false, moved = P.now, timer = 0;
+  const stop = () => { clearInterval(timer); io.disconnect(); removeEventListener('scroll', onScroll); };
+  const onScroll = () => { moved = true; };
+  const spin = () => {
+    if (started) return; started = true; stop(); pickSeen = null; el.scrollLeft = 0; el.classList.add('spin');
+    const X = C.map(c => c.offsetLeft), T = 8, rows = C.map(() => []), total = PK_FRAMES.reduce((a, b) => a + b, 0);
     let prev = [];
     for (let t = 0; t < T; t++) {
       let o; do { o = X.map((_, i) => i).sort(() => Math.random() - .5); } while (o.every((x, i) => x === prev[i])); prev = o;
       o.forEach((to, i) => rows[i].push({ transform: `translateX(${X[to] - X[i]}px) scale(${t % 2 ? .94 : .98})`, easing: 'ease-in-out' }));
     }
-    const an = C.map((c, i) => { c.style.zIndex = n - i; return c.animate([{ transform: 'none', easing: 'ease-in-out' }, ...rows[i], { transform: 'none' }], { duration: 1500, easing: 'cubic-bezier(.3,.1,.35,1)' }); });
-    Promise.all(an.map(a => a.finished)).then(() => { P.spun = true; C.forEach(c => { c.style.zIndex = ''; }); el.classList.remove('roll'); C[0].classList.add('pk-pop'); }).catch(() => {});
-  }, { threshold: .3 });
-  pickSeen.observe(el);
+    if (F) {      // у кожен момент усі картки показують різні обкладинки; незавантажені пропускаються
+      const ok = P.pool.map((_, j) => j).filter(j => F.every(f => ready(f[j])));
+      let s = 0; const next = () => { if (!el.isConnected || s >= PK_FRAMES.length) return; if (ok.length > n) F.forEach((f, i) => { const j = ok[(s * n + i) % ok.length]; f.forEach((x, k) => x.classList.toggle('on', k === j)); }); setTimeout(next, PK_FRAMES[s++]); }; next();
+    }
+    const an = C.map((c, i) => { c.style.zIndex = n - i; return c.animate([{ transform: 'none', easing: 'ease-in-out' }, ...rows[i], { transform: 'none' }], { duration: total, easing: 'cubic-bezier(.3,.1,.35,1)' }); });
+    Promise.all(an.map(a => a.finished)).then(() => { P.spun = true; C.forEach(c => { c.style.zIndex = ''; const s = c.querySelector('.pk-sl'); if (s) { s.classList.add('bye'); setTimeout(() => s.remove(), 350); } }); el.classList.remove('roll', 'spin'); C[0].classList.add('pk-pop'); }).catch(() => {});
+  };
+  // починаємо, лише коли людина гортала сторінку, блок видно майже весь і він не тікає (поки сторінка завантажується, він на мить буває вгорі)
+  const io = new IntersectionObserver(es => { near = es[es.length - 1].intersectionRatio >= .8; if (!near) seenAt = 0; }, { threshold: [0, .5, .8, 1] });
+  io.observe(el); addEventListener('scroll', onScroll, { passive: true });
+  timer = setInterval(() => {
+    if (!el.isConnected) return stop();
+    if (!near || document.hidden || detail.classList.contains('open')) { seenAt = 0; return; }
+    const now = performance.now(); seenAt ||= now; const w = now - seenAt;
+    if (!moved || w < (P.now ? 0 : 300)) return;                    // блок буває видно вже на першому екрані — без гортання не починаємо
+    if (F && w < 1800 && !F[0].every(ready)) return;               // обкладинки ще вантажаться — трохи зачекати
+    spin();
+  }, 80);
+  pickSeen = stop;
 }
 /* ---------- Цей день в історії ---------- */
 const MONTHS_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
@@ -1750,8 +1782,8 @@ function bestYear(list) {
   const ys = [...new Set(list.map(yearOf))].sort().reverse();
   return ys.find(y => list.filter(v => yearOf(v) === y && viewerRating(v) != null).length >= 5) || null;
 }
-function render() {
-  renderHeader(); syncHash();
+function render() { if (window.lkSwap) window.lkSwap.cancel(); renderHeader(); syncHash(); drawList(); }
+function drawList() {
   const q = vq.trim().toLowerCase();
   const list = VIDEOS
     .filter(v => baseFilter(v) && (!q || qMatch(videoHay(v), q)))
@@ -1803,7 +1835,7 @@ grid.addEventListener('click', e => {
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; return; }
   const gy = e.target.closest('[data-goyear]'); if (gy) { activeYear = gy.dataset.goyear; render(); window.scrollTo(0, 0); return; }
   const sl = e.target.closest('[data-share]'); if (sl) { doShare(sl); return; }
-  if (e.target.closest('[data-shuffle]')) { newPicks(); render(); return; }
+  if (e.target.closest('[data-shuffle]')) { newPicks(true); render(); return; }
   const m = e.target.closest('[data-more]'); if (!m) return;
   const v = m.dataset.more;
   if (v === 'all') showAll = true;
@@ -1813,7 +1845,9 @@ grid.addEventListener('click', e => {
 });
 $('filters').addEventListener('click', e => {
   const b = e.target.closest('[data-cat]'); if (!b) return;
-  activeCat = b.dataset.cat; if (activeCat === 'Усі') showAll = false; render();
+  const from = activeCat; activeCat = b.dataset.cat; if (activeCat === 'Усі') showAll = false;
+  if (window.lkSwap && window.lkSwap(grid, from, activeCat, drawList)) { renderHeader(); syncHash(); }   // «Засвітка»: старі картки гаснуть, список міняється на піку світла (js/leak.js)
+  else render();
 });
 $('yearBox').addEventListener('click', e => {
   const b = e.target.closest('[data-year]'); if (!b) return;
@@ -2797,6 +2831,8 @@ const appRow = (a, date, body) => `<li class="ap"><a class="ap-p" href="#v-${esc
         <a class="ep" href="#v-${esc(a.v._id)}"><span>${esc(a.v.title)}</span><small>${date}</small></a>
         <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${body}</span></div>
       </div></li>`;
+/* Обкладинка випуску в рядку рейтингу («Матчі», «Шоу», «Найкращі матчі» в профілі); випуску в каталозі нема — порожнє місце, щоб рядки були рівні */
+const epPic = v => v ? `<a class="ap-p" href="#v-${esc(v._id)}" tabindex="-1" aria-hidden="true">${posterHTML(v)}</a>` : '<span class="ap-p no"></span>';
 const appText = a => a.line ? linkTypes(withNames(a.text, a.v), a.text) : withNames(a.text, a.v);
 const APPS_SHOWN = 9;                       // у профілі — лише найновіші появи, решта — кнопкою в каталозі
 /* Остання поява в наших випусках: окремо матч і будь-яка згадка в таймлайні. apps — від новіших до старіших */
@@ -3007,18 +3043,21 @@ function titleHistoryHTML(t) {
   const rs = all.filter(r => r.who), max = rs.reduce((a, b) => b.days > a.days ? b : a), done = rs.filter(r => !r.now), min = done.length && done.reduce((a, b) => b.days < a.days ? b : a);
   let young = null, old = null;
   if (agesKnown(rs)) for (const r of rs) for (const w of r.who) { if (!w.born) continue; const a = thAge(w.born, r.d), v = a[0] * 366 + a[1], x = { w, r, a, v }; if (!young || v < young.v) young = x; if (!old || v > old.v) old = x; }
-  const fem = /women|divas|tbs/i.test(t);
+  const fem = /women|divas|tbs|knockouts/i.test(t), duo = /tag team|trios/i.test(t);
   const names = r => r.who.map(thName).join(' & '), dn = r => r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби';
   const st = (h, b, s) => `<div class="stat"><small>${h}</small><b>${b}</b><span>${s}</span></div>`;
   const ageS = x => `${x.a[0]} ${pYears(x.a[0])} ${x.a[1]} ${pDays(x.a[1])}`;
   const uniq = new Set(rs.flatMap(r => r.who.map(w => w.id))).size;
   const row = r => {
-    if (r.gap) return `<li class="th-gap"><span>${r.gap === 'wwe' ? 'Далі — титул WWE' : r.gap === 'end' ? 'Титул скасовано' : 'Титул вакантний'}</span><small>${fmtDate(r.d)}${r.gap === 'vac' && r.days ? ` · ${r.days} ${pDays(r.days)}` : ''}</small></li>`;
+    if (r.gap === 'vac') { const n = r.days ?? thDays(r.d, isoDay(today));      // вакантний період: силует замість фото, без номера; триває досі — дні до сьогодні
+      return `<li class="th-vac${r.open ? ' th-now' : ''}"><span class="th-no"></span><div class="avatar"><img src="posters/titles/vacant/${fem ? 'woman' : 'man'}${duo ? '-2' : ''}.webp" alt="" loading="lazy"></div>
+      <div class="th-b"><div class="nm">Титул вакантний</div><small>${fmtDate(r.d)}</small></div><div class="th-d"><span><b>${n ? `${n.toLocaleString('uk-UA')} ${pDays(n)}` : 'менше доби'}</b>${r.open ? '<small>зараз</small>' : ''}</span></div></li>`; }
+    if (r.gap) return `<li class="th-gap"><span>${r.gap === 'wwe' ? 'Далі — титул WWE' : 'Титул скасовано'}</span><small>${fmtDate(r.d)}</small></li>`;
     const w0 = r.who[0], p = w0.k && PEOPLE[w0.k.toLowerCase()];
     const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
     return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm, w0.k && photoAt(w0.k, r.d))}</div>
       <div class="th-b"><div class="nm">${names(r)}</div><small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
-      <div class="th-d"><b>${dn(r)}</b>${r.now ? '<small>зараз</small>' : ''}${watchLink(reignEpisode(t, r))}</div></li>`;
+      <div class="th-d"><span><b>${dn(r)}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`;
   };
   const list = all.slice().reverse();
   return `<div class="stats th-stats">
@@ -3040,7 +3079,7 @@ function reignsHTML(k) {
   const row = ([t, r], i) => { const mates = r.who.filter(w => w.id !== k);
     return `<li class="${r.now ? 'th-now' : ''}"${i ? ' inert' : ''}>${beltImg(t, 'th-bg')}<span class="th-belt">${beltIcon(t)}</span><div class="th-b"><div class="nm"><a class="name" href="#t-${encodeURIComponent(t)}">${esc(t)}</a></div>
       <small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${mates.length ? ` · разом з ${mates.map(thName).join(', ')}` : ''}</small></div>
-      <div class="th-d"><b>${r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби'}</b>${r.now ? '<small>зараз</small>' : ''}${watchLink(reignEpisode(t, r))}</div></li>`; };
+      <div class="th-d"><span><b>${r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби'}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`; };
   // згорнуто: перша плашка повністю (посилання в ній працюють) і верх другої; натиск на них чи на кнопку відкриває весь список. Один титул — без кнопки
   return `<div class="d-h">Коли ${FEMALE.has(k) ? 'виграла' : 'виграв'} титули · ${L.length}</div>${L.length < 2 ? `<ul class="th">${L.map(row).join('')}</ul>` : `<div class="rg" data-rg><ul class="th" id="rgList">${L.map(row).join('')}</ul>
     <button type="button" class="rg-b" aria-expanded="false" aria-controls="rgList">Показати всі · ${L.length}</button></div>`}`;
@@ -3490,10 +3529,9 @@ function fillStats(k) {
 /* «Рейтинги → Перемоги»: рік або вся кар'єра, усі матчі або сам на сам, за перемогами / відсотком / серією */
 let kSY = null, kSO = -1, kSOne = false, kSBy = 'win', kSG = 'Усі', kSHl = '';
 function statsRating(q) {
-  if (!window.STATS) { loadStats().then(() => { if (tab === 'ratings' && kSec === 'stats') renderRatings(); }).catch(() => { $('ratingsBody').innerHTML = '<div class="muted-note">Не вдалося завантажити статистику. Перевір інтернет і відкрий ще раз.</div>'; }); return { sub: [], html: '<div class="muted-note">Завантажуємо статистику…</div>' }; }
+  if (!window.STATS) { loadStats().then(() => { if (tab === 'ratings' && kSec === 'stats') renderRatings(); }).catch(() => { $('ratingsBody').innerHTML = '<div class="muted-note">Не вдалося завантажити статистику. Перевір інтернет і відкрий ще раз.</div>'; }); return { yrs: null, html: '<div class="muted-note">Завантажуємо статистику…</div>' }; }
   const years = [...new Set(Object.values(window.STATS).flatMap(s => s[4].map(r => r[0])))].filter(y => y > 1985).sort((a, b) => b - a);
   if (kSY == null) kSY = years[0];
-  const sub = [...years.slice(0, 2), 0, ...years.slice(2)].map(y => `<button class="chip ${y === kSY ? 'active' : ''}" data-ksy="${y}">${y || 'Уся кар\'єра'}</button>`);
   const min = kSOne ? (kSY ? 8 : 50) : kSY ? 12 : 100, o = kSOne ? 3 : 0, all = [];
   const orgs = ST_ORGS.map((_, i) => i).filter(i => Object.values(window.STATS).some(s => s[4].some(r => r[1] === i && (!kSY || r[0] === kSY)))); if (kSO >= 0 && !orgs.includes(kSO)) kSO = -1;
   for (const k in window.STATS) { const w = WRESTLERS[k]; if (!w || kSG !== 'Усі' && FEMALE.has(k) !== (kSG === 'Жінки')) continue;
@@ -3514,7 +3552,7 @@ function statsRating(q) {
       <div class="k-who"><div class="k-av">${avatarHTML(person(x.k), x.w.name)}</div><div class="st-w"><div class="k-nm"><a class="name" href="#w-${esc(x.k)}">${esc(x.w.name)}</a></div><div class="k-sub">${kSBy === 'run' ? `${x.n} ${pMatch(x.n)}${kSOne ? ' сам на сам' : ''} за ${kSY ? 'рік' : 'кар\'єру'}` : `<span class="w">${x.W}</span> – <span class="l">${x.L}</span>${kSBy === 'pct' ? '' : ` · ${stPct(x.W, x.L)}%`}`}</div>${kSBy === 'run' ? '' : `<div class="wl"><div style="width:${stPct(x.W, x.L)}%"></div></div>`}</div></div>
       <span class="k-cnt">${kSBy === 'pct' ? stPct(x.W, x.L) + '%' : kSBy === 'run' ? `${x.run} поспіль` : `${x.v} <small>${kSBy === 'win' ? plural(x.v, 'перемога', 'перемоги', 'перемог') : pMatch(x.v)}</small>`}</span></li>`).join('') || '<li class="k-empty">Нікого не знайдено</li>'}</ul>
     ${list.length > lim ? `<button class="tool k-more" data-kmore>Показати ще (${list.length - lim})</button>` : ''}`}</section>`;
-  return { sub, html };
+  return { yrs: [[0, 'Уся кар\'єра'], years, kSY, 'data-ksy'], html };
 }
 
 /* ---------- «Головні суперники» й «Головні партнери» в профілі ----------
@@ -3615,73 +3653,56 @@ function openCompare(a, b) {
     if (!w) return `<div class="cmp-side empty"><div class="avatar"><div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">?</div></div><div class="cmp-nm">Не вибрано</div></div>`;
     return `<a class="cmp-side" href="#w-${esc(k)}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()], w.name)}</div><div class="cmp-nm">${esc(w.name)}</div>${w.brand ? `<div class="br">${esc(w.brand)}</div>` : ''}</a>`;
   };
-  let body = '';
+  let body = '', score = '<div class="vs">VS</div>';
   if (!A || !B) {
     body = cmpPicker(a, b, !A ? 'a' : 'b');
   } else {
+    // Кожен показник — рядок «число · шкала · число»: чия частка більша, видно зі шкали; сильніша сторона яскрава, слабша приглушена.
+    // score: false — без бала (родини титулів, приховані «×0»); нема обох чисел — без шкали
     let sa = 0, sb = 0;
-    // row: значення зліва/справа; better: 1 — більше краще, -1 — менше краще, 0 — без переможця
-    const row = (label, va, vb, na, nb, better = 1, score = true) => {   // score: false — лише підсвітка, без бала (родини титулів)
-      let ca = '', cb = '';
-      if (better && na != null && nb != null && na !== nb) {
-        const aWins = better > 0 ? na > nb : na < nb;
-        if (aWins) { ca = 'win'; if (score) sa++; } else { cb = 'win'; if (score) sb++; }
-      }
-      return `<div class="cmp-row"><div class="cv l ${ca}">${va ?? '—'}</div><div class="cl">${label}</div><div class="cv r ${cb}">${vb ?? '—'}</div></div>`;
+    const win = (x, y) => { if (x > y) sa++; else if (y > x) sb++; };
+    const row = (label, x, y, { ta, tb, cls = '', score = true, plain = false } = {}) => {
+      const has = x != null && y != null; if (score && has) win(x, y);
+      const s = has && !plain ? Math.sign(x - y) : 0, sum = (x || 0) + (y || 0), w = sum ? (x || 0) / sum * 100 : 50;
+      const num = (v, txt, c, on) => `<b class="cn ${c}${on > 0 ? ' win' : on < 0 ? ' off' : ''}">${txt ?? v ?? '—'}</b>`;
+      return `<div class="cmp-r ${cls}">${num(x, ta, 'a', s)}<div class="cm"><span class="cl">${label}</span>${has && sum ? `<i class="cb" aria-hidden="true">${x ? `<u class="a${s < 0 ? ' dim' : ''}" style="flex:${w}"></u>` : ''}${y ? `<u class="b${s > 0 ? ' dim' : ''}" style="flex:${100 - w}"></u>` : ''}</i>` : ''}</div>${num(y, tb, 'b', -s)}</div>`;
     };
-    const age = ageOf;
-    const deb = w => w.debut ? yearsSince(w.debut) : null;
-    const sum = o => Object.values(o || {}).reduce((s, n) => s + n, 0);
-    const pct = r => r && (r[0] || r[1]) ? Math.round((r[0] || 0) / ((r[0] || 0) + (r[1] || 0)) * 100) : null;
-    const pct1 = r => r && (r[2] || r[3]) ? Math.round((r[2] || 0) / ((r[2] || 0) + (r[3] || 0)) * 100) : null;
-    let rows = '';
-    rows += row('Вік', age(A) != null ? `${age(A)} ${pYears(age(A))}${A.died ? ' †' : ''}` : null, age(B) != null ? `${age(B)} ${pYears(age(B))}${B.died ? ' †' : ''}` : null, age(A), age(B), 0);
-    rows += row('Зріст', A.height ? A.height + ' см' : null, B.height ? B.height + ' см' : null, null, null, 0);   // тіло й стаж — не заслуга: без бала й підсвітки, як вік
-    rows += row('Вага', A.weight ? A.weight + ' кг' : null, B.weight ? B.weight + ' кг' : null, null, null, 0);
-    rows += row('У WWE', deb(A) != null ? (deb(A) ? `${deb(A)} ${pYears(deb(A))}` : '< року') : null,
-                         deb(B) != null ? (deb(B) ? `${deb(B)} ${pYears(deb(B))}` : '< року') : null, null, null, 0);
-    rows += row('Звідки', A.from ? esc(A.from) : null, B.from ? esc(B.from) : null, null, null, 0);
+    const times = n => n ? '×' + n : '—', tlink = t => `href="#t-${encodeURIComponent(t)}"`;
+    const sec = (h, body) => `<section class="cmp-s"><h3>${h}</h3>${body}</section>`;
+    const deb = w => { const y = w.debut ? yearsSince(w.debut) : null; return y == null ? '—' : y ? `${y} ${pYears(y)}` : '< року'; };
+    const old = w => { const y = ageOf(w); return y == null ? '—' : `${y} ${pYears(y)}${w.died ? ' †' : ''}`; };
+    const body2 = w => [w.height && w.height + ' см', w.weight && w.weight + ' кг'].filter(Boolean).map(x => `<span class="nw">${x}</span>`).join(' · ') || '—';
+    const home = w => { const id = Object.keys(CITY).find(c => fromCity(c, w)); return id ? esc(cityName(id)) : esc(placesOf(w).slice(0, 2).join(', ')) || '—'; };
+    // тіло, вік і стаж — не заслуга: окремою карткою, без шкали й бала
+    let rows = `<div class="cmp-f">${[['Вік', old], ['Зріст, вага', body2], ['У WWE', deb], ['Звідки', home]].map(([l, f]) => `<div><b>${f(A)}</b><span>${l}</span><b>${f(B)}</b></div>`).join('')}</div>`;
 
-    rows += `<div class="cmp-sec">🏆 Чемпіонства</div>`;
-    rows += row('<b>Усього</b>', `<b>${sum(A.titles)}</b>`, `<b>${sum(B.titles)}</b>`, sum(A.titles), sum(B.titles));
-    const fa = Object.fromEntries(titleFamilies(A.titles, a).map(g => [g.f.id, g.n])), fb = Object.fromEntries(titleFamilies(B.titles, b).map(g => [g.f.id, g.n]));
-    for (const f of TITLE_FAMILIES) { const x = fa[f.id] || 0, y = fb[f.id] || 0;
-      if (x || y) rows += row(`<b>${esc(f.name)}</b>`, x ? `<b>${x}</b>` : '—', y ? `<b>${y}</b>` : '—', x, y, 1, false); }
-    const tnames = [...new Set([...Object.keys(A.titles || {}), ...Object.keys(B.titles || {})])]
-      .sort((x, y) => (ALL_TITLES[y].holders - ALL_TITLES[x].holders) || x.localeCompare(y));
-    for (const t of tnames) {
-      const x = (A.titles || {})[t] || 0, y = (B.titles || {})[t] || 0;
-      rows += row(`<a href="#t-${encodeURIComponent(t)}">${esc(t)}</a>`, x ? '×' + x : '—', y ? '×' + y : '—', x, y);
-    }
-    const anames = [...new Set([...Object.keys(A.awards || {}), ...Object.keys(B.awards || {})])];
-    if (anames.length) {
-      rows += `<div class="cmp-sec">⭐ Досягнення</div>`;
-      for (const t of anames) {
-        const x = (A.awards || {})[t] || 0, y = (B.awards || {})[t] || 0;
-        rows += row(`<a href="#t-${encodeURIComponent(t)}">${esc(t)}</a>`, x ? '×' + x : '—', y ? '×' + y : '—', x, y);
-      }
-    }
-    // ті самі числа, що й у профілі: уся кар'єра й роки, коли виступали обоє
-    const st = (k, y) => { const t = stSum(k, y, -1); return [t[0], t[1], t[3], t[4]]; }, yrs = k => new Set(window.STATS[k][4].map(r => r[0]));
-    const both = window.STATS && window.STATS[a] && window.STATS[b];
+    // чемпіонства: сума й родини, титули — у розгортанні своєї родини. Бал — за суму й за кожен титул
+    const sum = o => Object.values(o || {}).reduce((s, n) => s + n, 0), ta = sum(A.titles), tb = sum(B.titles);
+    const ga = Object.fromEntries(titleFamilies(A.titles, a).map(g => [g.f.id, g])), gb = Object.fromEntries(titleFamilies(B.titles, b).map(g => [g.f.id, g]));
+    for (const t of new Set([...Object.keys(A.titles || {}), ...Object.keys(B.titles || {})])) win((A.titles || {})[t] || 0, (B.titles || {})[t] || 0);
+    const fams = TITLE_FAMILIES.filter(f => ga[f.id] || gb[f.id]).sort((x, y) => famRank(x.id) - famRank(y.id)).map(f => {
+      const la = Object.fromEntries(ga[f.id] ? ga[f.id].list : []), lb = Object.fromEntries(gb[f.id] ? gb[f.id].list : []), ts = [...new Set([...Object.keys(la), ...Object.keys(lb)])].sort((x, y) => (TITLE_ORDER[x] ?? 99) - (TITLE_ORDER[y] ?? 99));
+      return `<details class="cmp-d"><summary>${row(esc(f.name), ga[f.id] ? ga[f.id].n : 0, gb[f.id] ? gb[f.id].n : 0, { score: false })}</summary>
+        <div class="cmp-in">${ts.map(t => row(`<a ${tlink(t)}>${beltIcon(t)}${esc(t)}</a>`, la[t] || 0, lb[t] || 0, { ta: times(la[t]), tb: times(lb[t]), cls: 'sm', score: false })).join('')}</div></details>`; }).join('');
+    rows += sec('Чемпіонства', ta + tb ? row('Усього', ta, tb, { cls: 'big' }) + fams : '<div class="d-hint">Титулів у базі нема.</div>');
+
+    const an = [...new Set([...Object.keys(A.awards || {}), ...Object.keys(B.awards || {})])];
+    if (an.length) rows += sec('Досягнення', `<div class="cmp-aw">${an.map(t => { const x = (A.awards || {})[t] || 0, y = (B.awards || {})[t] || 0; win(x, y);
+      return `<a class="cmp-a" ${tlink(t)} title="${esc(t)}" aria-label="${esc(t)}"><b class="cn a${x > y ? ' win' : x < y ? ' off' : ''}">${times(x)}</b><span>${beltPic(t)}<i>${esc(t)}</i></span><b class="cn b${y > x ? ' win' : y < x ? ' off' : ''}">${times(y)}</b></a>`; }).join('')}</div>`);
+
+    // ті самі числа, що й у профілі: уся кар'єра й роки, коли виступали обоє (видно один період, решта — кнопками)
+    const both = window.STATS && window.STATS[a] && window.STATS[b], yrs = k => new Set(window.STATS[k][4].map(r => r[0]));
     if (!window.STATS) loadStats().then(() => { const x = $('h2h'); if (x && x.dataset.a === a && x.dataset.b === b) openCompare(a, b); }).catch(() => {});
     const years = both ? [0, ...[...yrs(a)].filter(y => yrs(b).has(y)).sort((x, y) => y - x).slice(0, 3)] : [];
-    for (const y of years) {
-      const ra = st(a, y), rb = st(b, y);
-      const wl = r => r ? `<span class="w">${r[0] || 0}</span>/<span class="l">${r[1] || 0}</span>` : null;
-      const wl1 = r => r && (r[2] != null || r[3] != null) ? `<span class="w">${r[2] || 0}</span>/<span class="l">${r[3] || 0}</span>` : null;
-      rows += `<div class="cmp-sec">📊 ${y ? `Статистика ${y}` : 'Уся кар\'єра на ТБ і PLE'}</div>`;
-      rows += row('Перемоги / поразки', wl(ra), wl(rb), null, null, 0);
-      rows += row('% перемог', pct(ra) != null ? pct(ra) + '%' : null, pct(rb) != null ? pct(rb) + '%' : null, pct(ra), pct(rb));
-      rows += row('1 на 1', wl1(ra), wl1(rb), null, null, 0);
-      rows += row('% у 1 на 1', pct1(ra) != null ? pct1(ra) + '%' : null, pct1(rb) != null ? pct1(rb) + '%' : null, pct1(ra), pct1(rb));
+    if (years.length) {
+      const pc = (w, l) => w || l ? Math.round(w / (w + l) * 100) : null, tx = p => p == null ? '—' : p + '%';
+      const wl = (w, l) => `<span><i class="w">${w}</i> – <i class="l">${l}</i></span>`;
+      const pair = (l, x, y, o) => row(l, pc(x[o], x[o + 1]), pc(y[o], y[o + 1]), { ta: tx(pc(x[o], x[o + 1])), tb: tx(pc(y[o], y[o + 1])) }) + `<div class="cmp-wl">${wl(x[o], x[o + 1])}<em>перемоги – поразки</em>${wl(y[o], y[o + 1])}</div>`;
+      rows += sec('Статистика <small>ТБ і PLE</small>', `${years.length > 1 ? `<div class="cmp-y">${years.map((y, i) => `<button type="button" class="chip${i ? '' : ' active'}" data-cy="${y}">${y || 'Уся кар\'єра'}</button>`).join('')}</div>` : ''}${years.map((y, i) => { const x = stSum(a, y, -1), z = stSum(b, y, -1); return `<div data-cyp="${y}"${i ? ' hidden' : ''}>${pair('Відсоток перемог', x, z, 0)}${pair('Сам на сам', x, z, 3)}</div>`; }).join('')}`);
     }
-    const pa = PEOPLE[a.toLowerCase()], pb = PEOPLE[b.toLowerCase()];
-    const ca = countApps(pa), cb = countApps(pb);
-    rows += `<div class="cmp-sec">📺 У каталозі</div>`;
-    rows += row('Матчів', ca.matches, cb.matches, ca.matches, cb.matches);
-    rows += row('Появ без матчу', ca.seen, cb.seen, null, null, 0);
-    rows += row('Випусків', ca.eps, cb.eps, ca.eps, cb.eps);
+    const pa = PEOPLE[a.toLowerCase()], pb = PEOPLE[b.toLowerCase()], ca = countApps(pa), cb = countApps(pb);
+    rows += sec('У каталозі', row('Матчів', ca.matches, cb.matches) + row('Появ без матчу', ca.seen, cb.seen, { score: false, plain: true }) + row('Випусків', ca.eps, cb.eps));
+    score = `<div class="cmp-sc"><b class="${sa > sb ? 'a' : ''}">${sa}</b><i>:</i><b class="${sb > sa ? 'b' : ''}">${sb}</b><small>за показниками</small></div>`;
 
     const shared = pa.apps.filter(x => x.tags.has(b.toLowerCase())).sort((x, y) => byDate(y.v, x.v));
     // спершу те, що можна дивитися: кілька найновіших, решта — згорнуто, щоб не відсувати рахунок
@@ -3696,15 +3717,14 @@ function openCompare(a, b) {
       ${shared.length ? sharedHTML : ''}
       <section id="h2h" class="h2h" data-a="${esc(a)}" data-b="${esc(b)}"><div class="d-h">Матчі між собою</div><div class="muted-note">Завантажую матчі…</div></section>
       <div class="d-h">Показники</div>
-      <div class="cmp-score"><b class="${sa > sb ? 'lead' : ''}">${sa}</b><span>перевага за показниками</span><b class="${sb > sa ? 'lead' : ''}">${sb}</b></div>
-      <div class="cmp-table">${rows}</div>
+      <div class="cmp-t">${rows}</div>
       ${shared.length ? '' : sharedHTML}`;
   }
   detail.innerHTML = `
-    <div class="panel">
-      <div class="cmp-head">
+    <div class="panel cmp">
+      <div class="cmp-head${A && B ? ' on' : ''}">
         <div class="cmp-col">${side(a)}${A ? `<button class="cmp-chg" data-chg="a">змінити</button>` : ''}</div>
-        <div class="vs">VS</div>
+        ${score}
         <div class="cmp-col">${side(b)}${B ? `<button class="cmp-chg" data-chg="b">змінити</button>` : ''}</div>
         <button class="close" aria-label="Закрити">×</button>
       </div>
@@ -3718,6 +3738,12 @@ function openCompare(a, b) {
     box.innerHTML = cmpPickList(inp.value.trim().toLowerCase(), box.dataset.side === 'a' ? box.dataset.b : box.dataset.a);
   });
 }
+
+detail.addEventListener('click', e => {        // «Порівняти»: період статистики
+  const b = e.target.closest('[data-cy]'); if (!b) return;
+  b.parentNode.querySelectorAll('[data-cy]').forEach(x => x.classList.toggle('active', x === b));
+  detail.querySelectorAll('[data-cyp]').forEach(x => { x.hidden = x.dataset.cyp !== b.dataset.cy; });
+});
 
 /* ---------- Для авторів: випуск із поста ---------- */
 const MONTHS = { 'січ': '01', 'лют': '02', 'берез': '03', 'квіт': '04', 'трав': '05', 'черв': '06', 'лип': '07', 'серп': '08', 'верес': '09', 'жовт': '10', 'листоп': '11', 'груд': '12' };
@@ -4402,7 +4428,7 @@ function bestMatchesHTML(key) {
   const list = wrestlerMatches(key); if (!list.length) return '';
   const avg = list.reduce((s, x) => s + x.r, 0) / list.length;
   const row = (x, pos, cls) => { const ep = episodeFor(x.d, x.n);
-    return `<li class="${cls}"><span class="k-pos">${pos}</span>
+    return `<li class="k-ep ${cls}"><span class="k-pos">${pos}</span>${epPic(ep)}
       <div><div class="k-nm">${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
       <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; };
   // найгірші — тільки ті, що не потрапили в найкращі
@@ -4531,16 +4557,16 @@ function youngProfileHTML(k) {
 function renderRatings() {
   const q = kq.trim().toLowerCase();
   chipsRow($('kFilters'), K_SECTIONS.map(([k, l]) => `<button class="chip ${k === kSec ? 'active' : ''}" data-ks="${k}">${l}</button>`));
-  let sub = [], html = '';
+  if (!$('kFilters').matches('.has-more')) $('kFilters').children[4].insertAdjacentHTML('afterend', '<i class="k-br"></i>');   // ПК: розділи — рівно у два ряди
+  let sub = [], yrs = null, html = '';
   $('kSortZ').hidden = kSec !== 'ages';
   if (kSec === 'champs') {
     sub = Object.keys(CHAMP_ORGS).map(o => `<button class="chip ${o === kChOrg ? 'active' : ''}" data-kch="${o}">${o}</button>`);
     html = champsHTML(kChOrg, q);
   } else if (kSec === 'stats') {
-    ({ sub, html } = statsRating(q));
+    ({ yrs, html } = statsRating(q));
   } else if (kSec === 'matches') {
-    const years = ['Усі роки', ...[...new Set(Object.keys(MATCH_LIST).map(d => d.slice(0, 4)))].sort().reverse()];
-    sub = years.map(y => `<button class="chip ${y === kYear ? 'active' : ''}" data-ky="${y}">${y}</button>`);
+    yrs = [['Усі роки', 'Усі роки'], [...new Set(Object.keys(MATCH_LIST).map(d => d.slice(0, 4)))].sort().reverse(), kYear, 'data-ky'];
     const all = [];
     for (const d in MATCH_LIST) if (kYear === 'Усі роки' || d.startsWith(kYear))
       for (const [n, r] of MATCH_LIST[d]) if (!q || qMatch(normQ(matchHay(n)), q)) all.push({ n, r, d });
@@ -4549,7 +4575,7 @@ function renderRatings() {
     html = `<section class="sec"><div class="sec-h"><h2>Рейтинг матчів <small>${all.length} ${plural(all.length, 'матч', 'матчі', 'матчів')}</small></h2></div>
       <div class="k-note">Оцінки підписників каналу, з 5. ⚠️ Тут видно результати оцінювання — можливі спойлери.</div>
       <ul class="k-list">${rankRows(shown, x => x.r, (x, p) => { const ep = episodeFor(x.d, x.n);
-        return `<li class="${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>
+        return `<li class="k-ep ${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>${epPic(ep)}
           <div><div class="k-nm">${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul>
       ${all.length > kLimit ? `<button class="tool k-more" data-kmore>Показати ще (${all.length - kLimit})</button>` : ''}</section>`;
@@ -4565,7 +4591,7 @@ function renderRatings() {
       <div class="k-note">Оцінки підписників каналу, з 10.</div>
       <ul class="k-list">${rankRows(list, x => x.r, (x, p) => {
         const ep = VIDEOS.find(v => (kShow === 'PLE' ? pleViewers(v) === PLE_VIEWERS[x.k] : v.category === x.show && showDate(v) === x.d));
-        return `<li class="${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>
+        return `<li class="k-ep ${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>${epPic(ep)}
           <div><div class="k-nm">${ep ? `<a href="#v-${esc(ep._id)}" style="color:inherit">${esc(x.n)}</a>` : esc(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${x.b ? ' · ' + esc(x.b) : ''}${ep ? ' · є в каталозі' : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul></section>`;
   } else if (kSec === 'ages') {
@@ -4669,8 +4695,8 @@ function renderRatings() {
           </div>`).join('')}</div></section>`).join('');
     }
   }
-  chipsRow($('kFilters2'), sub);
-  $('kFilters2').hidden = !sub.length;
+  yrs ? yearsRow($('kFilters2'), ...yrs) : chipsRow($('kFilters2'), sub);
+  $('kFilters2').hidden = !yrs && !sub.length;
   $('ratingsBody').className = ['matches', 'stats', 'shows', 'ages', 'young'].includes(kSec) || kSec === 'awards' && kAw === 'Лідери' ? 'k-lists' : 'k-cards';   // розміри на ПК — у style.css
   $('ratingsBody').innerHTML = html;
 }
@@ -5138,6 +5164,13 @@ new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData
 // підказки (title) теж без емодзі
 document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('[title]'); if (el && EMO_TEST.test(el.title)) el.title = el.title.replace(EMO_RE, '').trim(); });
 
+/* Фото й посилання не тягнуться: під час перетягування видно адресу на GitHub. Довгий натиск на телефоні меню з адресою теж не відкриває;
+   правий клік мишею лишається. Виділений текст і поля не чіпаємо */
+document.addEventListener('dragstart', e => { const t = e.target; if (t.nodeType === 1 && t.closest('a, img') && !t.closest('[draggable="true"]')) e.preventDefault(); });
+{ let touch = false;
+  document.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; }, true);
+  document.addEventListener('contextmenu', e => { const t = e.target; if ((e.pointerType ? e.pointerType !== 'mouse' : touch) && t.closest && t.closest('a, img') && !t.closest('input, textarea, [contenteditable]')) e.preventDefault(); }); }
+
 /* ПК: рядки-вкладки (фільтри, роки, «Цей день») гортаються коліщатком миші та перетягуванням */
 (function hScroll() {
   const SEL = '.filters, .td-list, .tb-nav, .row4';
@@ -5151,7 +5184,6 @@ document.addEventListener('mouseover', e => { const el = e.target.closest && e.t
     el.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 30 : 1);
     e.preventDefault();
   }, { passive: false });
-  document.addEventListener('dragstart', e => { if (e.target.closest && e.target.closest(SEL)) e.preventDefault(); });   // інакше браузер тягне саме посилання чи фото, а рядок стоїть
   let drag = null;
   document.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
