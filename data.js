@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798310007683,
+ "updatedAt": 1798310098855,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5701,6 +5701,35 @@ window.CAT_DATA = {
     "00:59:59 — 4️⃣ Very Naughty, Very Nice Street Fight: #RickySaints vs #Danhausen"
    ],
    "place": "capital-one"
+  },
+  "p583": {
+   "title": "WrestleMania XL — Ніч 2",
+   "category": "PLE",
+   "date": "2024-04-07",
+   "poster": "posters/t/583.webp",
+   "link": "https://t.me/c/2154937311/583",
+   "subtitle": "Реслманія 40",
+   "hosts": "Андрєєв, Нікіфоров, Олеже, Безлад",
+   "quality": "1080p",
+   "age": "16+",
+   "segments": [
+    "#StephanieMcMahon відкриває другу ніч",
+    "1️⃣ World Heavyweight Championship Match: #SethRollins (c) проти #DrewMcIntyre",
+    "#CMPunk та #DrewMcIntyre після матчу, виходить #DamianPriest",
+    "2️⃣ Philadelphia Street Fight Match: #AngeloDawkins & #BobbyLashley & #MontezFord (w/#BFab) проти #Akam & #KarrionKross & #Rezar (w/#Scarlett & #PaulEllering) — Special Referee: #BubbaRayDudley",
+    "#BobbyLashley, #TheStreetProfits, #BubbaRayDudley та #SnoopDogg після матчу",
+    "#PaulHeyman інтерв'ю",
+    "#LAKnight прибуває на арену",
+    "3️⃣ #LAKnight проти #AJStyles",
+    "Зала слави 2024",
+    "#LoganPaul виїздить на пікапі",
+    "4️⃣ WWE United States Championship Match: #RandyOrton проти #KevinOwens проти #LoganPaul (c) (w/#IShowSpeed)",
+    "5️⃣ WWE Women's Championship Match: #IYOSKY (c) проти #Bayley",
+    "#SnoopDogg оголошує відвідуваність",
+    "Особливий вихід #CodyRhodes з Brandi Rhodes",
+    "6️⃣ Undisputed WWE Universal Championship Bloodline Rules Match: #RomanReigns (c) (w/#PaulHeyman) проти #CodyRhodes ||втручання: #SoloSikoa, #JimmyUso, #JeyUso, #JohnCena, #SethRollins, #TheRock, #Undertaker||",
+    "Святкування #CodyRhodes на ринзі"
+   ]
   }
  },
  "videosDeleted": [
