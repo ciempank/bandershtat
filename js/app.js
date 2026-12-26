@@ -261,6 +261,7 @@ const grid = $('grid'), empty = $('empty'), search = $('search'), detail = $('de
 
 function hash(s) { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); }
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function decHash(h) { try { return decodeURIComponent(h); } catch (e) { return h; } }   // зіпсоване посилання (обрізане «%D0») — не помилка, просто нічого не знайдеться
 function fmtDate(d) { if (!d) return ''; const [y, m, day] = d.split('-'); return `${day}.${m}.${y}`; }
 const MONTHS_LOW = ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень', 'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'];
 const vDate = v => v.dateApprox && v.date ? `${MONTHS_LOW[+v.date.slice(5, 7) - 1]} ${v.date.slice(0, 4)}` : fmtDate(v.date);
@@ -1659,7 +1660,7 @@ const cdBoxes = ms => { const s = Math.max(0, Math.floor(ms / 1000)), v = [Math.
 setInterval(() => {                          // відлік; коли шоу почалося — перемальовуємо
   let over = false; const now = Date.now();
   document.querySelectorAll('[data-cd]').forEach(el => { const left = +el.dataset.cd - now; if (left <= 0) over = true; else if (el.dataset.big) el.innerHTML = cdBoxes(left); else el.textContent = cdText(left); });
-  if (over) { const m = location.hash.match(/^#s-(.+)$/), s = m && SHOWS.find(x => x.id === decodeURIComponent(m[1])); if (s) openShow(s); if (tab === 'home') renderHome(); }
+  if (over) { const m = location.hash.match(/^#s-(.+)$/), s = m && SHOWS.find(x => x.id === decHash(m[1])); if (s) openShow(s); if (tab === 'home') renderHome(); }
 }, 1000);
 const schColor = c => c === 'AEW' ? '#aab0b8' : (BRAND_BTN[c] || ['#e23b3b'])[0];   // чорний AEW на темному фоні не видно
 function scheduleHTML(now = Date.now()) {
@@ -4944,7 +4945,7 @@ function closeAll() {
   location.replace(tab === 'ratings' && kSec === 'champs' ? champsHash() : TAB_HASH[tab] || '#');
 }
 function route() {
-  const h = decodeURIComponent(location.hash);
+  const h = decHash(location.hash);
   let m;
   if (!/^#vs-/.test(h)) cmpFresh = false;
   if ((m = h.match(/^#v-(.+)$/))) {
@@ -4978,7 +4979,7 @@ function route() {
     if (ALL_TITLES[m[1]]) return openTitle(m[1]);
   }
   if ((m = h.match(/^#m-(.+)$/))) {
-    const [id, man] = decodeURIComponent(m[1]).split('~'), t = MATCH_TYPES.find(x => x.id === id);
+    const [id, man] = decHash(m[1]).split('~'), t = MATCH_TYPES.find(x => x.id === id);
     if (t) return openMatchType(t, man);
   }
   if ((m = h.match(/^#w-(.+)$/))) {
@@ -5022,7 +5023,7 @@ detail.addEventListener('click', e => {
   }
   const chg = e.target.closest('[data-chg]');
   if (chg) {
-    const m = decodeURIComponent(location.hash).match(/^#vs-([^~]*)~([^~]*)$/);
+    const m = decHash(location.hash).match(/^#vs-([^~]*)~([^~]*)$/);
     if (m) { replacing = true; location.replace(chg.dataset.chg === 'a' ? `#vs-~${m[2]}` : `#vs-${m[1]}~`); }
     return;
   }
