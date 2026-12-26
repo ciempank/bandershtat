@@ -185,6 +185,7 @@ const TITLE_FAMILIES = [
 const EXTRA_PHOTOS = {
   AbismoNegro: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/Abismo_Negro_PROFILE.png",
   AdamPearce: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/03/Adam_Pearce_PROFILE--b0602ea0b8fcf140d566010cfc7f9d42.png",
+  AeroStar: "posters/wrestlers/AeroStar.webp",
   AliciaTaylor: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/ALICIA_TAYLOR_04132026sb_0013_Profile_0.png",
   AndreaBazarte: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/Andrea_Bazarte_PROFILE.png",
   ByronSaxton: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/BYRON_SAXTON_07272026sb_0021_Profile.png",
