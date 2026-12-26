@@ -5089,7 +5089,7 @@ function sgBuild() {
   for (const k in WRESTLERS) { const w = WRESTLERS[k]; if (!w || !w.name) continue;
     const al = Object.entries(NAME_ALIASES || {}).filter(([, v]) => v === k).map(([a]) => a.replace(/([a-z])([A-Z])/g, '$1 $2'));
     L.push({ kind: 'Рестлер', ic: 'user', img: w.photo, label: w.name, sub: (w.brand || '').replace(/,\s*/g, ' · '), href: '#w-' + k,
-      keys: [low(w.name), low(k), cy(w.name), ...uaNamesOf(k).map(normQ), ...al.map(low), ...al.map(cy)], w: w.photo ? 3 : 1 }); }
+      keys: [low(w.name), low(k), cy(w.name), ...uaNamesOf(k).map(normQ), ...al.map(low), ...al.map(cy)], w: (w.photo ? 3 : 1) + Math.min(((PEOPLE[k.toLowerCase()] || {}).apps || []).length, 900) / 1000 }); }   // за рівних — хто частіше у випусках («reigns» → Roman, а не Luther)
   for (const [t, m] of Object.entries(ALL_TITLES || {})) {
     const ua = SG_TITLE_UA.filter(([re]) => re.test(t)).map(([, u]) => normQ(u)).join(' ');
     L.push({ kind: m.award ? 'Нагорода' : 'Титул', ic: m.award ? 'star' : 'trophy', icc: 'gold', label: t, sub: m.holders ? `${m.holders} ${m.award ? plural(m.holders, 'переможець', 'переможці', 'переможців') : plural(m.holders, 'чемпіон', 'чемпіони', 'чемпіонів')}` : '',
