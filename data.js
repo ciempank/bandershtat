@@ -1,9 +1,9 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798310098855,
+ "updatedAt": 1798314289929,
  "wrestlers": {
   "AJStyles": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
+   "photo": "posters/wrestlers/AJStyles.webp"
   },
   "AlbaFyre": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/04/SECRET_HERVICE_04112025sb_0013_Profile--4f496c462c77c1d73d90b5bcffc427f5.png"
