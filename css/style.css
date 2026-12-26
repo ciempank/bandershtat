@@ -640,7 +640,6 @@
   .sb-tools .cmp-tool span { display: inline; }   /* на телефоні теж словом: самі мечі не читаються як «порівняти» */
   @media (max-width: 600px) { .cmp-tool svg, .cmp-tool .ic { display: none; } .sb-tools .tool { padding: 8px 10px; } .sb-tools .cmp-tool { color: var(--text); } }
   @media (max-width: 380px) { .sb-tools .tool { padding: 8px; font-size: 12px; } .sb-tools .sort-b { font-size: 12px; } }
-  .cmp-btn { margin-top: 16px; }
   .cmp-head { position: relative; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; padding: 24px 20px 8px; }
   .cmp-head .close { top: 12px; right: 12px; }
   .cmp-col { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
@@ -1604,3 +1603,22 @@ a, img { -webkit-touch-callout: none; }
   .cmp-sc { font-size: 19px; } .cmp-sc i { margin: 0 3px; } .cmp-sc small { font-size: 9.5px; white-space: normal; max-width: 70px; margin-inline: auto; }
   .cmp-f { padding: 4px 8px; } .cmp-f > div { grid-template-columns: 1fr 78px 1fr; font-size: 13px; } .cmp-f > div > span { font-size: 12px; } .cmp-r { grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 10px; } .cn { font-size: 19px; } .cmp-r.big .cn { font-size: 30px; } .cmp-aw { grid-template-columns: 1fr; }
 }
+/* 3–4 учасники: у кожного своя колонка й колір, шкала спільна */
+.cmp .c { --c: #f2b632; } .cmp .d { --c: #b98cff; } .cg { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; text-align: center; } .cg .cn.a { text-align: center; }
+.cmp-head.on.many { grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 8px; padding: 12px max(20px, calc((100% - 660px) / 2)) 10px; align-items: start; } .cmp-head.on.many .cmp-side { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
+.cmp-head.on.many .cmp-side .avatar { box-shadow: 0 0 0 2px var(--c); } .cmp-head.on.many .cmp-nm { align-self: auto; margin-top: 7px; font-size: 15px; } .cmp-head.on.many .cmp-side > b { margin-top: auto; padding-top: 3px; font-size: 19px; font-weight: 900; line-height: 1.1; color: var(--muted); } .cmp-head.on.many .cmp-side > b.top { color: var(--c); } .cmp-head.on.many .cmp-side { height: 100%; }
+.cmp-r.many { display: block; text-align: center; } .many .cg { margin-top: 5px; } .many .cn small { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--muted); white-space: nowrap; } .many .cn small i { font-style: normal; } .many .cn .w { color: var(--ok); } .many .cn .l { color: #ff7a7a; }
+.cmp-in .cmp-r.many { padding: 7px 10px; } .cmp-f > div:has(.cg) { display: block; text-align: center; } .cmp-f .cg { margin-top: 2px; } .cmp-f .cg b { text-align: center !important; font-size: 14px; }
+.cmp-r.aw + .cmp-r.aw { border-top: 1px solid var(--line); } .cmp-aw1 img { display: block; height: 50px; max-width: 130px; margin: 0 auto; object-fit: contain; } .cmp-aw1 i { display: none; font-style: normal; } .cmp-aw1 span:not(:has(img)) i { display: inline; }
+.cmp-pairs { margin-top: 8px; } .cmp-pairs a { display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; font-weight: 700; } .cmp-pairs a + a { margin-top: 6px; } .cmp-pairs a:hover { border-color: var(--muted); }
+.cmp-pairs span { color: var(--c); } .cmp-pairs span:first-child { text-align: right; } .cmp-pairs b { min-width: 74px; text-align: center; font-variant-numeric: tabular-nums; }
+.cmp-head.many + .body .apps .line { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }   /* у старих випусках увесь опис — одним рядком */
+/* ⚔ перед номером матчу */
+.cmp-m { display: inline-grid; place-items: center; width: 1.75em; height: 1.75em; margin-right: 7px; vertical-align: middle; border: 1px solid var(--line); border-radius: .45em; background: rgba(255,255,255,.05); color: var(--muted); text-decoration: none; position: relative; } .cmp-m::after { content: ''; position: absolute; inset: -6px -3px; }
+.cmp-m:hover, .cmp-m:focus-visible { color: var(--text); border-color: var(--accent); } .cmp-m .ic { width: 1.05em; height: 1.05em; margin: 0; vertical-align: 0; } .spoil:not(.shown) .n .cmp-m { visibility: hidden; }
+/* Профіль: спойлери · порівняти · поділитися */
+.wp-bar { position: absolute; top: 17px; right: 66px; z-index: 2; display: flex; gap: 8px; } .wp-bar .wp-share { position: static; } .wp-cmp { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; } .wp-cmp .ic { margin: 0; }
+@media (max-width: 600px) { .wp-bar { top: 10px; right: 56px; } .wp-cmp { justify-content: center; } .wp-tags { padding-right: 282px; }
+  .cmp-head.on.many { padding: calc(var(--tg-top, 0px) + 10px) 20px 8px; gap: 4px; } .cmp-head.on.many .close { top: calc(var(--tg-top, 0px) + 4px); right: 3px; width: 30px; height: 30px; line-height: 30px; font-size: 18px; } .cmp-head.on.many .cmp-nm { font-size: 12px; } .cmp-head.on.many .cmp-side > b { font-size: 17px; } .many .cg { gap: 4px; } .cmp-f .cg b { font-size: 12.5px; } .cmp-r.many.big .cn { font-size: 27px; } }
+/* «Інші титули й досягнення»: пошук і групи */
+.ot-q { width: 100%; margin-top: 10px; } .belt[hidden], .tfam[hidden] { display: none; }

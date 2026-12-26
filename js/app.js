@@ -1665,7 +1665,7 @@ function openShow(s) {
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-s-${esc(s.id)}">✏️ Редагувати шоу</a>` : ''}
         ${s.desc ? `<div class="d-desc">${withNames(s.desc, fake)}</div>` : ''}
         <div class="d-h">Заявлений кард${ms.length ? ` · ${ms.length}` : ''}</div>
-        ${ms.length ? `<ul class="seg">${ms.map((m, i) => `<li class="match"><span class="n">${i + 1}.</span><span class="txt">${line(m)}</span></li>`).join('')}</ul><div class="d-hint" style="margin-top:8px">Кард може змінитися до початку шоу.</div>`
+        ${ms.length ? `<ul class="seg">${ms.map((m, i) => `<li class="match"><span class="n">${plainCmp(m)}${i + 1}.</span><span class="txt">${line(m)}</span></li>`).join('')}</ul><div class="d-hint" style="margin-top:8px">Кард може змінитися до початку шоу.</div>`
           : '<div class="muted-note">Матчі ще не додані.</div>'}
         ${showPlace(s) ? countrymenHTML(showPlace(s).city) : ''}
       </div>
@@ -2484,7 +2484,8 @@ function segmentsHTML(list, spoil, v) {
     // у рядку матчу — без смайлика-«значка титулу» в кінці (♐️ 📢 🌍 …)
     const raw = m ? s.slice(m[0].length) : s;
     const body = withNames(IS_MATCH.test(s) ? raw.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : raw, v);
-    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}${pairSlot(s, v)}</span></li>`;
+    const cmp = v ? cardCmp(s, v) : '';
+    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw).replace(IS_MATCH, x => cmp + x) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}${pairSlot(s, v)}</span></li>`;
   }).join('');
 }
 // попередній / наступний — за датою випуску, серед усіх шоу
@@ -2615,7 +2616,7 @@ function autoMatchesHTML(v) {
   return `${cardHeadHTML(v, 'Матчі випуску')}
     <div class="d-hint">Таймкоди ще не додані — список з бази оцінок глядачів${sp ? '. Натисни на рядок, щоб відкрити лише його' : ''}</div>
     <ul class="seg">${list.map((m, i) =>
-      `<li class="match${sp ? ' spoil' : ''}"><span class="n">${i + 1}.</span><span class="txt">${linkUA(m[0])}<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span></span></li>`).join('')}</ul>`;
+      `<li class="match${sp ? ' spoil' : ''}"><span class="n">${plainCmp(m[0])}${i + 1}.</span><span class="txt">${linkUA(m[0])}<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span></span></li>`).join('')}</ul>`;
 }
 /* «Поділитися»: у Telegram — вікно вибору чату, у браузері — системне «Поділитися» або копія посилання */
 const listCode = h => '#l-' + btoa(String.fromCharCode(...new TextEncoder().encode(h.split('?')[1] || ''))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -2892,7 +2893,6 @@ function openWrestler(p) {
   if (w) info += `<div id="rvBox" data-k="${esc(WKEY[p.low])}"></div>`;
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
   if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
-  if (w) info += `<a class="alt cmp-btn" href="#vs-${esc(WKEY[p.low])}~">⚔ Порівняти з іншим рестлером</a>`;
   if (w && w.cagematch) info += `<a class="alt" href="${esc(w.cagematch)}" target="_blank" rel="noopener">📖 Повний профіль на Cagematch ↗</a>`;
   if (w && w.updated) info += `<div class="d-hint" style="margin-top:8px;text-align:center">Дані оновлено ${fmtDate(w.updated)}</div>`;
   const appsHTML = apps.length ? `
@@ -2926,8 +2926,11 @@ function openWrestler(p) {
         ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
         ${rel && relN > 2 ? `<div class="wp-rel">${rel}</div>` : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
-        ${shareBtnHTML('#w-' + (WKEY[p.low] || p.raw), name + ' — ' + SITE.name, 'wp-share')}
-        ${hasT ? `<button type="button" class="wp-share wp-spoil" data-notitles title="Сховати або показати титули, рекорди й статистику"><span class="on">🙈 <span class="l">Сховати </span>спойлери</span><span class="off">👁 <span class="l">Показати </span>спойлери</span></button>` : ''}
+        <div class="wp-bar">
+          ${hasT ? `<button type="button" class="wp-share wp-spoil" data-notitles title="Сховати або показати титули, рекорди й статистику"><span class="on">🙈 <span class="l">Сховати </span>спойлери</span><span class="off">👁 <span class="l">Показати </span>спойлери</span></button>` : ''}
+          ${w ? `<a class="wp-share wp-cmp" href="#vs-${esc(WKEY[p.low])}~" title="Порівняти з іншим рестлером" aria-label="Порівняти з іншим рестлером">⚔ Порівняти</a>` : ''}
+          ${shareBtnHTML('#w-' + (WKEY[p.low] || p.raw), name + ' — ' + SITE.name, 'wp-share')}
+        </div>
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">${info}${appsHTML}</div>
@@ -3263,6 +3266,35 @@ function recordsHTML(k) {
     ? `<details class="more-l"><summary>Показати всі рекорди (ще ${L.length - REC_SHOWN})</summary><div class="yg">${L.slice(REC_SHOWN).map(card).join('')}</div></details>` : ''}`;
 }
 const norm0 = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+/* «Інші титули й досягнення» внизу сторінки титулу (26.12.2026): пошук і згорнуті групи (ті самі родини, що в профілі) замість суцільного списку.
+   Група цього титулу — перша; розгорнута, якщо невелика */
+const OT_OPEN = 12;
+const otHay = (n, m, fam) => ' ' + advWords([n, lat2cyr(n), fam, CHAMP_UA[n], ...SG_TITLE_UA.filter(([re]) => re.test(n)).map(x => x[1]), /\bNXT\b/.test(n) ? 'нхт некст' : '', m.award ? 'досягнення нагорода' : ''].join(' ')).join(' ');
+function otherTitlesHTML(t) {
+  const AW = 'award', own = ALL_TITLES[t] && ALL_TITLES[t].award ? AW : famOf(t), G = {};
+  for (const [n, m] of Object.entries(ALL_TITLES)) if (n !== t) (G[m.award ? AW : famOf(n)] ||= []).push([n, m]);
+  const name = id => id === AW ? 'Досягнення' : TITLE_FAMILIES.find(f => f.id === id).name, rank = id => id === own ? -1 : id === AW ? 100 : famRank(id);
+  const ids = Object.keys(G).sort((a, b) => rank(a) - rank(b)); if (!ids.length) return '';
+  const chip = (n, m, id) => `<a class="belt ${m.award ? 'aw' : ''} ${TITLE_IMAGES[n] ? 'has-img' : ''}" href="#t-${encodeURIComponent(n)}" data-q="${esc(otHay(n, m, name(id)))}">${TITLE_IMAGES[n] ? beltImg(n, 'bimg') : (m.award ? '⭐ ' : '🏆 ')}${esc(n)}<b>${m.holders}</b></a>`;
+  return `<div class="d-h">Інші титули й досягнення</div>
+    <input class="search ot-q" type="search" placeholder="Знайти титул чи досягнення…" aria-label="Знайти титул чи досягнення" autocomplete="off">
+    <div class="tfams">${ids.map(id => { const L = G[id].sort((a, b) => id === AW ? b[1].holders - a[1].holders : (TITLE_ORDER[a[0]] ?? 99) - (TITLE_ORDER[b[0]] ?? 99)), open = id === own && L.length <= OT_OPEN;
+      return `<details class="tfam"${open ? ' open data-o="1"' : ''}><summary><span>${esc(name(id))}</span><b>${L.length}</b></summary><div class="belts">${L.map(([n, m]) => chip(n, m, id)).join('')}</div></details>`; }).join('')}</div>
+    <div class="muted-note ot-no" hidden>Нічого не знайдено</div>`;
+}
+detail.addEventListener('input', e => {
+  if (!e.target.matches('.ot-q')) return;
+  const q = advWords(e.target.value); let any = false;
+  detail.querySelectorAll('.tfam').forEach(g => {
+    let n = 0; g.querySelectorAll('.belt').forEach(a => { a.hidden = !q.every(w => a.dataset.q.includes(' ' + w)); if (!a.hidden) n++; });
+    g.hidden = !n; g.open = q.length ? n > 0 : !!g.dataset.o; g.querySelector('summary b').textContent = n; any ||= n > 0;
+  });
+  detail.querySelector('.ot-no').hidden = any;
+});
+detail.addEventListener('keydown', e => {      // Enter — перший знайдений
+  if (e.key !== 'Enter' || !e.target.matches('.ot-q') || !e.target.value.trim()) return;
+  const a = detail.querySelector('.tfam:not([hidden]) .belt:not([hidden])'); if (a) location.hash = a.getAttribute('href');
+});
 function openTitle(t) {
   current = null;
   const meta = ALL_TITLES[t] || { award: false };
@@ -3286,8 +3318,6 @@ function openTitle(t) {
     </a></li>`;
   }).join('');
   const hist = titleHistoryHTML(t);
-  const others = Object.entries(ALL_TITLES).filter(([n]) => n !== t)
-    .sort((a, b) => a[1].award - b[1].award || b[1].holders - a[1].holders);
   detail.innerHTML = `
     <div class="panel">
       <div class="t-head t-big">
@@ -3301,8 +3331,7 @@ function openTitle(t) {
         <div data-thp="r"${hist ? ' hidden' : ''}>
         ${list.length ? `<ul class="rank ${meta.award ? 'aw' : ''}">${rows}</ul>` : '<div class="muted-note">Ні в кого в каталозі немає цього титулу.</div>'}
         <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі.</div></div>
-        ${others.length ? `<div class="d-h">Інші титули</div>
-          <div class="belts">${others.map(([n, m]) => `<a class="belt ${m.award ? 'aw' : ''} ${TITLE_IMAGES[n] ? 'has-img' : ''}" href="#t-${encodeURIComponent(n)}">${TITLE_IMAGES[n] ? beltImg(n, 'bimg') : (m.award ? '⭐ ' : '🏆 ')}${esc(n)}<b>${m.holders}</b></a>`).join('')}</div>` : ''}
+        ${otherTitlesHTML(t)}
       </div>
     </div>`;
   showOverlay();
@@ -3426,13 +3455,14 @@ function duelRow(r, a, b, same) {
     ${W < 0 ? `<div class="h2-nr">${r.who === '?' ? 'Результат невідомий' : 'Без переможця'}</div>` : ''}${foot ? `<div class="h2-f">${foot}</div>` : ''}</li>`;
 }
 const H2_SHOWN = 6;
+let cmpFresh = false;                          // порівняння відкрито з непереглянутого випуску: там може бути результат цього ж матчу — переможці під кнопкою
 function duelsHTML(a, b, open) {
   const L = duels(a, b), T = duels(a, b, true), one = L.filter(r => r.one), rest = L.filter(r => !r.one), n = w => one.filter(r => r.who === w).length, wa = n('a'), wb = n('b');
   const D = window.MATCH_DB, none = [a, b].filter(k => mdbPerson(k) == null), dr = one.filter(r => r.win === 4).length, un = n('?');
   const note = `<div class="h2-n">За нашими даними: телешоу й PLE WWE (з 1958 року), NXT, AEW, WCW, ECW і TNA, без хаус-шоу. Повна історія — до ${fmtDate(D.hist)}, далі дописуємо.</div>`;
   const head = '<div class="d-h">Матчі між собою</div>';
   if (!L.length && !T.length) return `${head}<div class="muted-note">${none.length ? `Не знайшли в базі матчів: ${esc(none.map(k => WRESTLERS[k].name).join(', '))}.` : 'На ТБ і PLE вони не билися між собою і не виступали в одній команді.'}</div>${note}`;
-  if (!open && (saved.noTitles || saved.noSpoilers)) return `${head}<div class="muted-note">Між собою: ${L.length} · В одній команді: ${T.length}</div><button type="button" class="chip h2-open">👁 Показати рахунок і переможців</button>`;
+  if (!open && (saved.noTitles || saved.noSpoilers || cmpFresh)) return `${head}<div class="muted-note">Між собою: ${L.length} · В одній команді: ${T.length}</div><button type="button" class="chip h2-open">👁 Показати рахунок і переможців</button>`;
   const list = (R, id, same) => `<ul class="h2-l" data-n="${id}">${R.map((r, i) => duelRow(r, a, b, same).replace('<li ', i >= H2_SHOWN ? '<li hidden ' : '<li ')).join('')}</ul>${R.length > H2_SHOWN ? `<button type="button" class="chip h2-all">Показати всі · ${R.length}</button>` : ''}`;
   return `${head}
     ${one.length ? `<div class="cmp-score h2-sc"><b class="${wa > wb ? 'lead' : ''}">${wa}</b><span>сам на сам${dr ? `<small>без переможця: ${dr}</small>` : ''}${un ? `<small>ще не вписано: ${un}</small>` : ''}</span><b class="${wb > wa ? 'lead' : ''}">${wb}</b></div>${list(one, 'one')}`
@@ -3645,6 +3675,91 @@ function cmpPickList(q, exclude) {
       <div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()], WRESTLERS[k].name)}</div><span>${esc(WRESTLERS[k].name)}</span></button>`).join('')
     || '<div class="muted-note">Нікого не знайдено</div>';
 }
+/* Спільне для порівняння двох і кількох */
+const CMP = (() => {
+  const times = n => n ? '×' + n : '—', tlink = t => `href="#t-${encodeURIComponent(t)}"`;
+  const sec = (h, body) => `<section class="cmp-s"><h3>${h}</h3>${body}</section>`;
+  const deb = w => { const y = w.debut ? yearsSince(w.debut) : null; return y == null ? '—' : y ? `${y} ${pYears(y)}` : '< року'; };
+  const old = w => { const y = ageOf(w); return y == null ? '—' : `${y} ${pYears(y)}${w.died ? ' †' : ''}`; };
+  const body2 = w => [w.height && w.height + ' см', w.weight && w.weight + ' кг'].filter(Boolean).map(x => `<span class="nw">${x}</span>`).join(' · ') || '—';
+  const home = w => { const id = Object.keys(CITY).find(c => fromCity(c, w)); return id ? esc(cityName(id)) : esc(placesOf(w).slice(0, 2).join(', ')) || '—'; };
+  return { times, tlink, sec, deb, old, body2, home };
+})();
+/* ---------- Порівняння 3–4 учасників матчу: #vs-А~Б~В[~Г] (26.12.2026) ----------
+   Ті самі показники й бали, що й для двох: бал — тому, хто сам має найбільше. У кожного своя колонка й колір (a–d), під числами — спільна шкала */
+function openCompareMany(K) {
+  current = null;
+  const W = K.map(k => WRESTLERS[k]), N = K.length, C = 'abcd', pts = K.map(() => 0), { times, tlink, sec, deb, old, body2, home } = CMP;
+  const best = X => { const V = X.filter(x => x != null), m = Math.max(...V); return V.length > 1 && V.filter(x => x === m).length === 1 ? X.indexOf(m) : -1; };
+  const win = X => { const i = best(X); if (i >= 0) pts[i]++; };
+  const row = (label, X, { tx = x => x ?? '—', cls = '', score = true, bar = true, sub } = {}) => {
+    if (score) win(X);
+    const m = Math.max(...X.map(x => x ?? -1)), one = best(X), sum = X.reduce((s, x) => s + (x || 0), 0);
+    return `<div class="cmp-r many ${cls}"><span class="cl">${label}</span><div class="cg">${X.map((x, i) => `<b class="cn ${C[i]}${one === i ? ' win' : x === m ? '' : ' off'}">${tx(x)}${sub ? `<small>${sub(i)}</small>` : ''}</b>`).join('')}</div>${bar && sum ? `<i class="cb" aria-hidden="true">${X.map((x, i) => x ? `<u class="${C[i]}${x === m ? '' : ' dim'}" style="flex:${x}"></u>` : '').join('')}</i>` : ''}</div>`;
+  };
+  let rows = `<div class="cmp-f">${[['Вік', old], ['Зріст, вага', body2], ['У WWE', deb], ['Звідки', home]].map(([l, f]) => `<div><span>${l}</span><div class="cg">${W.map(w => `<b>${f(w)}</b>`).join('')}</div></div>`).join('')}</div>`;
+
+  const T = W.map(w => w.titles || {}), all = T.map(o => Object.values(o).reduce((s, n) => s + n, 0)), keys = L => [...new Set(L.flatMap(o => Object.keys(o)))];
+  const G = K.map((k, i) => Object.fromEntries(titleFamilies(T[i], k).map(g => [g.f.id, g])));
+  keys(T).forEach(x => win(T.map(o => o[x] || 0)));
+  const fams = TITLE_FAMILIES.filter(f => G.some(g => g[f.id])).sort((x, y) => famRank(x.id) - famRank(y.id)).map(f => {
+    const L = G.map(g => Object.fromEntries(g[f.id] ? g[f.id].list : []));
+    return `<details class="cmp-d"><summary>${row(esc(f.name), G.map(g => g[f.id] ? g[f.id].n : 0), { score: false })}</summary>
+      <div class="cmp-in">${keys(L).sort((x, y) => (TITLE_ORDER[x] ?? 99) - (TITLE_ORDER[y] ?? 99)).map(x => row(`<a ${tlink(x)}>${beltIcon(x)}${esc(x)}</a>`, L.map(o => o[x] || 0), { tx: times, cls: 'sm', score: false })).join('')}</div></details>`; }).join('');
+  rows += sec('Чемпіонства', all.some(Boolean) ? row('Усього', all, { cls: 'big' }) + fams : '<div class="d-hint">Титулів у базі нема.</div>');
+
+  const A = W.map(w => w.awards || {}), an = keys(A);
+  if (an.length) rows += sec('Досягнення', an.map(x => row(`<a class="cmp-aw1" ${tlink(x)} title="${esc(x)}" aria-label="${esc(x)}"><span>${beltPic(x)}<i>${esc(x)}</i></span></a>`, A.map(o => o[x] || 0), { tx: times, bar: false, cls: 'aw' })).join(''));
+
+  const S = window.STATS;
+  if (!S) loadStats().then(() => { const x = $('h2many'); if (x && x.dataset.k === K.join('~')) openCompareMany(K); }).catch(() => {});
+  if (S && K.every(k => S[k])) {
+    const Y = K.map(k => new Set(S[k][4].map(r => r[0]))), years = [0, ...[...Y[0]].filter(y => Y.every(s => s.has(y))).sort((x, y) => y - x).slice(0, 3)];
+    const view = y => { const R = K.map(k => stSum(k, y, -1)), one = (l, o) => row(l, R.map(r => r[o] || r[o + 1] ? Math.round(r[o] / (r[o] + r[o + 1]) * 100) : null), { tx: p => p == null ? '—' : p + '%', sub: i => `<i class="w">${R[i][o]}</i> – <i class="l">${R[i][o + 1]}</i>` }); return one('Відсоток перемог', 0) + one('Сам на сам', 3); };
+    rows += sec('Статистика <small>ТБ і PLE</small>', `${years.length > 1 ? `<div class="cmp-y">${years.map((y, i) => `<button type="button" class="chip${i ? '' : ' active'}" data-cy="${y}">${y || 'Уся кар\'єра'}</button>`).join('')}</div>` : ''}${years.map((y, i) => `<div data-cyp="${y}"${i ? ' hidden' : ''}>${view(y)}</div>`).join('')}`);
+  }
+  const P = K.map(k => PEOPLE[k.toLowerCase()]), Q = P.map(countApps);
+  rows += sec('У каталозі', row('Матчів', Q.map(q => q.matches)) + row('Появ без матчу', Q.map(q => q.seen), { score: false }) + row('Випусків', Q.map(q => q.eps)));
+
+  const shared = P[0].apps.filter(x => K.every(k => x.tags.has(k.toLowerCase()))).sort((x, y) => byDate(y.v, x.v)), SH = 3;
+  const li = l => `<ul class="apps">${l.map(x => appRow(x, fmtDate(x.v.date), appText(x))).join('')}</ul>`, top = Math.max(...pts);
+  detail.innerHTML = `
+    <div class="panel cmp">
+      <div class="cmp-head on many" style="--n:${N}">
+        ${K.map((k, i) => `<a class="cmp-side ${C[i]}" href="#w-${esc(k)}"><div class="avatar">${avatarHTML(P[i], W[i].name)}</div><div class="cmp-nm">${esc(W[i].name)}</div><b class="${pts[i] === top ? 'top' : ''}" title="Балів за показниками">${pts[i]}</b></a>`).join('')}
+        <button class="close" aria-label="Закрити">×</button>
+      </div>
+      <div class="body" style="--n:${N}">
+        ${shared.length ? `<div class="d-h">Разом у випусках · ${shared.length}</div>${li(shared.slice(0, SH))}${shared.length > SH ? `<details class="more-l"><summary>Показати всі (ще ${shared.length - SH})</summary>${li(shared.slice(SH))}</details>` : ''}` : ''}
+        <section id="h2many" class="h2h" data-k="${esc(K.join('~'))}"><div class="d-h">Матчі між собою</div><div class="muted-note">Завантажую матчі…</div></section>
+        <div class="d-h">Показники</div>
+        <div class="d-hint">Числа під іменами вгорі — бали: по одному за кожен показник, де рестлер попереду всіх.</div>
+        <div class="cmp-t">${rows}</div>
+      </div>
+    </div>`;
+  showOverlay();
+  const put = h => { const x = $('h2many'); if (x && x.dataset.k === K.join('~')) x.innerHTML = `<div class="d-h">Матчі між собою</div>${h}`; };
+  loadMatchDB().then(() => put(`<div class="d-hint">Сам на сам на ТБ і PLE. Натисни на пару, щоб порівняти лише їх${cmpFresh ? '. Рахунок сховано: випуск ще не переглянуто' : ''}</div><div class="cmp-pairs">${K.flatMap((a, i) => K.slice(i + 1).map((b, j) => {
+    const L = duels(a, b).filter(r => r.one), n = w => L.filter(r => r.who === w).length, x = n('a'), y = n('b'), hide = saved.noTitles || saved.noSpoilers || cmpFresh;
+    return `<a href="#vs-${esc(a)}~${esc(b)}"><span class="${C[i]}">${esc(W[i].name)}</span><b>${!L.length ? 'не билися' : hide ? `${L.length} ${pMatch(L.length)}` : `${x} : ${y}`}</b><span class="${C[i + j + 1]}">${esc(WRESTLERS[b].name)}</span></a>`; })).join('')}</div>`))
+    .catch(() => put('<div class="muted-note">Не вдалося завантажити матчі. Перевір інтернет і відкрий порівняння ще раз.</div>'));
+}
+/* Значок ⚔ перед номером матчу: порівняння його учасників. Лише коли їх 2–4 (менеджери не рахуються) і хоч у двох є профіль.
+   S — сторони матчу (cardSides або plainSides) */
+const CMP_MAX = 4;
+function cmpIcon(S) {
+  const all = [...new Set(S.flat().map(x => WKEY[x.toLowerCase()] || x))], K = all.filter(k => WRESTLERS[k]);
+  if (S.length < 2 || all.length > CMP_MAX || K.length < 2 || all.some(k => GROUP_SET.has(k.toLowerCase()))) return '';
+  const no = all.filter(k => !WRESTLERS[k]).map(nameLabel);
+  return `<a class="cmp-m" href="#vs-${K.map(esc).join('~')}" title="Порівняти учасників матчу${no.length ? ` (без профілю: ${esc(no.join(', '))})` : ''}" aria-label="Порівняти учасників матчу">⚔</a>`;
+}
+const cardCmp = (s, v) => IS_MATCH.test(s) && !NOT_MATCH.test(s) && /\bvs\b|проти/i.test(s) ? cmpIcon(cardSides(s, v)) : '';
+// карди без хештегів («Титул — Orange Cassidy vs. Hangman Page»): назва матчу — до « — » чи «:», імена — за словником; когось не впізнали — без значка
+function plainCmp(s) {
+  if (/#[\p{L}]/u.test(s)) return cmpIcon(cardSides(s, { date: '' }));
+  const S = String(s).split(/\bvs\b\.?|\sпроти\s/i); S[0] = S[0].replace(/^.*(?:\s[—–]\s|:\s)/, '');
+  const L = S.map(uaKeys); return L.every(x => x.length) ? cmpIcon(L) : '';
+}
 function openCompare(a, b) {
   current = null;
   const A = WRESTLERS[a], B = WRESTLERS[b];
@@ -3667,12 +3782,7 @@ function openCompare(a, b) {
       const num = (v, txt, c, on) => `<b class="cn ${c}${on > 0 ? ' win' : on < 0 ? ' off' : ''}">${txt ?? v ?? '—'}</b>`;
       return `<div class="cmp-r ${cls}">${num(x, ta, 'a', s)}<div class="cm"><span class="cl">${label}</span>${has && sum ? `<i class="cb" aria-hidden="true">${x ? `<u class="a${s < 0 ? ' dim' : ''}" style="flex:${w}"></u>` : ''}${y ? `<u class="b${s > 0 ? ' dim' : ''}" style="flex:${100 - w}"></u>` : ''}</i>` : ''}</div>${num(y, tb, 'b', -s)}</div>`;
     };
-    const times = n => n ? '×' + n : '—', tlink = t => `href="#t-${encodeURIComponent(t)}"`;
-    const sec = (h, body) => `<section class="cmp-s"><h3>${h}</h3>${body}</section>`;
-    const deb = w => { const y = w.debut ? yearsSince(w.debut) : null; return y == null ? '—' : y ? `${y} ${pYears(y)}` : '< року'; };
-    const old = w => { const y = ageOf(w); return y == null ? '—' : `${y} ${pYears(y)}${w.died ? ' †' : ''}`; };
-    const body2 = w => [w.height && w.height + ' см', w.weight && w.weight + ' кг'].filter(Boolean).map(x => `<span class="nw">${x}</span>`).join(' · ') || '—';
-    const home = w => { const id = Object.keys(CITY).find(c => fromCity(c, w)); return id ? esc(cityName(id)) : esc(placesOf(w).slice(0, 2).join(', ')) || '—'; };
+    const { times, tlink, sec, deb, old, body2, home } = CMP;
     // тіло, вік і стаж — не заслуга: окремою карткою, без шкали й бала
     let rows = `<div class="cmp-f">${[['Вік', old], ['Зріст, вага', body2], ['У WWE', deb], ['Звідки', home]].map(([l, f]) => `<div><b>${f(A)}</b><span>${l}</span><b>${f(B)}</b></div>`).join('')}</div>`;
 
@@ -4764,6 +4874,7 @@ function closeAll() {
 function route() {
   const h = decodeURIComponent(location.hash);
   let m;
+  if (!/^#vs-/.test(h)) cmpFresh = false;
   if ((m = h.match(/^#v-(.+)$/))) {
     const v = VIDEOS.find(x => x._id === m[1]);
     if (v) { curPath = null; return openVideo(v); }
@@ -4788,7 +4899,9 @@ function route() {
   if (h === '#edit-sched') return isAdmin() ? openScheduleEditor() : openAdmin();
   if ((m = h.match(/^#edit-s-(.+)$/))) return isAdmin() ? openShowEditor(m[1]) : openAdmin();
   if ((m = h.match(/^#edit-w-(.+)$/))) return isAdmin() ? openWrestlerEditor(m[1]) : openAdmin();
+  if (current) cmpFresh = !isWatched(current);
   if ((m = h.match(/^#vs-([^~]*)~([^~]*)$/))) return openCompare(m[1], m[2]);
+  if ((m = h.match(/^#vs-([^~]+(?:~[^~]+){2,3})$/))) { const K = [...new Set(m[1].split('~'))].filter(k => WRESTLERS[k]); return K.length > 2 ? openCompareMany(K) : openCompare(K[0] || '', K[1] || ''); }
   if ((m = h.match(/^#t-(.+)$/))) {
     if (ALL_TITLES[m[1]]) return openTitle(m[1]);
   }
