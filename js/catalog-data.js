@@ -182,14 +182,72 @@ const TITLE_FAMILIES = [
 ];
 
 
+/* Фото за роками: posters/wrestlers/<Ключ>-<рік>.webp. У профілі — кнопки з роками; біля чемпіонства — найближче до дати перемоги (photoAt в app.js).
+   Поле photo рестлера — головне фото; порожнє — головним стає найновіше з цих. */
+const PHOTO_YEARS = {
+  Akio: [2005],
+  Albert: [2000, 2012],
+  AmyWeber: [2005],
+  BigShow: [2005],
+  ChrisBenoit: [2005],
+  ChrisJericho: [2005],
+  ChristianCage: [2005],
+  Chyna: [1998],
+  EddieGuerrero: [2004],
+  Edge: [2005],
+  GeneSnitsky: [2005],
+  JohnBradshawLayfield: [2005],
+  JohnCena: [2003, 2004, 2008],
+  Kane: [1998],
+  Mabel: [2005],
+  Maven: [2005],
+  MuhammadHassan: [2005],
+  OrlandoJordan: [2005],
+  PaulLondon: [2005],
+  RandyOrton: [2005],
+  ReneDupree: [2005],
+  Rhyno: [2004],
+  RoadDogg: [1998],
+  RobertConway: [2005],
+  Rosey: [2001, 2005],
+  ShannonMoore: [2005],
+  ShawnMichaels: [1997],
+  SheltonBenjamin: [2005],
+  SpikeDudley: [2004],
+  SteveAustin: [1998],
+  Tajiri: [2005],
+  TheRock: [1998],
+  TripleH: [1998, 2002],
+  Umaga: [2001],
+  Undertaker: [1998, 2007],
+  XPac: [1998],
+};
+/* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
+const PHOTO_SWAP = {
+  "https://i.namu.wiki/i/UhxxuRXC5ZEGJGieggdobniNVV6qm_KzUNI3BaYXp6VzckHJqiBU87p7HacDcQyLAqNQFTOXTcAUxRzriXYhng.webp": "posters/wrestlers/OwenHart.webp",
+};
 const EXTRA_PHOTOS = {
+  Abadon: "posters/wrestlers/Abadon.webp",
   AbismoNegro: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/Abismo_Negro_PROFILE.png",
+  Abyss: "posters/wrestlers/Abyss.webp",
+  AceRomero: "posters/wrestlers/AceRomero.webp",
   AdamPearce: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2024/03/Adam_Pearce_PROFILE--b0602ea0b8fcf140d566010cfc7f9d42.png",
+  AdamRose: "posters/wrestlers/AdamRose.webp",
+  AdrianaRizzo: "posters/wrestlers/AdrianaRizzo.webp",
   AeroStar: "posters/wrestlers/AeroStar.webp",
+  AjaKong: "posters/wrestlers/AjaKong.webp",
+  AlexRiley: "posters/wrestlers/AlexRiley-2011.webp",
   AliciaTaylor: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/ALICIA_TAYLOR_04132026sb_0013_Profile_0.png",
+  AllieKatch: "posters/wrestlers/AllieKatch.webp",
   AndreaBazarte: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/Andrea_Bazarte_PROFILE.png",
+  AnthonyHenry: "posters/wrestlers/AnthonyHenry.webp",
   Argenis: "posters/wrestlers/Argenis.webp",
+  AriannaGrace: "posters/wrestlers/AriannaGrace.webp",
   Atlantis: "posters/wrestlers/Atlantis.webp",
+  AtlantisJr: "posters/wrestlers/AtlantisJr.webp",
+  Ava: "posters/wrestlers/Ava.webp",
+  AvaEverett: "posters/wrestlers/AvaEverett.webp",
+  AwesomeKong: "posters/wrestlers/AwesomeKong.webp",
   ByronSaxton: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/BYRON_SAXTON_07272026sb_0021_Profile.png",
   CandiceLeRae: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/08/Candice_06122026MM_24123_Profile.png",
   CathyKelley: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/Cathy_Kelly_PROFILE.png",
@@ -492,7 +550,7 @@ const WRESTLERS = {
   },
   AdrianAdonis: {
     name: "Adrian Adonis",
-    photo: "",
+    photo: "posters/wrestlers/AdrianAdonis.webp",
     born: "1953-09-15",
     height: 180,
     weight: 135,
@@ -519,7 +577,7 @@ const WRESTLERS = {
   },
   AhmedJohnson: {
     name: "Ahmed Johnson",
-    photo: "",
+    photo: "posters/wrestlers/AhmedJohnson.webp",
     born: "1963-06-06",
     height: 193,
     weight: 137,
@@ -932,7 +990,7 @@ const WRESTLERS = {
   },
   ArnAnderson: {
     name: "Arn Anderson",
-    photo: "",
+    photo: "posters/wrestlers/ArnAnderson.webp",
     born: "1958-09-20",
     height: 183,
     weight: 114,
@@ -960,7 +1018,7 @@ const WRESTLERS = {
   },
   AshanteAdonis: {
     name: "Ashante Adonis",
-    photo: "",
+    photo: "posters/wrestlers/AshanteAdonis.webp",
     born: "1992-11-23",
     height: 178,
     weight: 98,
@@ -1011,7 +1069,7 @@ const WRESTLERS = {
   },
   Ax: {
     name: "Ax",
-    photo: "",
+    photo: "posters/wrestlers/Ax.webp",
     born: "1947-12-27",
     height: 191,
     weight: 132,
@@ -1039,6 +1097,7 @@ const WRESTLERS = {
   },
   AxlRotten: {
     name: "Axl Rotten",
+    photo: "posters/wrestlers/AxlRotten.webp",
     born: "1971-04-21",
     height: 188,
     weight: 126,
@@ -2367,7 +2426,7 @@ const WRESTLERS = {
   },
   ChrisMasters: {
     name: "Chris Masters",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/rd-talent/Profile/Chris_Masters_pro.png",
+    photo: "posters/wrestlers/ChrisMasters.webp",
     born: "1983-01-08",
     height: 193,
     weight: 120,
@@ -2918,7 +2977,7 @@ const WRESTLERS = {
   },
   DougBasham: {
     name: "Doug Basham",
-    photo: "",
+    photo: "posters/wrestlers/DougBasham.webp",
     born: "1971-05-12",
     height: 188,
     weight: 111,
@@ -4175,7 +4234,7 @@ const WRESTLERS = {
   },
   Heidenreich: {
     name: "Heidenreich",
-    photo: "",
+    photo: "posters/wrestlers/Heidenreich.webp",
     born: "1969-06-28",
     height: 201,
     weight: 129,
@@ -6700,7 +6759,7 @@ const WRESTLERS = {
   },
   MarkJindrak: {
     name: "Mark Jindrak",
-    photo: "",
+    photo: "posters/wrestlers/MarkJindrak.webp",
     born: "1977-06-26",
     height: 198,
     weight: 115,
@@ -7658,7 +7717,7 @@ const WRESTLERS = {
   },
   Nunzio: {
     name: "Nunzio",
-    photo: "",
+    photo: "posters/wrestlers/Nunzio.webp",
     born: "1972-03-12",
     height: 170,
     weight: 77,
@@ -7791,7 +7850,7 @@ const WRESTLERS = {
   },
   OwenHart: {
     name: "Owen Hart",
-    photo: "",
+    photo: "posters/wrestlers/OwenHart.webp",
     born: "1965-05-07",
     height: 178,
     weight: 103,
@@ -8747,7 +8806,7 @@ const WRESTLERS = {
   },
   RonSimmons: {
     name: "Ron Simmons",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ron_Simmons_pro.png",
+    photo: "posters/wrestlers/RonSimmons.webp",
     born: "1958-05-15",
     height: 185,
     weight: 125,
@@ -9326,7 +9385,7 @@ const WRESTLERS = {
   },
   SimonDean: {
     name: "Simon Dean",
-    photo: "",
+    photo: "posters/wrestlers/SimonDean.webp",
     born: "1972-06-05",
     height: 178,
     weight: 95,
@@ -9397,7 +9456,7 @@ const WRESTLERS = {
   },
   Smash: {
     name: "Smash",
-    photo: "",
+    photo: "posters/wrestlers/Smash.webp",
     born: "1959-10-06",
     height: 188,
     weight: 132,
@@ -9767,7 +9826,7 @@ const WRESTLERS = {
   },
   SylvainGrenier: {
     name: "Sylvain Grenier",
-    photo: "",
+    photo: "posters/wrestlers/SylvainGrenier.webp",
     born: "1977-03-26",
     height: 183,
     weight: 113,
@@ -10719,7 +10778,7 @@ const WRESTLERS = {
   },
   TysonTomko: {
     name: "Tyson Tomko",
-    photo: "",
+    photo: "posters/wrestlers/TysonTomko.webp",
     born: "1976-03-23",
     height: 198,
     weight: 125,

@@ -1911,11 +1911,40 @@ function brandBg(p) {
   return `${SHADE}, repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px), linear-gradient(135deg,${a.c[0]} 0%,${a.c[1]} 50%,${b.c[1]} 50%,${b.c[0]} 100%)`;
 }
 const EXTRA_LOW = {}; for (const k in EXTRA_PHOTOS) EXTRA_LOW[k.toLowerCase()] = EXTRA_PHOTOS[k];
-function avatarHTML(p, name) {
+/* Кілька фото рестлера (PHOTO_YEARS): роки — середина року, головне без року — сьогодні або день смерті */
+const CUT_RE = /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i;   // фото без фону
+for (const k in PHOTO_YEARS) { const w = WRESTLERS[k]; if (w && !w.photo) w.photo = yearPhoto(k, Math.max(...PHOTO_YEARS[k])); }
+for (const k in WRESTLERS) { const n = PHOTO_SWAP[WRESTLERS[k].photo]; if (n) WRESTLERS[k].photo = n; }
+function yearPhoto(k, y) { return `posters/wrestlers/${k}-${y}.webp`; }
+function photosOf(k) {
+  const w = WRESTLERS[k]; if (!w) return [];
+  const L = (PHOTO_YEARS[k] || []).map(y => ({ src: yearPhoto(k, y), y, d: `${y}-07-01` }));
+  if (w.photo && !L.some(x => x.src === w.photo)) L.push({ src: w.photo, y: 0, d: w.died || new Date().toISOString().slice(0, 10) });
+  return L;
+}
+/* Фото, найближче до дати (коли виграно титул); однаково близькі — раніше */
+function photoAt(k, d) {
+  const L = photosOf(k); if (L.length < 2 || !d) return (WRESTLERS[k] || {}).photo || '';
+  const far = x => Math.abs(new Date(x.d) - new Date(d));
+  return L.reduce((a, b) => far(b) < far(a) ? b : a).src;
+}
+const photoYearsHTML = k => { const L = photosOf(k); if (L.length < 2) return '';
+  const cur = WRESTLERS[k].photo;
+  return `<div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || 'Головне'}</button>`).join('')}</div>`; };
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-wphoto]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+  const box = b.closest('.wp').querySelector('.wp-photo'), p = PEOPLE[box.dataset.low], src = b.dataset.wphoto;
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const put = () => { if (b.getAttribute('aria-pressed') !== 'true') return;   // встигли натиснути інший рік
+    const old = box.firstElementChild, t = document.createElement('div'); t.innerHTML = avatarHTML(p, nameLabel(p.raw), src);
+    const nw = t.firstElementChild; nw.classList.add('wp-swap'); old.replaceWith(nw); };
+  const im = new Image(); im.referrerPolicy = 'no-referrer'; im.onload = im.onerror = put; im.src = src;
+});
+function avatarHTML(p, name, src) {
   const w = WRESTLERS[WKEY[p.low]];
   const bg = brandBg(p);
   const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
-  const photo = (w && w.photo) || EXTRA_LOW[p.low];
+  const photo = src || (w && w.photo) || EXTRA_LOW[p.low];
   if (photo) return `<div class="photo-bg" style="background:${bg}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb" ></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
   return ini;
 }
@@ -2853,7 +2882,8 @@ function openWrestler(p) {
   detail.innerHTML = `
     <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}">
       <div class="wp${rel ? relN <= 2 ? ' has-rel' : ' many-rel' : ''}">
-        <div class="wp-photo">${avatarHTML(p, name)}</div>
+        <div class="wp-photo" data-low="${esc(p.low)}">${avatarHTML(p, name)}</div>
+        ${photoYearsHTML(WKEY[p.low])}
         <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
         <div class="wp-mid"><div class="wp-info">${facts}</div>${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}${rel && relN <= 2 ? `<div class="wp-rel">${rel}</div>` : ''}</div>
         ${brandHTML}
@@ -2986,7 +3016,7 @@ function titleHistoryHTML(t) {
     if (r.gap) return `<li class="th-gap"><span>${r.gap === 'wwe' ? 'Далі — титул WWE' : r.gap === 'end' ? 'Титул скасовано' : 'Титул вакантний'}</span><small>${fmtDate(r.d)}${r.gap === 'vac' && r.days ? ` · ${r.days} ${pDays(r.days)}` : ''}</small></li>`;
     const w0 = r.who[0], p = w0.k && PEOPLE[w0.k.toLowerCase()];
     const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
-    return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm)}</div>
+    return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm, w0.k && photoAt(w0.k, r.d))}</div>
       <div class="th-b"><div class="nm">${names(r)}</div><small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
       <div class="th-d"><b>${dn(r)}</b>${r.now ? '<small>зараз</small>' : ''}${watchLink(reignEpisode(t, r))}</div></li>`;
   };
@@ -3091,7 +3121,7 @@ const HOME_CHAMPS = ['WWE Championship', 'World Heavyweight Championship', "WWE 
   'AEW World Championship', "AEW Women's Championship", 'AEW TNT Championship', 'NXT Championship', "NXT Women's Championship"];   // лише головні титули, у такому порядку
 function champTile(t) {
   const all = titleReigns(t), r = all && all[all.length - 1]; if (!r || r.gap === 'end') return '';
-  const hid = saved.noTitles, who = hid ? [] : r.who || [], photo = w => (WRESTLERS[w.k] || {}).photo || '', cut = w => /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i.test(photo(w));
+  const hid = saved.noTitles, who = hid ? [] : r.who || [], photo = w => photoAt(w.k, r.d), cut = w => CUT_RE.test(photo(w));
   const ph = who.map(w => { const ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
     return `<span class="ch-ph${cut(w) ? '' : ' solid'}">${photo(w) ? `<img src="${esc(photo(w))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</span>`; }).join('');
   const nms = who.map(w => who.length > 2 ? w.nm.split(' ').pop() : w.nm), nm = nms.length > 1 ? nms.slice(0, -1).join(', ') + ' & ' + nms[nms.length - 1] : nms[0] || (hid ? 'Сховано' : 'Вакантний');
@@ -3121,8 +3151,8 @@ const CHAMP_UA = {
   'TNA World Tag Team Championship': 'Командні чемпіони TNA', 'TNA Knockouts World Tag Team Championship': 'Командні чемпіонки TNA',
 };
 function champPoster(t, r) {
-  const hid = saved.noTitles, who = hid ? [] : r.who || [], belt = TITLE_IMAGES[t], cut = w => /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i.test((WRESTLERS[w.k] || {}).photo || '');
-  const ph = who.map(w => { const u = (WRESTLERS[w.k] || {}).photo || '', ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
+  const hid = saved.noTitles, who = hid ? [] : r.who || [], belt = TITLE_IMAGES[t], cut = w => CUT_RE.test(photoAt(w.k, r.d));
+  const ph = who.map(w => { const u = photoAt(w.k, r.d), ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
     return `<a class="ch-ph${cut(w) ? '' : ' solid'}" href="${w.k ? '#w-' + esc(w.k) : '#t-' + encodeURIComponent(t)}" tabindex="-1" aria-hidden="true">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</a>`; }).join('');
   const nm = who.length ? who.map(w => w.k ? `<a class="ch-w" href="#w-${esc(w.k)}">${esc(w.nm)}</a>` : `<span class="ch-w">${esc(w.nm)}</span>`).reduce((a, x, i) => a + (i === who.length - 1 ? ' <i>&amp;</i> ' : ', ') + x) : `<span class="ch-vac">${hid ? 'Чемпіона сховано' : 'Титул вакантний'}</span>`;
   return `<div class="ch-c ch-p${who.length > 1 ? (who.length === 2 && who.every(cut) ? ' two' : ' cols') + (who.length > 2 ? ' tri' : '') : ''}">
@@ -4563,7 +4593,7 @@ function renderRatings() {
       <ul class="k-list">${list.map(r => { const i = t.top.indexOf(r), k = r[1], p = k && PEOPLE[k.toLowerCase()], hl = k && k === kYHl;
         const nm = k && p ? `<a class="name" href="#w-${esc(k)}">${esc(r[0])}</a>` : esc(r[0]);
         return `<li class="${i < 3 ? 'top' + (i + 1) : ''}${hl ? ' k-hl' : ''}" ${hl ? 'id="kYoungHl"' : ''}><span class="k-pos">${medalOf(i + 1)}</span>
-          <div class="k-who"><div class="k-av">${p ? avatarHTML(p, r[0]) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(r[0]))}</div>`}</div><div><div class="k-nm">${nm}</div><div class="k-sub">чемпіон${t.fem ? 'ка' : ''} з ${fmtDate(r[3])} · нар. ${fmtDate(r[2])}</div></div></div>
+          <div class="k-who"><div class="k-av">${p ? avatarHTML(p, r[0], photoAt(k, r[3])) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(r[0]))}</div>`}</div><div><div class="k-nm">${nm}</div><div class="k-sub">чемпіон${t.fem ? 'ка' : ''} з ${fmtDate(r[3])} · нар. ${fmtDate(r[2])}</div></div></div>
           <span class="k-cnt">${ydShort(r[4], r[5])}</span></li>`; }).join('') || '<li class="k-empty">Нікого не знайдено</li>'}</ul></section>`;
   } else if (kSec === 'types') {
     if (!window.TYPE_DB) loadTypes().then(() => { if (tab === 'ratings' && kSec === 'types') renderRatings(); }).catch(() => {});
