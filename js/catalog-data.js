@@ -222,6 +222,8 @@ const PHOTO_YEARS = {
   Albert: [2000, 2012],
   AmyWeber: [2005],
   BigShow: [2005],
+  BrockLesnar: [2009],
+  BullBuchanan: [1998],
   ChrisBenoit: [2005],
   ChrisJericho: [2005],
   ChristianCage: [2005],
@@ -233,6 +235,7 @@ const PHOTO_YEARS = {
   JohnCena: [2003, 2004, 2008],
   Kane: [1998],
   Mabel: [2005],
+  MattMorgan: [2005],
   Maven: [2005],
   MuhammadHassan: [2005],
   OrlandoJordan: [2005],
@@ -281,6 +284,10 @@ const EXTRA_PHOTOS = {
   Ava: "posters/wrestlers/Ava.webp",
   AvaEverett: "posters/wrestlers/AvaEverett.webp",
   AwesomeKong: "posters/wrestlers/AwesomeKong.webp",
+  B3CCA: "posters/wrestlers/B3CCA.webp",
+  BadDudeTito: "posters/wrestlers/BadDudeTito.webp",
+  Bael: "posters/wrestlers/Bael.webp",
+  BillieStarkz: "posters/wrestlers/BillieStarkz.webp",
   ByronSaxton: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/BYRON_SAXTON_07272026sb_0021_Profile.png",
   CandiceLeRae: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/08/Candice_06122026MM_24123_Profile.png",
   CathyKelley: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/05/Cathy_Kelly_PROFILE.png",
@@ -292,6 +299,7 @@ const EXTRA_PHOTOS = {
   ElCarnicero: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/10/elcarnicero_PROFILE.png",
   EliKnight: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/02/Eli-Knight_12172025MP_0068_Profile.png",
   Galeno: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/galeno_PROFILE.png",
+  Headbangers: "posters/wrestlers/Headbangers.webp",
   JackieRedmond: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2023/07/Jackie_Redmon_PROFILE--5f7185fa4b3948cad626ccc776d75aec.png",
   JaidaParker: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/12/jaida_PROFILE.png",
   JoaquinWilde: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/07/Joaquin_Wilde_PROFILE.png",
@@ -838,7 +846,7 @@ const WRESTLERS = {
   },
   AlSnow: {
     name: "Al Snow",
-    photo: "",
+    photo: "posters/wrestlers/AlSnow.webp",
     born: "1963-07-18",
     height: 185,
     weight: 107,
@@ -1156,6 +1164,7 @@ const WRESTLERS = {
   },
   BallsMahoney: {
     name: "Balls Mahoney",
+    photo: "posters/wrestlers/BallsMahoney.webp",
     born: "1972-04-11",
     height: 188,
     weight: 138,
@@ -1179,7 +1188,7 @@ const WRESTLERS = {
   },
   BartGunn: {
     name: "Bart Gunn",
-    photo: "",
+    photo: "posters/wrestlers/BartGunn.webp",
     born: "1965-12-27",
     height: 193,
     weight: 125,
@@ -1191,7 +1200,7 @@ const WRESTLERS = {
   },
   BerthaFaye: {
     name: "Bertha Faye",
-    photo: "",
+    photo: "posters/wrestlers/BerthaFaye.webp",
     born: "1961-02-21",
     height: 170,
     weight: 118,
@@ -1273,7 +1282,7 @@ const WRESTLERS = {
   },
   BarryWindham: {
     name: "Barry Windham",
-    photo: "",
+    photo: "posters/wrestlers/BarryWindham.webp",
     born: "1960-07-04",
     height: 196,
     weight: 126,
@@ -1415,6 +1424,7 @@ const WRESTLERS = {
   },
   BigGuido: {
     name: "Big Guido",
+    photo: "posters/wrestlers/BigGuido.webp",
     height: 206,
     weight: 272,
     from: "The Bronx, New York, USA",
@@ -1515,7 +1525,7 @@ const WRESTLERS = {
   },
   BillyWhiteWolf: {
     name: "Billy White Wolf",
-    photo: "",
+    photo: "posters/wrestlers/BillyWhiteWolf.webp",
     born: "1939-03-01",
     height: 183,
     weight: 111,
@@ -1536,7 +1546,7 @@ const WRESTLERS = {
   },
   BlackjackLanza: {
     name: "Blackjack Lanza",
-    photo: "",
+    photo: "posters/wrestlers/BlackjackLanza.webp",
     born: "1935-10-14",
     height: 195,
     weight: 115,
@@ -1551,7 +1561,7 @@ const WRESTLERS = {
   },
   BlackjackMulligan: {
     name: "Blackjack Mulligan",
-    photo: "",
+    photo: "posters/wrestlers/BlackjackMulligan.webp",
     born: "1941-11-25",
     height: 198,
     weight: 157,
@@ -1816,7 +1826,7 @@ const WRESTLERS = {
   },
   BrianChristopher: {
     name: "Brian Christopher",
-    photo: "",
+    photo: "posters/wrestlers/BrianChristopher.webp",
     born: "1972-01-10",
     height: 178,
     weight: 97,
@@ -2297,7 +2307,7 @@ const WRESTLERS = {
   },
   Chainz: {
     name: "Chainz",
-    photo: "",
+    photo: "posters/wrestlers/Chainz.webp",
     born: "1966-11-26",
     height: 201,
     weight: 130,
@@ -2333,7 +2343,7 @@ const WRESTLERS = {
   },
   CharlieHaas: {
     name: "Charlie Haas",
-    photo: "",
+    photo: "posters/wrestlers/CharlieHaas.webp",
     born: "1972-03-27",
     height: 188,
     weight: 113,
@@ -2361,7 +2371,7 @@ const WRESTLERS = {
   },
   ChavoGuerrero: {
     name: "Chavo Guerrero",
-    photo: "",
+    photo: "posters/wrestlers/ChavoGuerrero.webp",
     born: "1970-10-20",
     height: 175,
     weight: 98,
@@ -2775,7 +2785,7 @@ const WRESTLERS = {
   },
   DanielPuder: {
     name: "Daniel Puder",
-    photo: "",
+    photo: "posters/wrestlers/DanielPuder.webp",
     born: "1981-10-09",
     height: 190,
     weight: 107,
@@ -2786,7 +2796,7 @@ const WRESTLERS = {
   },
   DannyBasham: {
     name: "Danny Basham",
-    photo: "",
+    photo: "posters/wrestlers/DannyBasham.webp",
     born: "1977-10-03",
     height: 190,
     weight: 113,
@@ -2807,7 +2817,7 @@ const WRESTLERS = {
   },
   DanSevern: {
     name: "Dan Severn",
-    photo: "",
+    photo: "posters/wrestlers/DanSevern.webp",
     born: "1958-06-08",
     height: 188,
     weight: 113,
@@ -2841,7 +2851,7 @@ const WRESTLERS = {
   },
   DarrenDrozdov: {
     name: "Darren Drozdov",
-    photo: "",
+    photo: "posters/wrestlers/DarrenDrozdov.webp",
     born: "1969-04-07",
     height: 193,
     weight: 122,
@@ -2943,7 +2953,7 @@ const WRESTLERS = {
   },
   DickTogo: {
     name: "Dick Togo",
-    photo: "",
+    photo: "posters/wrestlers/DickTogo.webp",
     born: "1969-08-17",
     height: 170,
     weight: 90,
@@ -2975,7 +2985,7 @@ const WRESTLERS = {
   },
   DLoBrown: {
     name: "D'Lo Brown",
-    photo: "",
+    photo: "posters/wrestlers/DLoBrown.webp",
     born: "1970-10-22",
     height: 191,
     weight: 120,
@@ -3022,7 +3032,7 @@ const WRESTLERS = {
   },
   Drago: {
     name: "Drago",
-    photo: "",
+    photo: "posters/wrestlers/Drago.webp",
     born: "1975-07-23",
     height: 174,
     weight: 79,
@@ -3625,6 +3635,7 @@ const WRESTLERS = {
   },
   ElPantera: {
     name: "El Pantera",
+    photo: "posters/wrestlers/ElPantera.webp",
     born: "1964-02-03",
     height: 171,
     weight: 85,
@@ -3747,6 +3758,7 @@ const WRESTLERS = {
   },
   EssaRios: {
     name: "Essa Rios",
+    photo: "posters/wrestlers/EssaRios.webp",
     born: "1977-12-10",
     height: 178,
     weight: 98,
@@ -3772,7 +3784,7 @@ const WRESTLERS = {
   },
   Eugene: {
     name: "Eugene",
-    photo: "",
+    photo: "posters/wrestlers/Eugene.webp",
     born: "1975-12-17",
     height: 180,
     weight: 107,
@@ -3861,7 +3873,7 @@ const WRESTLERS = {
   },
   FrankieKazarian: {
     name: "Frankie Kazarian",
-    photo: "",
+    photo: "posters/wrestlers/FrankieKazarian.webp",
     born: "1977-08-04",
     height: 185,
     weight: 100,
@@ -3898,7 +3910,7 @@ const WRESTLERS = {
   },
   Funaki: {
     name: "Funaki",
-    photo: "",
+    photo: "posters/wrestlers/Funaki.webp",
     born: "1968-08-24",
     height: 170,
     weight: 82,
@@ -3922,7 +3934,7 @@ const WRESTLERS = {
   },
   GailKim: {
     name: "Gail Kim",
-    photo: "",
+    photo: "posters/wrestlers/GailKim.webp",
     born: "1977-02-20",
     height: 163,
     weight: 55,
@@ -4279,7 +4291,7 @@ const WRESTLERS = {
   },
   HenryOGodwinn: {
     name: "Henry O. Godwinn",
-    photo: "",
+    photo: "posters/wrestlers/HenryOGodwinn.webp",
     born: "1964-03-16",
     height: 193,
     weight: 133,
@@ -4313,6 +4325,7 @@ const WRESTLERS = {
   },
   Hiroko: {
     name: "Hiroko",
+    photo: "posters/wrestlers/Hiroko.webp",
     born: "1975-02-14",
     height: 157,
     weight: 50,
@@ -4452,7 +4465,7 @@ const WRESTLERS = {
   },
   Ivelisse: {
     name: "Ivelisse",
-    photo: "",
+    photo: "posters/wrestlers/Ivelisse.webp",
     born: "1988-09-21",
     height: 163,
     weight: 54,
@@ -4531,7 +4544,7 @@ const WRESTLERS = {
   },
   JackieGayda: {
     name: "Jackie Gayda",
-    photo: "",
+    photo: "posters/wrestlers/JackieGayda.webp",
     born: "1981-11-03",
     height: 170,
     weight: 60,
@@ -4637,7 +4650,7 @@ const WRESTLERS = {
   },
   JacquesRougeau: {
     name: "Jacques Rougeau",
-    photo: "",
+    photo: "posters/wrestlers/JacquesRougeau.webp",
     born: "1960-06-13",
     height: 185,
     weight: 109,
@@ -4869,6 +4882,7 @@ const WRESTLERS = {
   },
   JesusCastillo: {
     name: "Jesus Castillo",
+    photo: "posters/wrestlers/JesusCastillo.webp",
     born: "1962-07-15",
     height: 178,
     weight: 98,
@@ -5332,7 +5346,7 @@ const WRESTLERS = {
   },
   JohnnyValiant: {
     name: "Johnny Valiant",
-    photo: "",
+    photo: "posters/wrestlers/JohnnyValiant.webp",
     born: "1946-11-25",
     height: 185,
     weight: 109,
@@ -5406,7 +5420,7 @@ const WRESTLERS = {
   },
   JoseEstrada: {
     name: "Jose Estrada",
-    photo: "",
+    photo: "posters/wrestlers/JoseEstrada.webp",
     born: "1973-08-25",
     height: 183,
     weight: 122,
@@ -5449,6 +5463,7 @@ const WRESTLERS = {
   },
   JoyGiovanni: {
     name: "Joy Giovanni",
+    photo: "posters/wrestlers/JoyGiovanni.webp",
     born: "1978-01-20",
     height: 163,
     weight: 57,
@@ -5849,7 +5864,7 @@ const WRESTLERS = {
   },
   KenzoSuzuki: {
     name: "Kenzo Suzuki",
-    photo: "",
+    photo: "posters/wrestlers/KenzoSuzuki.webp",
     born: "1974-07-25",
     height: 191,
     weight: 118,
@@ -5876,6 +5891,7 @@ const WRESTLERS = {
   },
   KevinKelly: {
     name: "Kevin Kelly",
+    photo: "posters/wrestlers/KevinKelly.webp",
     born: "1967-05-09",
     height: 178,
     weight: 109,
@@ -5937,7 +5953,7 @@ const WRESTLERS = {
   },
   KevinVonErich: {
     name: "Kevin Von Erich",
-    photo: "",
+    photo: "posters/wrestlers/KevinVonErich.webp",
     born: "1957-05-15",
     height: 188,
     weight: 107,
@@ -5951,7 +5967,7 @@ const WRESTLERS = {
   },
   KhosrowDaivari: {
     name: "Daivari",
-    photo: "",
+    photo: "posters/wrestlers/KhosrowDaivari.webp",
     born: "1984-04-30",
     height: 178,
     weight: 86,
@@ -6134,7 +6150,7 @@ const WRESTLERS = {
   },
   Kurrgan: {
     name: "Kurrgan",
-    photo: "",
+    photo: "posters/wrestlers/Kurrgan.webp",
     born: "1969-10-26",
     height: 213,
     weight: 159,
@@ -6319,7 +6335,7 @@ const WRESTLERS = {
   },
   LeilaniKai: {
     name: "Leilani Kai",
-    photo: "",
+    photo: "posters/wrestlers/LeilaniKai.webp",
     born: "1960-01-23",
     height: 170,
     weight: 73,
@@ -6414,6 +6430,7 @@ const WRESTLERS = {
   },
   LindaMcMahon: {
     name: "Linda McMahon",
+    photo: "posters/wrestlers/LindaMcMahon.webp",
     born: "1948-10-04",
     from: "New Bern, North Carolina, USA",
     updated: "2026-12-24",
@@ -6571,6 +6588,7 @@ const WRESTLERS = {
   },
   LunaVachon: {
     name: "Luna Vachon",
+    photo: "posters/wrestlers/LunaVachon.webp",
     born: "1962-01-12",
     height: 168,
     from: "Atlanta, Georgia, USA",
@@ -6582,7 +6600,7 @@ const WRESTLERS = {
   },
   LutherReigns: {
     name: "Luther Reigns",
-    photo: "",
+    photo: "posters/wrestlers/LutherReigns.webp",
     born: "1971-09-22",
     height: 196,
     weight: 129,
@@ -6917,7 +6935,7 @@ const WRESTLERS = {
   },
   MattMorgan: {
     name: "Matt Morgan",
-    photo: "",
+    photo: "posters/wrestlers/MattMorgan.webp",
     born: "1976-09-10",
     height: 213,
     weight: 136,
@@ -6964,7 +6982,7 @@ const WRESTLERS = {
   },
   MaxCaster: {
     name: "Max Caster",
-    photo: "",
+    photo: "posters/wrestlers/MaxCaster.webp",
     born: "1989-07-31",
     height: 185,
     weight: 104,
@@ -7035,6 +7053,7 @@ const WRESTLERS = {
   },
   MensTeioh: {
     name: "Men's Teioh",
+    photo: "posters/wrestlers/MensTeioh.webp",
     born: "1966-12-16",
     weight: 82,
     from: "Shinjuku, Tokyo, Japan",
@@ -7136,7 +7155,7 @@ const WRESTLERS = {
   },
   Mideon: {
     name: "Mideon",
-    photo: "",
+    photo: "posters/wrestlers/Mideon.webp",
     born: "1968-12-26",
     height: 190,
     weight: 131,
@@ -7148,6 +7167,7 @@ const WRESTLERS = {
   },
   MiguelPerez: {
     name: "Miguel Perez Jr.",
+    photo: "posters/wrestlers/MiguelPerez.webp",
     born: "1966-04-22",
     height: 185,
     weight: 104,
@@ -7264,7 +7284,7 @@ const WRESTLERS = {
   },
   MilMuertes: {
     name: "Mil Muertes",
-    photo: "",
+    photo: "posters/wrestlers/MilMuertes.webp",
     born: "1975-05-25",
     height: 185,
     weight: 111,
@@ -7396,7 +7416,7 @@ const WRESTLERS = {
   },
   Mosh: {
     name: "Mosh",
-    photo: "",
+    photo: "posters/wrestlers/Mosh.webp",
     born: "1971-05-28",
     height: 188,
     weight: 110,
@@ -8116,7 +8136,7 @@ const WRESTLERS = {
   },
   Pierre: {
     name: "Pierre",
-    photo: "",
+    photo: "posters/wrestlers/Pierre.webp",
     born: "1967-12-30",
     height: 185,
     weight: 136,
@@ -8593,7 +8613,7 @@ const WRESTLERS = {
   },
   RickyMorton: {
     name: "Ricky Morton",
-    photo: "",
+    photo: "posters/wrestlers/RickyMorton.webp",
     born: "1956-09-21",
     height: 180,
     weight: 103,
@@ -8707,7 +8727,7 @@ const WRESTLERS = {
   },
   RoadWarriorAnimal: {
     name: "Road Warrior Animal",
-    photo: "",
+    photo: "posters/wrestlers/RoadWarriorAnimal.webp",
     born: "1960-09-12",
     height: 185,
     weight: 130,
@@ -8722,7 +8742,7 @@ const WRESTLERS = {
   },
   RoadWarriorHawk: {
     name: "Road Warrior Hawk",
-    photo: "",
+    photo: "posters/wrestlers/RoadWarriorHawk.webp",
     born: "1957-01-26",
     height: 191,
     weight: 125,
@@ -8752,7 +8772,7 @@ const WRESTLERS = {
   },
   RobertGibson: {
     name: "Robert Gibson",
-    photo: "",
+    photo: "posters/wrestlers/RobertGibson.webp",
     born: "1958-07-19",
     height: 180,
     weight: 102,
@@ -8997,7 +9017,7 @@ const WRESTLERS = {
   },
   Sanga: {
     name: "Sanga",
-    photo: "",
+    photo: "posters/wrestlers/Sanga.webp",
     born: "1985-09-26",
     height: 203,
     weight: 136,
@@ -9126,7 +9146,7 @@ const WRESTLERS = {
   },
   Scotty2Hotty: {
     name: "Scotty 2 Hotty",
-    photo: "",
+    photo: "posters/wrestlers/Scotty2Hotty.webp",
     born: "1973-07-02",
     height: 175,
     weight: 100,
@@ -9176,7 +9196,7 @@ const WRESTLERS = {
   },
   SexyStar: {
     name: "Sexy Star",
-    photo: "",
+    photo: "posters/wrestlers/SexyStar.webp",
     born: "1982-09-20",
     from: "Monterrey, Nuevo Leon, Mexico",
     titles: {"AAA World Mixed Tag Team Championship": 1, "Lucha Underground Championship": 1, "Lucha Underground Gift of the Gods Championship": 1},
@@ -9457,7 +9477,7 @@ const WRESTLERS = {
   },
   Skull: {
     name: "Skull",
-    photo: "",
+    photo: "posters/wrestlers/Skull.webp",
     born: "1961-10-23",
     height: 196,
     from: "Apopka, Florida, USA",
@@ -9503,6 +9523,7 @@ const WRESTLERS = {
   },
   Sniper: {
     name: "Sniper",
+    photo: "posters/wrestlers/Sniper.webp",
     born: "1962-01-09",
     height: 196,
     weight: 135,
@@ -9563,7 +9584,7 @@ const WRESTLERS = {
   },
   SonOfHavoc: {
     name: "Son of Havoc",
-    photo: "",
+    photo: "posters/wrestlers/SonOfHavoc.webp",
     born: "1980-12-31",
     height: 170,
     weight: 80,
@@ -9635,7 +9656,7 @@ const WRESTLERS = {
   },
   StarlightKid: {
     name: "Starlight Kid",
-    photo: "",
+    photo: "posters/wrestlers/StarlightKid.webp",
     born: "2001-08-18",
     height: 150,
     weight: 48,
@@ -9819,6 +9840,7 @@ const WRESTLERS = {
   },
   SuperCrazy: {
     name: "Super Crazy",
+    photo: "posters/wrestlers/SuperCrazy.webp",
     born: "1973-12-03",
     weight: 95,
     from: "Tulancingo, Hidalgo, Mexico",
@@ -9884,7 +9906,7 @@ const WRESTLERS = {
   },
   TakaMichinoku: {
     name: "Taka Michinoku",
-    photo: "",
+    photo: "posters/wrestlers/TakaMichinoku.webp",
     born: "1973-10-26",
     height: 173,
     weight: 91,
@@ -10059,7 +10081,7 @@ const WRESTLERS = {
   },
   TeddyLong: {
     name: "Teddy Long",
-    photo: "",
+    photo: "posters/wrestlers/TeddyLong.webp",
     born: "1947-09-15",
     height: 178,
     weight: 73,
@@ -10079,6 +10101,7 @@ const WRESTLERS = {
   },
   TennesseeLee: {
     name: "Tennessee Lee",
+    photo: "posters/wrestlers/TennesseeLee.webp",
     born: "1949-05-14",
     height: 196,
     weight: 109,
@@ -10097,7 +10120,7 @@ const WRESTLERS = {
   },
   TerryFunk: {
     name: "Terry Funk",
-    photo: "",
+    photo: "posters/wrestlers/TerryFunk.webp",
     born: "1944-06-30",
     height: 185,
     weight: 112,
@@ -10378,7 +10401,7 @@ const WRESTLERS = {
   },
   Thrasher: {
     name: "Thrasher",
-    photo: "",
+    photo: "posters/wrestlers/Thrasher.webp",
     born: "1969-06-13",
     height: 193,
     weight: 111,
@@ -10428,6 +10451,7 @@ const WRESTLERS = {
   },
   TigerAliSingh: {
     name: "Tiger Ali Singh",
+    photo: "posters/wrestlers/TigerAliSingh.webp",
     born: "1971-03-09",
     height: 196,
     weight: 132,
@@ -10482,7 +10506,7 @@ const WRESTLERS = {
   },
   TomBrandi: {
     name: "Tom Brandi",
-    photo: "",
+    photo: "posters/wrestlers/TomBrandi.webp",
     born: "1966-07-09",
     height: 190,
     weight: 122,
@@ -10592,6 +10616,7 @@ const WRESTLERS = {
   },
   TonyMamaluke: {
     name: "Tony Mamaluke",
+    photo: "posters/wrestlers/TonyMamaluke.webp",
     born: "1977-07-19",
     height: 180,
     weight: 99,
@@ -10927,7 +10952,7 @@ const WRESTLERS = {
   },
   VeerMahaan: {
     name: "Veer Mahaan",
-    photo: "",
+    photo: "posters/wrestlers/VeerMahaan.webp",
     born: "1988-08-08",
     height: 193,
     weight: 125,
@@ -10968,6 +10993,7 @@ const WRESTLERS = {
   },
   VickieGuerrero: {
     name: "Vickie Guerrero",
+    photo: "posters/wrestlers/VickieGuerrero.webp",
     born: "1968-04-16",
     height: 163,
     weight: 64,
@@ -11059,7 +11085,7 @@ const WRESTLERS = {
   },
   VladimirKozlov: {
     name: "Vladimir Kozlov",
-    photo: "",
+    photo: "posters/wrestlers/VladimirKozlov.webp",
     born: "1969-04-27",
     height: 203,
     weight: 137,
@@ -11270,6 +11296,7 @@ const WRESTLERS = {
   },
   YamaguchiSan: {
     name: "Yamaguchi-san",
+    photo: "posters/wrestlers/YamaguchiSan.webp",
     born: "1958-05-05",
     height: 160,
     weight: 62,
