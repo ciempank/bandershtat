@@ -36,15 +36,33 @@
   const ask = () => { raf = raf || requestAnimationFrame(apply); };
   // «Випуски», зміна бренду: старі картки гаснуть услід за світлом, на його піку міняється список (draw), нові з'являються, поки смуга сходить.
   // false — світло не міняється або ефекти вимкнено: список міняє сам app.js, одразу. Кілька натисків поспіль — одна заміна, після останнього
-  const PEAK = 620, lightOf = c => T[c] ? c : 'home', along = e => { const r = e.getBoundingClientRect(), x = Math.min(1, Math.max(0, (r.left + r.width / 2) / innerWidth)); return T[lightOf(activeCat)][1] === 'r' ? 1 - x : x; };
-  let swapT = 0, fresh = false;
+  const PEAK = 620, lightOf = c => T[c] ? c : 'home', along = e => { const r = e.getBoundingClientRect(), x = Math.min(1, Math.max(0, (r.left + r.width / 2) / innerWidth)); return dir === 'r' ? 1 - x : x; };
+  const fade = e => { if (e.matches('.lk-out, .lk-w')) return; const r = e.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; e.classList.remove('lk-a'); e.style.setProperty('--d', Math.round(along(e) * 240) + 'ms'); e.classList.add('lk-out'); };
+  let swapT = 0, tabT = 0, fresh = false, dir = 'l';
   window.lkSwap = (box, from, to, draw) => {
     if (!on() || calm.matches || document.hidden || !swapT && lightOf(from) === lightOf(to)) return false;
-    box.querySelectorAll('.item, .sf, .sec-h, .section-h, .mon, .reel-a, .y-nav').forEach(e => { if (e.matches('.lk-g, .lk-w')) return; const r = e.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; e.classList.remove('lk-a'); e.style.setProperty('--d', Math.round(along(e) * 240) + 'ms'); e.classList.add('lk-g'); });
+    dir = T[lightOf(to)][1]; box.querySelectorAll('.item, .sf, .sec-h, .section-h, .mon, .reel-a, .y-nav').forEach(fade);
     clearTimeout(swapT); swapT = setTimeout(() => { swapT = 0; draw(); fresh = true; scan(); fresh = false; }, PEAK); ask();
     return true;
   };
   window.lkSwap.cancel = () => { clearTimeout(swapT); swapT = 0; };
+  /* Вкладки на ПК (Головна, Випуски, Рестлери, Рейтинги; 26.12.2026) — так само: усе видиме на старій гасне за світлом, на піку draw показує нову.
+     over — поверх старої щойно була відкрита сторінка: стару не показуємо зовсім. cancel — вкладку вже міняє хтось інший, без ефекту */
+  const parts = (e, out = []) => { if (e.matches(SEL) || !e.querySelector(SEL)) out.push(e); else [...e.children].forEach(x => parts(x, out)); return out; };
+  const panes = () => [...document.querySelectorAll('.pane:not([hidden])')], tidy = () => { document.querySelectorAll('.pane').forEach(p => { p.style.visibility = ''; }); document.querySelectorAll('.pane .lk-out').forEach(e => e.classList.remove('lk-out')); };
+  window.lkTab = (over, draw) => {
+    if (!window.lkTab.ok()) return false;
+    window.lkSwap.cancel(); dir = T[page()][1];
+    if (over) panes().forEach(p => { p.style.visibility = 'hidden'; }); else panes().flatMap(p => parts(p)).forEach(fade);
+    clearTimeout(tabT); tabT = setTimeout(() => {
+      tabT = 0; tidy(); draw(); const P = panes(); P.forEach(p => p.querySelectorAll(SEL).forEach(e => { e._lk = 0; e.classList.remove('lk-a'); })); fresh = true; scan(); fresh = false;
+      P.flatMap(p => parts(p)).forEach(e => { if (e.matches(SEL)) return; const r = e.getBoundingClientRect(); if (!r.width || r.top > innerHeight) return;
+        e.style.setProperty('--d', Math.round(along(e) * 320) + 'ms'); e.classList.add('lk-a'); e.addEventListener('animationend', function f(ev) { if (ev.target === e) { e.classList.remove('lk-a'); e.removeEventListener('animationend', f); } }); });
+    }, PEAK); ask();
+    return true;
+  };
+  window.lkTab.ok = () => on() && !calm.matches && !document.hidden && innerWidth > 600;
+  window.lkTab.cancel = () => { if (tabT) { clearTimeout(tabT); tabT = 0; tidy(); } };
   // картки з'являються, коли до них догортали
   const SEL = '.hb-tile, .sf, .item, .hc-i, .sch-i, .td-item, .sec-h, .section-h, .k-list li, .roster > *, .pt-i, .pt-y';
   let seen = new Set(), n = 0, t0 = 0;
