@@ -2959,7 +2959,7 @@ const TITLE_FAM_OF = {}, TITLE_ORDER = {};
 TITLE_FAMILIES.forEach(f => f.titles.forEach((t, i) => { TITLE_FAM_OF[t] = f.id; TITLE_ORDER[t] = i; }));
 const famOf = t => TITLE_FAM_OF[t] || 'other';
 /* Порядок груп і розмір поясів у профілі (просив власник 23.12.2026): світові WWE → світові інших → другорядні WWE → другорядні інших → NXT → командні WWE → командні інших; пояси до кінця списку трохи меншають */
-const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'other', 'nxt', 'wnxt', 'tag', 'wtag', 'otag', 'owtag'];
+const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'other', 'nxt', 'wnxt', 'tag', 'wtag', 'otag', 'owtag', 'ufc'];
 const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .9, wmid: .9, other: .87, nxt: .84, wnxt: .84, tag: .81, wtag: .81 }, FAM_REST = .78;
 const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
 /* Титули WCW, виграні вже після купівлі компанії (23.03.2001 — до об'єднання з титулами WWF), WWE рахує як свої: ці чемпіонства — у групах WWE, решта (часів WCW) — в інших компаніях.
@@ -3308,11 +3308,14 @@ detail.addEventListener('keydown', e => {      // Enter — перший зна�
   if (e.key !== 'Enter' || !e.target.matches('.ot-q') || !e.target.value.trim()) return;
   const a = detail.querySelector('.tfam:not([hidden]) .belt:not([hidden])'); if (a) location.hash = a.getAttribute('href');
 });
+/* Спільний топ (joint у TITLE_FAMILIES, напр. UFC): сторінка будь-якого титулу групи показує чемпіонів усієї групи, під іменем — який саме титул */
+const jointFam = t => TITLE_FAMILIES.find(f => f.joint && f.titles.includes(t));
 function openTitle(t) {
   current = null;
+  const jf = jointFam(t), own = w => jf ? jf.titles.filter(x => (w.titles || {})[x] > 0) : [];
   const meta = ALL_TITLES[t] || { award: false };
   const list = Object.keys(WRESTLERS)
-    .map(k => { const w = WRESTLERS[k]; return { k, w, n: (w.titles || {})[t] || (w.awards || {})[t] || 0 }; })
+    .map(k => { const w = WRESTLERS[k]; return { k, w, n: jf ? own(w).reduce((s, x) => s + w.titles[x], 0) : (w.titles || {})[t] || (w.awards || {})[t] || 0 }; })
     .filter(x => x.n > 0)
     .sort((a, b) => b.n - a.n || seasonNo(t, a.k) - seasonNo(t, b.k) || a.w.name.localeCompare(b.w.name));   // реаліті — за сезонами
   const max = list.length ? list[0].n : 1;
@@ -3325,7 +3328,7 @@ function openTitle(t) {
     return `<li class="${pos <= 3 ? 'top' + pos : ''}"><a href="#w-${esc(x.k)}">
       <span class="pos">${medal}</span>
       <div class="avatar">${avatarHTML(p, x.w.name)}</div>
-      <div><div class="nm">${esc(x.w.name)}</div>${awardNote(t, x.k) ? `<div class="br">⭐ ${esc(awardNote(t, x.k))}</div>` : ''}${x.w.brand ? `<div class="br">${esc(x.w.brand)}</div>` : ''}
+      <div><div class="nm">${esc(x.w.name)}</div>${own(x.w).map(o => `<div class="br">🏆 ${esc(o)}</div>`).join('')}${awardNote(t, x.k) ? `<div class="br">⭐ ${esc(awardNote(t, x.k))}</div>` : ''}${x.w.brand ? `<div class="br">${esc(x.w.brand)}</div>` : ''}
         <div class="bar2"><div style="width:${Math.round(x.n / max * 100)}%"></div></div></div>
       <span class="cnt">×${x.n}</span>
     </a></li>`;
@@ -3336,7 +3339,7 @@ function openTitle(t) {
       <div class="t-head t-big">
         ${TITLE_IMAGES[t] ? `<div class="t-belt">${beltImg(t, '')}</div>` : `<div class="t-icon">${meta.award ? '⭐' : '🏆'}</div>`}
         <div class="t-name">${esc(t)}</div>
-        <div class="t-sub">${list.length} ${plural(list.length, 'рестлер', 'рестлери', 'рестлерів')} у каталозі · разом ${total} ${plural(total, 'раз', 'рази', 'разів')}</div>
+        <div class="t-sub">${jf ? `Усі чемпіони ${esc(jf.name)}: ` : ''}${list.length} ${plural(list.length, 'рестлер', 'рестлери', 'рестлерів')} у каталозі · разом ${total} ${plural(total, 'раз', 'рази', 'разів')}</div>
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">
@@ -4583,6 +4586,7 @@ const MAIN_TITLES = {
         'ROH Pure Championship', 'ROH World Six Man Tag Team Championship', "ROH Women's World Television Championship"],
   AAA: ['AAA Mega Championship', 'AAA Latin American Championship', 'AAA World Tag Team Championship', 'AAA World Trios Championship',
         'AAA World Mixed Tag Team Championship', 'AAA World Cruiserweight Championship', 'AAA Fusion Championship'],
+  UFC: ['UFC Heavyweight Championship', "UFC Women's Bantamweight Championship", 'UFC Superfight Championship'],
 };
 const K_SECTIONS = [['champs', '🏆 Чемпіони'], ['matches', '⚔ Матчі'], ['shows', '📺 Шоу'], ['stats', '📊 Перемоги'], ['titles', '🏆 Титули'], ['young', '👶 Наймолодші чемпіони'], ['types', '⚔ Типи матчів'], ['ages', '🎂 Вік'], ['awards', '🎖 Нагороди']];
 let kChOrg = 'WWE', kSec = 'matches', kYear = 'Усі роки', kComp = 'WWE', kShow = 'PLE', kLimit = 30, kq = '', kAw = 'Лідери', kAgeOld = true, kAgeCat = 'Усі', kAgeHl = '', kYOrg = 'WWE', kYT = 'wwe', kYHl = '';
@@ -5066,7 +5070,7 @@ const SG_ABBR = {
 };
 const SG_CAT_WORDS = { Raw: 'ро рав роу', SmackDown: 'смекдаун смакдаун смэкдаун', NXT: 'нхт некст нікст', AEW: 'аев ей и дабл ю', PLE: 'пле суперш ппв супершоу',
   'Класика': 'класика классика олдскул', 'Спецвипуски': 'спецвипуски документалки спецвыпуски', 'Lucha Underground': 'луча андеграунд', 'Безкоштовно': 'безкоштовно бесплатно free' };
-const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
+const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/\bUFC\b/, 'юфс юфсі'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
   [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/elimination chamber/i, 'камера знищення клітка ліквідація'], [/king of the ring/i, 'король рингу'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
 let SG = null;
 /* Запити про чемпіонів: «чемпіон WWE», «хто зараз чемпіон», «чемпіонка AEW», «чемпіон США» → слова для пошуку серед титулів */

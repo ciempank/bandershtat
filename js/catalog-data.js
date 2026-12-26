@@ -161,6 +161,9 @@ const TITLE_IMAGES = {
   "PWF Heavyweight Championship": "posters/titles/PWF_Heavyweight_Championship.webp",
   "MLW World Tag Team Championship": "posters/titles/MLW_World_Tag_Team_Championship.webp",
   "NWA World Women's Tag Team Championship": "posters/titles/NWA_World_Womens_Tag_Team_Championship.webp",
+  "UFC Heavyweight Championship": "posters/titles/UFC_Championship.webp",
+  "UFC Women's Bantamweight Championship": "posters/titles/UFC_Championship.webp",
+  "UFC Superfight Championship": "posters/titles/UFC_Superfight_Championship.webp",
 };
 /* Родини титулів: профіль рестлера показує суму чемпіонств у кожній родині, а при натисканні — усі титули родини.
    Кожна лінія титулу — окрема назва. Титул, якого немає тут, потрапляє в «Інші титули».
@@ -208,6 +211,7 @@ const TITLE_FAMILIES = [
       'NWA World Junior Heavyweight Championship', 'NWA World Middleweight Championship', 'NWA World Welterweight Championship',
       'NWA World Historic Middleweight Championship', 'NWA World Historic Light Heavyweight Championship',
       'NWA World Historic Welterweight Championship', 'Lucha Underground Gift of the Gods Championship'] },
+  { id: 'ufc', name: 'UFC', joint: true, titles: ['UFC Heavyweight Championship', "UFC Women's Bantamweight Championship", 'UFC Superfight Championship'] },
 ];
 
 
@@ -1889,7 +1893,7 @@ const WRESTLERS = {
     from: "Minneapolis, Minnesota, USA",
     brand: "Raw",
     debut: "2002-03-18",
-    titles: {"WWE Championship": 7, "Universal Championship": 3, "IWGP Heavyweight Championship": 1},
+    titles: {"WWE Championship": 7, "Universal Championship": 3, "IWGP Heavyweight Championship": 1, "UFC Heavyweight Championship": 1},
     awards: {"Royal Rumble": 2, "Money in the Bank": 1, "King of the Ring": 1, "Elimination Chamber": 1},
     record: { 2025: [2, 0, 1, 0], 2026: [1, 3, 1, 2] },
     cagematch: "https://www.cagematch.net/?id=2&nr=669",
@@ -2809,7 +2813,7 @@ const WRESTLERS = {
     weight: 113,
     from: "Coldwater, Michigan, USA",
     debut: "1997-06-23",
-    titles: {"NWA Worlds Heavyweight Championship": 2},
+    titles: {"NWA Worlds Heavyweight Championship": 2, "UFC Superfight Championship": 1},
     cagematch: "https://www.cagematch.net/?id=2&nr=542",
     updated: "2026-12-24",
   },
@@ -5811,7 +5815,7 @@ const WRESTLERS = {
     weight: 95,
     from: "Warner Robins, Georgia, USA",
     debut: "1997-04-07",
-    titles: {"World Tag Team Championship 1971–2010": 1, "Intercontinental Championship": 1, "NWA Worlds Heavyweight Championship": 1},
+    titles: {"World Tag Team Championship 1971–2010": 1, "Intercontinental Championship": 1, "NWA Worlds Heavyweight Championship": 1, "UFC Superfight Championship": 1},
     awards: {"King of the Ring": 1},
     cagematch: "https://www.cagematch.net/?id=2&nr=149",
     updated: "2026-12-12",
@@ -8855,7 +8859,7 @@ const WRESTLERS = {
     weight: 61,
     from: "Riverside, California, USA",
     debut: "2018-04-08",
-    titles: {"WWE Women's Championship": 1, "Women's World Championship": 2, "Women's Tag Team Championship": 1},
+    titles: {"WWE Women's Championship": 1, "Women's World Championship": 2, "Women's Tag Team Championship": 1, "UFC Women's Bantamweight Championship": 1},
     awards: {"Women Royal Rumble": 1},
     cagematch: "https://www.cagematch.net/?id=2&nr=19446",
     updated: "2026-12-12",

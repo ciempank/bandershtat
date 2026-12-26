@@ -78,3 +78,5 @@ TNA_Knockouts_World_Championship.webp  ->  TNA Knockouts World Championship
 AEW_Womens_Tag_Team_Championship.webp  ->  AEW Women's Tag Team Championship
 NEVER_Openweight_Championship.webp  ->  NEVER Openweight Championship
 Lucha_Underground_Championship.webp  ->  Lucha Underground Championship
+UFC_Championship.webp  ->  UFC Heavyweight Championship, UFC Women's Bantamweight Championship
+UFC_Superfight_Championship.webp  ->  UFC Superfight Championship
