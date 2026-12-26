@@ -3091,7 +3091,7 @@ const HOME_CHAMPS = ['WWE Championship', 'World Heavyweight Championship', "WWE 
   'AEW World Championship', "AEW Women's Championship", 'AEW TNT Championship', 'NXT Championship', "NXT Women's Championship"];   // лише головні титули, у такому порядку
 function champTile(t) {
   const all = titleReigns(t), r = all && all[all.length - 1]; if (!r || r.gap === 'end') return '';
-  const hid = saved.noTitles, who = hid ? [] : r.who || [], photo = w => (WRESTLERS[w.k] || {}).photo || '', cut = w => /\.png(\?|$)/i.test(photo(w));
+  const hid = saved.noTitles, who = hid ? [] : r.who || [], photo = w => (WRESTLERS[w.k] || {}).photo || '', cut = w => /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i.test(photo(w));
   const ph = who.map(w => { const ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
     return `<span class="ch-ph${cut(w) ? '' : ' solid'}">${photo(w) ? `<img src="${esc(photo(w))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</span>`; }).join('');
   const nms = who.map(w => who.length > 2 ? w.nm.split(' ').pop() : w.nm), nm = nms.length > 1 ? nms.slice(0, -1).join(', ') + ' & ' + nms[nms.length - 1] : nms[0] || (hid ? 'Сховано' : 'Вакантний');
@@ -3121,7 +3121,7 @@ const CHAMP_UA = {
   'TNA World Tag Team Championship': 'Командні чемпіони TNA', 'TNA Knockouts World Tag Team Championship': 'Командні чемпіонки TNA',
 };
 function champPoster(t, r) {
-  const hid = saved.noTitles, who = hid ? [] : r.who || [], belt = TITLE_IMAGES[t], cut = w => /\.png(\?|$)/i.test((WRESTLERS[w.k] || {}).photo || '');
+  const hid = saved.noTitles, who = hid ? [] : r.who || [], belt = TITLE_IMAGES[t], cut = w => /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i.test((WRESTLERS[w.k] || {}).photo || '');
   const ph = who.map(w => { const u = (WRESTLERS[w.k] || {}).photo || '', ini = `<span class="ch-ini">${esc(initials(w.nm))}</span>`;
     return `<a class="ch-ph${cut(w) ? '' : ' solid'}" href="${w.k ? '#w-' + esc(w.k) : '#t-' + encodeURIComponent(t)}" tabindex="-1" aria-hidden="true">${u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(ini)}">` : ini}</a>`; }).join('');
   const nm = who.length ? who.map(w => w.k ? `<a class="ch-w" href="#w-${esc(w.k)}">${esc(w.nm)}</a>` : `<span class="ch-w">${esc(w.nm)}</span>`).reduce((a, x, i) => a + (i === who.length - 1 ? ' <i>&amp;</i> ' : ', ') + x) : `<span class="ch-vac">${hid ? 'Чемпіона сховано' : 'Титул вакантний'}</span>`;

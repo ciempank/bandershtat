@@ -393,7 +393,7 @@ const EXTRA_PHOTOS = {
 const WRESTLERS = {
   "2ColdScorpio": {
     name: "2 Cold Scorpio",
-    photo: "",
+    photo: "posters/wrestlers/2ColdScorpio.webp",
     born: "1965-10-25",
     height: 180,
     weight: 110,
