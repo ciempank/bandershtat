@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798314289929,
+ "updatedAt": 1798314561356,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp"
@@ -5729,6 +5729,37 @@ window.CAT_DATA = {
     "Особливий вихід #CodyRhodes з Brandi Rhodes",
     "6️⃣ Undisputed WWE Universal Championship Bloodline Rules Match: #RomanReigns (c) (w/#PaulHeyman) проти #CodyRhodes ||втручання: #SoloSikoa, #JimmyUso, #JeyUso, #JohnCena, #SethRollins, #TheRock, #Undertaker||",
     "Святкування #CodyRhodes на ринзі"
+   ]
+  },
+  "p1348": {
+   "title": "Clash in Paris 2025",
+   "category": "PLE",
+   "date": "2025-08-31",
+   "poster": "posters/t/1348.webp",
+   "link": "https://t.me/c/2154937311/1348",
+   "subtitle": "Забив у Парижі",
+   "hosts": "Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "14+",
+   "description": "Оновлено на 60 фпс та вирізанна реклама",
+   "segments": [
+    "13:38 — 1️⃣ #RomanReigns vs #BronsonReed (w/#PaulHeyman)",
+    "#PaulHeyman, #BronsonReed та #BronBreakker проти #RomanReigns, виходить #JeyUso",
+    "#AdamPearce бекстейдж",
+    "1:00:35 — 2️⃣ #DexterLumis & #JoeGacy (c) (w/#UncleHowdy, #ErickRowan & #NikkiCross) vs #AngeloDawkins & #MontezFord (w/#BFab) — WWE Tag Team Title Match",
+    "1:20:44 — 3️⃣ #BeckyLynch (c) vs #NikkiBella — WWE Women's Intercontinental Title Match",
+    "#JeyUso та #AdamPearce бекстейдж",
+    "1:43:38 — 4️⃣ #Sheamus vs #Rusev — Good Ol' Fashioned Donnybrook Match",
+    "2:13:44 — 5️⃣ #JohnCena vs #LoganPaul",
+    "#JohnCena святкує з глядачами",
+    "#SethRollins інтерв'ю",
+    "2:55:00 — 6️⃣ #SethRollins (c) vs #CMPunk vs #LAKnight vs #JeyUso — WWE World Heavyweight Title Fatal Four Way Match ||#BeckyLynch допомогла Сету||"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1347"
+    }
    ]
   }
  },
