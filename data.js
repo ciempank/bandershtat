@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798314561356,
+ "updatedAt": 1798314654888,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp"
@@ -5759,6 +5759,32 @@ window.CAT_DATA = {
     {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/1347"
+    }
+   ]
+  },
+  "p1169": {
+   "title": "Money in the Bank 2025",
+   "category": "PLE",
+   "date": "2025-06-07",
+   "poster": "posters/t/1169.webp",
+   "link": "https://t.me/c/2154937311/1169",
+   "hosts": "Андрєєв, Нікіфоров, Безлад",
+   "quality": "1080p · 60fps",
+   "age": "10+",
+   "description": "ОНОВЛЕНО (вирізана реклама, та оновлено на 60 fps)",
+   "segments": [
+    "13:46 — 1️⃣ #Naomi vs #StephanieVaquer vs #AlexaBliss vs #RheaRipley vs #Giulia vs #RoxannePerez — Money In The Bank Ladder Match",
+    "45:33 — 2️⃣ #DominikMysterio (c) (w/#LivMorgan) vs #OctagonJr — WWE Intercontinental Title Match",
+    "#ChadGable, #BrutusCreed та #JuliusCreed бекстейдж",
+    "1:01:33 — 3️⃣ #LyraValkyria (c) vs #BeckyLynch — WWE Women's Intercontinental Title Last Chance Match",
+    "#BeckyLynch та #LyraValkyria: бійка після матчу",
+    "1:37:33 — 4️⃣ #SethRollins (w/#PaulHeyman) vs #LAKnight vs #Andrade vs #Penta vs #ElGrandeAmericano vs #SoloSikoa — Money In The Bank Ladder Match",
+    "2:30:33 — 5️⃣ #JohnCena & #LoganPaul vs #CodyRhodes & #JeyUso — Tag Team Match ||#R-Truth повернувся||"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/1168"
     }
    ]
   }
