@@ -1138,7 +1138,7 @@
 /* факти, нагороди каналу й родина — одна група, завжди посередині вільного місця між верхом і «Востаннє в каталозі» */
 .wp-mid { grid-area: mid; align-self: center; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "aw"; }
 .has-rel .wp-mid { grid-template-columns: minmax(0, 1fr) 236px; column-gap: 32px; grid-template-areas: "info rel" "aw aw"; padding-top: 44px; }
-.wp:has(.wp-info:empty):not(:has(.wp-aw, .wp-rel)) { grid-template-rows: auto 1fr; } .wp:has(.wp-info:empty):not(:has(.wp-aw, .wp-rel)) .wp-last { align-self: start; }
+@media (min-width: 601px) { .wp:has(.wp-info:empty):not(:has(.wp-aw, .wp-rel)) { grid-template-rows: auto 1fr; } .wp:has(.wp-info:empty):not(:has(.wp-aw, .wp-rel)) .wp-last { align-self: start; } }   /* на телефоні своя сітка: ім'я внизу фото */
 .wp.many-rel { grid-template-areas: "ph mid" "ph last" "ph rel"; grid-template-rows: 1fr auto auto; }
 .wp-photo { grid-area: ph; position: relative; aspect-ratio: 3 / 4; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
 .wp-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; } .wp-photo .initials { font-size: 72px; }
