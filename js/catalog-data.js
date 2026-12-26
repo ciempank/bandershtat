@@ -579,6 +579,7 @@ const WRESTLERS = {
   },
   Akebono: {
     name: "Akebono",
+    photo: "posters/wrestlers/Akebono.webp",
     born: "1969-05-08",
     height: 203,
     weight: 233,
