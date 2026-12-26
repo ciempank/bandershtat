@@ -189,7 +189,7 @@
   a.mtype { color: #7cc4ff; text-decoration: underline dotted; text-underline-offset: 3px; }
   a.tlink { color: #e9c46a; text-decoration: underline dotted; text-underline-offset: 3px; }
   .tl-nb { white-space: nowrap; }
-  .tl-ic { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; vertical-align: -6px; margin-right: 6px; background: #0c0d12; box-shadow: 0 0 0 1px rgba(233,196,106,.55); }
+  .tl-ic { width: 24px; height: 24px; object-fit: contain; vertical-align: -6px; margin-right: 6px; }
 
   .filters.dragging, .td-list.dragging, .tb-nav.dragging, .row4.dragging { cursor: grabbing; user-select: none; scroll-snap-type: none; }
   .chip {

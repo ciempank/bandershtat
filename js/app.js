@@ -2391,7 +2391,7 @@ const titleThen = (t, d) => ((d && TITLE_THEN[t] || []).find(x => d < x[0]) || [
 const titleKey = (phrase, date) => { const p = phrase.toLowerCase().replace(/&#39;|’/g, "'");
   if (/money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualif(?:ying|ication)\b|eliminator|tournament|non[- ]title|winner received|претендент/.test(p)) return null;
   for (const [re, t] of TITLE_RULES) if (re.test(p)) { const x = titleThen(t, date); return ALL_TITLES[x] ? x : null; } return null; };
-/* Значок титулу в карді — кружечок із центром пояса (posters/titles/icons/, робить tools/titles_icons.py); без фото — кубок */
+/* Значок титулу в карді — центральна пластина пояса у власній формі, без кружечка (posters/titles/icons/, робить tools/titles_icons.py); без фото — кубок */
 const beltIcon = t => { const u = TITLE_IMAGES[t]; return u ? `<img class="tl-ic" src="${esc(u.replace(/^posters\/titles\//, '$&icons/'))}" alt="" loading="lazy" onerror="this.replaceWith('🏆 ')">` : '🏆 '; };
 const TITLE_PHRASE = /([^<>:—–()]*?\b(?:Title|Championship)\b(?:[^<>:—–()]*?\b(?:Match|Street Fight|Battle Royal|Dance|Open Challenge)\b)?|(?:матч|бійка|четвірка|рояль)\s[^<>:—–()]*?(?:титул|пояс)[^<>:—–()]*)(?![^<>]*>)/i;   // не всередині тегу (title="…")
 function linkTitle(html, date) {
