@@ -5350,11 +5350,19 @@ new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData
 document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('[title]'); if (el && EMO_TEST.test(el.title)) el.title = el.title.replace(EMO_RE, '').trim(); });
 
 /* Фото й посилання не тягнуться: під час перетягування видно адресу на GitHub. Довгий натиск на телефоні меню з адресою теж не відкриває;
-   правий клік мишею лишається. Виділений текст і поля не чіпаємо */
+   на ПК меню правої кнопки на фото й посиланнях — теж (26.12.2026: «Open image in new tab» показувало адресу). Виділений текст і поля не чіпаємо */
 document.addEventListener('dragstart', e => { const t = e.target; if (t.nodeType === 1 && t.closest('a, img') && !t.closest('[draggable="true"]')) e.preventDefault(); });
-{ let touch = false;
-  document.addEventListener('pointerdown', e => { touch = e.pointerType !== 'mouse'; }, true);
-  document.addEventListener('contextmenu', e => { const t = e.target; if ((e.pointerType ? e.pointerType !== 'mouse' : touch) && t.closest && t.closest('a, img') && !t.closest('input, textarea, [contenteditable]')) e.preventDefault(); }); }
+document.addEventListener('contextmenu', e => { const t = e.target; if (t.closest && t.closest('a, img, .poster, .photo-bg, .wp-photo, .t-big') && !t.closest('input, textarea, [contenteditable]')) e.preventDefault(); });
+/* ПК: під час наведення браузер пише внизу адресу посилання (github.io). Поки мишка на внутрішньому посиланні — воно без href; на сам натиск (і коліщатком) href повертається, тож усе відкривається як завжди */
+{ let cur = null, href = '';
+  const back = () => { if (cur) { cur.setAttribute('href', href); cur.classList.remove('nl'); cur = null; } };
+  const hide = a => { back(); const h = a.getAttribute('href'); if (!h || a.origin !== location.origin) return; cur = a; href = h; a.classList.add('nl'); a.removeAttribute('href'); };
+  addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const a = e.target.closest && e.target.closest('a'); if (a !== cur || !a) a ? hide(a) : back(); }, true);
+  document.documentElement.addEventListener('pointerleave', back);
+  let mid = null;   // коліщатко: без href браузер на натисканні вмикає прокрутку, тож адреса потрібна вже тоді
+  addEventListener('pointerdown', e => { if (e.button === 1 && cur) { mid = cur; back(); } }, true);
+  ['click', 'auxclick'].forEach(t => addEventListener(t, () => { const a = cur || mid; mid = null; if (!a) return; back(); setTimeout(() => { if (!cur && a.isConnected && a.matches(':hover')) hide(a); }, 0); }, true));
+}
 
 /* ПК: рядки-вкладки (фільтри, роки, «Цей день») гортаються коліщатком миші та перетягуванням */
 (function hScroll() {
