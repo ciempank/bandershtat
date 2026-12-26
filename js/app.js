@@ -3326,10 +3326,10 @@ function openTitle(t) {
   const rows = list.map((x, i) => {
     if (x.n !== prev) { pos = i + 1; prev = x.n; }
     const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : pos;
-    const p = PEOPLE[x.k.toLowerCase()];
+    const p = PEOPLE[x.k.toLowerCase()], ty = (jf ? own(x.w) : [t]).map(o => (TITLE_PHOTO[o] || {})[x.k]).find(Boolean);   // фото саме з цим титулом
     return `<li class="${pos <= 3 ? 'top' + pos : ''}"><a href="#w-${esc(x.k)}">
       <span class="pos">${medal}</span>
-      <div class="avatar">${avatarHTML(p, x.w.name)}</div>
+      <div class="avatar">${avatarHTML(p, x.w.name, ty && yearPhoto(x.k, ty))}</div>
       <div><div class="nm">${esc(x.w.name)}</div>${own(x.w).map(o => `<div class="br">🏆 ${esc(o)}</div>`).join('')}${awardNote(t, x.k) ? `<div class="br">⭐ ${esc(awardNote(t, x.k))}</div>` : ''}${x.w.brand ? `<div class="br">${esc(x.w.brand)}</div>` : ''}
         <div class="bar2"><div style="width:${Math.round(x.n / max * 100)}%"></div></div></div>
       <span class="cnt">×${x.n}</span>

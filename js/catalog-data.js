@@ -260,6 +260,8 @@ const PHOTO_YEARS = {
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
 const PHOTO_MAIN_YEAR = { BrockLesnar: 2023 };
+/* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
+const TITLE_PHOTO = { 'UFC Heavyweight Championship': { BrockLesnar: 2009 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
 const PHOTO_SWAP = {
   "https://i.namu.wiki/i/UhxxuRXC5ZEGJGieggdobniNVV6qm_KzUNI3BaYXp6VzckHJqiBU87p7HacDcQyLAqNQFTOXTcAUxRzriXYhng.webp": "posters/wrestlers/OwenHart.webp",
