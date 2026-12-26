@@ -1,7 +1,7 @@
 /* «Засвітка»: світло кольору відкритого шоу, поява карток і кнопка вимкнення внизу. Стилі — кінець css/style.css, картинки — posters/site/leak.
    Стан бере з app.js (tab, activeCat, VIDEOS, WRESTLERS…); якщо чогось нема — лишається темно-червоне світло. */
 (() => {
-  const R = document.documentElement, $q = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)'), on = () => R.dataset.look === 'leak';
+  const R = document.documentElement, $q = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)'), on = () => R.dataset.look === 'leak', lite = matchMedia('(max-width: 600px), (pointer: coarse) and (max-height: 600px)');
   // [колір світла r,g,b, бік: l — зліва, r — справа, b — з обох]
   const T = { home: ['178,16,18', 'l'], Raw: ['226,26,22', 'l'], SmackDown: ['44,146,240', 'r'], 'Безкоштовно': ['26,168,88', 'r'], PLE: ['136,52,236', 'b'], NXT: ['236,158,16', 'l'],
     AEW: ['158,164,176', 'r'], 'Класика': ['222,98,18', 'l'], legend: ['128,48,214', 'l'], 'Спецвипуски': ['230,92,36', 'b'], 'Lucha Underground': ['214,34,84', 'r'], roster: ['168,14,20', 'r'], ratings: ['190,20,18', 'l'] };
@@ -20,7 +20,7 @@
     if ((m = h.match(/^#p-([^-]+)/) || h.match(/^#w-(.+)$/))) { const p = PEOPLE[aliasLow(m[1])], w = p && WRESTLERS[WKEY[p.low]]; return byBrand(w && w.brand) || 'home'; }
     return null;
   }
-  let cur = '', base = '', raf = 0;
+  let cur = '', base = '', raf = 0, late = 0;
   function sweep(t) {
     if (!on() || calm.matches) return;
     document.querySelectorAll('.lk-sweep').forEach(x => x.remove());
@@ -30,19 +30,19 @@
     raf = 0; let b, k; try { b = page(); k = open() || b; } catch (e) { b = k = 'home'; }
     const pageKey = tab + '|' + b, moved = base && pageKey !== base && !detail.classList.contains('open'); base = pageKey;
     if (k !== cur) { cur = k; const t = T[k]; R.style.setProperty('--lk', t[0]); R.dataset.side = t[1]; R.dataset.light = k; }
-    if (moved) sweep(T[k]);
+    if (moved) { if (lite.matches) { cancelAnimationFrame(late); late = requestAnimationFrame(() => { late = requestAnimationFrame(() => sweep(T[k])); }); } else sweep(T[k]); }   // телефон: смуга рушає, коли нову вкладку вже намальовано
     document.querySelectorAll('.hb-tile').forEach(x => { if (x._g) return; x._g = 1; const n = (x.querySelector('.hb-name') || x).textContent.trim().toLowerCase(), g = Object.keys(T).find(z => n.startsWith(z.toLowerCase())); if (g) x.style.setProperty('--glow', T[g][0]); });
   }
   const ask = () => { raf = raf || requestAnimationFrame(apply); };
   // «Випуски», зміна бренду: старі картки гаснуть услід за світлом, на його піку міняється список (draw), нові з'являються, поки смуга сходить.
   // false — світло не міняється або ефекти вимкнено: список міняє сам app.js, одразу. Кілька натисків поспіль — одна заміна, після останнього
-  const PEAK = 620, lightOf = c => T[c] ? c : 'home', along = e => { const r = e.getBoundingClientRect(), x = Math.min(1, Math.max(0, (r.left + r.width / 2) / innerWidth)); return dir === 'r' ? 1 - x : x; };
-  const fade = e => { if (e.matches('.lk-out, .lk-w')) return; const r = e.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; e.classList.remove('lk-a'); e.style.setProperty('--d', Math.round(along(e) * 240) + 'ms'); e.classList.add('lk-out'); };
+  const PEAK = () => lite.matches ? 380 : 620, lightOf = c => T[c] ? c : 'home', along = e => { const r = e.getBoundingClientRect(), x = Math.min(1, Math.max(0, (r.left + r.width / 2) / innerWidth)); return dir === 'r' ? 1 - x : x; };
+  const fade = e => { if (e.matches('.lk-out, .lk-w')) return; const r = e.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > innerHeight) return; e.classList.remove('lk-a'); e.style.setProperty('--d', Math.round(along(e) * (lite.matches ? 160 : 240)) + 'ms'); e.classList.add('lk-out'); };
   let swapT = 0, tabT = 0, fresh = false, dir = 'l';
   window.lkSwap = (box, from, to, draw) => {
     if (!on() || calm.matches || document.hidden || !swapT && lightOf(from) === lightOf(to)) return false;
     dir = T[lightOf(to)][1]; box.querySelectorAll('.item, .sf, .sec-h, .section-h, .mon, .reel-a, .y-nav').forEach(fade);
-    clearTimeout(swapT); swapT = setTimeout(() => { swapT = 0; draw(); fresh = true; scan(); fresh = false; }, PEAK); ask();
+    clearTimeout(swapT); swapT = setTimeout(() => { swapT = 0; draw(); fresh = true; scan(); fresh = false; }, PEAK()); ask();
     return true;
   };
   window.lkSwap.cancel = () => { clearTimeout(swapT); swapT = 0; };
@@ -58,7 +58,7 @@
       tabT = 0; tidy(); draw(); const P = panes(); P.forEach(p => p.querySelectorAll(SEL).forEach(e => { e._lk = 0; e.classList.remove('lk-a'); })); fresh = true; scan(); fresh = false;
       P.flatMap(p => parts(p)).forEach(e => { if (e.matches(SEL)) return; const r = e.getBoundingClientRect(); if (!r.width || r.top > innerHeight) return;
         e.style.setProperty('--d', Math.round(along(e) * 320) + 'ms'); e.classList.add('lk-a'); e.addEventListener('animationend', function f(ev) { if (ev.target === e) { e.classList.remove('lk-a'); e.removeEventListener('animationend', f); } }); });
-    }, PEAK); ask();
+    }, PEAK()); ask();
     return true;
   };
   window.lkTab.ok = () => on() && !calm.matches && !document.hidden && innerWidth > 600;

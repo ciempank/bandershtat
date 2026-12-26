@@ -629,7 +629,7 @@ function fillViews(root) {                  // підставити числа �
 }
 
 /* ---------- Вкладки ---------- */
-let tab = 'home', tabGo = false;             // tabGo — вкладку міняють натиском (а не «Назад» чи пошуком): на ПК — із «Засвіткою»
+let tab = 'home', tabGo = false, tabDrawn = false;             // tabGo — вкладку міняють натиском (а не «Назад» чи пошуком): на ПК — із «Засвіткою»
 function goTab(h) {
   const was = location.hash, y = window.scrollY; location.hash = h; if (location.hash === was) return;
   tabGo = true; if (window.lkTab && window.lkTab.ok()) window.scrollTo({ top: y, behavior: 'instant' });   // стара сторінка гасне на місці; нагору — вже нова
@@ -649,7 +649,7 @@ function setTab(t, over) {                   // over — щойно була в�
     renderTab();
   };
   // ПК, «Засвітка»: стара вкладка гасне за світлом, на його піку відкривається нова (js/leak.js)
-  if (!(go && from !== t && window.lkTab && window.lkTab(over, () => { show(); window.scrollTo({ top: 0, behavior: 'instant' }); }))) { if (window.lkTab) window.lkTab.cancel(); show(); }
+  if (!(go && from !== t && window.lkTab && window.lkTab(over, () => { show(); window.scrollTo({ top: 0, behavior: 'instant' }); }))) { if (window.lkTab) window.lkTab.cancel(); show(); tabDrawn = true; }
   updateBack();
 }
 function renderTab() { tab === 'home' ? renderHome() : tab === 'roster' ? renderRoster() : tab === 'ratings' ? renderRatings() : render(); }
@@ -4973,8 +4973,8 @@ window.addEventListener('hashchange', () => {
   if (replacing) { replacing = false; try { history.replaceState({ i: idx }, ''); } catch (e) {} }
   else if (st && typeof st.i === 'number') idx = st.i;
   else { idx++; try { history.replaceState({ i: idx }, ''); } catch (e) {} }
-  route(); markStep();
-  if (!detail.classList.contains('open')) renderTab();
+  tabDrawn = false; route(); markStep();
+  if (!detail.classList.contains('open') && !tabDrawn) renderTab();   // setTab щойно намалював вкладку — удруге не треба
 });
 
 detail.addEventListener('click', e => {
