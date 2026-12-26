@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798181376737,
+ "updatedAt": 1798270085857,
  "wrestlers": {
   "AJStyles": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/03/AJ_03102025ca_7152_Profile--1988356d35d8e7ecddea1904a93f8629.png"
@@ -5678,10 +5678,26 @@ window.CAT_DATA = {
    "link": "",
    "draft": true,
    "segments": [
-    "1️⃣ #NiaJax (w/#LashLegend) vs #TatumPaxley (w/#CharlotteFlair)",
-    "2️⃣ #TiffanyStratton (c) vs #Paige (WWE Women's Title Match)",
-    "3️⃣ #RickySaints vs #Danhausen (Very Naughty, Very Nice Street Fight)",
-    "4️⃣ #CodyRhodes, #FinnBalor, #KevinOwens, #AngeloDawkins, #MontezFord & #TrickWilliams vs #BaronCorbin, #DamianPriest, #Gunther, #JohnnyGargano, #Erik & #Ivar (12 Man Tag Team Match)"
+    "00:00:38 — Кіностудія #Danhausen презентує",
+    "00:01:53 — #CodyRhodes вітає всіх присутніх",
+    "00:05:49 — #SamiZayn перебиває #CodyRhodes",
+    "00:11:08 — #KevinOwens, #Gunther та #FinnBalor приєднуються до них",
+    "00:14:21 — #DamianPriest, #BaronCorbin, #TheStreetProfits та #TheWarRaiders не стоять осторонь",
+    "00:21:29 — 1️⃣ 12 Man Tag Team Match: #CodyRhodes, #FinnBalor, #KevinOwens, #TheStreetProfits (#AngeloDawkins & #MontezFord) & #TrickWilliams vs. #BaronCorbin, #DamianPriest, #Gunther, #JohnnyGargano & #TheWarRaiders (#Erik & #Ivar)",
+    "00:34:29 — #Axiom та #NathanFrazer говорять про минулий тиждень",
+    "00:36:01 — #NickAldis вітає #ShilohHill, але #TheMiz та #KitWilson заважають",
+    "00:37:34 — #Paige та #TiffanyStratton бекстейдж",
+    "00:38:22 — #CathyKelley інтерв'ю з #RickySaints перед матчем",
+    "00:39:12 — 2️⃣ Singles Match: #NiaJax (w/#LashLegend) vs. #TatumPaxley (w/#CharlotteFlair)",
+    "00:45:41 — #ReyFenix та #NickAldis домовляються про матч",
+    "00:46:46 — #FatalInfluence помітили, що #TatumPaxley та #CharlotteFlair стоять під омелою",
+    "00:48:23 — 3️⃣ WWE Women's Title Match: #TiffanyStratton (c) vs. #Paige",
+    "00:55:02 — #BlakeMonroe атакує #Paige",
+    "00:55:44 — Різдвяні експерименти #Danhausen та #Giulia",
+    "00:56:35 — #CathyKelley бере інтерв'ю у #BlakeMonroe",
+    "00:57:38 — Анонси на наступний SmackDown",
+    "00:59:26 — #TallaTonga, #TongaLoa і #Haku відео",
+    "00:59:59 — 4️⃣ Very Naughty, Very Nice Street Fight: #RickySaints vs. #Danhausen"
    ],
    "place": "capital-one"
   }
