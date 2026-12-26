@@ -514,26 +514,28 @@
   .hb-tile:hover { transform: translateY(-2px); filter: brightness(1.12); }
   .hb-tile:active { transform: scale(.98); }
   .hb-tile.empty { opacity: .55; }
-  .hb-name { font-size: 30px; font-weight: 900; letter-spacing: -.5px; line-height: 1; text-transform: uppercase; font-style: italic; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
-  .hb-sub { font-size: 12px; opacity: .85; margin-top: 6px; font-weight: 600; }
+  /* Назва дрібна: логотип уже на картинці, підпис не має його перекривати. «Безкоштовно» — без логотипа, тому більша */
+  .hb-name { font-size: 15px; font-weight: 900; letter-spacing: 0; line-height: 1; text-transform: uppercase; font-style: italic; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  .hb-sub { font-size: 12px; line-height: 1.25; opacity: .85; margin-top: 4px; font-weight: 600; }
   @media (min-width: 601px) {          /* ПК: по центру 4 квадрати, під ними 2 банери рівно по краях верхнього ряду */
     .hb-grid { grid-template-columns: repeat(12, 1fr); gap: 14px; }      /* на всю ширину — рівно з розкладом і рештою блоків */
-    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 4 / 3; padding: 16px 18px; }
+    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 4 / 3; padding: 10px 14px; }
     .hb-tile.wide { grid-column: span 6; aspect-ratio: 3 / 1; min-height: 0; }
     .hb-tile.third { grid-column: span 4; aspect-ratio: auto; height: 130px; }
-    .hb-tile.third .hb-name { font-size: clamp(15px, 1.9vw, 22px); }
-    .hb-name { font-size: clamp(15px, 2.2vw, 24px); }
-    .hb-tile.wide .hb-name { font-size: clamp(18px, 2.8vw, 30px); }
+    .hb-name { font-size: clamp(12px, 1.1vw, 15px); }
+    .hb-tile[data-brand="Безкоштовно"] .hb-name { font-size: clamp(16px, 1.8vw, 24px); }
   }
   @media (max-width: 600px) {
     .hb-grid { grid-template-columns: repeat(6, 1fr); gap: 10px; }
-    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 1 / 1; padding: 12px 14px; }
+    .hb-tile { grid-column: span 3; min-height: 0; aspect-ratio: 1 / 1; padding: 9px 11px; }
     .hb-tile.wide { grid-column: 1 / -1; aspect-ratio: auto; min-height: 96px; }
-    .hb-tile.third { grid-column: span 2; aspect-ratio: auto; min-height: 104px; height: auto; padding: 10px 8px; }
-    .hb-tile.third .hb-name { font-size: clamp(11px, 3.1vw, 14px); letter-spacing: -.5px; }
-    .hb-tile.third .hb-sub { font-size: 10.5px; line-height: 1.25; margin-top: 4px; }       /* підпис повністю, у кілька рядків */
-    .hb-name { font-size: clamp(17px, 5.4vw, 22px); }
-    .hb-tile.wide .hb-name { font-size: 24px; }
+    .hb-tile.third { grid-column: span 2; aspect-ratio: auto; min-height: 104px; height: auto; padding: 7px 8px; }
+    .hb-tile.third .hb-name { font-size: 11px; letter-spacing: -.3px; }
+    .hb-tile.third .hb-name svg { display: none; }       /* значок забирав окремий рядок і закривав картинку */
+    .hb-tile.third .hb-sub { font-size: 10px; line-height: 1.2; margin-top: 3px; }       /* підпис повністю, у кілька рядків */
+    .hb-name { font-size: 13px; }
+    .hb-sub { font-size: 11px; margin-top: 3px; }
+    .hb-tile[data-brand="Безкоштовно"] .hb-name { font-size: 18px; }
   }
   .td-list { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; scroll-snap-type: x proximity; }
   .td-list::-webkit-scrollbar { display: none; }
