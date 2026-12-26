@@ -8279,6 +8279,7 @@ const WRESTLERS = {
   },
   Romeo: {
     name: "Romeo",
+    photo: "posters/wrestlers/Romeo.webp",
     born: "1981-09-23",
     height: 185,
     weight: 109,
