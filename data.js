@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798409958654,
+ "updatedAt": 1798410044077,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -127,7 +127,8 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2024/11/Joe_Gacy_PROFILE--0e73aa8cbaeedb1fed95adebaea161db.png"
   },
   "JohnCena": {
-   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/57d14476-97c2-4541-87db-9c86b8dabce8/dephl3o-43f6bc6a-c229-491c-9241-68c66bfb0916.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi81N2QxNDQ3Ni05N2MyLTQ1NDEtODdkYi05Yzg2YjhkYWJjZTgvZGVwaGwzby00M2Y2YmM2YS1jMjI5LTQ5MWMtOTI0MS02OGM2NmJmYjA5MTYucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.xxO6LYgVJUUNXrbjKekJk2Ck0KOTq6NNjmGOKg1tzbo"
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/57d14476-97c2-4541-87db-9c86b8dabce8/dephl3o-43f6bc6a-c229-491c-9241-68c66bfb0916.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi81N2QxNDQ3Ni05N2MyLTQ1NDEtODdkYi05Yzg2YjhkYWJjZTgvZGVwaGwzby00M2Y2YmM2YS1jMjI5LTQ5MWMtOTI0MS02OGM2NmJmYjA5MTYucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.xxO6LYgVJUUNXrbjKekJk2Ck0KOTq6NNjmGOKg1tzbo",
+   "brand": "Легенда, Закінчив кар'єру"
   },
   "KairiSane": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/03/Kairi_Sane_PROFILE.png"
