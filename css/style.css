@@ -1564,7 +1564,7 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 [data-look="leak"] .photo-bg[style*="(160deg,#3a3a3a"] { background-image: linear-gradient(to top, rgba(0,0,0,.2), transparent 45%), repeating-linear-gradient(135deg, rgba(212,175,55,.3) 0 1px, transparent 1px 13px), radial-gradient(circle at 50% 0%, rgba(212,175,55,.34), transparent 62%), linear-gradient(160deg, #57504a, #2a2320) !important; }
 [data-look="leak"] .photo-bg[style*="(160deg,#d9b52b"] { background-image: linear-gradient(to top, rgba(0,0,0,.2), transparent 45%), repeating-linear-gradient(45deg, rgba(0,0,0,.2) 0 9px, transparent 9px 18px), linear-gradient(160deg, #d9b52b, #57450f) !important; }
 
-@media (max-width: 700px) { .lk-side u { left: -78vw; width: 215vw; } }
+@media (max-width: 700px) { .lk-side u { left: -58vw; width: 215vw; opacity: .5; } }
 /* Телефон — легша «Засвітка» (26.12.2026): рухається смуга, дуже повільно — бічне світло, кадрами — подряпини з верхньою смугою (transform і opacity, без перемальовування); світло міняє колір
    за один крок, під смугою; картки й сторінки з'являються одразу (будь-яка їхня анімація в Telegram на Android на кадр губить уміст — видно список під сторінкою); у шапці й плашках без розмиття. Умова — та сама, що `lite` у js/leak.js */
 @media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
