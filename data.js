@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410779361,
+ "updatedAt": 1798410901707,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -2469,11 +2469,14 @@ window.CAT_DATA = {
    "pick": true,
    "segments": [
     "1️⃣ #AlexaBliss, #Asuka & #BiancaBelair vs #Bayley, #DakotaKai & #IYOSKY",
-    "2️⃣ #Gunther vs #Sheamus",
-    "3️⃣ #LivMorgan vs #ShaynaBaszler",
-    "4️⃣ #Edge & #ReyMysterio vs #DamianPriest & #FinnBalor",
+    "#DrewMcIntyre та Tyson Fury до початку шоу",
+    "#Gunther виходить з #LudwigKaiser та #GiovanniVinci",
+    "2️⃣ WWE Intercontinental Championship Match: #Gunther (c) (w/#LudwigKaiser & #GiovanniVinci) vs #Sheamus (w/#RidgeHolland & #Butch)",
+    "3️⃣ WWE SmackDown Women's Championship Match: #LivMorgan (c) vs #ShaynaBaszler",
+    "4️⃣ #Edge & #ReyMysterio (w/#DominikMysterio) vs #DamianPriest & #FinnBalor (w/#RheaRipley)",
+    "#DominikMysterio нападає на #Edge та #ReyMysterio",
     "5️⃣ #SethRollins vs #MattRiddle",
-    "6️⃣ #RomanReigns vs #DrewMcIntyre"
+    "6️⃣ Undisputed WWE Universal Championship Match: #RomanReigns (c) vs #DrewMcIntyre ||#SoloSikoa дебют||"
    ]
   },
   "p490": {
