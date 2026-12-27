@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798407193381,
+ "updatedAt": 1798407207386,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -504,6 +504,9 @@ window.CAT_DATA = {
   },
   "SantinoMarella": {
    "brand": "TNA, Зірка"
+  },
+  "StevieRichards": {
+   "brand": "Зірка"
   }
  },
  "videos": {
