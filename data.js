@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798401164346,
+ "updatedAt": 1798401181797,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -19,7 +19,7 @@ window.CAT_DATA = {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/78972eb6-ae5a-412e-844a-21a92ae0ced3/dm31mkq-4bbc278f-db7a-4d96-97a5-48569a428ed5.png/v1/fill/w_1280,h_1591/angelo_dawkins_wwe_new_render_2026_by_maryxavier_dm31mkq-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTU5MSIsInBhdGgiOiIvZi83ODk3MmViNi1hZTVhLTQxMmUtODQ0YS0yMWE5MmFlMGNlZDMvZG0zMW1rcS00YmJjMjc4Zi1kYjdhLTRkOTYtOTdhNS00ODU2OWE0MjhlZDUucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.9aPoCXMhFkCgUz0H8-w3VWu8vc2l_OJN48z8EweXfGU"
   },
   "Asuka": {
-   "brand": "Легенда"
+   "brand": "Зірка"
   },
   "Batista": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0c782e4c-fae0-4a87-b7b1-a752598d9df9/daq3l02-d57dd8b5-63f2-43bc-beb1-a37e1144ba9a.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8wYzc4MmU0Yy1mYWUwLTRhODctYjdiMS1hNzUyNTk4ZDlkZjkvZGFxM2wwMi1kNTdkZDhiNS02M2YyLTQzYmMtYmViMS1hMzdlMTE0NGJhOWEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.IgUyjOZ73keyLwbdNeNrwOZxipd1oiF6DrG15g-nTNY",
