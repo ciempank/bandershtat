@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410666482,
+ "updatedAt": 1798410779361,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -5251,7 +5251,7 @@ window.CAT_DATA = {
     "1️⃣ WWE Intercontinental Championship Ladder Match: #WadeBarrett (c)  vs #DanielBryan vs #RTruth vs #DolphZiggler vs #Stardust vs #DeanAmbrose vs #LukeHarper",
     "2️⃣ #SethRollins (w/#JamieNoble & #JoeyMercury) vs #RandyOrton",
     "3️⃣ No Disqualification Match: #Sting vs #TripleH",
-    "||#NWO (#HulkHogan #RazorRamon #KevinNash #XPac) побилися проти #DGenerationX (#ShawnMichaels #RoadDogg #BillyGunn)||",
+    "||#NWO (#HulkHogan #RazorRamon #KevinNash) побилися проти #DGenerationX (#ShawnMichaels #RoadDogg #BillyGunn #XPac)||",
     "#DanielBryan інтерв'ю, підходять #PatPatterson, #RoddyPiper, #RickySteamboat, #RicFlair, #BretHart та #RonSimmons",
     "Виступ Travis Barker, Skylar Grey та Kid Ink",
     "4️⃣ #AJLee & #Paige vs #BrieBella & #NikkiBella",
