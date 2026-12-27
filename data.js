@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798406328636,
+ "updatedAt": 1798406670930,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -447,6 +447,9 @@ window.CAT_DATA = {
   },
   "RoddyPiper": {
    "brand": "Зала слави, Помер, Легенда"
+  },
+  "BiancaBelair": {
+   "brand": "Inactive, Зірка"
   }
  },
  "videos": {
