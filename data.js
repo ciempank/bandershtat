@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410089056,
+ "updatedAt": 1798410099750,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -145,7 +145,8 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ken_Shamrock_pro.png"
   },
   "KurtAngle": {
-   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/89479b07-e47d-420a-8278-93e34ddb6d38/dbdpubh-7c17aec4-146c-484c-81db-9a7d9dec1810.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi84OTQ3OWIwNy1lNDdkLTQyMGEtODI3OC05M2UzNGRkYjZkMzgvZGJkcHViaC03YzE3YWVjNC0xNDZjLTQ4NGMtODFkYi05YTdkOWRlYzE4MTAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.eWZ_o6THcaQVp9Bik0VV3u7YgkR94fe7___AkrrJiF4"
+   "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/89479b07-e47d-420a-8278-93e34ddb6d38/dbdpubh-7c17aec4-146c-484c-81db-9a7d9dec1810.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi84OTQ3OWIwNy1lNDdkLTQyMGEtODI3OC05M2UzNGRkYjZkMzgvZGJkcHViaC03YzE3YWVjNC0xNDZjLTQ4NGMtODFkYi05YTdkOWRlYzE4MTAucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.eWZ_o6THcaQVp9Bik0VV3u7YgkR94fe7___AkrrJiF4",
+   "brand": "Легенда, Зала слави, Закінчив кар'єру"
   },
   "LeonSlather": {
    "photo": "https://ds8qsozpt6l3b.cloudfront.net/fighters/cutouts/7f3fa0b30d57f7a6f29a8bad88c8c74b-1-2.png"
