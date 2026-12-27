@@ -296,7 +296,7 @@ const grad = s => { const [a, b] = palettes[hash(s) % palettes.length]; return `
 const TAG_RE = /#([\p{L}\p{N}_]+)/gu;
 const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
 for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
-for (const k in BRAND_SWAP) { const w = WRESTLERS[k], [was, now] = BRAND_SWAP[k]; if (w && w.brand === was) w.brand = now; }   // старий статус з адмінки → новий; змінять в адмінці — діє адмінка
+for (const k in BRAND_SWAP) { const w = WRESTLERS[k], [was, now] = BRAND_SWAP[k]; if (w && w.brand === was && !(CAT.wrestlers[k] || {}).brandOk) w.brand = now; }   // старий статус з адмінки → новий; змінять в адмінці — діє адмінка
 /* Потрійна корона й Гранд-слем (27.12.2026) рахуються самі з TITLE_HISTORY; вручну в awards їх не вписувати.
    Набір — список «гнізд», у кожному досить одного з титулів. n — скільки разів: 'min' — за найрідшим титулом (два пояси за один день — один раз), 1 — завжди один.
    reset — «супер жорсткий тіпочок»: після закритого кола все з нуля, звання — за друге коло й далі. Правила для сторінки звання — CROWN_INFO. Перевірка — tests/crowns.py */
@@ -2003,6 +2003,7 @@ const R_STATUS = [
   ['free', '🆓 Вільний агент', w => !!w && /Вільний агент/.test(w.brand || '')],
   ['legend', '👑 Легенда', w => !!w && /Легенда/.test(w.brand || '')],
   ['hof', '🏛 Зала слави', w => !!w && /Зала слави/.test(w.brand || '')],
+  ['super', '🌟 Суперзірка', w => !!w && /Суперзірка/.test(w.brand || '')],
   ['star', '⭐ Зірка', w => !!w && /Зірка/.test(w.brand || '')],
   ['dead', '🕯 Померлі', w => !!w && (/Помер/.test(w.brand || '') || !!w.died)],
 ];
@@ -2044,6 +2045,7 @@ const BRAND_STYLE = {
   'NXT':        { c: ['#d9b52b', '#2b2405'], tex: 'repeating-linear-gradient(45deg, rgba(0,0,0,.32) 0 9px, transparent 9px 18px), radial-gradient(circle at 70% 10%, rgba(255,255,255,.25), transparent 55%)' },
   'AEW':        { c: ['#3a3a3a', '#050505'], tex: 'repeating-linear-gradient(135deg, rgba(212,175,55,.38) 0 1px, transparent 1px 13px), radial-gradient(circle at 50% 0%, rgba(212,175,55,.3), transparent 60%)' },
   'Легенда':    { c: ['#f0b545', '#6e3f07'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,244,205,.6) 38%, rgba(255,244,205,.08) 47%, transparent 60%, rgba(255,232,170,.28) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(90,45,0,.1) 0 1px, transparent 1px 5px)' },   // метал; «Легенда» і «Зірка» — суцільні, без поділу фону
+  'Суперзірка': { c: ['#9fdcf7', '#164a66'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,255,255,.72) 38%, rgba(255,255,255,.1) 47%, transparent 60%, rgba(214,244,255,.4) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(0,40,64,.12) 0 1px, transparent 1px 5px)' },   // платина з холодним блакитним
   'Зірка':      { c: ['#c3cbd6', '#4a525e'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,255,255,.62) 38%, rgba(255,255,255,.08) 47%, transparent 60%, rgba(255,255,255,.3) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(20,28,40,.12) 0 1px, transparent 1px 5px)' },
   'Зала слави': { c: ['#8a3be2', '#2c0f5a'], tex: 'radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.6px) 0 0 / 12px 12px, radial-gradient(circle at 50% 0%, rgba(255,255,255,.3), transparent 60%)' },
 };
@@ -2051,12 +2053,13 @@ const BRAND_COLORS = Object.fromEntries(Object.entries(BRAND_STYLE).map(([k, v])
 const OTHER_COLORS = ['#6b7080', '#262932'];
 const OTHER_TEX = 'repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 9px), radial-gradient(circle at 50% 0%, rgba(255,255,255,.18), transparent 60%)';
 const SHADE = 'linear-gradient(to top, rgba(0,0,0,.35), transparent 45%)';
-/* Ступінь: «Легенда» — золотий профіль, «Зірка» — сріблястий (27.12.2026); клас для сторінок */
-const tierName = p => { const b = ((WRESTLERS[WKEY[p.low]] || {}).brand || '').split(', '); return b.includes('Легенда') ? 'legend' : b.includes('Зірка') ? 'star' : ''; };
+/* Ступінь: «Легенда» — золотий профіль, «Суперзірка» — платиновий (28.12.2026), «Зірка» — сріблястий; клас для сторінок */
+const TIER_OF = { 'Легенда': 'legend', 'Суперзірка': 'super', 'Зірка': 'star' }, tierTag = b => Object.keys(TIER_OF).find(t => b.includes(t));
+const tierName = p => { const b = ((WRESTLERS[WKEY[p.low]] || {}).brand || '').split(', '); return TIER_OF[tierTag(b)] || ''; };
 const tierCls = p => tierName(p) ? ' rk-' + tierName(p) : '';
 function brandBg(p) {
   const w = WRESTLERS[WKEY[p.low]];
-  const bs = ((w && w.brand) || '').split(', '), st = [bs.find(b => b === 'Легенда') || bs.find(b => b === 'Зірка')].filter(Boolean).concat(bs).slice(0, tierName(p) ? 1 : 9).map(b => BRAND_STYLE[b]).filter(Boolean);
+  const bs = ((w && w.brand) || '').split(', '), st = [tierTag(bs)].filter(Boolean).concat(bs).slice(0, tierName(p) ? 1 : 9).map(b => BRAND_STYLE[b]).filter(Boolean);
   if (!st.length) return `${SHADE}, ${OTHER_TEX}, linear-gradient(160deg,${OTHER_COLORS[0]},${OTHER_COLORS[1]})`;
   if (st.length === 1) return `${SHADE}, ${st[0].tex}, linear-gradient(160deg,${st[0].c[0]},${st[0].c[1]})`;
   const [a, b] = st;   // два бренди — діагональний спліт кольорів, спільна легка текстура
@@ -3142,7 +3145,7 @@ const BRAND_LOGO = { Raw: 'raw', SmackDown: 'smackdown', NXT: 'nxt', AEW: 'aew',
 function brandParts(p) {
   const w = WRESTLERS[WKEY[p.low]], HOF = 'Зала слави', tags = [GROUP_SET.has(p.low) ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
   const brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF);   // лого Зали слави — коли нема діючого бренду; позначка — лише коли на фоні лого іншого бренду
-  const top = b => b === 'Легенда' || b === 'Зірка' ? 0 : 1;
+  const top = b => TIER_OF[b] ? 0 : 1;
   return { marks: tags.filter(b => b !== brand).sort((a, b) => top(a) - top(b)), html: !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>` };
 }
 function openWrestler(p) {
@@ -3219,7 +3222,7 @@ function openWrestler(p) {
         <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
         <div class="wp-mid"><div class="wp-info">${facts}</div>${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}${rel && relN <= 2 ? `<div class="wp-rel">${rel}</div>` : ''}</div>
         ${brandHTML}
-        ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag${b === 'Легенда' ? ' t-legend' : b === 'Зірка' ? ' t-star' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
+        ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag${TIER_OF[b] ? ' t-' + TIER_OF[b] : ''}">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
         ${rel && relN > 2 ? `<div class="wp-rel">${rel}</div>` : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
         <div class="wp-bar">
@@ -4664,7 +4667,7 @@ function openWrestlerEditor(arg) {
   const key = isNew ? '' : arg;
   const w = isNew ? { name: arg.startsWith('new~') ? nameLabel(arg.slice(4)) : '' } : WRESTLERS[key];
   if (!w) { location.hash = '#admin'; return; }
-  const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Зала слави', 'Зірка', 'Помер'];
+  const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Суперзірка', 'Зірка', 'Зала слави', 'Помер'];
   const titleNames = Object.keys(ALL_TITLES).sort();
   const ownAwards = Object.fromEntries(Object.entries(w.awards || {}).filter(([t]) => !isCrown(t)));   // корони й Гранд-слеми рахуються самі
   const rowsHTML = (obj, list) => Object.entries(obj || {}).map(([t, n]) => rowHTML(t, n, list)).join('');
@@ -4728,6 +4731,7 @@ function openWrestlerEditor(arg) {
       if (empty) { if (!oldEmpty) patch[fk] = null; continue; }
       if (JSON.stringify(val) !== JSON.stringify(old)) patch[fk] = val;
     }
+    if ('brand' in patch) patch.brandOk = 1;   // статус вибрано в адмінці — BRAND_SWAP його вже не міняє
     if (isNew) { patch.name = name; patch.photo = f.photo; }
     if (!Object.keys(patch).length) return admMsg($('ewMsg'), 'ok', 'Нічого не змінено.');
     runSave($('ewSave'), $('ewMsg'), d => { d.wrestlers[k] = { ...(d.wrestlers[k] || {}), ...patch }; delete d.wrestlers[k]._delete; },
