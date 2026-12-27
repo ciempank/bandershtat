@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798401539177,
+ "updatedAt": 1798406221555,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -426,6 +426,9 @@ window.CAT_DATA = {
   },
   "TerryFunk": {
    "brand": "Зала слави, Помер, Легенда"
+  },
+  "IvanKoloff": {
+   "brand": "Помер"
   }
  },
  "videos": {
