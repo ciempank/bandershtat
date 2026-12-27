@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798401446399,
+ "updatedAt": 1798401460852,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -408,6 +408,9 @@ window.CAT_DATA = {
   },
   "MJF": {
    "brand": "AEW, Зірка"
+  },
+  "Riddle": {
+   "brand": "MLW, Зірка"
   }
  },
  "videos": {
