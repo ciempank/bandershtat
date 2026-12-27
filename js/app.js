@@ -2676,11 +2676,12 @@ function matchCardHTML(M, { date, link, keys, note = link, type, num, star = '',
     ${M.note || foot ? `<div class="txt mc-ft">${M.note ? `<span class="mc-nt">${note(M.note)}</span>` : ''}${foot}</div>` : ''}</li>`;
 }
 /* Таймкод. TC_LINK — відкривати відео в Telegram з цього моменту (параметр t у посиланні на пост).
-   Вимкнено, поки власник не перевірить таке посилання на Android, iPhone і ПК; доти таймкод сірий, без вигляду посилання */
-const TC_LINK = false;
+   Лише Telegram Desktop на Windows / Linux: перевірено 27.12.2026 — ПК стартує з потрібного моменту, Android параметр ігнорує (відео з 0:00).
+   iPhone, Mac і веб-версії не перевірено — там таймкод сірий, без вигляду посилання */
+const TC_LINK = inTelegram ? tg.platform === 'tdesktop' : /Windows NT|X11|Linux/.test(navigator.userAgent) && !/Android|Mobile/.test(navigator.userAgent) && matchMedia('(pointer: fine)').matches;
 const tcSec = t => t.split(':').reduce((a, x) => a * 60 + +x, 0);
 const tcText = t => t.replace(/^0+:(?=\d+:\d)/, '').replace(/^0(?=\d)/, '');
-const tcHTML = (t, v) => TC_LINK && v && v.link ? `<a class="t go" href="${esc(v.link + (v.link.includes('?') ? '&' : '?') + 't=' + tcSec(t))}" target="_blank" rel="noopener" title="Дивитися з цього моменту">${esc(tcText(t))}</a>` : `<span class="t">${esc(tcText(t))}</span>`;
+const tcHTML = (t, v) => TC_LINK && v && /^https:\/\/t\.me\//.test(v.link || '') && !(v.dur && tcSec(t) >= v.dur) ? `<a class="t go" href="${esc(v.link + (v.link.includes('?') ? '&' : '?') + 't=' + tcSec(t))}" target="_blank" rel="noopener" title="Дивитися з цього моменту">${esc(tcText(t))}</a>` : `<span class="t">${esc(tcText(t))}</span>`;
 function segmentsHTML(list, spoil, v) {
   const mr = (v && (v.matchRatings || byDateR(v).matches)) || [], open = v && ratingsOpen(v);
   let mi = 0;
@@ -5496,7 +5497,7 @@ detail.addEventListener('click', e => {
     emb.parentElement.replaceWith(box); if (close) box.appendChild(close);
     mountTgEmbed(box, emb.dataset.embed); return;
   }
-  const watch = e.target.closest('a.watch, a.p-play');
+  const watch = e.target.closest('a.watch, a.p-play, a.t.go');
   if (watch) {
     if (current) { markStarted(current); render(); }
     if (inTelegram) { e.preventDefault(); tg.openTelegramLink(watch.href); }

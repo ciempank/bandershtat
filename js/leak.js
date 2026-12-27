@@ -99,6 +99,6 @@
   new MutationObserver(ask).observe($q('main'), { childList: true, subtree: true }); new MutationObserver(() => { flash(); ask(); }).observe(detail, { attributes: true, attributeFilter: ['class'], childList: true });
   new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
   // пил і верхня смуга стрибають в один такт, як кадри плівки
-  try { const A = document.getAnimations(), f = k => A.find(x => x.animationName === k), d = f('lkDust'), b = f('lkBurn'); if (d && b) b.startTime = d.startTime = document.timeline.currentTime; } catch (e) {}
+  try { const A = document.getAnimations(), f = k => A.find(x => x.animationName === k), d = f('lkDust') || f('lkDustS'), b = f('lkBurn'); if (d && b) b.startTime = d.startTime = document.timeline.currentTime; } catch (e) {}
   mark(); apply(); scan();
 })();

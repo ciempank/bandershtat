@@ -1564,15 +1564,17 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 [data-look="leak"] .photo-bg[style*="(160deg,#3a3a3a"] { background-image: linear-gradient(to top, rgba(0,0,0,.2), transparent 45%), repeating-linear-gradient(135deg, rgba(212,175,55,.3) 0 1px, transparent 1px 13px), radial-gradient(circle at 50% 0%, rgba(212,175,55,.34), transparent 62%), linear-gradient(160deg, #57504a, #2a2320) !important; }
 [data-look="leak"] .photo-bg[style*="(160deg,#d9b52b"] { background-image: linear-gradient(to top, rgba(0,0,0,.2), transparent 45%), repeating-linear-gradient(45deg, rgba(0,0,0,.2) 0 9px, transparent 9px 18px), linear-gradient(160deg, #d9b52b, #57450f) !important; }
 
-@media (max-width: 700px) { .lk-side u { left: -78vw; width: 215vw; } [data-look="leak"] body::after { animation: none; } }
-/* Телефон — легша «Засвітка» (26.12.2026): рухається смуга й дуже повільно — бічне світло (transform і opacity, без перемальовування); світло міняє колір
+@media (max-width: 700px) { .lk-side u { left: -78vw; width: 215vw; } }
+/* Телефон — легша «Засвітка» (26.12.2026): рухається смуга, дуже повільно — бічне світло, кадрами — подряпини з верхньою смугою (transform і opacity, без перемальовування); світло міняє колір
    за один крок, під смугою; картки й сторінки з'являються одразу (будь-яка їхня анімація в Telegram на Android на кадр губить уміст — видно список під сторінкою); у шапці й плашках без розмиття. Умова — та сама, що `lite` у js/leak.js */
 @media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
-  [data-look="leak"] :is(.lk-side u, .lk-burn, .lk-film) { animation: none; will-change: auto; }
+  [data-look="leak"] :is(.lk-side u, .lk-film) { animation: none; will-change: auto; }
   /* бічне світло повільно пливе (27.12.2026): лише transform і лише з видимого боку; стоїть, поки йде смуга, відкрито сторінку чи застосунок згорнуто (.lk-still, .locked) */
   [data-look="leak"] .lk-side u { animation: lkLeakS 21s ease-in-out infinite alternate; will-change: transform; } [data-look="leak"] .lk-sr u { animation-duration: 25s; }
   [data-look="leak"][data-side="l"] .lk-sr u, [data-look="leak"][data-side="r"] .lk-sl u { animation: none; will-change: auto; }
-  :is(.lk-still, .locked) .lk-side u { animation-play-state: paused !important; }
+  /* подряпини, бруд і верхня смуга — як на ПК, кадрами раз на 2,8 с (27.12.2026); шар менший, щоб не займав пам'ять */
+  [data-look="leak"] body::after { inset: -80px; animation-name: lkDustS; }
+  :is(.lk-still, .locked) .lk-side u, :is(.lk-still, .locked) .lk-burn, .lk-still body::after, body.locked::after, .locked body::after { animation-play-state: paused !important; }
   [data-look="leak"] :is(.lk-side, .lk-film) { transition: opacity .01s linear .4s; } [data-look="leak"] :is(.lk-side u, .lk-burn u) { transition: background-color .01s linear .4s; }
   [data-look="leak"] :is(.tb-logo img, footer img) { transition: height .3s ease; }
   .lk-sweep { animation-duration: .9s; } .lk-sweep u::after { display: none; }
@@ -1582,6 +1584,7 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
   [data-look="leak"] .topbar::before { background: rgba(var(--gr),.96); } [data-look="leak"] :is(.badge, .detail) { backdrop-filter: none; -webkit-backdrop-filter: none; }
   [data-look="leak"] .topbar::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+@keyframes lkDustS { 0% { transform: none; } 25% { transform: translate(60px, -45px); } 50% { transform: translate(-50px, 70px) scaleX(-1); } 75% { transform: translate(35px, 50px) scaleY(-1); } }
 @keyframes lkLeakS { from { transform: translateX(-9vw) scaleX(.94); } to { transform: translateX(13vw) scaleX(1.12); } }
 @keyframes lkSweepS { from { transform: translateX(-140vw); } to { transform: translateX(90vw); } }
 /* Телефон: спалах, коли відкривається випуск, рестлер, титул… — окремий шар світла поверх нерухомої сторінки (js/leak.js, flash) */
@@ -1713,7 +1716,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .seg-sw button { flex: 1; min-height: 38px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; } .seg-sw button[aria-pressed="true"] { background: rgba(255,255,255,.12); color: var(--text); }
 .seg.cards { border-top: 0; } .seg.cards.only > li:not(.match) { display: none; }
 .seg.cards > li:not(.mc) { gap: 10px; padding: 7px 4px; border-bottom: 0; color: #b9bec9; font-size: 14px; line-height: 1.45; } .seg.cards > li:not(.mc) + li:not(.mc) { border-top: 1px solid rgba(255,255,255,.06); }
-.seg.cards > li > .t { min-width: 52px; font-size: 13px; line-height: 1.55; } .seg.cards .t { color: var(--muted); font-weight: 600; } .seg.cards a.t.go { color: var(--accent); text-decoration: none; }
+.seg.cards > li > .t { min-width: 52px; font-size: 13px; line-height: 1.55; } .seg.cards .t { color: var(--muted); font-weight: 600; } .seg.cards a.t.go { color: var(--accent); text-decoration: none; } .seg.cards a.t.go:hover { text-decoration: underline; }
 .seg.cards a.name { text-decoration: none; color: #dfe6f3; } .seg.cards a.name:hover, .seg.cards a.name:focus-visible { text-decoration: underline; }
 .seg.cards > li.mc { display: block; margin: 10px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.045); font-weight: 400; line-height: 1.35; }
 .mc-top { display: flex; align-items: center; min-height: 26px; gap: 8px; font-size: 13px; color: var(--muted); } .mc-n { flex: none; display: inline-flex; align-items: center; gap: 6px; } .mc-n .n { min-width: 0 !important; } .mc-ty { flex: 1; min-width: 0; font-weight: 600; overflow-wrap: anywhere; } .mc-top .mr { margin-left: 0 !important; } .mc-top .t { min-width: 0 !important; }
