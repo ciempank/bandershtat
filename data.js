@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798406311939,
+ "updatedAt": 1798406328636,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -444,6 +444,9 @@ window.CAT_DATA = {
   },
   "Goldberg": {
    "brand": "Зала слави, Легенда"
+  },
+  "RoddyPiper": {
+   "brand": "Зала слави, Помер, Легенда"
   }
  },
  "videos": {
