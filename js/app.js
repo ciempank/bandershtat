@@ -2620,25 +2620,85 @@ function linkTitle(html, date) {
 const hidLine = (v, i) => v && v._hid && v._hid[i] && (isWatched(v) || hidOpen[v._id]) ? `<small class="hid-l">${withNames(v._hid[i].replace(/^./u, x => x.toUpperCase()), v)}</small>` : '';
 // кнопка однакова в кожному непереглянутому випуску, навіть коли ховати нічого: інакше вона сама була б спойлером
 const hidBtnHTML = v => isWatched(v) ? '' : hidOpen[v._id] ? `<div class="d-hint hid-n">${v._hid ? 'Приховані втручання — під матчами' : 'Прихованих втручань тут не вписано'}</div>` : '<button type="button" class="tool hid-b" data-hidopen>👁 Показати спойлери шоу</button>';
+/* Рядок карду → частини картки (Ї8). Формат даних не міняється, розбирається лише для показу:
+   «1️⃣ Тип: #A (c) (w/#B) vs #Команда (#C & #D) — примітка». Не розібрали (нема «vs») — null, рядок показується як є */
+const PICT_END = /[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u;
+const TYPE_WORD = /match|title|championship|fight|royal|challenge|brawl|rules|rumble|матч|титул|пояс|чемпіон/i;
+function cutTop(s, re) {                     // ділить лише поза дужками; re — з прапорцем y
+  const out = []; let d = 0, a = 0;
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') d++; else if (s[i] === ')') d = Math.max(0, d - 1);
+    else if (!d) { re.lastIndex = i; const m = re.exec(s); if (m) { out.push(s.slice(a, i)); a = i + m[0].length; i = a - 1; } }
+  }
+  return out.concat(s.slice(a));
+}
+function matchParts(raw) {
+  const M = { num: '', time: '', type: '', note: '', sides: [] };
+  let s = String(raw).replace(PICT_END, '');
+  s = s.replace(/^\s*((?:[0-9]️?⃣)+|🔟)\s*/u, (_, n) => (M.num = n, '')).replace(/^\(?(\d{1,2}:\d{2}(?::\d{2})?)\)?\s*[—–-]?\s*/, (_, t) => (M.time = t, ''));
+  const h0 = /^((?:[^#]|#\d+(?=\s))*):\s+(?=\S)/u.exec(s); if (h0 && h0[1].trim()) { M.type = h0[1].trim(); s = s.slice(h0[0].length); }      // «Hair vs. Title Match: …» — тип забираємо до поділу на сторони
+  const VS = /(?<![\p{L}\p{N}_#])(?:vs\.?|проти)(?=\s)/iuy, D = cutTop(s, /\s[—–-]\s+/y), k = D.findIndex(x => cutTop(x, VS).length > 1);      // «— NXT vs TNA …», «— Mask vs Mask Match» після сторін — це вже тип
+  if (k < 0) return null;
+  let tail = D.slice(k + 1).join(' — ').trim(); if (k && !M.type) M.type = D.slice(0, k).join(' — ').trim();
+  const P = cutTop(D[k], VS);
+  P[P.length - 1] = P[P.length - 1].replace(/\s*\(((?!\s*w\/)[^()#]*(?:match|title|fight|матч)[^()#]*)\)\s*$/i, (_, x) => (tail = tail ? x + ' — ' + tail : x, ''));
+  P[P.length - 1] = P[P.length - 1].replace(/\s*\(([^()]*(?:рефері|referee)[^()]*)\)\s*$/i, (_, x) => (M.note = x, ''));
+  if (!tail && !M.type) P[P.length - 1] = P[P.length - 1].replace(/(#[\p{L}\p{N}_]+\)?(?:\s*\([cч]\))?)\s+((?:(?!\bw\/)[^#(])*\b(?:match|title)\b[^#]*)$/iu, (_, a, x) => (tail = x.trim(), a));
+  if (tail) { if (!M.type && TYPE_WORD.test(tail)) M.type = tail; else M.note = tail; }
+  for (let x of P) {
+    const S = { champ: false, w: [], main: '', team: '', mem: '' };
+    x = x.replace(/\(\s*[cч]\s*\)/gi, () => (S.champ = true, ' '));
+    for (let m; (m = /\(\s*w\/\s*/i.exec(x));) {                                        // (w/#Команда (#A & #B)) — дужки бувають вкладені
+      let i = m.index, d = 0; for (; i < x.length; i++) { if (x[i] === '(') d++; else if (x[i] === ')' && !--d) { i++; break; } }
+      S.w.push(x.slice(m.index + m[0].length, i).replace(/\)$/, '')); x = x.slice(0, m.index) + ' ' + x.slice(i);
+    }
+    x = x.replace(/\s&?\s*\bw\/\s*(.*)$/i, (_, y) => (S.w.push(y.replace(/\bw\/\s*/gi, '')), ''));
+    S.main = x.replace(/\s+/g, ' ').replace(/\s+([,)])/g, '$1').replace(/\(\s+/g, '(').trim();
+    const t = /^([^(),&]+?)\s*\(([^()]*#[^()]*)\)$/.exec(S.main); if (t) { S.team = t[1]; S.mem = t[2]; }
+    if (!S.main) return null;
+    M.sides.push(S);
+  }
+  return M;
+}
+const MC_ALL = 8, MC_FIRST = 6;              // сторін більше за MC_ALL — видно перші MC_FIRST і «ще N»
+/* link — як робити посилання з імен, keys — хто на цьому боці (для фото), type — рядок типу й титулу готовим HTML */
+function matchCardHTML(M, { date, link, keys, note = link, type, num, star = '', foot = '', time = '', cls = '', i }) {
+  const duel = M.sides.length === 2;
+  const face = low => { const k = WKEY[low]; return `<span class="mc-f">${avatarHTML(PEOPLE[low] || { low, raw: k || low, apps: [] }, nameLabel(k || low), k && photoAt(k, date))}</span>`; };
+  const side = S => { const K = keys(S.main), n = 3, f = K.slice(0, K.length > n ? n - 1 : n);
+    return `<div class="mc-s${K.length > 1 ? ' tm' : ''}${K.length > 3 ? ' big' : ''}">${f.length ? `<span class="mc-fs" aria-hidden="true">${f.map(face).join('')}${K.length > f.length ? `<span class="mc-f mc-x">+${K.length - f.length}</span>` : ''}</span>` : ''}
+      <span class="mc-nm"><b>${link(S.team || S.main)}${S.champ ? '<i class="mc-c" title="Чемпіон на момент матчу">Ч</i>' : ''}</b>${S.team ? `<small>${link(S.mem)}</small>` : ''}${S.w.length ? `<small class="mc-w">з ${S.w.map(link).join(', ')}</small>` : ''}</span></div>`; };
+  const L = M.sides, many = L.length > MC_ALL;
+  const body = duel ? `${side(L[0])}<span class="mc-vs">vs</span>${side(L[1])}` : L.slice(0, many ? MC_FIRST : L.length).map(side).join('');
+  return `<li class="match mc${cls}"${i == null ? '' : ` data-i="${i}"`}><div class="mc-top"><span class="mc-n">${num}</span><span class="txt mc-ty">${type}</span>${star ? `<span class="txt">${star}</span>` : ''}${time}</div>
+    <div class="txt mc-b ${duel ? 'duel' : 'multi'}">${body}</div>${many ? `<details class="txt mc-more"><summary>ще ${L.length - MC_FIRST}</summary><div class="mc-b multi">${L.slice(MC_FIRST).map(side).join('')}</div></details>` : ''}
+    ${M.note || foot ? `<div class="txt mc-ft">${M.note ? `<span class="mc-nt">${note(M.note)}</span>` : ''}${foot}</div>` : ''}</li>`;
+}
+/* Таймкод. TC_LINK — відкривати відео в Telegram з цього моменту (параметр t у посиланні на пост).
+   Вимкнено, поки власник не перевірить таке посилання на Android, iPhone і ПК; доти таймкод сірий, без вигляду посилання */
+const TC_LINK = false;
+const tcSec = t => t.split(':').reduce((a, x) => a * 60 + +x, 0);
+const tcText = t => t.replace(/^0+:(?=\d+:\d)/, '').replace(/^0(?=\d)/, '');
+const tcHTML = (t, v) => TC_LINK && v && v.link ? `<a class="t go" href="${esc(v.link + (v.link.includes('?') ? '&' : '?') + 't=' + tcSec(t))}" target="_blank" rel="noopener" title="Дивитися з цього моменту">${esc(tcText(t))}</a>` : `<span class="t">${esc(tcText(t))}</span>`;
 function segmentsHTML(list, spoil, v) {
-  const hasTimes = list.some(s => TIME_RE.test(s));
   const mr = (v && (v.matchRatings || byDateR(v).matches)) || [], open = v && ratingsOpen(v);
   let mi = 0;
   return list.map((s, i) => {
-    let star = '';
-    if (IS_MATCH.test(s) && mr.length) { const x = mr[mi++];
+    const isM = IS_MATCH.test(s); let star = '';
+    if (isM && mr.length) { const x = mr[mi++];
       if (x != null) star = `<span class="rt rt-chip mr ${tierOf(x * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(x)}/5</span>`; }
-    const m = s.match(TIME_RE);
-    const left = m ? `<span class="t">${esc(m[1])}</span>`
-               : hasTimes ? `<span class="t"></span>` : `<span class="n">${i + 1}.</span>`;
-    const cls = [IS_MATCH.test(s) && 'match', spoil && 'spoil'].filter(Boolean).join(' ');
+    const m = s.match(TIME_RE), raw = m ? s.slice(m[0].length) : s, P = isM && !NOT_MATCH.test(s) && matchParts(raw);
+    const link = x => withNames(x, v), cmp = v ? cardCmp(s, v) : '', time = m ? tcHTML(m[1], v) : P && P.time ? tcHTML(P.time, v) : '';
+    if (P) return matchCardHTML(P, { date: v && v.date, link, keys: x => (cardSides(x, v)[0] || []), note: x => linkTypes(link(x), raw), num: cmp + esc(P.num), star, time, i, cls: spoil ? ' spoil' : '',
+      type: P.type ? linkTypes(linkTitle(link(P.type), v && v.date), raw) : '', foot: pairSlot(s, v) + hidLine(v, i) });
+    const cls = [isM && 'match', spoil && 'spoil'].filter(Boolean).join(' ');
     // у рядку матчу — без смайлика-«значка титулу» в кінці (♐️ 📢 🌍 …)
-    const raw = m ? s.slice(m[0].length) : s;
-    const body = withNames(IS_MATCH.test(s) ? raw.replace(/[\s;]*[\p{Extended_Pictographic}][\p{Extended_Pictographic}\p{Emoji_Component}️‍\s;]*$/u, '') : raw, v);
-    const cmp = v ? cardCmp(s, v) : '';
-    return `<li${cls ? ` class="${cls}"` : ''}>${left}<span class="txt">${IS_MATCH.test(s) ? linkTypes(linkTitle(body, v && v.date), raw).replace(IS_MATCH, x => cmp + x) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}${pairSlot(s, v)}${hidLine(v, i)}</span></li>`;
+    const body = link(isM ? raw.replace(PICT_END, '') : raw);
+    return `<li${cls ? ` class="${cls}"` : ''} data-i="${i}">${time}<span class="txt">${isM ? linkTypes(linkTitle(body, v && v.date), raw).replace(IS_MATCH, x => cmp + x) : / vs /.test(s) ? linkTitle(body, v && v.date) : body}${star}${pairSlot(s, v)}${hidLine(v, i)}</span></li>`;
   }).join('');
 }
+/* «Увесь випуск / Лише матчі» — вибір запам'ятовується (saved.onlyMatches); показуємо, коли є і матчі, і розмови */
+const segSwHTML = v => { const n = v.segments.filter(s => IS_MATCH.test(s)).length; return n && n < v.segments.length ? `<div class="seg-sw" role="group" aria-label="Що показувати">${[[0, 'Увесь випуск'], [1, `Лише матчі · ${n}`]].map(([k, t]) => `<button type="button" data-segonly="${k}" aria-pressed="${!!saved.onlyMatches === !!k}">${t}</button>`).join('')}</div>` : ''; };
 // попередній / наступний — за датою випуску, серед усіх шоу
 /* ---------- Шлях рестлера: усі його випуски по порядку, від найстарішого ----------
    #p-<Ключ>[-m|-p][-n] — сторінка шляху (m — лише матчі, p — лише PLE / PPV; n — нові спочатку, звичайний список без номерів; сюди ж веде голе #videos?who=<Ключ>); #pv-<Ключ>-<a|m|p>-<id випуску> — випуск у режимі шляху:
@@ -2760,14 +2820,15 @@ const brandBtnHTML = c => { const [bg, fg] = BRAND_BTN[c] || ['#4a4e5a', '#fff']
 // таймкодів ще немає — показуємо матчі цієї дати з бази оцінок
 const cardBoxHTML = v => !(v.segments && v.segments.length) ? autoMatchesHTML(v) : `${cardHeadHTML(v, 'Що у випуску')}
     ${cardHidden(v) ? '<div class="d-hint">Кард сховано. Натисни на рядок, щоб відкрити лише його</div>' : v._tags.size ? '<div class="d-hint">Натисни на ім\'я, щоб відкрити сторінку рестлера</div>' : ''}
-    <ul class="seg">${segmentsHTML(v.segments, cardHidden(v), v)}</ul>${hidBtnHTML(v)}`;
+    ${segSwHTML(v)}<ul class="seg cards${saved.onlyMatches && segSwHTML(v) ? ' only' : ''}">${segmentsHTML(v.segments, cardHidden(v), v)}</ul>${hidBtnHTML(v)}`;
 function autoMatchesHTML(v) {
   const list = matchList(v); if (!list.length) return '';
   const open = ratingsOpen(v), sp = cardHidden(v);
   return `${cardHeadHTML(v, 'Матчі випуску')}
     <div class="d-hint">Таймкоди ще не додані — список з бази оцінок глядачів${sp ? '. Натисни на рядок, щоб відкрити лише його' : ''}</div>
-    <ul class="seg">${list.map((m, i) =>
-      `<li class="match${sp ? ' spoil' : ''}"><span class="n">${plainCmp(m[0])}${i + 1}.</span><span class="txt">${linkUA(m[0])}<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span></span></li>`).join('')}</ul>`;
+    <ul class="seg cards">${list.map((m, i) => { const P = matchParts(m[0]), star = `<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span>`, num = `${plainCmp(m[0])}<span class="n">${i + 1}.</span>`;
+      return P ? matchCardHTML(P, { date: v.date, link: linkUA, keys: x => uaKeys(x).map(k => k.toLowerCase()), num, star, cls: sp ? ' spoil' : '', type: P.type ? linkUA(P.type) : '' })
+        : `<li class="match${sp ? ' spoil' : ''}">${num}<span class="txt">${linkUA(m[0])}${star}</span></li>`; }).join('')}</ul>`;
 }
 /* «Поділитися»: у Telegram — вікно вибору чату, у браузері — системне «Поділитися» або копія посилання */
 const listCode = h => '#l-' + btoa(String.fromCharCode(...new TextEncoder().encode(h.split('?')[1] || ''))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -2844,8 +2905,7 @@ function openVideo(v) {
           </div>
           ${SITE.channel && (v.category !== FREE_CAT && !v.freeLink) ? `<a class="sub-hint" href="${esc(SITE.channel)}" target="_blank" rel="noopener" data-ext>Не відкривається? <b>Оформи підписку</b></a>` : ''}
           ${pathNextHTML(v)}
-          ${laterBtnHTML(v)}
-          ${shareBtnHTML('#v-' + v._id, v.title)}
+          <div class="two">${laterBtnHTML(v)}${shareBtnHTML('#v-' + v._id, v.title)}</div>
         </div>
         ${isAdmin() ? `<a class="alt adm-edit" href="#edit-v-${esc(v._id)}">✏️ Редагувати випуск</a>` : ''}
         ${(v.extraLinks || []).filter(l => !is480(l)).map(l => `<a class="alt" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}
@@ -5292,6 +5352,8 @@ detail.addEventListener('click', e => {
   // спойлери: перший клік по рядку лише відкриває його
   const sp = e.target.closest('.spoil:not(.shown)');
   if (sp) { e.preventDefault(); e.stopPropagation(); sp.classList.add('shown'); return; }
+  const so = current && e.target.closest('[data-segonly]');
+  if (so) { saved.onlyMatches = so.dataset.segonly === '1'; persist(); so.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === so)); detail.querySelector('#cardBox .seg').classList.toggle('only', saved.onlyMatches); return; }
   if (current && e.target.closest('[data-hidopen]')) { hidOpen[current._id] = true; $('cardBox').innerHTML = cardBoxHTML(current); return; }
   if (current && e.target.closest('[data-cardhide]')) {
     cardHid[current._id] = !cardHidden(current); $('cardBox').innerHTML = cardBoxHTML(current); return;
