@@ -2785,7 +2785,7 @@ function pathsHomeHTML() {
 }
 /* ---------- Списки «Найкращі матчі» (Ї9) ----------
    #best-<Ключ>[-r] — сторінка списку (r — найвищі оцінки спочатку). Дані: js/best-data.js (чернетка, робить tools/best/best.py), поверх — правки з адмінки (CAT.best).
-   Запис: [id випуску, [ключі учасників], 'M' — 5★ Мельтцера | 'C' — класика | 'V' — глядачі]. Матч шукаємо за випуском і учасниками, а не за номером рядка.
+   Запис: [id випуску, [ключі учасників], 'L' — наша оцінка | 'C' — класика | 'V' — глядачі, наша оцінка (для 'L')]. Матч шукаємо за випуском і учасниками, а не за номером рядка.
    ok — власник затвердив; без ok список бачать лише адміни. Глядачам — лише списки від BEST_MIN матчів */
 const BEST = { ...(window.BEST_LISTS || {}), ...(CAT.best || {}) }, BEST_MIN = 7, BEST_R = 4;
 const bestHash = (k, r) => `#best-${k}${r ? '-r' : ''}`;
@@ -2797,12 +2797,12 @@ function findMatch(v, keys) {                // → номер рядка в к�
 }
 const bestCache = {};
 function bestRows(key) {
-  return bestCache[key] ||= ((BEST[key] || {}).m || []).map(([id, keys, src]) => {
+  return bestCache[key] ||= ((BEST[key] || {}).m || []).map(([id, keys, src, own]) => {
     const v = VIDEOS.find(x => x._id === id); if (!v) return null;
     const near = n => { const K = uaKeys(n); return keys.filter(k => K.includes(k)).length >= Math.min(2, keys.length); };
     const x = wrestlerMatches(key).find(x => near(x.n) && episodeFor(x.d, x.n) === v), i = findMatch(v, keys);
     const L = i < 0 ? matchList(v) : [], j = i < 0 ? L.findIndex(m => near(m[0])) : i;
-    return { v, i: j, src, r: x ? x.r : null, keys, text: i >= 0 ? v.segments[i].replace(TIME_RE, '') : j >= 0 ? L[j][0] : keys.map(nameLabel).join(' vs '), ua: i < 0 };
+    return { v, i: j, src, own: own || null, r: x ? x.r : null, keys, text: i >= 0 ? v.segments[i].replace(TIME_RE, '') : j >= 0 ? L[j][0] : keys.map(nameLabel).join(' vs '), ua: i < 0 };
   }).filter(Boolean);
 }
 const bestShown = key => { const b = BEST[key]; return !!b && !!WRESTLERS[key] && (b.ok || isAdmin()) && bestRows(key).length >= BEST_MIN; };
@@ -2814,7 +2814,7 @@ function bestCard(x, key) {
   const face = l => { const k = WKEY[l]; return `<span class="mc-f">${avatarHTML(PEOPLE[l] || { low: l, raw: k || l, apps: [] }, nameLabel(k || l), k && photoAt(k, v.date))}</span>`; };
   const F = side.flatMap(S => low(S.main).slice(0, side.length > 2 ? 1 : 2)), names = side.map(S => plain(S.team || S.main)), many = names.length > 4;
   return `<a class="bm-i${isWatched(v) ? ' seen' : ''}" href="#v-${esc(v._id)}" data-jump="${esc(v._id)}~${x.i}">
-    <div class="bm-p">${posterHTML(v)}<span class="bm-b">${x.src === 'M' ? '<i title="5 і більше зірок Дейва Мельтцера">5★</i>' : ''}${x.r >= BEST_R ? `<i class="v" title="Оцінка глядачів каналу">★ ${fmtR(x.r)} глядачі</i>` : ''}</span>${isWatched(v) ? '<span class="bm-s">✓ Переглянуто</span>' : ''}</div>
+    <div class="bm-p">${posterHTML(v)}<span class="bm-b">${x.own ? `<i title="Наша оцінка матчу">★ ${x.own} наша</i>` : ''}${x.r >= BEST_R ? `<i class="v" title="Оцінка глядачів каналу">★ ${fmtR(x.r)} глядачі</i>` : ''}</span>${isWatched(v) ? '<span class="bm-s">✓ Переглянуто</span>' : ''}</div>
     <div class="bm-t"><span class="mc-fs" aria-hidden="true">${F.slice(0, 4).map(face).join('')}${F.length > 4 ? `<span class="mc-f mc-x">+${F.length - 4}</span>` : ''}</span>
       <b>${P ? names.slice(0, many ? 3 : 4).join(' <u>vs</u> ') + (many ? ` <u>і ще ${names.length - 3}</u>` : '') : plain(x.text)}</b>
       ${P && P.type ? `<small class="bm-ty">${plain(P.type)}</small>` : ''}<small>${titleHTML(v)} · ${vDate(v)}</small></div></a>`;
@@ -2823,7 +2823,7 @@ let bestPos = {}, jump = null;               // де були у списку; �
 function openBest(p, byR) {
   const key = WKEY[p.low], name = nameLabel(p.raw), R = bestRows(key), n = bestDone(R), h = location.hash;
   current = null; curPath = null; gcHit('/best/' + key, 'Найкращі матчі: ' + name);
-  const L = byR ? [...R].sort((a, b) => (b.r || 0) - (a.r || 0) || (b.src === 'M') - (a.src === 'M')) : R;
+  const L = byR ? [...R].sort((a, b) => Math.max(b.own || 0, b.r || 0) - Math.max(a.own || 0, a.r || 0) || (b.own || 0) - (a.own || 0)) : R;
   detail.innerHTML = `<div class="panel bm"><div class="t-head bm-h"><a class="avatar" href="#w-${esc(key)}">${avatarHTML(p, name)}</a><div><div class="t-sub">Найкращі матчі ${bestDraft(key)}</div><h1 class="t-name">${esc(name)}</h1>
       <div class="bm-n">${n} із ${R.length} переглянуто</div>${pathBar(n, R.length)}</div><button class="close" aria-label="Закрити">×</button></div>
     <div class="body"><div class="bm-top"><nav class="seg-sw" aria-label="Порядок">${[['За роками', false], ['Найвищі оцінки', true]].map(([t, r]) => `<a href="${esc(bestHash(key, r))}"${r === !!byR ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</nav>${shareBtnHTML(bestHash(key), 'Найкращі матчі: ' + name, 'tool')}</div>
@@ -2856,7 +2856,7 @@ function openBestEditor(key) {
       ${I.length ? `<div class="d-h">Пропозиції: глядачі поставили ${BEST_R}.0 і вище</div>${I.map((x, i) => `<div class="adm-row"><span>★ ${fmtR(x.r)} · ${esc(vDate(x.v))} · ${esc(x.n)}</span><button type="button" class="tool" data-ebi="${i}">➕ Додати</button></div>`).join('')}` : ''}
       <div class="adm-btns"><button class="watch" id="ebSave">💾 Зберегти</button></div><div id="ebMsg" hidden></div></div></div>`;
   showOverlay();
-  const draw = () => { $('ebList').innerHTML = L.map((x, i) => `<div class="adm-row"><span>${i + 1}. ${esc(label(x))}${x[2] === 'M' ? ' · 5★' : ''}</span><button type="button" class="tool" data-ebu="${i}" aria-label="Вище"${i ? '' : ' disabled'}>↑</button><button type="button" class="tool" data-ebd="${i}" aria-label="Нижче"${i < L.length - 1 ? '' : ' disabled'}>↓</button><button type="button" class="adm-x" data-ebx="${i}" title="Прибрати">✕</button></div>`).join('') || '<div class="d-hint">Список порожній</div>'; };
+  const draw = () => { $('ebList').innerHTML = L.map((x, i) => `<div class="adm-row"><span>${i + 1}. ${esc(label(x))}${x[3] ? ` · наша ${x[3]}` : ''}</span><button type="button" class="tool" data-ebu="${i}" aria-label="Вище"${i ? '' : ' disabled'}>↑</button><button type="button" class="tool" data-ebd="${i}" aria-label="Нижче"${i < L.length - 1 ? '' : ' disabled'}>↓</button><button type="button" class="adm-x" data-ebx="${i}" title="Прибрати">✕</button></div>`).join('') || '<div class="d-hint">Список порожній</div>'; };
   const add = (id, K, src) => { K = bestKeys(key, K); if (L.some(x => x[0] === id && x[1].join() === K.join())) return; let i = L.findIndex(x => date(x[0]) > date(id)); if (i < 0) i = L.length; L.splice(i, 0, [id, K, src]); draw(); };
   $('ebAdd').onchange = e => { const a = A[+e.target.value]; if (e.target.value !== '' && a) add(a.v._id, segKeys(a.text, a.v), 'C'); e.target.value = ''; };
   detail.querySelector('.body').onclick = e => { const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
