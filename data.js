@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410099750,
+ "updatedAt": 1798410109565,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -377,7 +377,7 @@ window.CAT_DATA = {
    "brand": "NJPW, Зала слави, Зірка"
   },
   "BigShow": {
-   "brand": "AEW, Легенда"
+   "brand": "AEW, Легенда, Inactive"
   },
   "KevinNash": {
    "brand": "Зала слави, Зірка"
