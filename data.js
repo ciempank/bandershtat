@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798409921018,
+ "updatedAt": 1798409958654,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -43,7 +43,8 @@ window.CAT_DATA = {
    "brand": "Легенда, Помер"
   },
   "BretHart": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Bret_Hart_pro.png"
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Bret_Hart_pro.png",
+   "brand": "Легенда, Зала слави, Закінчив кар'єру"
   },
   "BrieBella": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/03/Bella_03202026ca_030_Profile.png",
