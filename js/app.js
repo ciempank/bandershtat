@@ -167,7 +167,8 @@ if (inTelegram) {
       const b = document.getElementById('fsBtn'); b.hidden = false;
       let upd = () => { b.textContent = tg.isFullscreen ? '🗗' : '⛶'; b.title = tg.isFullscreen ? 'Звичайне вікно' : 'На весь екран';
         const t = ((tg.safeAreaInset || {}).top || 0) + ((tg.contentSafeAreaInset || {}).top || 0);
-        document.documentElement.style.setProperty('--tg-top', (tg.isFullscreen ? t : 0) + 'px'); };
+        document.documentElement.style.setProperty('--tg-top', (tg.isFullscreen && innerWidth < 1480 ? t : 0) + 'px'); };   // від 1480px кнопки Telegram у кутах, вміст по центру — відступ не потрібен
+      addEventListener('resize', () => upd());
       b.addEventListener('click', () => { tg.isFullscreen ? tg.exitFullscreen() : tg.requestFullscreen(); });
       /* Telegram Desktop (Windows / Linux / macOS): широка невисока кнопка внизу поверх сайту, поки вікно не на весь екран.
          Розмір вікна сайт задати не може (у Mini App API такого методу нема) — лише справжній fullscreen. Хрестик ховає її до кінця сесії. */
