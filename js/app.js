@@ -297,6 +297,14 @@ const TAG_RE = /#([\p{L}\p{N}_]+)/gu;
 const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
 for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
 for (const k in BRAND_SWAP) { const w = WRESTLERS[k], [was, now] = BRAND_SWAP[k]; if (!w || (CAT.wrestlers[k] || {}).brandOk) continue; if (w.brand === was) w.brand = now; else if (/Суперзірка/.test(now)) w.brand = (w.brand || '').split(', ').map(b => b === 'Зірка' ? 'Суперзірка' : b).join(', '); }   // старий статус з адмінки → новий; змінять в адмінці — діє адмінка
+/* Стан кар'єри — окремо від ступеня: завжди останній і тихий. Давні написи з адмінки перекладаються самі */
+const ST_IDLE = 'Не виступає', ST_DONE = "Кар'єру завершено", isState = b => b === ST_IDLE || b === ST_DONE;
+for (const k in WRESTLERS) {
+  const w = WRESTLERS[k]; if (!/inactive|не виступає|закінчи|кар.єру завершено/i.test(w.brand || '')) continue;
+  const own = !(CAT.wrestlers[k] || {}).brandOk && k in STATE_SWAP;
+  const bs = w.brand.split(/\s*,\s*/).map(b => /^inactive$/i.test(b) ? (own ? STATE_SWAP[k] : ST_IDLE) : /^не виступає$/i.test(b) ? ST_IDLE : /^(закінчи(в|ла) кар.єру|кар.єру завершено)$/i.test(b) ? ST_DONE : b).filter(Boolean);
+  w.brand = [...bs.filter(b => !isState(b)), ...bs.filter(isState).slice(0, 1)].join(', ');
+}
 /* Потрійна корона й Гранд-слем (27.12.2026) рахуються самі з TITLE_HISTORY; вручну в awards їх не вписувати.
    Набір — список «гнізд», у кожному досить одного з титулів. n — скільки разів: 'min' — за найрідшим титулом (два пояси за один день — один раз), 1 — завжди один.
    reset — «супер жорсткий тіпочок»: після закритого кола все з нуля, звання — за друге коло й далі. Правила для сторінки звання — CROWN_INFO. Перевірка — tests/crowns.py */
@@ -1999,12 +2007,14 @@ let rCat = 'Усі', advOpen = false;
 const rTitles = new Set(), rPlaces = new Set(), rStatus = new Set();
 let rSort = 'titles';
 const R_STATUS = [
-  ['active', '🟢 Діючі', w => !!w && /\b(Raw|SmackDown|NXT|AEW|TNA|AAA|NJPW|CMLL|MLW|Stardom|WOW)\b/.test(w.brand || '') && !/Помер/.test(w.brand || '')],
+  ['active', '🟢 Діючі', w => !!w && /\b(Raw|SmackDown|NXT|AEW|TNA|AAA|NJPW|CMLL|MLW|Stardom|WOW)\b/.test(w.brand || '') && !/Помер/.test(w.brand || '') && !w.brand.split(', ').some(isState)],
   ['free', '🆓 Вільний агент', w => !!w && /Вільний агент/.test(w.brand || '')],
   ['legend', '👑 Легенда', w => !!w && /Легенда/.test(w.brand || '')],
   ['hof', '🏛 Зала слави', w => !!w && /Зала слави/.test(w.brand || '')],
   ['super', '🌟 Суперзірка', w => !!w && /Суперзірка/.test(w.brand || '')],
   ['star', '⭐ Зірка', w => !!w && /Зірка/.test(w.brand || '')],
+  ['idle', '⏸ Не виступає', w => !!w && (w.brand || '').includes(ST_IDLE)],
+  ['done', "🏁 Кар'єру завершено", w => !!w && (w.brand || '').includes(ST_DONE)],
   ['dead', '🕯 Померлі', w => !!w && (/Помер/.test(w.brand || '') || !!w.died)],
 ];
 /* «Найбільше титулів» — за замовчуванням (27.12.2026): Hardcore, 24/7 і WCW Hardcore — щонайбільше по одному разу; досягнення не рахуються */
@@ -3145,7 +3155,7 @@ const BRAND_LOGO = { Raw: 'raw', SmackDown: 'smackdown', NXT: 'nxt', AEW: 'aew',
 function brandParts(p) {
   const w = WRESTLERS[WKEY[p.low]], HOF = 'Зала слави', tags = [GROUP_SET.has(p.low) ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
   const brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF);   // лого Зали слави — коли нема діючого бренду; позначка — лише коли на фоні лого іншого бренду
-  const top = b => TIER_OF[b] ? 0 : 1;
+  const top = b => TIER_OF[b] ? 0 : isState(b) ? 2 : 1;
   return { marks: tags.filter(b => b !== brand).sort((a, b) => top(a) - top(b)), html: !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>` };
 }
 function openWrestler(p) {
@@ -3222,7 +3232,7 @@ function openWrestler(p) {
         <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
         <div class="wp-mid"><div class="wp-info">${facts}</div>${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}${rel && relN <= 2 ? `<div class="wp-rel">${rel}</div>` : ''}</div>
         ${brandHTML}
-        ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag${TIER_OF[b] ? ' t-' + TIER_OF[b] : ''}">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
+        ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag${TIER_OF[b] ? ' t-' + TIER_OF[b] : isState(b) ? ' t-state' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
         ${rel && relN > 2 ? `<div class="wp-rel">${rel}</div>` : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
         <div class="wp-bar">
@@ -4667,7 +4677,7 @@ function openWrestlerEditor(arg) {
   const key = isNew ? '' : arg;
   const w = isNew ? { name: arg.startsWith('new~') ? nameLabel(arg.slice(4)) : '' } : WRESTLERS[key];
   if (!w) { location.hash = '#admin'; return; }
-  const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Суперзірка', 'Зірка', 'Зала слави', 'Помер'];
+  const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Суперзірка', 'Зірка', 'Зала слави', ST_IDLE, ST_DONE, 'Помер'];
   const titleNames = Object.keys(ALL_TITLES).sort();
   const ownAwards = Object.fromEntries(Object.entries(w.awards || {}).filter(([t]) => !isCrown(t)));   // корони й Гранд-слеми рахуються самі
   const rowsHTML = (obj, list) => Object.entries(obj || {}).map(([t, n]) => rowHTML(t, n, list)).join('');
