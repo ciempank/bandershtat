@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410275915,
+ "updatedAt": 1798410305070,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -258,7 +258,7 @@ window.CAT_DATA = {
   },
   "VinceMcMahon": {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/1f2e3247-62d6-4d91-8b66-596cdde4d62b/dedjw4r-907fd9a2-c464-4c72-aa2c-b90ff787c321.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8xZjJlMzI0Ny02MmQ2LTRkOTEtOGI2Ni01OTZjZGRlNGQ2MmIvZGVkanc0ci05MDdmZDlhMi1jNDY0LTRjNzItYWEyYy1iOTBmZjc4N2MzMjEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.6VQ5sl-TiaCbS8pbm85opGT3tTTiwzmv4eIig-QQq1Q",
-   "brand": "Легенда"
+   "brand": "Легенда, Inactive"
   },
   "Yokozuna": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Yokozuna_pro.png",
