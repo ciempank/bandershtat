@@ -2323,7 +2323,7 @@ function typeRows(id) {
 const pMatch = n => plural(n, 'матч', 'матчі', 'матчів');
 /* Уся історія типу — js/types-data.js (генерує tools/h2h/build.py): матчі, яких у каталозі нема, і всі їхні учасники, навіть без профілю.
    TYPE_DB.P — «#Ключ профілю» або ім'я; M[тип] — [номер шоу, 0 невідомо | 1 виграла перша сторона | 2 без переможця, сторона, сторона…]; W — переможці матчів, що є лише в наших таймлайнах. Вантажиться лише в «Типах матчів». */
-const TYPE_DB_V = '218271f6';
+const TYPE_DB_V = '5914583a';
 let typeWait = null;
 const loadTypes = () => window.TYPE_DB ? Promise.resolve() : typeWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/types-data.js?v=' + TYPE_DB_V; s.onload = () => window.TYPE_DB ? ok() : no(); s.onerror = no; document.head.append(s);
@@ -3434,7 +3434,7 @@ detail.addEventListener('click', e => {
    MATCH_DB: P — люди («Ім'я|інші імена»; «?» — тезка, за іменем не шукати), E — шоу [дата, назва, 1 — PLE / 2 — запис], T — підписи,
    M — [шоу, результат (0 — перемога, 1 — DQ, 2 — CO, 3 — здача, 4 — без переможця; +8 — титул змінив власника), тип, титул, переможці, решта сторін…].
    Матчі з наших кардів, яких у базі нема, додаються самі — поки без переможця. */
-const MATCH_DB_V = '06998bcf';
+const MATCH_DB_V = '9f89d37a';
 let mdbWait = null, mdbIdx = null;
 const mnz = s => String(s || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 function loadMatchDB() {
@@ -3563,7 +3563,7 @@ document.addEventListener('click', e => {
 /* ---------- Статистика з бази матчів: «Кар'єра на ТБ і PLE» в профілі й «Рейтинги → Перемоги» ----------
    js/stats-data.js (генерує tools/h2h/build.py). STATS[ключ] = [серія, з, по, перший матч, [[рік, компанія, П, Н, б/п, П1, Н1, б/п1, серія року], …]]
    Це не те саме, що record у профілі (Cagematch: ще й онлайн-шоу та інші компанії), — числа не змішувати. */
-const STATS_V = 'b82b51f9', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
+const STATS_V = 'c10010cd', ST_ORGS = ['WWE', 'AEW', 'TNA', 'WCW', 'ECW', 'Lucha Underground'];
 let statWait = null;
 const loadStats = () => window.STATS ? Promise.resolve() : statWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/stats-data.js?v=' + STATS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3660,7 +3660,7 @@ function statsRating(q) {
 /* ---------- «Головні суперники» й «Головні партнери» в профілі ----------
    js/rivals-data.js — готові підсумки з бази матчів (генерує tools/h2h/build.py), щоб не вантажити в профілі всю базу.
    RIVALS: { ключ: [суперники сам на сам, партнери] }, рядок — [ключ профілю або «=Ім'я» без профілю, матчів, перемог, поразок] */
-const RIVALS_V = 'ddf07968';
+const RIVALS_V = '4b415149';
 let rivWait = null;
 const loadRivals = () => window.RIVALS ? Promise.resolve() : rivWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/rivals-data.js?v=' + RIVALS_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3687,7 +3687,7 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = '94e4ceeb';
+const PAIRS_V = 'e06b3250';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
