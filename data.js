@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798406221555,
+ "updatedAt": 1798406240556,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -429,6 +429,9 @@ window.CAT_DATA = {
   },
   "IvanKoloff": {
    "brand": "Помер"
+  },
+  "LAKnight": {
+   "brand": "Raw, Зірка"
   }
  },
  "videos": {
