@@ -1,9 +1,10 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798400508520,
+ "updatedAt": 1798400525185,
  "wrestlers": {
   "AJStyles": {
-   "photo": "posters/wrestlers/AJStyles.webp"
+   "photo": "posters/wrestlers/AJStyles.webp",
+   "brand": "Зала слави, Легенда"
   },
   "AlbaFyre": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/04/SECRET_HERVICE_04112025sb_0013_Profile--4f496c462c77c1d73d90b5bcffc427f5.png"
