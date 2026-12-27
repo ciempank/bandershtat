@@ -296,7 +296,7 @@ const grad = s => { const [a, b] = palettes[hash(s) % palettes.length]; return `
 const TAG_RE = /#([\p{L}\p{N}_]+)/gu;
 const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
 for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
-for (const k in BRAND_SWAP) { const w = WRESTLERS[k], [was, now] = BRAND_SWAP[k]; if (w && w.brand === was && !(CAT.wrestlers[k] || {}).brandOk) w.brand = now; }   // старий статус з адмінки → новий; змінять в адмінці — діє адмінка
+for (const k in BRAND_SWAP) { const w = WRESTLERS[k], [was, now] = BRAND_SWAP[k]; if (!w || (CAT.wrestlers[k] || {}).brandOk) continue; if (w.brand === was) w.brand = now; else if (/Суперзірка/.test(now)) w.brand = (w.brand || '').split(', ').map(b => b === 'Зірка' ? 'Суперзірка' : b).join(', '); }   // старий статус з адмінки → новий; змінять в адмінці — діє адмінка
 /* Потрійна корона й Гранд-слем (27.12.2026) рахуються самі з TITLE_HISTORY; вручну в awards їх не вписувати.
    Набір — список «гнізд», у кожному досить одного з титулів. n — скільки разів: 'min' — за найрідшим титулом (два пояси за один день — один раз), 1 — завжди один.
    reset — «супер жорсткий тіпочок»: після закритого кола все з нуля, звання — за друге коло й далі. Правила для сторінки звання — CROWN_INFO. Перевірка — tests/crowns.py */
