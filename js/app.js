@@ -590,8 +590,9 @@ const isWatched = v => saved.watched[v._id] > 0;
 const isStarted = v => saved.started[v._id] > 0 && !isWatched(v);
 const isLater = v => saved.later[v._id] > 0;
 const laterList = () => VIDEOS.filter(isLater).sort((a, b) => saved.later[b._id] - saved.later[a._id]);   // останні додані — перші
-function setLater(v, on) { saved.later[v._id] = on ? Date.now() : -Date.now(); persist(); }
+function setLater(v, on) { saved.later[v._id] = on ? Date.now() : -Date.now(); persist(); if (on) gcEvent('later-' + v._id, 'Потім: ' + v.title); }
 function setWatched(v, on) {
+  if (on && !isWatched(v)) gcEvent('watched-' + v._id, 'Переглянуто: ' + v.title);
   if (on) { saved.watched[v._id] = Date.now(); delete saved.started[v._id]; if (isLater(v)) saved.later[v._id] = -Date.now(); }
   else saved.watched[v._id] = -Date.now();
   persist();
@@ -600,7 +601,7 @@ function markStarted(v) { if (!isWatched(v)) { saved.started[v._id] = Date.now()
 
 
 /* ---------- Лічильник відвідувань (GoatCounter) ----------
-   Сторінки — шляхами (/v/…, /w/…, /t/…), дії — подіями без «/» на початку (watch…, subscribe, search-none…).
+   Сторінки — шляхами (/v/…, /w/…, /t/…), дії — подіями без «/» на початку (watch…, later…, watched…, subscribe, search-none…).
    На пристрої адміна скрипт не вантажиться: свої заходи не рахуємо, і чужий код не працює поруч із ключем GitHub. */
 const gcQueue = []; let gcLast = '';
 function gcStart() {                         // викликається один раз, наприкінці завантаження
