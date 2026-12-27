@@ -1825,6 +1825,7 @@ function renderHome() {
     ${startHTML()}
     ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}
     ${pathsHomeHTML()}
+    ${bestHomeHTML()}
     ${champsHomeHTML()}
     ${scheduleHTML()}
     ${todayHTML()}
@@ -2781,6 +2782,88 @@ function pathsHomeHTML() {
     return `<div class="pt-c"><a class="avatar" href="${esc(pathHash(p, st.f))}">${avatarHTML(p, nameLabel(p.raw))}</a><a class="pt-cb" href="${esc(pathHash(p, st.f))}"><b>${esc(nameLabel(p.raw))}</b><small>${n} із ${L.length}</small>${pathBar(n, L.length)}</a><a class="th-w" href="${esc(pathVHash(p, st.f, nx))}">▶ Продовжити</a></div>`; }).filter(Boolean).slice(0, 3);
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Дивишся по порядку</h2></div><div class="pt-cs">${l.join('')}</div></section>` : '';
 }
+/* ---------- Списки «Найкращі матчі» (Ї9) ----------
+   #best-<Ключ>[-r] — сторінка списку (r — найвищі оцінки спочатку). Дані: js/best-data.js (чернетка, робить tools/best/best.py), поверх — правки з адмінки (CAT.best).
+   Запис: [id випуску, [ключі учасників], 'M' — 5★ Мельтцера | 'C' — класика | 'V' — глядачі]. Матч шукаємо за випуском і учасниками, а не за номером рядка.
+   ok — власник затвердив; без ok список бачать лише адміни. Глядачам — лише списки від BEST_MIN матчів */
+const BEST = { ...(window.BEST_LISTS || {}), ...(CAT.best || {}) }, BEST_MIN = 7, BEST_R = 4;
+const bestHash = (k, r) => `#best-${k}${r ? '-r' : ''}`;
+const segKeys = (s, v) => cardSides(s, v).flat().map(l => WKEY[l] || l);
+function findMatch(v, keys) {                // → номер рядка в карді або -1
+  let best = -1, top = Math.min(2, keys.length) - 1;
+  (v.segments || []).forEach((s, i) => { if (!IS_MATCH.test(s) || NOT_MATCH.test(s)) return; const K = segKeys(s, v), n = keys.filter(k => K.includes(k)).length; if (n > top) { top = n; best = i; } });
+  return best;
+}
+const bestCache = {};
+function bestRows(key) {
+  return bestCache[key] ||= ((BEST[key] || {}).m || []).map(([id, keys, src]) => {
+    const v = VIDEOS.find(x => x._id === id); if (!v) return null;
+    const near = n => { const K = uaKeys(n); return keys.filter(k => K.includes(k)).length >= Math.min(2, keys.length); };
+    const x = wrestlerMatches(key).find(x => near(x.n) && episodeFor(x.d, x.n) === v), i = findMatch(v, keys);
+    const L = i < 0 ? matchList(v) : [], j = i < 0 ? L.findIndex(m => near(m[0])) : i;
+    return { v, i: j, src, r: x ? x.r : null, keys, text: i >= 0 ? v.segments[i].replace(TIME_RE, '') : j >= 0 ? L[j][0] : keys.map(nameLabel).join(' vs '), ua: i < 0 };
+  }).filter(Boolean);
+}
+const bestShown = key => { const b = BEST[key]; return !!b && !!WRESTLERS[key] && (b.ok || isAdmin()) && bestRows(key).length >= BEST_MIN; };
+const bestDraft = key => BEST[key].ok ? '' : '<span class="tag draftt" title="Бачать лише адміни">ЧЕРНЕТКА</span>';
+const bestDone = R => R.filter(x => isWatched(x.v)).length;
+function bestCard(x, key) {
+  const { v } = x, P = matchParts(x.text), plain = t => (x.ua ? linkUA(t) : withNames(t, v)).replace(/<[^>]+>/g, ''), low = t => x.ua ? uaKeys(t).map(k => k.toLowerCase()) : cardSides(t, v)[0] || [];
+  const mine = S => low(S.main).some(l => WKEY[l] === key), side = P ? [...P.sides].sort((a, b) => mine(b) - mine(a)) : [];
+  const face = l => { const k = WKEY[l]; return `<span class="mc-f">${avatarHTML(PEOPLE[l] || { low: l, raw: k || l, apps: [] }, nameLabel(k || l), k && photoAt(k, v.date))}</span>`; };
+  const F = side.flatMap(S => low(S.main).slice(0, side.length > 2 ? 1 : 2)), names = side.map(S => plain(S.team || S.main)), many = names.length > 4;
+  return `<a class="bm-i${isWatched(v) ? ' seen' : ''}" href="#v-${esc(v._id)}" data-jump="${esc(v._id)}~${x.i}">
+    <div class="bm-p">${posterHTML(v)}<span class="bm-b">${x.src === 'M' ? '<i title="5 і більше зірок Дейва Мельтцера">5★</i>' : ''}${x.r >= BEST_R ? `<i class="v" title="Оцінка глядачів каналу">★ ${fmtR(x.r)} глядачі</i>` : ''}</span>${isWatched(v) ? '<span class="bm-s">✓ Переглянуто</span>' : ''}</div>
+    <div class="bm-t"><span class="mc-fs" aria-hidden="true">${F.slice(0, 4).map(face).join('')}${F.length > 4 ? `<span class="mc-f mc-x">+${F.length - 4}</span>` : ''}</span>
+      <b>${P ? names.slice(0, many ? 3 : 4).join(' <u>vs</u> ') + (many ? ` <u>і ще ${names.length - 3}</u>` : '') : plain(x.text)}</b>
+      ${P && P.type ? `<small class="bm-ty">${plain(P.type)}</small>` : ''}<small>${titleHTML(v)} · ${vDate(v)}</small></div></a>`;
+}
+let bestPos = {}, jump = null;               // де були у списку; до якого матчу прокрутити випуск
+function openBest(p, byR) {
+  const key = WKEY[p.low], name = nameLabel(p.raw), R = bestRows(key), n = bestDone(R), h = location.hash;
+  current = null; curPath = null; gcHit('/best/' + key, 'Найкращі матчі: ' + name);
+  const L = byR ? [...R].sort((a, b) => (b.r || 0) - (a.r || 0) || (b.src === 'M') - (a.src === 'M')) : R;
+  detail.innerHTML = `<div class="panel bm"><div class="t-head bm-h"><a class="avatar" href="#w-${esc(key)}">${avatarHTML(p, name)}</a><div><div class="t-sub">Найкращі матчі ${bestDraft(key)}</div><h1 class="t-name">${esc(name)}</h1>
+      <div class="bm-n">${n} із ${R.length} переглянуто</div>${pathBar(n, R.length)}</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body"><div class="bm-top"><nav class="seg-sw" aria-label="Порядок">${[['За роками', false], ['Найвищі оцінки', true]].map(([t, r]) => `<a href="${esc(bestHash(key, r))}"${r === !!byR ? ' aria-current="true"' : ''}>${t}</a>`).join('')}</nav>${shareBtnHTML(bestHash(key), 'Найкращі матчі: ' + name, 'tool')}</div>
+      <div class="bm-g">${L.map(x => bestCard(x, key)).join('')}</div>
+      ${isAdmin() ? `<a class="alt adm-edit" href="#edit-b-${esc(key)}">✏️ Редагувати список</a>` : ''}</div></div>`;
+  showOverlay(); if (bestPos[h]) { detail.scrollTop = bestPos[h]; delete bestPos[h]; }
+}
+function doJump(v) {
+  if (!jump) return; const [id, i] = jump; jump = null; if (id !== v._id) return;
+  const li = detail.querySelector(`#cardBox li[data-i="${i}"]`); if (!li) return;
+  li.classList.add('hit'); requestAnimationFrame(() => li.scrollIntoView({ block: 'center' }));
+}
+detail.addEventListener('click', e => { const a = e.target.closest('a[data-jump]'); if (!a) return; bestPos[location.hash] = detail.scrollTop; const s = a.dataset.jump, k = s.lastIndexOf('~'); jump = [s.slice(0, k), s.slice(k + 1)]; });
+function bestHomeHTML() {
+  const l = Object.keys(BEST).filter(bestShown).map(k => { const R = bestRows(k), n = bestDone(R), nm = WRESTLERS[k].name;
+    return `<a class="bm-w" href="${esc(bestHash(k))}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] }, nm)}</div><b>${esc(nm)}</b><small>${R.length} ${pMatch(R.length)}${n ? ` · ${n} ✓` : ''}</small>${bestDraft(k)}</a>`; });
+  return l.length ? `<section class="sec"><div class="sec-h"><h2>Найкращі матчі</h2></div><div class="bm-ws">${l.join('')}</div></section>` : '';
+}
+// матчі, які глядачі оцінили на 4.0 і вище, а в списку їх нема, — власникові як пропозиція
+const bestIdeas = key => wrestlerMatches(key).filter(x => x.r >= BEST_R).map(x => { const v = episodeFor(x.d, x.n); return v && { v, keys: uaKeys(x.n), r: x.r, n: x.n }; })
+  .filter(x => x && !((BEST[key] || {}).m || []).some(m => m[0] === x.v._id && x.keys.filter(k => m[1].includes(k)).length >= 2));
+const bestKeys = (key, K) => [key, ...K.filter(k => k !== key)].slice(0, 4);
+function openBestEditor(key) {
+  current = null; const w = WRESTLERS[key], p = PEOPLE[key.toLowerCase()]; if (!w || !p) { location.hash = '#admin'; return; }
+  let L = ((BEST[key] || {}).m || []).map(x => [...x]); const label = ([id, K]) => { const v = VIDEOS.find(x => x._id === id), i = v ? findMatch(v, K) : -1; return `${v ? vDate(v) + ' · ' + v.title : id} — ${i >= 0 ? (P => P ? P.sides.map(S => withNames(S.team || S.main, v).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'")).join(' vs ') : '')(matchParts(v.segments[i].replace(TIME_RE, ''))) : K.map(nameLabel).join(', ')}`; };
+  const A = appsOf(p).filter(a => a.match && cardSides(a.text, a.v).length > 1), I = bestIdeas(key), date = id => (VIDEOS.find(x => x._id === id) || {}).date || '';
+  detail.innerHTML = `<div class="panel"><div class="t-head"><div class="t-icon">🔥</div><div class="t-name">Найкращі матчі: ${esc(w.name)}</div><div class="t-sub">Глядачі бачать список від ${BEST_MIN} матчів і лише затверджений</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body imp"><label class="imp-chk"><input type="checkbox" id="ebOk" ${(BEST[key] || {}).ok ? 'checked' : ''}> Затверджено — показувати всім</label><div id="ebList"></div>
+      <label>Додати матч із наших випусків<select id="ebAdd"><option value="">— вибери —</option>${A.map((a, i) => `<option value="${i}">${esc(`${fmtDate(a.v.date)} · ${a.v.title} — ${a.text}`.slice(0, 170))}</option>`).join('')}</select></label>
+      ${I.length ? `<div class="d-h">Пропозиції: глядачі поставили ${BEST_R}.0 і вище</div>${I.map((x, i) => `<div class="adm-row"><span>★ ${fmtR(x.r)} · ${esc(vDate(x.v))} · ${esc(x.n)}</span><button type="button" class="tool" data-ebi="${i}">➕ Додати</button></div>`).join('')}` : ''}
+      <div class="adm-btns"><button class="watch" id="ebSave">💾 Зберегти</button></div><div id="ebMsg" hidden></div></div></div>`;
+  showOverlay();
+  const draw = () => { $('ebList').innerHTML = L.map((x, i) => `<div class="adm-row"><span>${i + 1}. ${esc(label(x))}${x[2] === 'M' ? ' · 5★' : ''}</span><button type="button" class="tool" data-ebu="${i}" aria-label="Вище"${i ? '' : ' disabled'}>↑</button><button type="button" class="tool" data-ebd="${i}" aria-label="Нижче"${i < L.length - 1 ? '' : ' disabled'}>↓</button><button type="button" class="adm-x" data-ebx="${i}" title="Прибрати">✕</button></div>`).join('') || '<div class="d-hint">Список порожній</div>'; };
+  const add = (id, K, src) => { K = bestKeys(key, K); if (L.some(x => x[0] === id && x[1].join() === K.join())) return; let i = L.findIndex(x => date(x[0]) > date(id)); if (i < 0) i = L.length; L.splice(i, 0, [id, K, src]); draw(); };
+  $('ebAdd').onchange = e => { const a = A[+e.target.value]; if (e.target.value !== '' && a) add(a.v._id, segKeys(a.text, a.v), 'C'); e.target.value = ''; };
+  detail.querySelector('.body').onclick = e => { const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    if (D.ebx) { L.splice(+D.ebx, 1); draw(); } else if (D.ebu || D.ebd) { const i = +(D.ebu || D.ebd), j = D.ebu ? i - 1 : i + 1; [L[i], L[j]] = [L[j], L[i]]; draw(); }
+    else if (D.ebi) { const x = I[+D.ebi]; add(x.v._id, x.keys, 'V'); b.disabled = true; } };
+  $('ebSave').onclick = () => { const o = { ok: $('ebOk').checked ? 1 : 0, m: L }; runSave($('ebSave'), $('ebMsg'), d => { (d.best ||= {})[key] = o; }, `Каталог: найкращі матчі — ${w.name}`, bestHash(key)); };
+  draw();
+}
 function neighbours(v) {
   const x = pathInfo(v); if (x) return { prev: x.L[x.i - 1], next: x.next };
   const all = [...VIDEOS].sort((a, b) => byDate(a, b) || a.title.localeCompare(b.title));
@@ -2827,8 +2910,8 @@ function autoMatchesHTML(v) {
   return `${cardHeadHTML(v, 'Матчі випуску')}
     <div class="d-hint">Таймкоди ще не додані — список з бази оцінок глядачів${sp ? '. Натисни на рядок, щоб відкрити лише його' : ''}</div>
     <ul class="seg cards">${list.map((m, i) => { const P = matchParts(m[0]), star = `<span class="rt rt-chip mr ${tierOf(m[1] * 2)[1]} ${open ? '' : 'hid'}" title="Оцінка глядачів матчу">★ ${fmtR(m[1])}/5</span>`, num = `${plainCmp(m[0])}<span class="n">${i + 1}.</span>`;
-      return P ? matchCardHTML(P, { date: v.date, link: linkUA, keys: x => uaKeys(x).map(k => k.toLowerCase()), num, star, cls: sp ? ' spoil' : '', type: P.type ? linkUA(P.type) : '' })
-        : `<li class="match${sp ? ' spoil' : ''}">${num}<span class="txt">${linkUA(m[0])}${star}</span></li>`; }).join('')}</ul>`;
+      return P ? matchCardHTML(P, { date: v.date, link: linkUA, keys: x => uaKeys(x).map(k => k.toLowerCase()), num, star, i, cls: sp ? ' spoil' : '', type: P.type ? linkUA(P.type) : '' })
+        : `<li class="match${sp ? ' spoil' : ''}" data-i="${i}">${num}<span class="txt">${linkUA(m[0])}${star}</span></li>`; }).join('')}</ul>`;
 }
 /* «Поділитися»: у Telegram — вікно вибору чату, у браузері — системне «Поділитися» або копія посилання */
 const listCode = h => '#l-' + btoa(String.fromCharCode(...new TextEncoder().encode(h.split('?')[1] || ''))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
@@ -2920,7 +3003,7 @@ function openVideo(v) {
       </div>
     </div>`;
   if (enterDir) { detail.querySelector('.panel').classList.add('in-' + enterDir); enterDir = ''; }
-  showOverlay();
+  showOverlay(); doJump(v);
 }
 
 /* ---------- Свайп між випусками (телефон) ---------- */
@@ -3121,6 +3204,8 @@ function openWrestler(p) {
   let pathBtn = '';   // «Дивитися по порядку»: на ПК — під брендом, на телефоні — під фактами
   if (c.eps > 1) { const n = pathList(p).filter(isWatched).length;
     pathBtn = `<a class="wp-path" href="${esc(pathHash(p))}"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span>Дивитися по порядку<small>${c.eps} ${pEp(c.eps)}${n ? ` · переглянуто ${n}` : ''}</small></span></a>`; }
+  const bk = WKEY[p.low];                     // «Найкращі матчі» — поруч із «Дивитися по порядку»
+  if (bk && bestShown(bk)) pathBtn = `<div class="wp-path2">${pathBtn}<a class="wp-path wp-best" href="${esc(bestHash(bk))}"><span aria-hidden="true">🔥</span><span>Найкращі матчі<small>${bestRows(bk).length} ${pMatch(bestRows(bk).length)}</small></span></a></div>`;
   // шапка: фото плавно темніє знизу, ім'я й вік — поверх нього; решта даних на ПК праворуч, на телефоні теж поверх фото на всю ширину (css .wp)
   const rel = w ? relationsHTML(WKEY[p.low]) : '', relN = w ? relationsOf(WKEY[p.low]).length : 0;
   const { html: brandHTML, marks } = brandParts(p);
@@ -4303,6 +4388,7 @@ function openAdmin() {
         <div class="adm-btns">
           ${extLink(`https://github.com/${A.repo}/commits/${A.branch}`, '<span class="alt" style="display:block;text-align:center">📜 Історія змін на GitHub</span>')}
         </div>
+        ${Object.keys(BEST).length ? `<div class="d-h">Списки «Найкращі матчі»</div><div class="adm-bl">${Object.keys(BEST).filter(k => WRESTLERS[k]).map(k => { const n = bestIdeas(k).length; return `<a class="tool" href="#edit-b-${esc(k)}">${BEST[k].ok ? '✅' : '📝'} ${esc(WRESTLERS[k].name)} · ${BEST[k].m.length}${n ? ` · нових ${n}` : ''}</a>`; }).join('')}</div>` : ''}
         <div class="d-hint" style="margin-top:14px">Правок у data.js: рестлерів ${Object.keys(CAT.wrestlers).length}, випусків ${Object.keys(CAT.videos).length}, видалено ${CAT.videosDeleted.length}.</div>
         <div class="adm-btns"><button class="adm-del" id="admOff">🚪 Вийти з режиму адміна на цьому пристрої</button></div>
       </div></div>`;
@@ -4936,8 +5022,8 @@ function bestMatchesHTML(key) {
       <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; };
   // найгірші — тільки ті, що не потрапили в найкращі
   const worst = list.slice(Math.max(5, list.length - 5)).reverse();
-  return `<div class="d-h">🔥 Найкращі матчі</div>
-    <div class="d-hint">За оцінками глядачів каналу · оцінено ${list.length} ${plural(list.length, 'матч', 'матчі', 'матчів')} · в середньому ${fmtR(avg)}/5</div>
+  return `<div class="d-h">🔥 За оцінками глядачів</div>
+    <div class="d-hint">Матчі, які оцінив канал · оцінено ${list.length} ${plural(list.length, 'матч', 'матчі', 'матчів')} · в середньому ${fmtR(avg)}/5</div>
     <ul class="k-list k-mini">${list.slice(0, 5).map((x, i) => row(x, medalOf(i + 1), i < 3 ? 'top' + (i + 1) : '')).join('')}</ul>
     ${worst.length ? `<div class="d-h">💩 Найгірші матчі</div>
     <ul class="k-list k-mini">${worst.map((x, i) => row(x, list.length - i, '')).join('')}</ul>` : ''}`;
@@ -5283,6 +5369,8 @@ function route() {
   if ((m = h.match(/^#p-([^-]+)(?:-([mp]))?(-n)?$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && appsOf(p).length) return openPath(p, m[2] || 'a', !!m[3]); }
   // «Випуски» лише з одним рестлером і без інших фільтрів — та сама сторінка, нові спочатку
   if ((m = h.match(/^#videos\?who=([^&]+)$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && appsOf(p).length) { activeName = null; try { history.replaceState(history.state, '', pathHash(p, 'a', true)); } catch (e) {} return openPath(p, 'a', true); } }
+  if ((m = h.match(/^#best-([^-]+)(-r)?$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && bestShown(WKEY[p.low])) return openBest(p, !!m[2]); }
+  if ((m = h.match(/^#edit-b-(.+)$/))) return isAdmin() ? openBestEditor(m[1]) : openAdmin();
   if (h === '#import') return openImport();
   if (h === '#admin') return openAdmin();
   if ((m = h.match(/^#edit-v-(.+)$/))) return isAdmin() ? openVideoEditor(m[1]) : openAdmin();

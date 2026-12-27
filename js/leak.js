@@ -17,7 +17,7 @@
     if (!detail.classList.contains('open')) return null;
     let h = location.hash, m; try { h = decodeURIComponent(h); } catch (e) {}
     if ((m = h.match(/^#(?:pv-[^-]+-[amp]|v)-(.+)$/))) { const v = VIDEOS.find(x => x._id === m[1]); return v ? T[v.category] ? v.category : byBrand((v.categories || [])[0]) || page() : null; }
-    if ((m = h.match(/^#p-([^-]+)/) || h.match(/^#w-(.+)$/))) { const p = PEOPLE[aliasLow(m[1])], w = p && WRESTLERS[WKEY[p.low]]; return byBrand(w && w.brand) || 'home'; }
+    if ((m = h.match(/^#(?:p|best)-([^-]+)/) || h.match(/^#w-(.+)$/))) { const p = PEOPLE[aliasLow(m[1])], w = p && WRESTLERS[WKEY[p.low]]; return byBrand(w && w.brand) || 'home'; }
     return null;
   }
   let cur = '', base = '', raf = 0, late = 0;
