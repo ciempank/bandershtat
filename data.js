@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798400849484,
+ "updatedAt": 1798400864275,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -129,7 +129,8 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/03/Kairi_Sane_PROFILE.png"
   },
   "Kane": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2020/01/Kane_Pro--97fd51c6219810ef02070c332958e10a.png"
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2020/01/Kane_Pro--97fd51c6219810ef02070c332958e10a.png",
+   "brand": "Зала слави, Легенда"
   },
   "KarrionKross": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/04/Karrion_Kross_PRofile_2--e98c310efe0ccc076724349f67b98f78.png"
