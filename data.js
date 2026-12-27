@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798409818503,
+ "updatedAt": 1798409921018,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -248,7 +248,7 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2024/11/Uncle_Howdy_PROFILE--b194fdc1d96eb7857c0116f8272fb12d.png"
   },
   "Undertaker": {
-   "photo": "https://freepngimg.com/thumb/wwe/24069-9-the-undertaker-file.png",
+   "photo": "posters/wrestlers/Undertaker-2007.webp",
    "brand": "Легенда, Зала слави, Закінчив кар'єру"
   },
   "VinceMcMahon": {
