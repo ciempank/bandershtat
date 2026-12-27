@@ -1013,7 +1013,7 @@ const VIEWER_RATINGS = {
    Якщо не знаходить — у випуску можна вказати ratingName: 'Survivor Series 2026'. */
 const NAMED_RATINGS = [
   { name: 'Elimination Chamber 2025', 'Дік': 8 },
-  { name: 'Wrestlemania 25', 'Дік': 7 },
+  { name: 'Wrestlemania 25', 'Дік': 6 },
   { name: 'Elimination Chamber 2012', 'Дік': 5 },
   { name: 'No Way Out 2009', 'Дік': 9 },
   { name: 'Money in The Bank 2016', 'Дік': 7 },
