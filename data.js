@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798400797479,
+ "updatedAt": 1798400827272,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -73,7 +73,8 @@ window.CAT_DATA = {
   },
   "DolphZiggler": {
    "photo": "https://ds8qsozpt6l3b.cloudfront.net/fighters/cutouts/759eb21472904c8ebc3a79838aa5ecf0-1-1.png",
-   "from": "Hollywood, Florida, USA"
+   "from": "Hollywood, Florida, USA",
+   "brand": "TNA, Зірка"
   },
   "DonMuraco": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Don_Muraco_pro.png"
