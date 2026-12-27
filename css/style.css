@@ -1676,3 +1676,10 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 @keyframes wpYear { 0% { opacity: 0; transform: translateY(26%); } 16%, 74% { opacity: .82; transform: none; } 100% { opacity: 0; transform: translateY(-10%); } }
 @media (max-width: 600px) { .wp-nav { grid-area: 1 / 1 / 4 / 2; aspect-ratio: auto; height: min(132vw, 78vh); height: min(132vw, 78svh); align-items: flex-start; padding-top: min(52vw, 31vh); } .wp-photo img { will-change: transform, opacity; } .wp:has(.wp-nav) { touch-action: pan-y; } }
 @media (prefers-reduced-motion: reduce) { .wp-yr { animation-name: wpYearCalm; } @keyframes wpYearCalm { 0%, 100% { opacity: 0; } 10%, 85% { opacity: .82; } } }
+
+/* --- 27.12.2026: пошук матчів і сегментів — блоки над випусками --- */
+.sec.lq { margin-bottom: 26px; } .sec.lq .sec-h small { font-size: 13px; font-weight: 600; color: var(--muted); } .sec.lq a.sec-more { text-decoration: none; }
+.sec.lq h2 { white-space: nowrap; }
+/* підказки пошуку: клас .sg є і в «Фірмовому типі матчу» вище — повертаємо рядок */
+.sugg .sg { display: flex; align-items: center; gap: 12px; margin: 0; padding: 9px 12px; } .sugg .sg > span:nth-child(2) { min-width: 0; } .sugg .sg .sg-k { flex: none; }
+.sugg .sg b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }

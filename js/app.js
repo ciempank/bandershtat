@@ -627,7 +627,7 @@ document.addEventListener('click', e => {
 }, true);
 let gcNone = 0;
 function gcSearch() {                        // пошук, який нічого не знайшов: рахуємо, коли людина перестала друкувати
-  clearTimeout(gcNone); gcNone = setTimeout(() => { const q = search.value.trim().toLowerCase().slice(0, 40); if (q.length > 2 && !sgFind(q).length && !VIDEOS.some(v => qMatch(videoHay(v), q))) gcEvent('search-none-' + q, 'Не знайдено: ' + q); }, 2500);
+  clearTimeout(gcNone); gcNone = setTimeout(() => { const q = search.value.trim().toLowerCase().slice(0, 40); if (q.length > 2 && !sgFind(q).length && !lineFind(q).n && !VIDEOS.some(v => qMatch(videoHay(v), q))) gcEvent('search-none-' + q, 'Не знайдено: ' + q); }, 2500);
 }
 
 /* ---------- Вкладки ---------- */
@@ -1786,7 +1786,7 @@ const isBlocks = () => !vq.trim() && !showAll && activeCat === 'Усі' && activ
 function yearNavHTML() {
   if (activeYear === ALL_YEARS) return '';
   const q = vq.trim().toLowerCase();
-  const ys = [...new Set(VIDEOS.filter(v => baseFilter(v, true) && (!q || qMatch(videoHay(v), q))).map(yearOf))].sort();
+  const ys = [...new Set(VIDEOS.filter(v => baseFilter(v, true) && (!q || qEp(v, q))).map(yearOf))].sort();
   const prev = ys.filter(y => y < activeYear).pop(), next = ys.find(y => y > activeYear);
   if (!prev && !next) return '';
   return `<nav class="y-nav" aria-label="Сусідні роки">${prev ? `<button data-goyear="${esc(prev)}" aria-label="Попередній рік: ${esc(prev)}">← ${esc(prev)}</button>` : '<i></i>'}
@@ -1823,7 +1823,7 @@ function render() { if (window.lkSwap) window.lkSwap.cancel(); renderHeader(); s
 function drawList() {
   const q = vq.trim().toLowerCase();
   const list = VIDEOS
-    .filter(v => baseFilter(v) && (!q || qMatch(videoHay(v), q)))
+    .filter(v => baseFilter(v) && (!q || qEp(v, q)))
     .sort((a, b) => sortMode() === 'old' ? byDate(a, b) : byDate(b, a));
   const home = isBlocks();
   let html = '';
@@ -1862,15 +1862,17 @@ function drawList() {
       <div class="section-h">${esc(g.y)} <small>${g.items.length} ${pEp(g.items.length)}</small></div>
       <div class="${gridCls()}">${activeYear !== ALL_YEARS ? monthsHTML(g.items) : g.items.map(listCard).join('')}</div>`).join('') + yearNavHTML();
   }
-  grid.innerHTML = html;
+  const lb = home ? '' : lineBlocks(q);
+  grid.innerHTML = lb + (lb && list.length ? `<div class="section-h lq-e">Випуски <small>${list.length}</small></div>` : '') + html;
   if (!home && list.length) grid.querySelector('.section-h')?.insertAdjacentHTML('beforeend', shareBtnHTML(videosHash(), 'Випуски: ' + ([activeCat !== 'Усі' && activeCat, activeYear !== ALL_YEARS && activeYear, activeName && nameLabel(PEOPLE[activeName].raw), q && vq.trim()].filter(Boolean).join(' · ') || 'усі'), 'tool l-sh'));
   initReels(grid); initPicks(grid);
-  empty.style.display = list.length ? 'none' : 'block';
+  empty.style.display = list.length || lb ? 'none' : 'block';
 }
 grid.addEventListener('click', e => {
   const gs = e.target.closest('[data-goshows]'); if (gs) { kSec = 'shows'; kShow = gs.dataset.goshows; return; }
   const gy = e.target.closest('[data-goyear]'); if (gy) { activeYear = gy.dataset.goyear; render(); window.scrollTo(0, 0); return; }
   const sl = e.target.closest('[data-share]'); if (sl) { doShare(sl); return; }
+  const la = e.target.closest('[data-lqall]'); if (la) { lqOpen = la.dataset.lqall + vq.trim().toLowerCase(); drawList(); return; }
   if (e.target.closest('[data-shuffle]')) { newPicks(true); render(); return; }
   const m = e.target.closest('[data-more]'); if (!m) return;
   const v = m.dataset.more;
@@ -1903,7 +1905,8 @@ $('ppvBtn').addEventListener('click', () => { ppvOnly = !ppvOnly; render(); });
 $('rateBtn').addEventListener('click', () => { saved.showRatings = !saved.showRatings; persist(); render(); if (current) openVideo(current); });
 /* пошук-іконка: відкрити / закрити поле; червона крапка — якщо пошук активний */
 function sDot() { const b = document.getElementById('searchBtn'), i = document.getElementById('search'); if (b && i) b.classList.toggle('has-q', !!i.value); }
-const sOpen = () => { $('topbar').classList.add('searching'); setTimeout(() => search.focus(), 30); };
+const sOpen = () => { (window.requestIdleCallback || setTimeout)(() => LQ || lqBuild());   // рядки для пошуку готуються, поки людина починає писати
+  $('topbar').classList.add('searching'); setTimeout(() => search.focus(), 30); };
 const sClose = (clear) => { if (clear && search.value) { search.value = ''; search.dispatchEvent(new Event('input')); } $('topbar').classList.remove('searching'); sDot(); };
 $('searchBtn').addEventListener('click', sOpen);
 $('searchClose').addEventListener('click', e => { e.preventDefault(); sClose(true); });
@@ -4576,6 +4579,174 @@ function linkUA(n) {                       // назва матчу з поси�
   }
   return out + esc(n.slice(last));
 }
+/* ---------- Пошук матчів і сегментів ----------
+   «ная джекс проти тіфані», «nia tiffany», «сіна ортон 2009» → рядки матчів, де ці люди є разом (спершу — по різні боки «vs»);
+   «рейнс інтерв'ю», «бійка на парковці» → найближчі за змістом сегменти: назву знати не треба, є відмінки, описки й синоніми (LQ_SYN).
+   Видно в підказках і вгорі списку «Випусків» (lineBlocks). Де кард сховано від спойлерів — лише сам випуск, без тексту. */
+const lqC = t => normQ(lat2cyr(normQ(t))).replace(/[^а-яa-z0-9]+/g, ' ').replace(/([а-яa-z])\1+/g, '$1').trim();   // спільний вигляд для «Tiffany», «Тіффані» й «тіфані»
+const lqW = new Map(), lqCW = t => String(t).toLowerCase().replace(/['’ʼ`]/g, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(w => { let c = lqW.get(w); if (c === undefined) lqW.set(w, c = lqC(w)); return c; }).filter(Boolean);   // те саме пословно, з пам'яттю: рядків тисячі, а різних слів мало
+const LQ_SEP = new Set('проти против vs versus v x'.split(' ').map(lqC));
+const LQ_STOP = new Set('і й та и and the a of на в у з із зі до від за про для що як коли де це його її він вона вони був була є чи або не мій хто хтось щось якийсь де момент сегмент сегменти сцена епізод випуск матч матчі матчу match матчи segment бій поєдинок'.split(' ').map(lqC));
+/* Синоніми: початки слів, що означають те саме */
+const LQ_SYN = ['бекстейдж лаштунк закуліс роздягальн backstage', "інтерв'ю interview", 'промо promo мова промов звернен звертаєт висловл', 'напад напал напав атак побит побив накину attack beatdown',
+  'бійк бійц сутичк драк brawl fight потасовк', 'сварк сварят сперечаєт сперечают суперечк перепалк конфронтац протистоян confrontation', 'поверн поверт return comeback камбек', 'контракт contract', 'підпис sign',
+  'виклик викликає викликають challenge', 'втруч interfere', 'святкув святку celebration', 'допомог допомаг рятує рятують', "поява з'явля з'явив прибува appear", 'відео ролик video', 'ринг ринзі ring',
+  'парков стоянк parking', 'кабінет офіс office', 'медпункт лікар medical', "вшанув пам'ят tribute", 'зрад зраджу heelturn гільторн хілтерн', 'оголош анонс заяв announce', 'весіл wedding', 'дебют debut', 'авто машин',
+  'приєдн join', 'драфт draft', 'обійм', 'поцілу', 'вогонь вогн підпал fire', 'жалоб помер похорон', 'титул чемпіонств пояс title'].map(g => g.split(' ').map(lqC));
+const lqStem = w => w.length >= 8 ? w.slice(0, -3) : w.length >= 6 ? w.slice(0, -2) : w.length === 5 ? w.slice(0, -1) : w;
+function lqNear(a, b) {                    // одна описка: зайва, пропущена, інша або переставлена літера
+  if (Math.abs(a.length - b.length) > 1 || a === b) return a === b;
+  let i = 0; while (i < a.length && a[i] === b[i]) i++;
+  const x = a.slice(i), y = b.slice(i);
+  return x.slice(1) === y.slice(1) || x.slice(1) === y || x === y.slice(1) || x[0] === y[1] && x[1] === y[0] && x.slice(2) === y.slice(2);
+}
+/* Команди, яких нема в UA_NAMES як одне ім'я: хештег малими → як їх пишуть */
+const LQ_TEAMS = { theusos: 'усос брати усо', thenewday: 'нью дей новий день', thebloodline: 'бладлайн родовід', theyoungbucks: 'янг бакс', thestreetprofits: 'стріт профітс', thedeathriders: 'дес райдерс',
+  thejudgmentday: 'джаджмент дей судний день', alphaacademy: 'альфа академі академія', thewarraiders: 'вор райдерс', thehurtsyndicate: 'герт синдикат', thewyattsicks: 'ваятт сікс', thebrawlingbrutes: 'броулінг брутс' };
+let LQ = null, lqMemo = ['', null];
+function lqBuild() {
+  const who = new Map(), byWord = new Map(), lines = [], df = new Map();
+  for (const low in PEOPLE) { if (!PEOPLE[low].apps.length) continue;
+    const ws = new Set(lqCW(personHay(low) + ' ' + (LQ_TEAMS[low] || '')).filter(w => w.length > 1 && !LQ_STOP.has(w))); who.set(low, ws);
+    ws.forEach(w => { if (!byWord.has(w)) byWord.set(w, new Set()); byWord.get(w).add(low); }); }
+  for (const v of VIDEOS) {
+    const ctx = ` ${lqCW([v.title, v.category, v.subtitle, showAliasHay((v.title || '') + ' ' + (v.subtitle || '')), LQ_CATW[v.category] || '', yearOf(v), epNo(v) || ''].join(' ')).join(' ')} `;
+    (v.segments || []).forEach(s => {
+      const match = IS_MATCH.test(s) && !NOT_MATCH.test(s), tm = s.match(TIME_RE), text = tm ? s.slice(tm[0].length) : s, tags = new Set();
+      for (const m of text.matchAll(TAG_RE)) if (!/^\d+$/.test(m[1])) { const l = aliasLow(tagFor(m[1], v)); tags.add(l); teamOn(l, v.date).forEach(t => tags.add(aliasLow(t[0]))); }
+      const words = lqCW(text.replace(TAG_RE, ' ')), sides = match && /\bvs\b|проти/i.test(s) ? cardSides(s, v) : [];   // words — без хештегів: люди окремо, у tags
+      if (!match) new Set(words).forEach(w => df.set(w, (df.get(w) || 0) + 1));
+      lines.push({ v, match, text, time: tm ? tm[1] : '', tags, words, str: ` ${words.join(' ')} `, sides, ctx });
+    });
+  }
+  // назви шоу й типів матчів — цілою фразою: [варіанти]
+  const ph = [...SHOW_ALIASES, ...typesAll().map(t => [t.name])].map(a => a.map(x => lqCW(x).join(' ')).filter(x => x.length > 3)).filter(a => a.length);
+  return LQ = { who, byWord, lines, df, ph, n: lines.filter(l => !l.match).length, tok: new Map() };
+}
+const LQ_CATW = { Raw: 'рав ро роу', SmackDown: 'смекдаун смакдаун', NXT: 'нхт некст', AEW: 'аев', PLE: 'пле ппв ppv' };
+/* Слово запиту → люди: точний збіг; початок імені; відмінок («рейнса»); описка. Береться лише найкращий рівень */
+function lqWho(t) {
+  if (LQ.tok.has(t)) return LQ.tok.get(t);
+  const lv = [new Set(), new Set(), new Set()];
+  const ex = LQ.byWord.get(t);
+  let r = { q: 0, s: new Set() };
+  if (ex) r = { q: 3, s: ex };
+  else if (t.length > 1) {
+    for (const [w, set] of LQ.byWord) {
+      const i = t.length >= 3 && w.startsWith(t) ? 0 : t.length < 4 || w.length < 3 ? -1
+        : t.startsWith(w) && t.length - w.length <= 3 || t.length === w.length && t.slice(0, -1) === w.slice(0, -1) && /[аеиоу]$/.test(t) && /[аеиоу]$/.test(w) || w.length > 4 && Math.abs(t.length - w.length) <= 2 && t.startsWith(w.slice(0, -1)) ? 1
+        : t.length >= 5 && lqNear(t, w) ? 2 : -1;
+      if (i >= 0) set.forEach(x => lv[i].add(x));
+    }
+    if (t.length >= 4 && lv[1].size) r = { q: 2, s: new Set([...lv[0], ...lv[1]]) };
+    else { const i = lv.findIndex(x => x.size); if (i >= 0) r = { q: i ? 1 : 2, s: lv[i] }; }
+  }
+  LQ.tok.set(t, r); return r;
+}
+/* Розбиває слова на людей: сусідні слова одного імені — одна людина. Найменше людей = найкраще прочитання («john cena» — один, а не John Morrison + Cena).
+   Повертає всі прочитання з найменшою кількістю: [[множина, множина, …], …] */
+function lqSplit(ts) {
+  const at = [[[]]];
+  for (let j = 1; j <= ts.length; j++) { let best = [];
+    for (let i = Math.max(0, j - 4); i < j; i++) { if (!at[i].length || new Set(ts.slice(i, j)).size < j - i) continue;
+      let s = null; for (let k = i; k < j; k++) { const x = lqWho(ts[k]).s; s = s ? new Set([...s].filter(y => x.has(y))) : x; if (!s.size) break; }
+      if (!s.size) continue;
+      const add = at[i].map(p => [...p, s]);
+      if (!best.length || add[0].length < best[0].length) best = add; else if (add[0].length === best[0].length) best = [...best, ...add]; }
+    at.push(best.slice(0, 24)); }
+  return at[ts.length];
+}
+function lqPick(ws, set) {                 // різні люди для кожної частини запиту; повертає їх або null
+  const go = (i, used) => { if (i === ws.length) return used; for (const x of set) if (ws[i].has(x) && !used.includes(x)) { const r = go(i + 1, [...used, x]); if (r) return r; } return null; };
+  return go(0, []);
+}
+/* Слово запиту в тексті сегмента: 1 — те саме чи інша форма, .8 — синонім, .6 — описка, 0 — нема */
+function lqWord(t) {
+  const st = lqStem(t), syn = LQ_SYN.filter(g => g.some(p => t.startsWith(p) || t.length >= 4 && p.startsWith(t))).flat();
+  return ws => { let r = 0;
+    for (const w of ws) { if (w === t || st.length >= 3 && w.startsWith(st) && Math.abs(w.length - t.length) <= 4) return 1;
+      if (r < .8 && syn.some(p => w.startsWith(p))) r = .8; else if (!r && t.length >= 6 && lqNear(t, w)) r = .6; }
+    return r; };
+}
+function lineFind(q) {
+  const none = { m: [], s: [], pair: null, eps: new Set(), n: 0 }, key = q.trim().toLowerCase();
+  if (key.length < 3) return none; if (lqMemo[0] === key) return lqMemo[1];
+  LQ || lqBuild();
+  // фрази: «hell in a cell», «королівська битва» — умова для рядка чи назви шоу, а не імена
+  let str = ` ${lqCW(key).join(' ')} `; const ph = [];
+  for (const a of LQ.ph) for (const x of a) if (str.includes(` ${x} `)) { ph.push(a); str = str.replace(` ${x} `, ' '); break; }
+  const raw = str.split(' ').filter(Boolean), vs = raw.some((w, i) => i && i < raw.length - 1 && LQ_SEP.has(w)), all = raw.filter(w => !LQ_STOP.has(w) && !LQ_SEP.has(w));
+  const done = r => { r.n = r.m.length + r.s.length; r.eps = new Set(r.m.map(x => x.v)); lqMemo = [key, r]; return r; };
+  if (!all.length || all.length > 12 || all.length < 3 && champQuery(key)) return done(none);
+  const year = all.filter(w => /^(19|20)\d\d$/.test(w)), ts = all.filter(w => !year.includes(w)), okY = l => year.every(y => l.v.date && l.v.date.startsWith(y)) && ph.every(a => a.some(x => l.ctx.includes(` ${x} `) || l.str.includes(` ${x} `)));
+  const isSyn = w => LQ_SYN.some(g => g.some(x => w.startsWith(x) || w.length >= 4 && x.startsWith(w)));
+  const out = { m: [], s: [], pair: null, eps: new Set(), n: 0 };
+  // люди: увесь запит або без слів, що є в назві шоу («сіна ортон summerslam»)
+  const inCtx = w => LQ.lines.some(l => l.ctx.includes(' ' + w + ' ')), cw = ts.filter(w => lqWho(w).q < 3 && !isSyn(w) && inCtx(w)), ps = ts.filter(w => !cw.includes(w));
+  let sp = [];
+  if (vs) { const g = [[]]; raw.forEach(w => LQ_SEP.has(w) ? g.push([]) : ps.includes(w) && g[g.length - 1].push(w));
+    sp = g.filter(x => x.length).map(lqSplit).reduce((a, b) => a.flatMap(x => b.map(y => [...x, ...y])), [[]]).slice(0, 60); }
+  else sp = ps.length > (ph.length ? 0 : 1) && !ps.some(w => isSyn(w) && lqWho(w).q < 3) ? lqSplit(ps) : [];
+  const okC = l => cw.every(w => l.ctx.includes(' ' + w + ' '));
+  const side = (l, x) => l.sides.findIndex(s => s.includes(x) || teamOn(x, l.v.date).some(t => !t[1] && s.includes(t[0].toLowerCase())));
+  if (sp.length && sp[0].length > (ph.length ? 0 : 1)) {
+    const cnt = new Map();
+    for (const l of LQ.lines) { if (!okY(l) || !okC(l)) continue;
+      let hit = null, opp = false;
+      for (const p of sp) { const h = lqPick(p, l.tags); if (!h) continue; hit ||= h;
+        if (l.match && l.sides.length > 1 && l.sides.flat().length < 17) { const sd = h.map(x => side(l, x)); if (sd.every(i => i >= 0) && (h.length < 2 || new Set(sd).size > 1)) { hit = h; opp = true; break; } } }
+      if (!hit) continue;
+      // порядок: сам на сам, далі командні й на трьох, Royal Rumble та «в одній команді» — в кінці
+      if (l.match) { if (opp || !vs) out.m.push({ ...l, opp, id: hit.join('~'), sc: opp ? l.sides.length === 2 && l.sides.every(x => x.length === 1) ? 2 : 1 : 0 }); } else out.s.push({ ...l, sc: 1 });
+      const id = hit.join('~'); cnt.set(id, (cnt.get(id) || 0) + (opp ? 3 : 1));
+    }
+    const top = [...cnt].sort((a, b) => b[1] - a[1])[0];
+    if (top) for (const l of out.m) if (l.id === top[0]) l.sc += .5;       // «джей джиммі» — спершу Usos, а не інший Jey
+    const pk = top ? top[0].split('~') : (vs && sp[0].every(s => s.size < 40) ? sp[0].map(s => [...s].sort((a, b) => PEOPLE[b].apps.length - PEOPLE[a].apps.length)[0]) : []);
+    if (pk.length > 1 && new Set(pk).size === pk.length && pk.every(x => WKEY[x])) out.pair = pk.map(x => WKEY[x]);
+    if (top || out.pair) { const o = (a, b) => b.sc - a.sc || byDate(b.v, a.v); out.m.sort(o); out.s.sort(o); return done(out); }
+  }
+  // сегменти: імена — обов'язково, слова — що більше й рідкісніших, то вище
+  const pw = [], ww = [];
+  ts.forEach(w => { const p = lqWho(w), n = LQ.df.get(w) || 0;
+    if (p.q && !isSyn(w) && n <= [0, 0, 2, 25][p.q]) pw.push(w); else ww.push(w); });
+  const cx = ww.filter(w => !isSyn(w) && inCtx(w)), wo = ww.filter(w => !cx.includes(w));   // слова з назв шоу
+  if (!wo.length) return done(out);
+  const ppl = pw.length ? lqSplit(pw) : [[]]; if (!ppl.length) return done(out);
+  const U = wo.map(w => ({ f: lqWord(w), n: 0 })), rows = [];
+  for (const l of LQ.lines) { if (l.match || !okY(l)) continue;
+    const h = U.map(u => u.f(l.words)); h.forEach((x, i) => { if (x) U[i].n++; });
+    if (!cx.every(w => l.ctx.includes(` ${w} `) || l.words.includes(w)) || !h.some(Boolean)) continue;
+    if (pw.length && !ppl.some(p => lqPick(p, l.tags)) && !pw.every(w => l.words.includes(w))) continue;
+    rows.push([l, h]);
+  }
+  const idf = U.map(u => u.n ? Math.log(1 + LQ.n / u.n) : 0), sum = idf.reduce((a, b) => a + b, 0) || 1;
+  const miss = U.some(u => !u.n) ? .75 : 1;                       // якогось слова в сегментах нема зовсім
+  for (const [l, h] of rows) { const sc = h.reduce((a, x, i) => a + x * idf[i], 0) / sum * miss; if (sc >= .3) out.s.push({ ...l, sc: sc - Math.min(l.words.length, 40) / 400 }); }
+  if (!out.s.length && ppl[0].length > 1) return done(lineFind(pw.join(' ')));      // таких слів при цих людях нема — хоча б де вони разом
+  const top = Math.max(0, ...out.s.map(x => x.sc)); out.s = out.s.filter(x => x.sc >= top * .62);
+  const st = x => Math.round(x.sc * 8); out.s.sort((a, b) => st(b) - st(a) || byDate(b.v, a.v));
+  return done(out);
+}
+const pSeg = n => plural(n, 'сегмент', 'сегменти', 'сегментів');
+/* Рядок для підказки: матч — без номера, типу й менеджерів; сегмент — повністю */
+function lineText(l) {
+  if (cardHidden(l.v)) return 'Є у цьому випуску';
+  if (!l.match) return plainText(l.text, l.v);
+  let s = l.text; for (let p; p !== s;) { p = s; s = s.replace(/\s*\((?!c\))[^()]*\)/gi, ''); }
+  return segShort(s);
+}
+/* Блоки «Матчі» й «Сегменти» над випусками, коли є пошук */
+const LQ_SHOWN = 6; let lqOpen = '';
+function lineBlocks(q) {
+  if (!q) return ''; const R = lineFind(q), n1 = k => lqOpen === k + q ? 60 : LQ_SHOWN;
+  const block = (k, title, L) => { L = L.filter(l => baseFilter(l.v)); if (!L.length) return ''; const n = n1(k);
+    return `<section class="sec lq" data-lq="${k}"><div class="sec-h"><h2>${title} <small>${L.length}</small></h2>${k === 'm' && R.pair && R.pair.length < 5 ? `<a class="sec-more" href="#vs-${R.pair.map(esc).join('~')}">Уся історія →</a>` : ''}</div>
+      <ul class="apps">${L.slice(0, n).map(l => appRow({ v: l.v, time: cardHidden(l.v) ? '' : l.time, match: l.match }, fmtDate(l.v.date), cardHidden(l.v) ? 'Є у цьому випуску' : withNames(l.text, l.v)).replace(' spoil"', '"')).join('')}</ul>
+      ${L.length > n ? `<button type="button" class="tool k-more" data-lqall="${k}">Показати ще (${Math.min(L.length, 60) - n})</button>` : ''}</section>`; };
+  return block('m', 'Матчі', R.m) + block('s', R.pair || R.s.length < 2 ? 'Сегменти' : 'Схожі сегменти', R.s);
+}
+const qEp = (v, q) => qMatch(videoHay(v), q) || lineFind(q).eps.has(v);   // випуск підходить: слова є в ньому або там цей матч
 const HAY = new Map();                     // для пошуку і українською, і англійською
 const matchHay = n => { if (!HAY.has(n)) HAY.set(n, (n + ' ' + uaKeys(n).map(k => (WRESTLERS[k] || {}).name || k).join(' ')).toLowerCase().replace(/ґ/g, 'г')); return HAY.get(n); };
 let W_MATCHES = null;                      // ключ рестлера → [{n, r, d}]
@@ -5201,11 +5372,23 @@ function sgFind(q) {
   return [...out.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]);
 }
 let sgList = [], sgOn = -1;
+/* Матчі й сегменти в підказках: порівняння пари, до 3 матчів, до 3 сегментів, «Усі результати» */
+function sgLines(q) {
+  const R = lineFind(q); if (!R.n && !R.pair) return [];
+  const row = l => ({ kind: l.match ? 'Матч' : 'Сегмент', ic: l.match ? 'swords' : 'mic', label: lineText(l), sub: `${l.v.title.replace(/\s*[—–-]\s*\d\d\.\d\d\.\d{4}$/, '')} · ${fmtDate(l.v.date)}`, href: '#v-' + l.v._id, ln: 1 });
+  const nm = R.pair && R.pair.length < 5 ? R.pair.map(k => WRESTLERS[k].name).join(' vs ') : '', o = R.m.filter(l => l.opp).length;
+  const out = [...(nm ? [{ kind: 'Порівняти', ic: 'swords', icc: 'gold', label: nm, sub: o ? `${o} ${pMatch(o)} у каталозі · уся історія` : 'у каталозі матчу між ними нема · уся історія', href: '#vs-' + R.pair.join('~'), pair: 1 }] : []),
+    ...R.m.slice(0, 3).map(row), ...R.s.slice(0, R.m.length ? 2 : 3).map(row)];
+  const more = [R.m.length && `${R.m.length} ${pMatch(R.m.length)}`, R.s.length && `${R.s.length} ${pSeg(R.s.length)}`].filter(Boolean).join(' · ');
+  if (R.n > 1) out.push({ kind: 'Пошук', ic: 'tv', label: 'Усі результати', sub: more, q });
+  return out;
+}
 function sgRender() {
   const box = $('sugg'), q = search.value.trim();
   if (!q || !$('topbar').classList.contains('searching')) { box.hidden = true; return; }
-  const all = sgFind(q), eps = all.filter(x => x.ep).slice(0, 3);
-  sgList = [...all.filter(x => !x.ep).slice(0, 8 - Math.min(eps.length, 3)), ...eps];
+  const all = sgFind(q), ln = sgLines(q), room = Math.max(ln.length ? 3 : 8, 8 - ln.length), eps = all.filter(x => x.ep).slice(0, Math.min(3, room - 1));
+  const rest = [...all.filter(x => !x.ep).slice(0, room - eps.length), ...eps];
+  sgList = ln.length && ln[0].pair ? [...ln, ...rest] : [...rest, ...ln];
   sgOn = -1; box.hidden = false;
   if (!sgList.length) { box.innerHTML = `<div class="sugg-empty">Нічого не знайшлося — натисни Enter, щоб шукати у випусках</div>`; return; }
   const ql = normQ(q);
@@ -5227,7 +5410,7 @@ search.addEventListener('keydown', e => {
   const box = $('sugg'); if (box.hidden || !sgList.length) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sgOn = (sgOn + (e.key === 'ArrowDown' ? 1 : -1) + sgList.length) % sgList.length;
     box.querySelectorAll('.sg').forEach((a, i) => a.classList.toggle('on', i === sgOn)); box.querySelector('.sg.on')?.scrollIntoView({ block: 'nearest' }); }
-  else if (e.key === 'Enter' && (sgOn >= 0 || champQuery(search.value) || (tab === 'home' || tab === 'videos') && !VIDEOS.some(v => qMatch(videoHay(v), search.value)))) { e.preventDefault(); e.stopImmediatePropagation(); sgGo(sgList[Math.max(0, sgOn)]); }   // нічого не вибрано й випусків нема — перша підказка
+  else if (e.key === 'Enter' && (sgOn >= 0 || champQuery(search.value) || (tab === 'home' || tab === 'videos') && !lineFind(search.value).n && !VIDEOS.some(v => qMatch(videoHay(v), search.value)))) { e.preventDefault(); e.stopImmediatePropagation(); sgGo(sgList[Math.max(0, sgOn)]); }   // нічого не вибрано й випусків нема — перша підказка
 }, true);
 new MutationObserver(() => { if (!$('topbar').classList.contains('searching')) $('sugg').hidden = true; }).observe($('topbar'), { attributes: true, attributeFilter: ['class'] });
 
