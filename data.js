@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798400432943,
+ "updatedAt": 1798400508520,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp"
@@ -337,6 +337,9 @@ window.CAT_DATA = {
   },
   "Edge": {
    "brand": "AEW, Зала слави, Легенда"
+  },
+  "BookerT": {
+   "brand": "Зала слави, Легенда"
   }
  },
  "videos": {
