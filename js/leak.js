@@ -21,10 +21,13 @@
     return null;
   }
   let cur = '', base = '', raf = 0, late = 0;
+  let away = false; const still = () => R.classList.toggle('lk-still', away);
+  try { tg.onEvent('deactivated', () => { away = true; still(); }); tg.onEvent('activated', () => { away = false; still(); }); } catch (e) {}   // Telegram: застосунок згорнуто
   function sweep(t) {
     if (!on() || calm.matches) return;
     document.querySelectorAll('.lk-sweep').forEach(x => x.remove());
-    const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'lk-sweep' + (t[1] === 'r' ? ' rev' : ''); d.innerHTML = '<u></u>'; document.body.append(d); d.addEventListener('animationend', e => { if (e.animationName === 'lkHold') d.remove(); });
+    const d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.className = 'lk-sweep' + (t[1] === 'r' ? ' rev' : ''); d.innerHTML = '<u></u>'; document.body.append(d); R.classList.add('lk-still');   // фон на телефоні стоїть, поки йде смуга
+    d.addEventListener('animationend', e => { if (e.animationName === 'lkHold') { d.remove(); if (!$q('.lk-sweep')) still(); } });
   }
   function apply() {
     raf = 0; let b, k; try { b = page(); k = open() || b; } catch (e) { b = k = 'home'; }

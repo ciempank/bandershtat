@@ -38,7 +38,22 @@ const STAFF = ['AdamPearce', 'JackieRedmond', 'VicJoseph', 'NickAldis', 'ReneePa
 
 /* Картинки поясів (з wwe.com). Ключ — назва титулу як у базі. Можна правити/додавати. */
 /* TITLE_IMAGES → js/catalog-data.js */
-const beltImg = (t, cls) => TITLE_IMAGES[t] ? `<img class="${cls}" src="${esc(TITLE_IMAGES[t])}" alt="" loading="lazy" onerror="this.remove()">` : '';
+/* Дизайн пояса за датою (BELT_DESIGNS у catalog-data.js). Нема списку, дати чи картинки — сучасний пояс з TITLE_IMAGES */
+const beltFile = (t, x) => x && x.file ? 'posters/titles/' + x.file : TITLE_IMAGES[t];
+function beltAt(t, d, ks = []) {             // пояс на день d; ks — чемпіони: в іменних поясів — лише їхній
+  const L = (d && BELT_DESIGNS[t]) || [];
+  return L.find(x => x.who && x.file && ks.includes(x.who) && x.from <= d && d < x.to) || L.filter(x => !x.who && x.from <= d).pop() || null;
+}
+function beltsOf(t, spans, k) {              // чемпіонства [[з, до], …] → [[картинка, назви, днів]], від найдовшого
+  const L = BELT_DESIGNS[t] || [], own = L.filter(x => x.who === k && x.file), gen = L.filter(x => !x.who), sum = new Map();
+  const put = (x, a, b) => { const n = (Date.parse(b) - Date.parse(a)) / 864e5; if (n < 0 || a > b) return; const u = beltFile(t, x), s = sum.get(u) || [u, new Set(), 0]; if (x && x.file) s[1].add(x.name); s[2] += n + .01; sum.set(u, s); };   // .01 — чемпіонство на один день теж рахується
+  for (const [a, b] of spans) {
+    const cuts = [...new Set([a, b, ...gen.map(x => x.from), ...own.flatMap(x => [x.from, x.to])])].filter(d => d >= a && d <= b).sort();
+    if (cuts.length < 2) put(beltAt(t, a, [k]), a, a); else cuts.slice(1).forEach((d, i) => put(beltAt(t, cuts[i], [k]), cuts[i], d));
+  }
+  return [...sum.values()].sort((x, y) => y[2] - x[2]);
+}
+const beltImg = (t, cls, u = TITLE_IMAGES[t]) => u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy" onerror="this.remove()">` : '';
 
 /* Фото людей без профілю в базі (персонал, коментатори, нові рестлери). Ключ = хештег. */
 /* EXTRA_PHOTOS → js/catalog-data.js */
@@ -2588,7 +2603,7 @@ const titleKey = (phrase, date) => { const p = phrase.toLowerCase().replace(/&#3
   if (/money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualif(?:ying|ication)\b|eliminator|tournament|non[- ]title|winner received|претендент/.test(p)) return null;
   for (const [re, t] of TITLE_RULES) if (re.test(p)) { const x = titleThen(t, date); return ALL_TITLES[x] ? x : null; } return null; };
 /* Значок титулу в карді — центральна пластина пояса у власній формі, без кружечка (posters/titles/icons/, робить tools/titles_icons.py); без фото — кубок */
-const beltIcon = t => { const u = TITLE_IMAGES[t]; return u ? `<img class="tl-ic" src="${esc(u.replace(/^posters\/titles\//, '$&icons/'))}" alt="" loading="lazy" onerror="this.replaceWith('🏆 ')">` : '🏆 '; };
+const beltIcon = (t, d, ks) => { const u = beltFile(t, beltAt(t, d, ks)); return u ? `<img class="tl-ic" src="${esc(u.replace(/^posters\/titles\//, '$&icons/'))}" alt="" loading="lazy" onerror="this.replaceWith('🏆 ')">` : '🏆 '; };
 const TITLE_PHRASE = /([^<>:—–()]*?\b(?:Title|Championship)\b(?:[^<>:—–()]*?\b(?:Match|Street Fight|Battle Royal|Dance|Open Challenge)\b)?|(?:матч|бійка|четвірка|рояль)\s[^<>:—–()]*?(?:титул|пояс)[^<>:—–()]*)(?![^<>]*>)/i;   // не всередині тегу (title="…")
 function linkTitle(html, date) {
   return html.replace(TITLE_PHRASE, (m) => {
@@ -2596,7 +2611,7 @@ function linkTitle(html, date) {
     const ph = rest.replace(/[\s\p{Extended_Pictographic}️‍;]+$/u, ''), tail = rest.slice(ph.length).replace(/[\p{Extended_Pictographic}️‍]/gu, '');
     const t = titleKey(ph, date);
     if (!t) return m;
-    const a = x => `<a class="tlink" href="#t-${encodeURIComponent(t)}" title="${esc(t)} — рейтинг">${x.replace(/^\S+/, w => `<span class="tl-nb">${beltIcon(t)}${w}</span>`)}</a>`;   // іконка не відривається від назви
+    const a = x => `<a class="tlink" href="#t-${encodeURIComponent(t)}" title="${esc(t)} — рейтинг">${x.replace(/^\S+/, w => `<span class="tl-nb">${beltIcon(t, date)}${w}</span>`)}</a>`;   // іконка не відривається від назви
     // «World Title Steel Cage Match» → окремо титул, окремо тип матчу (його посилання ставить linkTypes)
     const g = typesOf(ph).map(x => ph.match(x.re)).sort((x, y) => x.index - y.index)[0];
     if (g && /title|championship/i.test(ph.slice(0, g.index))) return `${lead}${a(ph.slice(0, g.index).trim())} ${ph.slice(g.index)}${tail}`;
@@ -3110,12 +3125,14 @@ function titleFamilies(titles, key) {
   }).filter(g => g.n).sort((a, b) => famRank(a.f.id) - famRank(b.f.id));
 }
 /* Велика картинка титулу; якщо фото нема або не завантажилось — кубок (клас noimg) */
-const beltPic = t => TITLE_IMAGES[t] ? `<img src="${esc(TITLE_IMAGES[t])}" alt="" loading="lazy" onerror="this.closest('a').classList.add('noimg');this.remove()">` : '';
+const beltPic = (t, u = TITLE_IMAGES[t]) => u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.closest('a').classList.add('noimg');this.remove()">` : '';
 function titleFamiliesHTML(titles, key) {
   const groups = titleFamilies(titles, key);
   if (!groups.length) return '';
   const total = groups.reduce((s, g) => s + g.n, 0);
-  const big = ([t, n]) => `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img">${beltPic(t)}<i>🏆</i></span><b>${esc(t).replace(/\d{4}–\d{4}/, '<span class="nw">$&</span>')} <span class="tb-n">×${n}</span></b></a>`;
+  // пояси, з якими він справді був чемпіоном: найдовший — великий, решта — маленькими під ним
+  const mine = t => BELT_DESIGNS[t] ? beltsOf(t, (titleReigns(t) || []).filter(r => r.who && r.who.some(w => w.id === key)).map(r => [r.d, r.now ? isoDay(today) : r.to]), key) : [];
+  const big = ([t, n]) => { const B = mine(t); return `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img"${B[0] && B[0][1].size ? ` title="${esc([...B[0][1]].join(', '))}"` : ''}>${beltPic(t, B[0] && B[0][0])}<i>🏆</i></span>${B.length > 1 ? `<span class="tb-old">${B.slice(1).map(x => `<img src="${esc(x[0])}" alt="" title="${esc([...x[1]].join(', ') || 'сучасний пояс')}" loading="lazy">`).join('')}</span>` : ''}<b>${esc(t).replace(/\d{4}–\d{4}/, '<span class="nw">$&</span>')} <span class="tb-n">×${n}</span></b></a>`; };
   const chip = ([t, n]) => `<a class="belt" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">🏆 ${esc(t)}<b>×${n}</b></a>`;
   // родина — рядок: пояси з фото великими, по три в ряд і по центру (телефон — по два), титули без фото — плашками під ними, над поясами сума родини
   return `<div class="d-h">Чемпіонства · ${total}</div>
@@ -3153,7 +3170,7 @@ function titleReigns(t) {
     if (!Array.isArray(x[1])) { out.push({ d: x[0], gap: x[1] === 2 ? 'wwe' : x[1] ? 'end' : 'vac', days: next ? thDays(x[0], end) : null, open: !next }); return; }
     const who = x[1].map(nm => { const [k, b] = TITLE_PEOPLE[nm] || ['', '']; const id = k || nm; n[id] = (n[id] || 0) + 1;
       return { nm, k, id, born: (k && WRESTLERS[k] && WRESTLERS[k].born) || b, n: n[id] }; });
-    out.push({ d: x[0], ev: x[2] || '', who, no: ++no, days: thDays(x[0], end), now: !next });
+    out.push({ d: x[0], ev: x[2] || '', who, no: ++no, days: thDays(x[0], end), to: end, now: !next });
   });
   return out;
 }
@@ -3186,6 +3203,7 @@ function titleHistoryHTML(t) {
   const st = (h, b, s) => `<div class="stat"><small>${h}</small><b>${b}</b><span>${s}</span></div>`;
   const ageS = x => `${x.a[0]} ${pYears(x.a[0])} ${x.a[1]} ${pDays(x.a[1])}`;
   const uniq = new Set(rs.flatMap(r => r.who.map(w => w.id))).size;
+  const hasOld = new Set((BELT_DESIGNS[t] || []).filter(x => x.file).map(x => x.file)).size > 1;   // є картинки старих поясів — іконка того пояса біля дати
   const row = r => {
     if (r.gap === 'vac') { const n = r.days ?? thDays(r.d, isoDay(today));      // вакантний період: силует замість фото, без номера; триває досі — дні до сьогодні
       return `<li class="th-vac${r.open ? ' th-now' : ''}"><span class="th-no"></span><div class="avatar"><img src="posters/titles/vacant/${fem ? 'woman' : 'man'}${duo ? '-2' : ''}.webp" alt="" loading="lazy"></div>
@@ -3194,7 +3212,7 @@ function titleHistoryHTML(t) {
     const w0 = r.who[0], p = w0.k && PEOPLE[w0.k.toLowerCase()];
     const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
     return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm, w0.k && photoAt(w0.k, r.d))}</div>
-      <div class="th-b"><div class="nm">${names(r)}</div><small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
+      <div class="th-b"><div class="nm">${names(r)}</div><small>${hasOld ? `<span class="th-ob">${beltIcon(t, r.d, r.who.map(w => w.id))}</span>` : ''}${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
       <div class="th-d"><span><b>${dn(r)}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`;
   };
   const list = all.slice().reverse();
@@ -3215,7 +3233,7 @@ function reignsHTML(k) {
   if (!L.length) return '';
   L.sort((a, b) => b[1].d.localeCompare(a[1].d));
   const row = ([t, r], i) => { const mates = r.who.filter(w => w.id !== k);
-    return `<li class="${r.now ? 'th-now' : ''}"${i ? ' inert' : ''}>${beltImg(t, 'th-bg')}<span class="th-belt">${beltIcon(t)}</span><div class="th-b"><div class="nm"><a class="name" href="#t-${encodeURIComponent(t)}">${esc(t)}</a></div>
+    return `<li class="${r.now ? 'th-now' : ''}"${i ? ' inert' : ''}>${beltImg(t, 'th-bg', beltFile(t, beltAt(t, r.d, [k])))}<span class="th-belt">${beltIcon(t, r.d, [k])}</span><div class="th-b"><div class="nm"><a class="name" href="#t-${encodeURIComponent(t)}">${esc(t)}</a></div>
       <small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${mates.length ? ` · разом з ${mates.map(thName).join(', ')}` : ''}</small></div>
       <div class="th-d"><span><b>${r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби'}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`; };
   // згорнуто: перша плашка повністю (посилання в ній працюють) і верх другої; натиск на них чи на кнопку відкриває весь список. Один титул — без кнопки

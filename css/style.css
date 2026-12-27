@@ -1565,10 +1565,14 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 [data-look="leak"] .photo-bg[style*="(160deg,#d9b52b"] { background-image: linear-gradient(to top, rgba(0,0,0,.2), transparent 45%), repeating-linear-gradient(45deg, rgba(0,0,0,.2) 0 9px, transparent 9px 18px), linear-gradient(160deg, #d9b52b, #57450f) !important; }
 
 @media (max-width: 700px) { .lk-side u { left: -78vw; width: 215vw; } [data-look="leak"] body::after { animation: none; } }
-/* Телефон — легша «Засвітка» (26.12.2026): рухається лише одна смуга (transform і opacity, без перемальовування); світло на фоні стоїть і міняє колір
+/* Телефон — легша «Засвітка» (26.12.2026): рухається смуга й дуже повільно — бічне світло (transform і opacity, без перемальовування); світло міняє колір
    за один крок, під смугою; картки й сторінки з'являються одразу (будь-яка їхня анімація в Telegram на Android на кадр губить уміст — видно список під сторінкою); у шапці й плашках без розмиття. Умова — та сама, що `lite` у js/leak.js */
 @media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
   [data-look="leak"] :is(.lk-side u, .lk-burn, .lk-film) { animation: none; will-change: auto; }
+  /* бічне світло повільно пливе (27.12.2026): лише transform і лише з видимого боку; стоїть, поки йде смуга, відкрито сторінку чи застосунок згорнуто (.lk-still, .locked) */
+  [data-look="leak"] .lk-side u { animation: lkLeakS 21s ease-in-out infinite alternate; will-change: transform; } [data-look="leak"] .lk-sr u { animation-duration: 25s; }
+  [data-look="leak"][data-side="l"] .lk-sr u, [data-look="leak"][data-side="r"] .lk-sl u { animation: none; will-change: auto; }
+  :is(.lk-still, .locked) .lk-side u { animation-play-state: paused !important; }
   [data-look="leak"] :is(.lk-side, .lk-film) { transition: opacity .01s linear .4s; } [data-look="leak"] :is(.lk-side u, .lk-burn u) { transition: background-color .01s linear .4s; }
   [data-look="leak"] :is(.tb-logo img, footer img) { transition: height .3s ease; }
   .lk-sweep { animation-duration: .9s; } .lk-sweep u::after { display: none; }
@@ -1578,6 +1582,7 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
   [data-look="leak"] .topbar::before { background: rgba(var(--gr),.96); } [data-look="leak"] :is(.badge, .detail) { backdrop-filter: none; -webkit-backdrop-filter: none; }
   [data-look="leak"] .topbar::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+@keyframes lkLeakS { from { transform: translateX(-9vw) scaleX(.94); } to { transform: translateX(13vw) scaleX(1.12); } }
 @keyframes lkSweepS { from { transform: translateX(-140vw); } to { transform: translateX(90vw); } }
 /* Телефон: спалах, коли відкривається випуск, рестлер, титул… — окремий шар світла поверх нерухомої сторінки (js/leak.js, flash) */
 .lk-flash { position: fixed; inset: 0; z-index: 85; pointer-events: none; visibility: visible !important; will-change: opacity; animation: lkFlash .6s cubic-bezier(.25,.5,.4,1) both;
@@ -1697,3 +1702,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .ach.hard { padding: 10px 14px; border: 1px solid rgba(255,120,40,.6); border-radius: 14px; background: radial-gradient(circle at 30% 0%, rgba(255,130,30,.26), rgba(120,14,6,.22) 70%); } .ach.hard img { height: 104px; max-width: 200px; } .ach-n small { max-width: 92px; }
 .crown-i { margin: 0 0 14px; }
 @media (max-width: 600px) { .ach.hard img { height: 88px; } .t-name { text-wrap: balance; overflow-wrap: anywhere; } }
+
+/* Старі пояси (Ї1): решта дизайнів — маленькими під головним */
+.tb-old { display: flex; justify-content: center; gap: 6px; margin-top: 4px; } .tb-old img { width: 34%; max-width: 84px; aspect-ratio: 20 / 9; object-fit: contain; opacity: .85; }
+.th-ob .tl-ic { margin-right: 6px; }

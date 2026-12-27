@@ -271,6 +271,29 @@ const TITLE_PHOTO = { 'UFC Heavyweight Championship': { BrockLesnar: 2009 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
 /* Статуси, що лишились в адмінці (data.js) зі старим змістом «Легенди» (27.12.2026): [було, стало]. Діє, поки в адмінці те саме значення */
 const BRAND_SWAP = { Asuka: ['Легенда', ''], Carlito: ['Легенда, Вільний агент', 'Зірка, Вільний агент'] };
+/* Який пояс був насправді (Ї1): титул → дизайни за датами появи (англійська Вікіпедія, «Belt designs», 27.12.2026).
+   file — картинка в posters/titles/ (прозора 1200×540, як решта; після додавання — tools/titles_icons.py). Порожньо — картинки ще нема, показується сучасний пояс.
+   who + to — іменний пояс: лише ця людина й лише до цієї дати. «Весна 1984», «жовтень 1985» — точного дня джерело не дає, взято перше число; дні іменних поясів звірити перед додаванням картинок */
+const BELT_DESIGNS = {
+  'WWE Championship': [
+    { from: '1983-01-01', name: 'Big Green', file: '' },
+    { from: '1984-04-01', name: 'Hogan ’84 / ’85', file: '' },
+    { from: '1985-10-01', name: 'Hogan ’86', file: '' },
+    { from: '1988-02-05', name: 'Winged Eagle', file: '' },
+    { from: '1998-03-30', name: 'Big Eagle, синій ремінь', file: '' },
+    { from: '1998-11-15', name: 'Big Eagle (Attitude Era)', file: '' },
+    { from: '2002-04-01', name: 'Undisputed (WWF)', file: '' },
+    { from: '2002-05-06', name: 'Undisputed (WWE)', file: '' },
+    { from: '2005-04-12', name: 'Spinner', file: '' },
+    { from: '2013-02-18', name: 'Big Logo', file: '' },
+    { from: '2014-08-18', name: 'Network Logo', file: '' },
+    { from: '2023-06-02', name: 'Undisputed (чорно-золотий)', file: 'WWE_Championship.webp' },
+    { from: '1998-08-17', to: '1998-09-27', who: 'SteveAustin', name: 'Smoking Skull', file: '' },
+    { from: '1999-04-25', to: '1999-05-23', who: 'SteveAustin', name: 'Smoking Skull', file: '' },
+    { from: '2006-07-17', to: '2006-09-17', who: 'Edge', name: 'Rated R Spinner', file: '' },
+    { from: '2019-01-29', to: '2019-04-07', who: 'DanielBryan', name: 'Planet’s Championship', file: '' },
+  ],
+};
 const PHOTO_SWAP = {
   "https://i.namu.wiki/i/UhxxuRXC5ZEGJGieggdobniNVV6qm_KzUNI3BaYXp6VzckHJqiBU87p7HacDcQyLAqNQFTOXTcAUxRzriXYhng.webp": "posters/wrestlers/OwenHart.webp",
 };
