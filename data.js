@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798400561800,
+ "updatedAt": 1798400602196,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -345,6 +345,9 @@ window.CAT_DATA = {
   },
   "HiroshiTanahashi": {
    "brand": "NJPW, Легенда"
+  },
+  "ChristianCage": {
+   "brand": "AEW, Легенда"
   }
  },
  "videos": {
