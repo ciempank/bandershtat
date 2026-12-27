@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798409294332,
+ "updatedAt": 1798409309669,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -199,7 +199,8 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2025/04/SECRET_HERVICE_04112025sb_0198_Profile--a6bc8da73f8a1a5875e58552b2b64664.png"
   },
   "RicFlair": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ric_Flair_pro.png"
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ric_Flair_pro.png",
+   "brand": "Легенда, Зала слави, Закінчив кар'єру"
   },
   "RickySteamboat": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ricky_Steamboat_pro.png"
