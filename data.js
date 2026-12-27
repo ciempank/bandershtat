@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798401198081,
+ "updatedAt": 1798401208690,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -390,6 +390,9 @@ window.CAT_DATA = {
   },
   "DiamondDallasPage": {
    "brand": "Зала слави, Зірка"
+  },
+  "Taz": {
+   "brand": "AEW, Зірка"
   }
  },
  "videos": {
