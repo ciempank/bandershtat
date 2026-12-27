@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798408043751,
+ "updatedAt": 1798408070896,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -568,6 +568,9 @@ window.CAT_DATA = {
   },
   "Ryback": {
    "brand": "Зірка"
+  },
+  "StephanieMcMahon": {
+   "brand": "Зала слави, Легенда"
   }
  },
  "videos": {
