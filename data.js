@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798407784822,
+ "updatedAt": 1798407812905,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -550,6 +550,9 @@ window.CAT_DATA = {
   },
   "TheIronSheik": {
    "brand": "Помер, Зала слави, Зірка"
+  },
+  "BrunoSammartino": {
+   "brand": "Помер, Зала слави"
   }
  },
  "videos": {
