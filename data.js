@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798406886336,
+ "updatedAt": 1798406952159,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -460,6 +460,9 @@ window.CAT_DATA = {
   },
   "ToniStorm": {
    "brand": "AEW, Зірка"
+  },
+  "Paige": {
+   "brand": "SmackDown, Зірка"
   }
  },
  "videos": {
