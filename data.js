@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410078337,
+ "updatedAt": 1798410089056,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -585,6 +585,9 @@ window.CAT_DATA = {
   },
   "TrishStratus": {
    "brand": "Легенда, Зала слави, Inactive"
+  },
+  "TripleH": {
+   "brand": "Легенда, Зала слави, Закінчив кар'єру"
   }
  },
  "videos": {
