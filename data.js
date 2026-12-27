@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410184189,
+ "updatedAt": 1798410206518,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -591,6 +591,9 @@ window.CAT_DATA = {
   },
   "TripleH": {
    "brand": "Легенда, Зала слави, Закінчив кар'єру"
+  },
+  "MickFoley": {
+   "brand": "Легенда, AEW, Зала слави, Закінчив кар'єру"
   }
  },
  "videos": {
