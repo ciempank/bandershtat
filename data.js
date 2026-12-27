@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798406701127,
+ "updatedAt": 1798406817899,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -453,6 +453,9 @@ window.CAT_DATA = {
   },
   "DarbyAllin": {
    "brand": "AEW, Зірка"
+  },
+  "JonMoxley": {
+   "links": "Renee Paquette — дружина"
   }
  },
  "videos": {
