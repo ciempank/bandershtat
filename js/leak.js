@@ -4,9 +4,9 @@
   const R = document.documentElement, $q = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion: reduce)'), on = () => R.dataset.look === 'leak', lite = matchMedia('(max-width: 600px), (pointer: coarse) and (max-height: 600px)');
   // [колір світла r,g,b, бік: l — зліва, r — справа, b — з обох]
   const T = { home: ['178,16,18', 'l'], Raw: ['226,26,22', 'l'], SmackDown: ['44,146,240', 'r'], 'Безкоштовно': ['26,168,88', 'r'], PLE: ['136,52,236', 'b'], NXT: ['236,158,16', 'l'],
-    AEW: ['158,164,176', 'r'], 'Класика': ['222,98,18', 'l'], legend: ['128,48,214', 'l'], 'Спецвипуски': ['230,92,36', 'b'], 'Lucha Underground': ['214,34,84', 'r'], roster: ['168,14,20', 'r'], ratings: ['190,20,18', 'l'] };
+    AEW: ['158,164,176', 'r'], 'Класика': ['222,98,18', 'l'], legend: ['236,168,44', 'l'], hof: ['128,48,214', 'l'], star: ['150,164,186', 'l'], 'Спецвипуски': ['230,92,36', 'b'], 'Lucha Underground': ['214,34,84', 'r'], roster: ['168,14,20', 'r'], ratings: ['190,20,18', 'l'] };
   document.body.insertAdjacentHTML('beforeend', '<div class="lk-fx" aria-hidden="true"><div class="lk-side lk-sl"><u></u></div><div class="lk-side lk-sr"><u></u></div><div class="lk-film"></div><div class="lk-burn"><u></u></div></div>');
-  const byBrand = b => T[b] ? b : /^legend|легенд|зала слави/i.test(b || '') ? 'legend' : null;
+  const byBrand = b => T[b] ? b : /легенд/i.test(b || '') ? 'legend' : /зірка/i.test(b || '') ? 'star' : /зала слави/i.test(b || '') ? 'hof' : null;
   function page() {   // що видно у списку під відкритою карткою
     if (tab === 'videos') return T[activeCat] ? activeCat : 'home';
     if (tab === 'roster') { const c = $q('#rFilters .chip.active'); return byBrand(c && c.textContent.trim()) || 'roster'; }

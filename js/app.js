@@ -281,6 +281,58 @@ const grad = s => { const [a, b] = palettes[hash(s) % palettes.length]; return `
 const TAG_RE = /#([\p{L}\p{N}_]+)/gu;
 const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
 for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
+for (const k in BRAND_SWAP) { const w = WRESTLERS[k], [was, now] = BRAND_SWAP[k]; if (w && w.brand === was) w.brand = now; }   // старий статус з адмінки → новий; змінять в адмінці — діє адмінка
+/* Потрійна корона й Гранд-слем (27.12.2026) рахуються самі з TITLE_HISTORY; вручну в awards їх не вписувати.
+   Набір — список «гнізд», у кожному досить одного з титулів. n — скільки разів: 'min' — за найрідшим титулом (два пояси за один день — один раз), 1 — завжди один.
+   reset — «супер жорсткий тіпочок»: після закритого кола все з нуля, звання — за друге коло й далі. Правила для сторінки звання — CROWN_INFO. Перевірка — tests/crowns.py */
+const CROWNS = {}, CROWN_NEAR = {};         // звання → { ключ: [дати] } і → [[ключ, титул, якого бракує]]
+const HARD_GS = 'Гранд-слем супер жорсткого тіпочка', HARD_TC = 'Потрійна корона супер жорсткого тіпочка';
+const CROWN_SETS = (() => {
+  const WWE = 'WWE Championship', IC = ['Intercontinental Championship'], US = ['United States Championship'], WHC = 'World Heavyweight Championship 2002–2013', UNI = 'Universal Championship',
+    TAG = ['World Tag Team Championship', 'World Tag Team Championship 1971–2010'], WW = ["WWE Women's Championship"], WWC = ["Women's World Championship"], WT = ["Women's Tag Team Championship"], NX = ["NXT Women's Championship"];
+  const GS = [[WWE, UNI], IC, US, ['World Tag Team Championship', 'WWE Tag Team Championship']], TC = [[WWE, WHC], IC, TAG];
+  return [
+    ['Triple Crown', [TC], 1], ['Women Triple Crown', [[WW, WWC, WT]], 1],
+    ['Grand Slam Champion', [GS, [[WWE, WHC], IC, ['European Championship', 'Hardcore Championship'], [...TAG, 'WWE Tag Team Championship']]], 'min'],   // перша схема — нова (лише за нею ×2), друга — стара
+    ['Women Grand Slam Champion', [[WW, WWC, WT, NX]], 'min'],
+    [HARD_TC, [[[WWE, WHC, UNI], IC, TAG], [WW, WWC, WT]], 'reset'], [HARD_GS, [GS, [WW, WWC, WT, NX]], 'reset'],
+  ];
+})();
+const isCrown = t => CROWN_SETS.some(x => x[0] === t);
+const CROWN_INFO = {
+  'Triple Crown': 'WWE Championship або World Heavyweight 2002–2013, Intercontinental і World Tag Team. Universal і WWE Tag Team не рахуються.',
+  'Women Triple Crown': "WWE Women's, Women's World і Women's Tag Team.",
+  'Grand Slam Champion': 'З 2015 року: WWE або Universal, Intercontinental, United States (виграний у WWE) і один із командних. Раніше: WWE або World Heavyweight 2002–2013, Intercontinental, European або Hardcore і командний.',
+  'Women Grand Slam Champion': "WWE Women's, Women's World, Women's Tag Team і NXT Women's.",
+  [HARD_TC]: 'Звання Бандерштату, не WWE. Зібрав Потрійну корону — усе з нуля: увесь набір треба виграти ще раз, а титули, виграні раніше, не рахуються. Universal тут зараховано.',
+  [HARD_GS]: 'Звання Бандерштату, не WWE. Зібрав Гранд-слем — усе з нуля: увесь набір треба виграти ще раз, а титули, виграні раніше, не рахуються.',
+};
+const crownDate = d => d.split('-').reverse().join('.');
+function calcCrowns() {
+  if (typeof TITLE_HISTORY !== 'object') return;
+  const wins = ts => { const m = {};         // ключ → дати перемог (без повторів), за порядком
+    for (const t of ts) for (const [d, who] of TITLE_HISTORY[t] || []) { if (!Array.isArray(who) || (t === 'United States Championship' && d < '2001-03-23')) continue;   // титул США — лише після купівлі WCW
+      for (const nm of who) { const k = (TITLE_PEOPLE[nm] || [])[0] || nm; if (WRESTLERS[k]) (m[k] ||= new Set()).add(d); } }
+    for (const k in m) m[k] = [...m[k]].sort(); return m; };
+  for (const [name, schemes, mode] of CROWN_SETS) {
+    const got = CROWNS[name] = {}, near = CROWN_NEAR[name] = [];
+    schemes.forEach((set, si) => { const ms = set.map(wins);
+      for (const k in ms[0]) { if (!ms.every(m => m[k])) continue;
+        let D = [];
+        if (mode === 'reset') { let last = '';
+          for (;;) { const f = ms.map(m => m[k].find(d => d > last)), no = f.flatMap((x, i) => x ? [] : [set[i][0]]); if (no.length) { if (D.length && no.length === 1) near.push([k, no[0], D.length]); break; } D.push(last = f.sort().pop()); }
+          D = D.slice(1);
+        } else for (let i = 0, n = mode === 1 || si ? 1 : Math.min(...ms.map(m => m[k].length)); i < n; i++) D.push(ms.map(m => m[k][i]).sort().pop());
+        if (!D.length) continue;
+        const o = got[k]; if (!o) got[k] = D; else if (D[0] < o[0]) o[0] = D[0];   // обидві схеми — перша дата раніша, кількість за новою
+      } });
+    AWARD_NOTES[name] = Object.fromEntries(Object.entries(got).map(([k, D]) => [k, D.length > 1 ? D.map(crownDate).join(', ') : 'з ' + crownDate(D[0])]));
+  }
+  for (const k in WRESTLERS) { const w = WRESTLERS[k], a = Object.fromEntries(Object.entries(w.awards || {}).filter(([t]) => !isCrown(t)));
+    for (const [t] of CROWN_SETS) if (CROWNS[t][k]) a[t] = CROWNS[t][k].length;
+    if (Object.keys(a).length) w.awards = a; else delete w.awards; }
+}
+calcCrowns();
 /* Псевдоніми: та сама людина під іншим іменем → один профіль. Хештег-псевдонім: ключ основного профілю. */
 const NAME_ALIASES = {
   AdamOBrien: 'AdamPearce',                 // WWF, 1997
@@ -1929,15 +1981,20 @@ search.addEventListener('input', () => {
 /* ---------- Ростер ---------- */
 let rCat = 'Усі', advOpen = false;
 const rTitles = new Set(), rPlaces = new Set(), rStatus = new Set();
-let rSort = 'name';
+let rSort = 'titles';
 const R_STATUS = [
   ['active', '🟢 Діючі', w => !!w && /\b(Raw|SmackDown|NXT|AEW|TNA|AAA|NJPW|CMLL|MLW|Stardom|WOW)\b/.test(w.brand || '') && !/Помер/.test(w.brand || '')],
   ['free', '🆓 Вільний агент', w => !!w && /Вільний агент/.test(w.brand || '')],
-  ['hof', '🏛 Зала слави', w => !!w && /Зала слави/.test(w.brand || '')],
   ['legend', '👑 Легенда', w => !!w && /Легенда/.test(w.brand || '')],
+  ['hof', '🏛 Зала слави', w => !!w && /Зала слави/.test(w.brand || '')],
+  ['star', '⭐ Зірка', w => !!w && /Зірка/.test(w.brand || '')],
   ['dead', '🕯 Померлі', w => !!w && (/Помер/.test(w.brand || '') || !!w.died)],
 ];
+/* «Найбільше титулів» — за замовчуванням (27.12.2026): Hardcore, 24/7 і WCW Hardcore — щонайбільше по одному разу; досягнення не рахуються */
+const R_ONCE = new Set(['24/7 Championship', 'Hardcore Championship', 'WCW Hardcore Championship']);
+const titleSum = (w, once) => Object.entries((w && w.titles) || {}).reduce((s, [t, n]) => s + (n > 0 ? once && R_ONCE.has(t) ? 1 : n : 0), 0);
 const R_SORT = [
+  ['titles', '🏆 Найбільше титулів', (w, p) => GROUP_SET.has(p.low) || STAFF_SET.has(p.low) ? null : titleSum(w, true) || null, -1],
   ['name', '🔤 За ім\'ям'],
   ['tall', '📏 Найвищі', w => w && w.height, -1],
   ['short', '📏 Найнижчі', w => w && w.height, 1],
@@ -1947,7 +2004,7 @@ const R_SORT = [
 ];   // розширений пошук: усі умови разом (І)
 // «Washington, D.C.» / «Washington, District Of Columbia» — одне місце (столиця США), а не місто + штат Вашингтон
 const placesOf = w => (w && w.from ? w.from.replace(/\bWashington,\s*(?:D\.?\s?C\.?|District of Columbia)(?=,|$)/i, 'Washington D.C.').split(', ') : []);
-const ROSTER_CATS = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди', 'Інші', 'Команди', 'Персонал'];
+const ROSTER_CATS = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди', 'Зала слави', 'Інші', 'Команди', 'Персонал'];
 function personCats(p) {             // рестлер може бути одразу в кількох (Raw + Легенди)
   if (GROUP_SET.has(p.low)) return ['Команди'];
   if (STAFF_SET.has(p.low)) return ['Персонал'];
@@ -1955,7 +2012,8 @@ function personCats(p) {             // рестлер може бути одр�
   const b = ((w && w.brand) || '').split(', ');
   const c = [];
   for (const x of ['Raw', 'SmackDown', 'NXT', 'AEW']) if (b.includes(x)) c.push(x);
-  if (b.some(x => /Легенда|Зала слави|Помер/.test(x))) c.push('Легенди');
+  if (b.includes('Легенда')) c.push('Легенди');   // вибір каналу (27.12.2026); «Помер» сам по собі сюди не веде
+  if (b.includes('Зала слави')) c.push('Зала слави');
   if (!c.length) c.push('Інші');                 // TNA, AAA, CMLL, вільні агенти, без бренду
   return c;
 }
@@ -1969,16 +2027,20 @@ const BRAND_STYLE = {
   'SmackDown':  { c: ['#2f6be2', '#0d1f5c'], tex: 'repeating-conic-gradient(from 0deg at 50% -15%, rgba(255,255,255,.11) 0 3deg, transparent 3deg 11deg), radial-gradient(circle at 50% 0%, rgba(140,190,255,.35), transparent 60%)' },
   'NXT':        { c: ['#d9b52b', '#2b2405'], tex: 'repeating-linear-gradient(45deg, rgba(0,0,0,.32) 0 9px, transparent 9px 18px), radial-gradient(circle at 70% 10%, rgba(255,255,255,.25), transparent 55%)' },
   'AEW':        { c: ['#3a3a3a', '#050505'], tex: 'repeating-linear-gradient(135deg, rgba(212,175,55,.38) 0 1px, transparent 1px 13px), radial-gradient(circle at 50% 0%, rgba(212,175,55,.3), transparent 60%)' },
-  'Легенда':    { c: ['#e2b23b', '#6b4a0c'], tex: 'radial-gradient(circle at 50% -10%, rgba(255,255,255,.5), transparent 58%), repeating-radial-gradient(circle at 50% 120%, rgba(255,255,255,.09) 0 2px, transparent 2px 15px)' },
+  'Легенда':    { c: ['#f0b545', '#6e3f07'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,244,205,.6) 38%, rgba(255,244,205,.08) 47%, transparent 60%, rgba(255,232,170,.28) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(90,45,0,.1) 0 1px, transparent 1px 5px)' },   // метал; «Легенда» і «Зірка» — суцільні, без поділу фону
+  'Зірка':      { c: ['#c3cbd6', '#4a525e'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,255,255,.62) 38%, rgba(255,255,255,.08) 47%, transparent 60%, rgba(255,255,255,.3) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(20,28,40,.12) 0 1px, transparent 1px 5px)' },
   'Зала слави': { c: ['#8a3be2', '#2c0f5a'], tex: 'radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.6px) 0 0 / 12px 12px, radial-gradient(circle at 50% 0%, rgba(255,255,255,.3), transparent 60%)' },
 };
 const BRAND_COLORS = Object.fromEntries(Object.entries(BRAND_STYLE).map(([k, v]) => [k, v.c]));
 const OTHER_COLORS = ['#6b7080', '#262932'];
 const OTHER_TEX = 'repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 9px), radial-gradient(circle at 50% 0%, rgba(255,255,255,.18), transparent 60%)';
 const SHADE = 'linear-gradient(to top, rgba(0,0,0,.35), transparent 45%)';
+/* Ступінь: «Легенда» — золотий профіль, «Зірка» — сріблястий (27.12.2026); клас для сторінок */
+const tierName = p => { const b = ((WRESTLERS[WKEY[p.low]] || {}).brand || '').split(', '); return b.includes('Легенда') ? 'legend' : b.includes('Зірка') ? 'star' : ''; };
+const tierCls = p => tierName(p) ? ' rk-' + tierName(p) : '';
 function brandBg(p) {
   const w = WRESTLERS[WKEY[p.low]];
-  const st = ((w && w.brand) || '').split(', ').map(b => BRAND_STYLE[b]).filter(Boolean);
+  const bs = ((w && w.brand) || '').split(', '), st = [bs.find(b => b === 'Легенда') || bs.find(b => b === 'Зірка')].filter(Boolean).concat(bs).slice(0, tierName(p) ? 1 : 9).map(b => BRAND_STYLE[b]).filter(Boolean);
   if (!st.length) return `${SHADE}, ${OTHER_TEX}, linear-gradient(160deg,${OTHER_COLORS[0]},${OTHER_COLORS[1]})`;
   if (st.length === 1) return `${SHADE}, ${st[0].tex}, linear-gradient(160deg,${st[0].c[0]},${st[0].c[1]})`;
   const [a, b] = st;   // два бренди — діагональний спліт кольорів, спільна легка текстура
@@ -1986,7 +2048,7 @@ function brandBg(p) {
 }
 /* Українські слова для титулів (пошук, фільтри, сторінка титулу) — тут, бо потрібні вже під час відкриття за прямим посиланням */
 const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/\bUFC\b/, 'юфс юфсі'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
-  [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/elimination chamber/i, 'камера знищення клітка ліквідація'], [/king of the ring/i, 'король рингу'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
+  [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/elimination chamber/i, 'камера знищення клітка ліквідація'], [/king of the ring/i, 'король рингу'], [/triple crown/i, 'потрійна корона'], [/grand slam/i, 'гранд слем великий шолом'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
 const EXTRA_LOW = {}; for (const k in EXTRA_PHOTOS) EXTRA_LOW[k.toLowerCase()] = EXTRA_PHOTOS[k];
 /* Кілька фото рестлера (PHOTO_YEARS): роки — середина року, головне без року — сьогодні або день смерті (рік головного — PHOTO_MAIN_YEAR) */
 const CUT_RE = /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i;   // фото без фону
@@ -2166,7 +2228,8 @@ function renderRoster() {
   // з одним титулом — сортуємо за кількістю, інакше за ім'ям
   const one = rTitles.size === 1 ? [...rTitles][0] : null;
   const cnt = w => one && w ? ((w.titles || {})[one] || (w.awards || {})[one] || 0) : 0;
-  const srt = R_SORT.find(x => x[0] === rSort) || R_SORT[0];
+  const srt = one && rSort === 'titles' ? [] : R_SORT.find(x => x[0] === rSort) || R_SORT[0];   // вибрано один титул — за кількістю саме його
+  const mt = !one && rSort === 'titles' ? new Map(list.map(x => [x.p, countApps(x.p).matches])) : null;   // порівну титулів або без них — за матчами в наших випусках
   const sv = srt[2] ? (p => srt[2](WRESTLERS[WKEY[p.low]], p) || null) : null;
   list.sort((a, b) => {
     if (sv) {                                   // без даних — у кінець
@@ -2174,7 +2237,7 @@ function renderRoster() {
       if (x == null || y == null) { if (x != y) return x == null ? 1 : -1; }
       else if (x !== y) return (x - y) * srt[3];
     }
-    return cnt(WRESTLERS[WKEY[b.p.low]]) - cnt(WRESTLERS[WKEY[a.p.low]]) || a.name.localeCompare(b.name);
+    return cnt(WRESTLERS[WKEY[b.p.low]]) - cnt(WRESTLERS[WKEY[a.p.low]]) || (mt ? mt.get(b.p) - mt.get(a.p) : 0) || a.name.localeCompare(b.name);
   });
 
   const pills = [
@@ -2187,11 +2250,12 @@ function renderRoster() {
   $('rosterGrid').innerHTML = list.length ? `<div class="roster">${list.map(({ p, name }) => {
     const w = WRESTLERS[WKEY[p.low]];
     const c = countApps(p);
-    const extra = one && w ? `${ALL_TITLES[one].award ? '⭐' : '🏆'}×${cnt(w)}` : '';
+    const ts = srt[0] === 'titles' ? srt[2](w, p) : 0, tAll = ts ? titleSum(w) : 0;
+    const extra = ts ? `🏆 ${ts}` : one && w ? `${ALL_TITLES[one].award ? '⭐' : '🏆'}×${cnt(w)}` : '';
     const hw = !w ? '' : /tall|short/.test(rSort) ? (w.height ? w.height + ' см' : 'зріст ?') : /heavy|light/.test(rSort) ? (w.weight ? w.weight + ' кг' : 'вага ?') : '';
     const meta = [hw, extra, w && w.brand, c.matches ? `${c.matches} ${plural(c.matches, 'матч', 'матчі', 'матчів')}` : c.eps ? `${c.eps} ${pEp(c.eps)}` : 'ще немає у випусках']
       .filter(Boolean).join(' · ');
-    return `<a class="wcard ${w ? '' : 'nodata'}" href="#w-${esc(p.raw)}">
+    return `<a class="wcard ${w ? '' : 'nodata'}${tierCls(p)}" href="#w-${esc(p.raw)}"${tAll > ts ? ` title="Чемпіонств усього ${tAll}; Hardcore і 24/7 тут рахуються по одному разу"` : ''}>
       <div class="avatar">${avatarHTML(p, name)}</div>
       <div class="title">${esc(name)}</div>
       <div class="meta">${esc(meta)}</div>
@@ -2604,7 +2668,7 @@ function openPath(p, f, nw) {
           <span class="pt-gt"><small>${done || st ? 'Далі за порядком' : 'Почни з цього'} · ${L.indexOf(nx) + 1} із ${L.length}</small><b>${esc(nx.title)}</b><small>${vDate(nx)}</small></span>
           <span class="pt-gb"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${done || st ? 'Продовжити' : 'Почати'}</span></a>`;
   // шапка — та сама, що в профілі (.wp): фото з ім'ям поверх, лого бренду на фоні; на телефоні прогрес і «Продовжити» теж поверх фото
-  detail.innerHTML = `<div class="panel wpanel pt${detail.classList.contains('open') && detail.querySelector('.pt') ? ' still' : ''}">
+  detail.innerHTML = `<div class="panel wpanel pt${tierCls(p)}${detail.classList.contains('open') && detail.querySelector('.pt') ? ' still' : ''}">
       <div class="wp">
         <a class="wp-photo" href="#w-${esc(p.raw)}" tabindex="-1" aria-hidden="true">${avatarHTML(p, name)}</a>
         <div class="wp-over"><h1 class="w-name${name.trim().split(/\s+/).length > 2 ? ' long' : ''}" style="--n:${Math.max(...name.split(/\s+/).map(x => x.length))}">${esc(name)}</h1><span class="pt-sub">${L.length} ${pEp(L.length)}${ys.length ? ` · ${ys[0] === ys[1] ? ys[0] : ys.join('–')}` : ''}</span><a class="pt-prof" href="#w-${esc(p.raw)}">Відкрити профіль ›</a></div>
@@ -2919,7 +2983,8 @@ const BRAND_LOGO = { Raw: 'raw', SmackDown: 'smackdown', NXT: 'nxt', AEW: 'aew',
 function brandParts(p) {
   const w = WRESTLERS[WKEY[p.low]], HOF = 'Зала слави', tags = [GROUP_SET.has(p.low) ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
   const brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF);   // лого Зали слави — коли нема діючого бренду; позначка — лише коли на фоні лого іншого бренду
-  return { marks: tags.filter(b => b !== brand), html: !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>` };
+  const top = b => b === 'Легенда' || b === 'Зірка' ? 0 : 1;
+  return { marks: tags.filter(b => b !== brand).sort((a, b) => top(a) - top(b)), html: !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>` };
 }
 function openWrestler(p) {
   current = null;
@@ -2986,14 +3051,14 @@ function openWrestler(p) {
   const { html: brandHTML, marks } = brandParts(p);
   const hasT = !!w || info.includes('class="t-sp"');
   detail.innerHTML = `
-    <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}">
+    <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}${tierCls(p)}">
       <div class="wp${rel ? relN <= 2 ? ' has-rel' : ' many-rel' : ''}">
         <div class="wp-photo" data-low="${esc(p.low)}">${avatarHTML(p, name)}</div>
         ${photoYearsHTML(WKEY[p.low])}
         <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
         <div class="wp-mid"><div class="wp-info">${facts}</div>${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}${rel && relN <= 2 ? `<div class="wp-rel">${rel}</div>` : ''}</div>
         ${brandHTML}
-        ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
+        ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag${b === 'Легенда' ? ' t-legend' : b === 'Зірка' ? ' t-star' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
         ${rel && relN > 2 ? `<div class="wp-rel">${rel}</div>` : ''}
         <div class="wp-last">${lastSeenHTML(apps)}</div>
         <div class="wp-bar">
@@ -3066,7 +3131,7 @@ function achievementsHTML(awards, part = [], key = '') {
   const aw = Object.entries(awards || {}).filter(([, n]) => n > 0); if (!aw.length && !part.length) return '';
   const link = t => `href="#t-${encodeURIComponent(t)}" title="${esc(t)}" aria-label="${esc(t)}"`;
   return `<div class="d-h">Досягнення</div>
-    ${aw.length ? `<div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><span class="ach-n"><b>×${n}</b>${awardNote(t, key) ? `<small>${esc(awardNote(t, key))}</small>` : ''}</span></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
+    ${aw.length ? `<div class="achs">${aw.filter(([t]) => TITLE_IMAGES[t]).map(([t, n]) => `<a class="ach${/тіпочка$/.test(t) ? ' hard' : ''}" ${link(t)}>${beltPic(t)}<i>⭐ ${esc(t)}</i><span class="ach-n"><b>×${n}</b>${awardNote(t, key) ? `<small>${esc(awardNote(t, key))}</small>` : ''}</span></a>`).join('')}${aw.filter(([t]) => !TITLE_IMAGES[t]).map(([t, n]) =>
       `<a class="belt aw" ${link(t)}>⭐ ${esc(t)}<b>${n === 1 && awardNote(t, key) ? esc(awardNote(t, key)) : '×' + n + (awardNote(t, key) ? ' · ' + esc(awardNote(t, key)) : '')}</b></a>`).join('')}</div>` : ''}${part.length ? `<ul class="ach-part">${part.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`;
 }
 const ALL_TITLES = {};   // назва -> { award: bool, holders: n }
@@ -3212,7 +3277,7 @@ function applyChamps(rows) {
     h.push([d, who.map(k => { const nm = WRESTLERS[k].name; TITLE_PEOPLE[nm] ||= [k, '']; return nm; }), ev]); n++;
     if (!isAdmin()) who.forEach(k => { const T = WRESTLERS[k].titles ||= {}; T[t] = (T[t] || 0) + 1; });   // адміну — без цього, щоб число не потрапило в правку
   }
-  if (n) REC_BY = null;
+  if (n) { REC_BY = null; calcCrowns(); }
   return n;
 }
 async function loadChamps() {
@@ -3367,6 +3432,11 @@ detail.addEventListener('keydown', e => {      // Enter — перший зна�
 });
 /* Спільний топ (joint у TITLE_FAMILIES, напр. UFC): сторінка будь-якого титулу групи показує чемпіонів усієї групи, під іменем — який саме титул */
 const jointFam = t => TITLE_FAMILIES.find(f => f.joint && f.titles.includes(t));
+function crownNearHTML(t) {                  // «супер жорсткий тіпочок»: хто вже закрив коло, а в наступному бракує одного титулу
+  const L = /тіпочка$/.test(t) ? CROWN_NEAR[t] || [] : []; if (!L.length) return '';
+  return `<div class="d-h">Кому бракує одного титулу</div><div class="rels">${L.map(([k, no]) => { const p = PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] };
+    return `<a class="rel" href="#w-${esc(k)}"><div class="td-av">${avatarHTML(p, WRESTLERS[k].name)}</div><div><b>${esc(WRESTLERS[k].name)}</b><small>${esc(no)}</small></div></a>`; }).join('')}</div>`;
+}
 function openTitle(t) {
   current = null; gcHit('/t/' + t, t);
   const jf = jointFam(t), own = w => jf ? jf.titles.filter(x => (w.titles || {})[x] > 0) : [];
@@ -3400,10 +3470,12 @@ function openTitle(t) {
         <button class="close" aria-label="Закрити">×</button>
       </div>
       <div class="body">
+        ${CROWN_INFO[t] ? `<div class="muted-note crown-i">${esc(CROWN_INFO[t])}</div>` : ''}
         ${hist ? `<div class="th-tabs" role="tablist"><button class="on" data-th="h">Історія</button><button data-th="r">У кого найбільше</button></div><div data-thp="h">${hist}</div>` : ''}
         <div data-thp="r"${hist ? ' hidden' : ''}>
         ${list.length ? `<ul class="rank ${meta.award ? 'aw' : ''}">${rows}</ul>` : '<div class="muted-note">Ні в кого в каталозі немає цього титулу.</div>'}
         <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі.</div></div>
+        ${crownNearHTML(t)}
         ${otherTitlesHTML(t)}
       </div>
     </div>`;
@@ -4427,8 +4499,9 @@ function openWrestlerEditor(arg) {
   const key = isNew ? '' : arg;
   const w = isNew ? { name: arg.startsWith('new~') ? nameLabel(arg.slice(4)) : '' } : WRESTLERS[key];
   if (!w) { location.hash = '#admin'; return; }
-  const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Зала слави', 'Помер'];
+  const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Зала слави', 'Зірка', 'Помер'];
   const titleNames = Object.keys(ALL_TITLES).sort();
+  const ownAwards = Object.fromEntries(Object.entries(w.awards || {}).filter(([t]) => !isCrown(t)));   // корони й Гранд-слеми рахуються самі
   const rowsHTML = (obj, list) => Object.entries(obj || {}).map(([t, n]) => rowHTML(t, n, list)).join('');
   const rowHTML = (t, n, list) => `<div class="adm-row"><input list="${list}" value="${esc(t)}" placeholder="назва"><input type="number" min="0" value="${esc(n)}"><button type="button" class="adm-x" title="Прибрати">✕</button></div>`;
   detail.innerHTML = `<div class="panel">
@@ -4457,9 +4530,9 @@ function openWrestlerEditor(arg) {
       <button type="button" class="alt adm-add" data-add="ewTitles" data-list="ewTList">➕ Додати титул</button>
       <datalist id="ewTList">${titleNames.map(t => `<option value="${esc(t)}">`).join('')}</datalist>
       <label>Досягнення (Royal Rumble, Money in the Bank…)</label>
-      <div class="adm-rows" id="ewAwards">${rowsHTML(w.awards, 'ewAList')}</div>
+      <div class="adm-rows" id="ewAwards">${rowsHTML(ownAwards, 'ewAList')}</div>
       <button type="button" class="alt adm-add" data-add="ewAwards" data-list="ewAList">➕ Додати досягнення</button>
-      <datalist id="ewAList">${['Royal Rumble', 'Women Royal Rumble', 'Money in the Bank', 'Women Money in the Bank', 'King of the Ring', 'Queen of the Ring', 'Elimination Chamber', 'Women Elimination Chamber', 'Triple Crown', 'Grand Slam Champion', ...Object.keys(ALL_TITLES).filter(t => ALL_TITLES[t].award)].filter((t, i, a) => a.indexOf(t) === i).map(t => `<option value="${t}">`).join('')}</datalist>
+      <datalist id="ewAList">${['Royal Rumble', 'Women Royal Rumble', 'Money in the Bank', 'Women Money in the Bank', 'King of the Ring', 'Queen of the Ring', 'Elimination Chamber', 'Women Elimination Chamber', ...Object.keys(ALL_TITLES).filter(t => ALL_TITLES[t].award && !isCrown(t))].filter((t, i, a) => a.indexOf(t) === i).map(t => `<option value="${t}">`).join('')}</datalist>
       <div class="adm-btns"><button class="watch" id="ewSave">💾 Зберегти</button>${isNew ? '' : '<button class="adm-del" id="ewDel">🗑 Видалити профіль</button>'}</div>
       <div id="ewMsg" hidden></div>
       <div class="d-hint" style="margin-top:10px">Зберігаються лише змінені поля. Ці правки мають перевагу над даними в коді сайту.</div>
@@ -4486,7 +4559,7 @@ function openWrestlerEditor(arg) {
     const patch = {};
     for (const [fk, val] of Object.entries(f)) {
       const empty = val === '' || (typeof val === 'object' && !Object.keys(val).length);
-      const old = w[fk], oldEmpty = old == null || old === '' || (typeof old === 'object' && !Object.keys(old).length);
+      const old = fk === 'awards' ? ownAwards : w[fk], oldEmpty = old == null || old === '' || (typeof old === 'object' && !Object.keys(old).length);
       if (empty) { if (!oldEmpty) patch[fk] = null; continue; }
       if (JSON.stringify(val) !== JSON.stringify(old)) patch[fk] = val;
     }
@@ -4949,7 +5022,7 @@ function renderRatings() {
           <div><div class="k-nm">${ep ? `<a href="#v-${esc(ep._id)}" style="color:inherit">${esc(x.n)}</a>` : esc(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${x.b ? ' · ' + esc(x.b) : ''}${ep ? ' · є в каталозі' : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul></section>`;
   } else if (kSec === 'ages') {
-    sub = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди'].map(c => `<button class="chip ${c === kAgeCat ? 'active' : ''}" data-kagecat="${c}">${c}</button>`);
+    sub = ['Усі', 'Raw', 'SmackDown', 'NXT', 'AEW', 'Легенди', 'Зала слави'].map(c => `<button class="chip ${c === kAgeCat ? 'active' : ''}" data-kagecat="${c}">${c}</button>`);
     $('kSortBox').innerHTML = ddHTML(`↕ ${kAgeOld ? 'Найстаріші' : 'Наймолодші'}`, `<button class="dd-i ${kAgeOld ? 'active' : ''}" data-kage="old">👴 Найстаріші</button><button class="dd-i ${!kAgeOld ? 'active' : ''}" data-kage="young">👶 Наймолодші</button>`, '', 'sort-b');
     const all = ageList(kAgeCat);
     const list = kAgeOld ? all : [...all].reverse();
