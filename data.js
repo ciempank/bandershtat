@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410315293,
+ "updatedAt": 1798410530548,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -5247,13 +5247,18 @@ window.CAT_DATA = {
    "age": "16+",
    "pick": true,
    "segments": [
-    "1️⃣ #WadeBarrett  vs #DanielBryan vs #RTruth vs #DolphZiggler vs #Stardust vs #DeanAmbrose vs #LukeHarper",
-    "2️⃣ #SethRollins vs #RandyOrton",
-    "3️⃣ #Sting vs #TripleH",
+    "LL Cool J відкриває шоу",
+    "1️⃣ WWE Intercontinental Championship Ladder Match: #WadeBarrett (c)  vs #DanielBryan vs #RTruth vs #DolphZiggler vs #Stardust vs #DeanAmbrose vs #LukeHarper",
+    "2️⃣ #SethRollins (w/#JamieNoble & #JoeyMercury) vs #RandyOrton",
+    "3️⃣ No Disqualification Match: #Sting vs #TripleH",
+    "#DanielBryan інтерв'ю, підходять #PatPatterson, #RoddyPiper, #RickySteamboat, #RicFlair, #BretHart та #RonSimmons",
+    "Виступ Travis Barker, Skylar Grey та Kid Ink",
     "4️⃣ #AJLee & #Paige vs #BrieBella & #NikkiBella",
-    "5️⃣ #Rusev vs #JohnCena",
+    "Зала слави 2015 на сцені",
+    "5️⃣ WWE United States Championship Match: #Rusev (c) (w/Lana) vs #JohnCena",
+    "#TripleH та #StephanieMcMahon на ринзі, виходить #TheRock з #RondaRousey",
     "6️⃣ #Undertaker vs #BrayWyatt",
-    "7️⃣ #BrockLesnar vs #RomanReigns"
+    "7️⃣ WWE World Heavyweight Championship Match: #BrockLesnar (c) (w/#PaulHeyman) vs #RomanReigns ||#SethRollins кеш-ін||"
    ],
    "extraLinks": [
     {
