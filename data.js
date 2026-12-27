@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798401265537,
+ "updatedAt": 1798401430452,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -402,6 +402,9 @@ window.CAT_DATA = {
   },
   "BillyGunn": {
    "brand": "AEW, Зала слави, Зірка"
+  },
+  "DustyRhodes": {
+   "brand": "Зала слави, Помер, Легенда"
   }
  },
  "videos": {
