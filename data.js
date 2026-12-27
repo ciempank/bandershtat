@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798407585764,
+ "updatedAt": 1798407721627,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -185,7 +185,8 @@ window.CAT_DATA = {
    "photo": "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/e8843122-cf5b-447b-9bbb-d72a8809409d/df4wymd-90f39b88-f9bc-40ae-8450-470c2dc16b0e.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi9lODg0MzEyMi1jZjViLTQ0N2ItOWJiYi1kNzJhODgwOTQwOWQvZGY0d3ltZC05MGYzOWI4OC1mOWJjLTQwYWUtODQ1MC00NzBjMmRjMTZiMGUucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.5XzE7P4MMK-oS8iuXazTTvdkgsxcnXrO7K1Td8ipQCA"
   },
   "NikkiBella": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/03/Bella_03202026ca_335_Profile.png"
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/03/Bella_03202026ca_335_Profile.png",
+   "brand": "Зала слави, Зірка"
   },
   "NikkiCross": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2024/11/NIKKI_CROSS_PROFILE--241deaff1bae97fdfc29fe80dae39573.png"
