@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798410124054,
+ "updatedAt": 1798410159853,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -223,7 +223,8 @@ window.CAT_DATA = {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2021/08/69640_Sheamus_12202019rf_056_Profile--e78f54cfb27b1ded3e1663a36ddc3175.png"
   },
   "SteveAustin": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Stone_Cold_Steve_Austin_pro.png"
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Stone_Cold_Steve_Austin_pro.png",
+   "brand": "Легенда, Зала слави, Закінчив кар'єру"
   },
   "TallaTonga": {
    "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/2026/08/MFTS_08212026RW_0247_Profile.png"
