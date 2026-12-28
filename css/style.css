@@ -1754,7 +1754,8 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   .wpanel:not(.pt) .wp-photo:has(.initials) { height: 76vw; }
   .wpanel:not(.pt) .w-name { align-self: end; justify-self: stretch; padding: 0 16px 16px; text-align: center; }
   .wpanel:not(.pt) .wp-age { align-self: start; padding: 10px 16px 0 0; flex-flow: column; align-items: flex-end; gap: 3px; max-width: 120px; } .wpanel:not(.pt) .wp-age small { font-size: 13px; font-weight: 600; }
-  .wpanel:not(.pt) .wp-info { padding: 10px 16px 14px !important; } .wpanel:not(.pt) .wp:has(.wp-age) .wp-f:has(.wp-pl) { box-sizing: border-box; padding-right: 92px; }
+  .wpanel:not(.pt) .wp-info { padding: 10px 16px 14px !important; } .wpanel:not(.pt) .wp:has(.wp-age) .wp-f:has(.wp-pl) { box-sizing: border-box; padding-right: 92px; min-height: 36px; } .wpanel:not(.pt) .wp:has(.wp-age.two) .wp-f:has(.wp-pl) { min-height: 52px; }
+  .wpanel:not(.pt) .wp-info { justify-content: center; gap: 8px 30px; } .wpanel:not(.pt) .wp-f:not(:has(.wp-pl)) { text-align: center; } .wpanel:not(.pt) .wp:has(.wp-age) .wp-info:not(:has(.wp-pl)) { padding-top: 62px !important; }   /* зріст, вага, дебют — по центру, нижче за вік */
   .wpanel:not(.pt) .wp-brand { grid-area: 2 / 1 / -1 / 2; align-self: start; }   /* лого — за даними, не на фото */
   [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.72) 13%, #000 24%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.72) 13%, #000 24%); }
   .wpanel:not(.pt) .wp-photo::after, [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, rgba(12,6,7,.72), rgba(12,6,7,.46) 13%, transparent 27%); }
