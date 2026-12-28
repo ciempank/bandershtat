@@ -2081,12 +2081,12 @@ const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул поя
 const EXTRA_LOW = {}; for (const k in EXTRA_PHOTOS) EXTRA_LOW[k.toLowerCase()] = EXTRA_PHOTOS[k];
 /* Кілька фото рестлера (PHOTO_YEARS): роки — середина року, головне без року — сьогодні або день смерті (рік головного — PHOTO_MAIN_YEAR) */
 const CUT_RE = /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i;   // фото без фону
-for (const k in PHOTO_YEARS) { const w = WRESTLERS[k]; if (w && !w.photo) w.photo = yearPhoto(k, Math.max(...PHOTO_YEARS[k])); }
+for (const k in PHOTO_YEARS) { const w = WRESTLERS[k]; if (w && !w.photo) w.photo = yearPhoto(k, PHOTO_YEARS[k].reduce((a, b) => parseInt(b) > parseInt(a) ? b : a)); }
 for (const k in WRESTLERS) { const n = PHOTO_SWAP[WRESTLERS[k].photo]; if (n) WRESTLERS[k].photo = n; }
 function yearPhoto(k, y) { return `posters/wrestlers/${k}-${y}.webp`; }
 function photosOf(k) {
   const w = WRESTLERS[k]; if (!w) return [];
-  const L = (PHOTO_YEARS[k] || []).map(y => ({ src: yearPhoto(k, y), y, d: `${y}-07-01` }));
+  const L = (PHOTO_YEARS[k] || []).map(v => { const y = parseInt(v); return { src: yearPhoto(k, v), y, d: `${y}-07-01` }; });   // '2025b' — друге фото за рік
   if (w.photo && !L.some(x => x.src === w.photo)) {
     const y = PHOTO_MAIN_YEAR[k] || 0;   // рік відомий — стає серед інших за порядком
     L.push({ src: w.photo, y, d: y ? `${y}-07-01` : w.died || new Date().toISOString().slice(0, 10) }); if (y) L.sort((a, b) => a.y - b.y); }
