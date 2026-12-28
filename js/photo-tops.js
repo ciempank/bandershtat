@@ -191,7 +191,7 @@ const PHOTO_TOP = {
 "D_Von_Dudley_Pro": 4.0,
 "Daga_PROFILE": 6.1,
 "DakotaKai_01282024RF_1618_Profile--6298e4e780d6ee30d76af68d9ccded43": 4.0,
-"Damien_Priest_Profile--769e2bd4aad556da498ade7f24a40d02": 2.1,
+"DamianPriest": 5.6,
 "Damien_Sandow_pro": 1.4,
 "DanSevern": 5.3,
 "DanaBrooke_04102021MM_099001_Profile--25f60053575a6e43dba4ba7b5dd6b4f3": 5.0,

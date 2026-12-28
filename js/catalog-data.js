@@ -3268,7 +3268,7 @@ const WRESTLERS = {
   },
   DamianPriest: {
     name: "Damian Priest",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2022/04/Damien_Priest_Profile--769e2bd4aad556da498ade7f24a40d02.png",
+    photo: "posters/wrestlers/DamianPriest.webp",
     born: "1982-02-04",
     height: 195,
     weight: 110,
