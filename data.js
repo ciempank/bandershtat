@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798453252690,
+ "updatedAt": 1798453311483,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -603,6 +603,9 @@ window.CAT_DATA = {
   },
   "Lita": {
    "brand": "Легенда, Зала слави, Inactive"
+  },
+  "KenShamrock": {
+   "photo": null
   }
  },
  "videos": {
