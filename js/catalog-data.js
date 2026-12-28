@@ -229,10 +229,12 @@ const PHOTO_YEARS = {
   BigShow: [2005],
   BrockLesnar: [2009],
   BullBuchanan: [1998],
+  CharlotteFlair: [2017],
   ChrisBenoit: [2005],
   ChrisJericho: [2005],
   ChristianCage: [2005],
   Chyna: [1998],
+  CodyRhodes: [2011],
   EddieGuerrero: [2004],
   Edge: [2005],
   GeneSnitsky: [2005],
@@ -251,12 +253,14 @@ const PHOTO_YEARS = {
   RoadDogg: [1998],
   RobertConway: [2005],
   Rosey: [2001, 2005],
+  SethRollins: [2015],
   ShannonMoore: [2005],
-  ShawnMichaels: [1997],
+  ShawnMichaels: [1996, 1997, 1998, 2006, 2007],
   SheltonBenjamin: [2005],
   SpikeDudley: [2004],
   SteveAustin: [1998],
   Tajiri: [2005],
+  TheMiz: [2015],
   TheRock: [1998],
   TripleH: [1998, 2002, 2014],
   Umaga: [2001],
@@ -265,7 +269,7 @@ const PHOTO_YEARS = {
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = { 'UFC Heavyweight Championship': { BrockLesnar: 2009 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
@@ -2466,7 +2470,7 @@ const WRESTLERS = {
   },
   CharlotteFlair: {
     name: "Charlotte Flair",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/11/Charlotte_Profile.png",
+    photo: "posters/wrestlers/CharlotteFlair.webp",
     born: "1986-04-05",
     height: 178,
     weight: 65,
@@ -2704,7 +2708,7 @@ const WRESTLERS = {
   },
   CMPunk: {
     name: "CM Punk",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/04/CMPunk_PROFILE.png",
+    photo: "posters/wrestlers/CMPunk.webp",
     born: "1978-10-26",
     height: 183,
     weight: 99,
