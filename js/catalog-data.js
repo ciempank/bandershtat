@@ -252,6 +252,7 @@ const PHOTO_YEARS = {
   JohnBradshawLayfield: [2005],
   JohnCena: [2003, 2004, 2008, 2017, 2025],
   JohnMorrison: [2009],
+  JonMoxley: [2014],
   Kane: [1998],
   KurtAngle: [1999],
   Lita: [2003, 2004],
@@ -267,6 +268,7 @@ const PHOTO_YEARS = {
   PaulLondon: [2005],
   RandyOrton: [2005, '2005b'],
   ReneDupree: [2005],
+  ReyMysterio: [2006],
   Rhyno: [2004],
   RoadDogg: [1998],
   RobertConway: [2005],
@@ -297,13 +299,13 @@ const PHOTO_YEARS = {
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = {
   'UFC Heavyweight Championship': { BrockLesnar: 2009 },
   'WWE Championship': { EddieGuerrero: '2004b', JohnCena: 2025, SteveAustin: '1998b' },
   'World Heavyweight Championship': { CMPunk: '2025b' },
-  'World Heavyweight Championship 2002–2013': { Batista: 2005 },
+  'World Heavyweight Championship 2002–2013': { Batista: 2005, ReyMysterio: 2006 },
   "WWE Women's Championship": { ChelseaGreen: 2026 },
   "Women's World Championship": { StephanieVaquer: 2026 },
   'Intercontinental Championship': { DolphZiggler: 2014 },
@@ -342,6 +344,7 @@ const BELT_DESIGNS = {
   ],
 };
 const PHOTO_SWAP = {
+  "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Alberto_Del_Rio_pro.png": "posters/wrestlers/AlbertoDelRio.webp",
   "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Bret_Hart_pro.png": "posters/wrestlers/BretHart.webp",
   "https://ds8qsozpt6l3b.cloudfront.net/fighters/cutouts/759eb21472904c8ebc3a79838aa5ecf0-1-1.png": "posters/wrestlers/DolphZiggler.webp",
   "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Eddie_Guerrero_pro.png": "posters/wrestlers/EddieGuerrero.webp",
@@ -853,7 +856,7 @@ const WRESTLERS = {
   },
   AlbertoDelRio: {
     name: "Alberto Del Rio",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Alberto_Del_Rio_pro.png",
+    photo: "posters/wrestlers/AlbertoDelRio.webp",
     born: "1977-05-25",
     height: 197,
     weight: 108,
@@ -8754,7 +8757,7 @@ const WRESTLERS = {
   },
   ReyMysterio: {
     name: "Rey Mysterio",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/02/Rey_Mysterio_Profile--4fedfa691c9ac3c8938c953a1fb0a8bd.png",
+    photo: "posters/wrestlers/ReyMysterio.webp",
     born: "1974-12-11",
     height: 162,
     weight: 74,
