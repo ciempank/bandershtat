@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798453020782,
+ "updatedAt": 1798453099001,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -414,7 +414,8 @@ window.CAT_DATA = {
    "brand": "Raw, Зірка"
   },
   "RoadDogg": {
-   "brand": "Вільний агент, Зала слави, Зірка"
+   "brand": "Вільний агент, Зала слави, Зірка",
+   "photo": null
   },
   "BillyGunn": {
    "brand": "AEW, Зала слави, Зірка"
