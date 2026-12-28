@@ -1143,6 +1143,12 @@
 .wp-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } .wp-tags .tag { margin: 0; }
 .wp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--gr),.96) 0%, rgba(var(--gr),.82) 18%, rgba(var(--gr),.35) 38%, transparent 56%); animation: wpDark 1s ease .35s both; }
 .wp-photo img { animation: wpZoom 1.5s cubic-bezier(.2,.7,.2,1) both; transform-origin: 50% 20%; }
+@media (min-width: 601px) {   /* профіль на ПК: свої фото на 5 % більші й підняті вгору — у файлі над головою ~5 %, тут ~1,5 %; scale не заважає анімаціям transform */
+  .wpanel:not(.pt) .wp-photo img[src^="posters/wrestlers/"] { scale: 1.05; transform-origin: 50% 84%; }
+  /* у цих над головою й у файлі менше місця — піднято слабше, щоб не зрізати маківку */
+  .wpanel:not(.pt) .wp-photo img:is([src$="/Headbangers.webp"], [src$="/Mideon.webp"], [src$="/BadDudeTito.webp"], [src$="/ElPantera.webp"], [src$="/BrockLesnar-2009.webp"], [src$="/Eugene.webp"], [src$="/MikeAwesome.webp"], [src$="/JoyGiovanni.webp"], [src$="/LunaVachon.webp"], [src$="/JoseEstrada.webp"], [src$="/EssaRios.webp"], [src$="/StarlightKid.webp"], [src$="/SexyStar.webp"], [src$="/TigerAliSingh.webp"]) { transform-origin: 50% 50%; }
+  .wpanel:not(.pt) .wp-photo img:is([src$="/Abyss.webp"], [src$="/AlSnow.webp"], [src$="/KennyDykstra.webp"]) { transform-origin: 50% 0; }
+}
 /* накладка того ж розміру, що й фото: ім'я тримається його низу, навіть коли права колонка вища */
 .wp-over { grid-area: ph; align-self: start; aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; position: relative; z-index: 1; padding: 0 18px 16px; min-width: 0; text-shadow: 0 1px 6px rgba(0,0,0,.7); animation: wpUp .7s ease .6s both; }
 .wp-info { grid-area: info; min-width: 0; padding: 4px 150px 0 0; } .wp.has-rel .wp-info { padding: 0; }
