@@ -229,11 +229,12 @@ const PHOTO_YEARS = {
   BigShow: [2005],
   BrockLesnar: [2009],
   BullBuchanan: [1998],
-  CharlotteFlair: [2017],
+  CharlotteFlair: [2016, 2017],
   ChrisBenoit: [2005],
   ChrisJericho: [2005],
   ChristianCage: [2005],
   Chyna: [1998],
+  CMPunk: [2025],
   CodyRhodes: [2011],
   EddieGuerrero: [2004],
   Edge: [2005],
@@ -253,14 +254,14 @@ const PHOTO_YEARS = {
   RoadDogg: [1998],
   RobertConway: [2005],
   Rosey: [2001, 2005],
-  SethRollins: [2015],
+  SethRollins: [2015, 2021],
   ShannonMoore: [2005],
   ShawnMichaels: [1996, 1997, 1998, 2006, 2007],
   SheltonBenjamin: [2005],
   SpikeDudley: [2004],
   SteveAustin: [1998],
   Tajiri: [2005],
-  TheMiz: [2015],
+  TheMiz: [2014, 2015, 2016, 2022],
   TheRock: [1998],
   TripleH: [1998, 2002, 2014],
   Umaga: [2001],
@@ -269,7 +270,7 @@ const PHOTO_YEARS = {
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = { 'UFC Heavyweight Championship': { BrockLesnar: 2009 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
@@ -10531,7 +10532,7 @@ const WRESTLERS = {
   },
   TheMiz: {
     name: "The Miz",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2018/05/The_Miz_pro--f4e98cf4a7d4acc8e418ddf0f949e95e.png",
+    photo: "posters/wrestlers/TheMiz.webp",
     born: "1980-10-08",
     height: 185,
     weight: 105,
