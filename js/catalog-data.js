@@ -247,7 +247,7 @@ const PHOTO_YEARS = {
   CodyRhodes: [2011],
   DiamondDallasPage: [2001],
   DolphZiggler: [2014],
-  DrewMcIntyre: [2013, 2022],
+  DrewMcIntyre: [2013, 2023],
   EddieGuerrero: ['2004b', 2004],
   Edge: [2005, 2006],
   FinnBalor: [2014, 2026],
@@ -307,7 +307,7 @@ const PHOTO_YEARS = {
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, DrewMcIntyre: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = {
   'UFC Heavyweight Championship': { BrockLesnar: 2009 },
