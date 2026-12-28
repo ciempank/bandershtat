@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798427512512,
+ "updatedAt": 1798453311483,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -404,7 +404,8 @@ window.CAT_DATA = {
    "photo": null
   },
   "DiamondDallasPage": {
-   "brand": "Зала слави, Зірка"
+   "brand": "Зала слави, Зірка",
+   "photo": null
   },
   "Taz": {
    "brand": "AEW, Зірка"
@@ -413,7 +414,8 @@ window.CAT_DATA = {
    "brand": "Raw, Зірка"
   },
   "RoadDogg": {
-   "brand": "Вільний агент, Зала слави, Зірка"
+   "brand": "Вільний агент, Зала слави, Зірка",
+   "photo": null
   },
   "BillyGunn": {
    "brand": "AEW, Зала слави, Зірка"
@@ -487,7 +489,8 @@ window.CAT_DATA = {
    "brand": "Зала слави, Зірка"
   },
   "Sid": {
-   "brand": "Помер, Зала слави, Зірка"
+   "brand": "Помер, Зала слави, Зірка",
+   "photo": null
   },
   "JadeCargill": {
    "brand": "SmackDown, Зірка"
@@ -600,6 +603,9 @@ window.CAT_DATA = {
   },
   "Lita": {
    "brand": "Легенда, Зала слави, Inactive"
+  },
+  "KenShamrock": {
+   "photo": null
   }
  },
  "videos": {
