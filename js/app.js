@@ -2128,13 +2128,35 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-wphoto]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
   const box = b.closest('.wp').querySelector('.wp-photo'), p = PEOPLE[box.dataset.low], src = b.dataset.wphoto, dir = wDir, year = /^\d{4}$/.test(b.textContent) ? b.textContent : '';
   b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const auto = wAuto;
   const put = () => { if (b.getAttribute('aria-pressed') !== 'true') return;   // встигли натиснути інший рік
+    box.querySelectorAll('.wp-flash').forEach(x => x.remove()); while (box.children.length > 1) box.firstElementChild.remove();   // недограний перехід
     const old = box.firstElementChild, t = document.createElement('div'); t.innerHTML = avatarHTML(p, nameLabel(p.raw), src);
     const nw = t.firstElementChild; nw.classList.add('wp-swap'); nw.style.setProperty('--sx', dir * 34 + 'px');
     if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
-    old.replaceWith(nw); };
+    if (!auto) return old.replaceWith(nw);
+    nw.classList.replace('wp-swap', 'wp-dis'); old.after(nw); nw.insertAdjacentHTML('afterend', '<i class="wp-flash" aria-hidden="true"></i>');
+    setTimeout(() => { if (nw.parentNode === box && old.parentNode === box) old.remove(); const f = nw.nextElementSibling; if (f) f.remove(); }, 1900); };
   const im = new Image(); im.referrerPolicy = 'no-referrer'; im.onload = im.onerror = put; im.src = src;
 });
+/* Слайд-шоу на телефоні (прохання власника, 28.12.2026): фото міняються самі — нове м'яко проступає поверх старого, упоперек проходить світло.
+   Стоїть, поки палець на фото, фото не видно чи сторінку згорнуто; свайп і стрілки — як були, відлік після них починається знову. «Зменшити рух» у телефоні — без слайд-шоу */
+const SHOW_MS = 5200; let wAuto = false, showT = 0, showHold = false;
+function photoShow(wp, wait = SHOW_MS) {
+  clearTimeout(showT); const L = wp ? [...wp.querySelectorAll('[data-wphoto]')] : []; if (L.length < 2 || CALM.matches) return;
+  showT = setTimeout(async () => {
+    if (!wp.isConnected) return;
+    const box = wp.querySelector('.wp-photo'), q = box.getBoundingClientRect();
+    if (innerWidth > 600 || document.hidden || showHold || !q.height || q.bottom < q.height * .35 || !box.contains(document.elementFromPoint(q.left + q.width / 2, Math.max(q.top, 0) + 70))) return photoShow(wp, 900);
+    const i = L.findIndex(x => x.getAttribute('aria-pressed') === 'true'), b = L[(i + 1) % L.length], im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = b.dataset.wphoto;
+    try { await im.decode(); } catch (e) { if (navigator.onLine !== false) b.remove(); return photoShow(wp, 300); }   // бите фото пропускаємо
+    if (!wp.isConnected || showHold || L[i].getAttribute('aria-pressed') !== 'true') return photoShow(wp, 900);
+    wAuto = true; b.click(); wAuto = false; photoShow(wp);
+  }, wait);
+}
+document.addEventListener('click', e => { if (!wAuto && e.target.closest('[data-wphoto]')) photoShow(e.target.closest('.wp'), SHOW_MS + 1500); });
+detail.addEventListener('touchstart', e => { if (e.target.closest('.wp-photo, .wp-nav')) showHold = true; }, { passive: true });
+for (const t of ['touchend', 'touchcancel']) document.addEventListener(t, () => { showHold = false; }, { passive: true });
 /* Маківки в один рівень: PHOTO_TOP (js/photo-tops.js) — скільки % порожнечі над головою у файлі; фото росте від нижнього краю, доки над головою не лишиться 1,5 %.
    Діє там, де в css є var(--z): вкладка «Рестлери» й профіль на ПК. Своє фото, ще не виміряне, — за стандартом 5 % */
 function topZoom(src) {
@@ -3252,7 +3274,7 @@ function openWrestler(p) {
       </div>
       <div class="body">${info}${appsHTML}</div>
     </div>`;
-  showOverlay();
+  showOverlay(); photoShow(detail.querySelector('.wp'));
   if (w) { fillStats(WKEY[p.low]); fillRivals(WKEY[p.low]); }
 }
 
