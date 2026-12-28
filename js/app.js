@@ -2136,12 +2136,12 @@ document.addEventListener('click', e => {
     if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
     if (!auto) return old.replaceWith(nw);
     nw.classList.replace('wp-swap', 'wp-dis'); old.after(nw); nw.insertAdjacentHTML('afterend', '<i class="wp-flash" aria-hidden="true"></i>');
-    setTimeout(() => { if (nw.parentNode === box && old.parentNode === box) old.remove(); const f = nw.nextElementSibling; if (f) f.remove(); }, 1900); };
+    setTimeout(() => { if (nw.parentNode === box && old.parentNode === box) old.remove(); const f = nw.nextElementSibling; if (f) f.remove(); }, 3000); };
   const im = new Image(); im.referrerPolicy = 'no-referrer'; im.onload = im.onerror = put; im.src = src;
 });
 /* Слайд-шоу на телефоні (прохання власника, 28.12.2026): фото міняються самі — нове м'яко проступає поверх старого, упоперек проходить світло.
    Стоїть, поки палець на фото, фото не видно чи сторінку згорнуто; свайп і стрілки — як були, відлік після них починається знову. «Зменшити рух» у телефоні — без слайд-шоу */
-const SHOW_MS = 5200; let wAuto = false, showT = 0, showHold = false;
+const SHOW_MS = 6500; let wAuto = false, showT = 0, showHold = false;
 function photoShow(wp, wait = SHOW_MS) {
   clearTimeout(showT); const L = wp ? [...wp.querySelectorAll('[data-wphoto]')] : []; if (L.length < 2 || CALM.matches) return;
   showT = setTimeout(async () => {

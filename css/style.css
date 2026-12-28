@@ -1748,19 +1748,25 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 @media (max-width: 600px) { .wp-side .wp-path2 { grid-area: path; position: relative; z-index: 1; margin: 0 16px 8px; justify-items: stretch; } .wp-side .wp-path2 .wp-path { grid-area: auto; margin: 0; } .bm-g { grid-template-columns: minmax(0, 1fr); } .bm-w, .bm-w .avatar { width: 98px; } .bm-h .avatar { width: 84px; } }
 .adm-bl { display: flex; flex-wrap: wrap; gap: 8px; } .adm-row:has(> span) { display: flex; align-items: center; gap: 6px; padding: 6px 0; border-bottom: 1px solid var(--line); } .adm-row > span { flex: 1; min-width: 0; font-size: 14px; line-height: 1.4; } .adm-row > .tool, .adm-row > .adm-x { flex: none; }
 
-/* Профіль на телефоні (прохання власника, 28.12.2026): фото більше й вільніше — на ньому лише ім'я та дані, кнопки під фото; фото міняються самі (photoShow в app.js) */
+/* Профіль на телефоні (прохання власника, 28.12.2026): велике фото, на ньому лише ім'я та вік; звідки, зріст, вага, дебют і кнопки — під фото; фото міняються самі (photoShow в app.js) */
 @media (max-width: 600px) {
-  .wpanel:not(.pt) .wp-photo, .wpanel:not(.pt) .wp-nav { grid-area: 1 / 1 / 3 / 2; height: min(146vw, 78vh); height: min(146vw, 78svh); }
-  .wpanel:not(.pt) .wp-photo:has(.initials) { height: 84vw; }
-  .wpanel:not(.pt) .wp-side > .wp-path, .wpanel:not(.pt) .wp-side .wp-path2 { margin-top: 6px; }
-  [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.16) 7%, rgba(0,0,0,.42) 17%, rgba(0,0,0,.88) 32%, #000 42%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.16) 7%, rgba(0,0,0,.42) 17%, rgba(0,0,0,.88) 32%, #000 42%); }
-  [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, rgba(12,6,7,.6), rgba(12,6,7,.42) 20%, transparent 40%); }
+  .wpanel:not(.pt) .wp-photo, .wpanel:not(.pt) .wp-nav { grid-area: 1 / 1 / 2 / 2; height: min(164vw, 78vh); height: min(164vw, 78svh); }
+  .wpanel:not(.pt) .wp-photo:has(.initials) { height: 76vw; }
+  .wpanel:not(.pt) .wp-over { display: flex; grid-area: name; padding: 0 16px 14px; animation: wpUp .7s ease .6s both; }
+  .wpanel:not(.pt) .w-name { align-self: stretch; padding-left: 0; padding-right: 0; animation: none; }
+  .wpanel:not(.pt) .wp-age { grid-area: auto; align-self: stretch; justify-self: auto; flex-flow: row wrap; align-items: baseline; justify-content: flex-start; gap: 2px 10px; max-width: none; margin: 4px 0 0; padding: 0; text-align: left; animation: none; }
+  .wpanel:not(.pt) .wp-age b { font-size: 17px; } .wpanel:not(.pt) .wp-age small { font-size: 14px; font-weight: 600; }
+  .wpanel:not(.pt) .wp-info { padding: 10px 16px 14px !important; } .wpanel:not(.pt) .wp:has(.wp-age.two) .wp-f:has(.wp-pl) { padding-right: 0; }
+  .wpanel:not(.pt) .wp-brand { grid-area: 2 / 1 / 4 / 2; align-self: center; }   /* лого — за даними, не на фото */
+  [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.72) 13%, #000 24%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.72) 13%, #000 24%); }
+  .wpanel:not(.pt) .wp-photo::after, [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, rgba(12,6,7,.72), rgba(12,6,7,.46) 13%, transparent 27%); }
   .wpanel:not(.pt) .wp-nav button { opacity: .28; }
 }
 /* новий кадр — окремий шар поверх старого: тло те саме, тож яскравість не провалюється; рухаються лише opacity й transform */
-.wp-photo .wp-dis { position: absolute !important; inset: 0; animation: wpDis 1.7s cubic-bezier(.45,.05,.35,1) both; }
-.wp-photo .wp-dis img { animation: wpDrift 7.5s cubic-bezier(.16,.6,.3,1) both; }
-.wp-flash { position: absolute; inset: -20% -70%; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 34%, rgba(255,240,220,.16) 42%, rgba(255,250,240,.62) 50%, rgba(255,240,220,.16) 58%, transparent 66%); animation: wpFlash 1.6s cubic-bezier(.4,0,.3,1) both; will-change: transform, opacity; }
+.wp-photo .wp-dis { position: absolute !important; inset: 0; animation: wpDis 2.6s cubic-bezier(.45,0,.55,1) both; }
+.wp-photo .wp-dis img { animation: wpDrift 8s cubic-bezier(.25,.5,.4,1) both; }
+.wp-flash { position: absolute; inset: -20% -90%; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 22%, rgba(255,246,232,.09) 36%, rgba(255,248,238,.26) 50%, rgba(255,246,232,.09) 64%, transparent 78%); animation: wpFlash 2.6s ease-in-out both; will-change: transform, opacity; }
+.wp-photo .wp-dis .wp-yr { animation-duration: 4.6s; }
 @keyframes wpDis { from { opacity: 0; } to { opacity: 1; } }
-@keyframes wpDrift { from { transform: scale(1.09); } to { transform: none; } }
-@keyframes wpFlash { 0% { opacity: 0; transform: translateX(-45%); } 35%, 60% { opacity: 1; } 100% { opacity: 0; transform: translateX(45%); } }
+@keyframes wpDrift { from { transform: scale(1.05); } to { transform: none; } }
+@keyframes wpFlash { 0% { opacity: 0; transform: translateX(-30%); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateX(30%); } }
