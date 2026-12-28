@@ -2134,12 +2134,19 @@ document.addEventListener('click', e => {
     old.replaceWith(nw); };
   const im = new Image(); im.referrerPolicy = 'no-referrer'; im.onload = im.onerror = put; im.src = src;
 });
+/* Маківки в один рівень: PHOTO_TOP (js/photo-tops.js) — скільки % порожнечі над головою у файлі; фото росте від нижнього краю, доки над головою не лишиться 1,5 %.
+   Діє там, де в css є var(--z): вкладка «Рестлери» й профіль на ПК. Своє фото, ще не виміряне, — за стандартом 5 % */
+function topZoom(src) {
+  const k = src.split('?')[0].split('/').pop().replace(/\.\w+$/, ''), t = k in PHOTO_TOP ? PHOTO_TOP[k] : /^posters\/wrestlers\//.test(src) ? 5 : 0;
+  return t > 1.6 ? Math.min(1.12, 1 + (t - 1.5) / (100 - t)).toFixed(3) : 0;
+}
 function avatarHTML(p, name, src) {
   const w = WRESTLERS[WKEY[p.low]];
   const bg = brandBg(p);
   const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
   const photo = src || (w && w.photo) || EXTRA_LOW[p.low];
-  if (photo) return `<div class="photo-bg" style="background:${bg}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb" ></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
+  const z = photo && topZoom(photo);
+  if (photo) return `<div class="photo-bg" style="background:${bg}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb"${z ? ` style="--z:${z}"` : ''}></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
   return ini;
 }
 function countApps(p) {
