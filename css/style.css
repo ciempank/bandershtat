@@ -1757,7 +1757,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   .wpanel:not(.pt) .wp-age { grid-area: auto; align-self: stretch; justify-self: auto; flex-flow: row wrap; align-items: baseline; justify-content: flex-start; gap: 2px 10px; max-width: none; margin: 4px 0 0; padding: 0; text-align: left; animation: none; }
   .wpanel:not(.pt) .wp-age b { font-size: 17px; } .wpanel:not(.pt) .wp-age small { font-size: 14px; font-weight: 600; }
   .wpanel:not(.pt) .wp-info { padding: 10px 16px 14px !important; } .wpanel:not(.pt) .wp:has(.wp-age.two) .wp-f:has(.wp-pl) { padding-right: 0; }
-  .wpanel:not(.pt) .wp-brand { grid-area: 2 / 1 / 4 / 2; align-self: center; }   /* лого — за даними, не на фото */
+  .wpanel:not(.pt) .wp-brand { grid-area: 2 / 1 / -1 / 2; align-self: start; }   /* лого — за даними, не на фото */
   [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.72) 13%, #000 24%); mask-image: linear-gradient(to top, transparent 0%, rgba(0,0,0,.3) 5%, rgba(0,0,0,.72) 13%, #000 24%); }
   .wpanel:not(.pt) .wp-photo::after, [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, rgba(12,6,7,.72), rgba(12,6,7,.46) 13%, transparent 27%); }
   .wpanel:not(.pt) .wp-nav button { opacity: .28; }
