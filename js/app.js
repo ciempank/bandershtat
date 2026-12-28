@@ -2082,6 +2082,7 @@ const EXTRA_LOW = {}; for (const k in EXTRA_PHOTOS) EXTRA_LOW[k.toLowerCase()] =
 /* Кілька фото рестлера (PHOTO_YEARS): роки — середина року, головне без року — сьогодні або день смерті (рік головного — PHOTO_MAIN_YEAR) */
 const CUT_RE = /\.png(\?|$)|^posters\/wrestlers\/.+\.webp/i;   // фото без фону
 for (const k in PHOTO_YEARS) { const w = WRESTLERS[k]; if (w && !w.photo) w.photo = yearPhoto(k, PHOTO_YEARS[k].reduce((a, b) => parseInt(b) > parseInt(a) ? b : a)); }
+for (const k in BUILTIN_W) { const w = WRESTLERS[k], o = BUILTIN_W[k].photo || ''; if (w && !w.photo && o.startsWith('posters/wrestlers/')) w.photo = o; }   // фото стерли в адмінці, а за роками нема — лишається наше з каталогу
 for (const k in WRESTLERS) { const n = PHOTO_SWAP[WRESTLERS[k].photo]; if (n) WRESTLERS[k].photo = n; }
 function yearPhoto(k, y) { return `posters/wrestlers/${k}-${y}.webp`; }
 function photosOf(k) {
