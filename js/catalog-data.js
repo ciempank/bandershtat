@@ -258,14 +258,14 @@ const PHOTO_YEARS = {
   SteveAustin: [1998],
   Tajiri: [2005],
   TheRock: [1998],
-  TripleH: [1998, 2002],
+  TripleH: [1998, 2002, 2014],
   Umaga: [2001],
   Undertaker: [1998, 2007],
   VelveteenDream: [2018],
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheRock: 2024, Undertaker: 2009 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = { 'UFC Heavyweight Championship': { BrockLesnar: 2009 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
@@ -10988,7 +10988,7 @@ const WRESTLERS = {
   },
   TripleH: {
     name: "Triple H",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2018/01/TripleH_Pro--56cf96e32ae35b75ff370574dfd29bf0.png",
+    photo: "posters/wrestlers/TripleH.webp",
     born: "1969-07-27",
     height: 193,
     weight: 116,
