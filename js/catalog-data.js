@@ -237,7 +237,7 @@ const PHOTO_YEARS = {
   Edge: [2005],
   GeneSnitsky: [2005],
   JohnBradshawLayfield: [2005],
-  JohnCena: [2003, 2004, 2008],
+  JohnCena: [2003, 2004, 2008, 2017],
   Kane: [1998],
   Mabel: [2005],
   MattMorgan: [2005],
@@ -265,7 +265,7 @@ const PHOTO_YEARS = {
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { BrockLesnar: 2023 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ShawnMichaels: 2008, TheRock: 2024, Undertaker: 2009 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = { 'UFC Heavyweight Championship': { BrockLesnar: 2009 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
@@ -299,6 +299,16 @@ const BELT_DESIGNS = {
   ],
 };
 const PHOTO_SWAP = {
+  "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Randy_Savage_pro.png": "posters/wrestlers/MachoManRandySavage.webp",
+  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0c782e4c-fae0-4a87-b7b1-a752598d9df9/daq3l02-d57dd8b5-63f2-43bc-beb1-a37e1144ba9a.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8wYzc4MmU0Yy1mYWUwLTRhODctYjdiMS1hNzUyNTk4ZDlkZjkvZGFxM2wwMi1kNTdkZDhiNS02M2YyLTQzYmMtYmViMS1hMzdlMTE0NGJhOWEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.IgUyjOZ73keyLwbdNeNrwOZxipd1oiF6DrG15g-nTNY": "posters/wrestlers/Batista.webp",
+  "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2019/08/Bray_Wyatt_Pro--831d8588c78f0cd0b320f494da97f51f.png": "posters/wrestlers/BrayWyatt.webp",
+  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/57d14476-97c2-4541-87db-9c86b8dabce8/dephl3o-43f6bc6a-c229-491c-9241-68c66bfb0916.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi81N2QxNDQ3Ni05N2MyLTQ1NDEtODdkYi05Yzg2YjhkYWJjZTgvZGVwaGwzby00M2Y2YmM2YS1jMjI5LTQ5MWMtOTI0MS02OGM2NmJmYjA5MTYucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.xxO6LYgVJUUNXrbjKekJk2Ck0KOTq6NNjmGOKg1tzbo": "posters/wrestlers/JohnCena.webp",
+  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0c782e4c-fae0-4a87-b7b1-a752598d9df9/dcz3n38-80473fb8-91c0-4c8f-a2a0-f4810e7c6749.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8wYzc4MmU0Yy1mYWUwLTRhODctYjdiMS1hNzUyNTk4ZDlkZjkvZGN6M24zOC04MDQ3M2ZiOC05MWMwLTRjOGYtYTJhMC1mNDgxMGU3YzY3NDkucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.0PDjFgFrpZQH6JBIpZmCf845Y41Cw-pJ6nCHSOkqQFU": "posters/wrestlers/JeffHardy.webp",
+  "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2020/01/Kane_Pro--97fd51c6219810ef02070c332958e10a.png": "posters/wrestlers/Kane.webp",
+  "https://freepngimg.com/thumb/shawn_michaels/11-2-shawn-michaels-transparent.png": "posters/wrestlers/ShawnMichaels.webp",
+  "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/78972eb6-ae5a-412e-844a-21a92ae0ced3/dkrwa51-b2f18ac7-72ae-4386-9427-7f49fe3b5d25.png/v1/fill/w_1280,h_1918/the_rock_wwe_render_png_2025_by_maryxavier_dkrwa51-fullview.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7ImhlaWdodCI6Ijw9MTkxOCIsInBhdGgiOiIvZi83ODk3MmViNi1hZTVhLTQxMmUtODQ0YS0yMWE5MmFlMGNlZDMvZGtyd2E1MS1iMmYxOGFjNy03MmFlLTQzODYtOTQyNy03ZjQ5ZmUzYjVkMjUucG5nIiwid2lkdGgiOiI8PTEyODAifV1dLCJhdWQiOlsidXJuOnNlcnZpY2U6aW1hZ2Uub3BlcmF0aW9ucyJdfQ.J48HnXeBPA55CsdiVcUVJmaHqqcyvf5urVpwlUmm1vQ": "posters/wrestlers/TheRock.webp",
+  "posters/wrestlers/Undertaker-2007.webp": "posters/wrestlers/Undertaker.webp",
+  "https://images.squarespace-cdn.com/content/v1/63162d92e5302f1a8f91e419/243f19ee-a607-4557-9cb0-5443a6d2d9ad/RVD%2BPNG+CN.png?format=500w": "posters/wrestlers/RobVanDam.webp",
   "https://i.namu.wiki/i/UhxxuRXC5ZEGJGieggdobniNVV6qm_KzUNI3BaYXp6VzckHJqiBU87p7HacDcQyLAqNQFTOXTcAUxRzriXYhng.webp": "posters/wrestlers/OwenHart.webp",
 };
 const EXTRA_PHOTOS = {
@@ -1381,7 +1391,7 @@ const WRESTLERS = {
   },
   Batista: {
     name: "Batista",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Batista_pro.png",
+    photo: "posters/wrestlers/Batista.webp",
     born: "1969-01-18",
     height: 196,
     weight: 126,
@@ -1805,7 +1815,7 @@ const WRESTLERS = {
   },
   BookerT: {
     name: "Booker T",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2019/12/Booker_T_Pro--f67b8c25d0e4df9e9bcbf02a379eaca2.png",
+    photo: "posters/wrestlers/BookerT.webp",
     born: "1965-03-01",
     height: 190,
     weight: 113,
@@ -1872,7 +1882,7 @@ const WRESTLERS = {
   },
   BrayWyatt: {
     name: "Bray Wyatt",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2019/08/Bray_Wyatt_Pro--831d8588c78f0cd0b320f494da97f51f.png",
+    photo: "posters/wrestlers/BrayWyatt.webp",
     born: "1987-05-23",
     height: 190,
     weight: 136,
@@ -5038,7 +5048,7 @@ const WRESTLERS = {
   },
   JeffHardy: {
     name: "Jeff Hardy",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2020/10/JHAR_05122020jg_0020_Profile--7b1854f84d9bf46fc484c87f50d77980.png",
+    photo: "posters/wrestlers/JeffHardy.webp",
     born: "1977-08-31",
     height: 185,
     weight: 99,
@@ -5379,7 +5389,7 @@ const WRESTLERS = {
   },
   JohnCena: {
     name: "John Cena",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/2025/08/John_Cena_Profile.png",
+    photo: "posters/wrestlers/JohnCena.webp",
     born: "1977-04-23",
     height: 185,
     weight: 114,
@@ -5776,7 +5786,7 @@ const WRESTLERS = {
   },
   Kane: {
     name: "Kane",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2020/01/Kane_Pro--97fd51c6219810ef02070c332958e10a.png",
+    photo: "posters/wrestlers/Kane.webp",
     born: "1967-04-26",
     height: 208,
     weight: 147,
@@ -6603,7 +6613,7 @@ const WRESTLERS = {
   },
   Lita: {
     name: "Lita",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Lita_pro.png",
+    photo: "posters/wrestlers/Lita.webp",
     born: "1975-04-14",
     height: 170,
     weight: 61,
@@ -6783,7 +6793,7 @@ const WRESTLERS = {
   },
   MachoManRandySavage: {
     name: "Macho Man Randy Savage",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/rd-talent/Profile/Randy_Savage_pro.png",
+    photo: "posters/wrestlers/MachoManRandySavage.webp",
     born: "1952-11-15",
     height: 186,
     weight: 106,
@@ -8950,7 +8960,7 @@ const WRESTLERS = {
   },
   RobVanDam: {
     name: "Rob Van Dam",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Rob_Van_Dam_pro.png",
+    photo: "posters/wrestlers/RobVanDam.webp",
     born: "1970-12-18",
     height: 185,
     weight: 107,
@@ -9486,7 +9496,7 @@ const WRESTLERS = {
   },
   ShawnMichaels: {
     name: "Shawn Michaels",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2025/07/HBK_Profile--95e0878a2f324c6fec5668b9cbcaab2d.png",
+    photo: "posters/wrestlers/ShawnMichaels.webp",
     born: "1965-07-22",
     height: 185,
     weight: 103,
@@ -10533,7 +10543,7 @@ const WRESTLERS = {
   TheRock: {
     name: "The Rock",
     brand: "Легенда",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2024/03/The_Rock_PROFILE--927b15797eefad54a3bca4d2a15e4921.png",
+    photo: "posters/wrestlers/TheRock.webp",
     born: "1972-05-02",
     height: 193,
     weight: 120,
@@ -11118,7 +11128,7 @@ const WRESTLERS = {
   },
   Undertaker: {
     name: "Undertaker",
-    photo: "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2020/01/Undertaker_Pro--e73c07b669f8d823088cf8de4cebfde8.png",
+    photo: "posters/wrestlers/Undertaker.webp",
     born: "1965-03-24",
     height: 208,
     weight: 136,
