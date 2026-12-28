@@ -230,7 +230,7 @@ const PHOTO_YEARS = {
   Batista: [2005],
   Bayley: [2015],
   BigShow: [2005],
-  BretHart: [1995],
+  BretHart: [1994],
   BrockLesnar: [2009],
   BullBuchanan: [1998],
   Carmella: [2019],
@@ -299,11 +299,11 @@ const PHOTO_YEARS = {
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BrayWyatt: 2015, BretHart: 1995, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = {
   'UFC Heavyweight Championship': { BrockLesnar: 2009 },
-  'WWE Championship': { EddieGuerrero: '2004b', JohnCena: 2025, SteveAustin: '1998b' },
+  'WWE Championship': { BretHart: 1994, EddieGuerrero: '2004b', JohnCena: 2025, SteveAustin: '1998b' },
   'World Heavyweight Championship': { CMPunk: '2025b' },
   'World Heavyweight Championship 2002–2013': { Batista: 2005, ReyMysterio: 2006 },
   "WWE Women's Championship": { ChelseaGreen: 2026 },
