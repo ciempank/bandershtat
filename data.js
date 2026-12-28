@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798411062017,
+ "updatedAt": 1798416857091,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -436,7 +436,8 @@ window.CAT_DATA = {
    "brand": "SmackDown, Зірка"
   },
   "JohnBradshawLayfield": {
-   "brand": "AAA, Зала слави, Легенда, Inactive"
+   "brand": "AAA, Зала слави, Легенда, Inactive",
+   "photo": null
   },
   "TerryFunk": {
    "brand": "Зала слави, Помер, Легенда"
