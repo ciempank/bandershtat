@@ -1033,6 +1033,7 @@ function renderHeader() {
 /* Обкладинки 4:3 (старі шоу 1998/2005): картинка повністю, без обрізання,
    а порожні боки заповнює розмита копія тієї ж картинки — картка лишається 16:9 */
 function posterFit(img) {
+  if (img.dataset.late) posterLate(img);
   const r = img.naturalWidth / img.naturalHeight, box = img.parentElement;
   if (!box || !r) return;
   const fit = r < 1.6 || r > 1.95;
@@ -1052,12 +1053,30 @@ function datePosters(v) {
   const cat = String((v.category === FREE_CAT && freeShowCat(v)) || v.category).toLowerCase().replace(/[^a-z0-9]/g, '');   // безкоштовний RAW — як RAW
   return /^(raw|smackdown)$/.test(cat) ? [`${d}-${cat}.webp`, d + '.webp'] : [`${d}-${cat}.webp`];
 }
-function posterHTML(v) {
+/* Телефон: малі копії обкладинок — posters/s/ (робить tools/small_posters.py у notes, список — js/small-posters.js). Нема копії — оригінал */
+const SMALL = new Set(Object.entries(typeof SMALL_POSTERS === 'object' ? SMALL_POSTERS : {}).flatMap(([d, n]) => n.split('|').map(x => (d && d + '/') + x + '.webp')));
+function smallPoster(u) {
+  if (!u || !PHONE.matches) return u;
+  const m = decHash(u).match(/^(?:https:\/\/raw\.githubusercontent\.com\/ciempank\/bandershtat\/(?:refs\/heads\/)?main\/)?posters\/([^?]+)$/);
+  return m && SMALL.has(m[1]) ? 'posters/s/' + m[1].split('/').map(encodeURIComponent).join('/') : u;
+}
+// обкладинка за датою, про яку список ще не знає (щойно завантажена): готову картинку не затримуємо, а перевіряємо вже після неї
+const LATE = {};
+function posterLate(img) {
+  const us = img.dataset.late.split('|'); delete img.dataset.late;
+  const look = u => LATE[u] = LATE[u] || new Promise(ok => { const i = new Image(); i.onload = () => ok(true); i.onerror = () => ok(false); i.src = u; });
+  (async () => { for (const u of us) if (await look(u)) { if (img.isConnected) img.src = u; return; } })();
+}
+function posterHTML(v, big) {   // big — обкладинка на всю ширину сторінки: завжди оригінал
   const ph = `<div class="ph" style="background:${grad(v.title)}">${esc(v.title)}</div>`;
   const auto = !v.poster || v.poster.startsWith(POSTER_AUTO_DIR);
-  const srcs = [...(auto ? datePosters(v) : []), v.poster].filter(Boolean);
+  let srcs = [...(auto ? datePosters(v) : []), v.poster].filter(Boolean), late = [];
   if (!srcs.length) return ph;
-  return `<img src="${esc(srcs[0])}" alt="" loading="lazy" data-alt="${esc(srcs.slice(1).join('|'))}" data-fb="${esc(ph)}" onload="posterFit(this)" onerror="posterNext(this)">`;
+  if (!big && PHONE.matches) {
+    const i = srcs.findIndex(u => smallPoster(u) !== u);      // перша, що має малу копію; ті, що перед нею, — перевірити потім
+    if (i >= 0) { late = srcs.slice(0, i); srcs = [smallPoster(srcs[i]), ...srcs]; }
+  }
+  return `<img src="${esc(srcs[0])}" alt="" loading="lazy" data-alt="${esc(srcs.slice(1).join('|'))}"${late.length ? ` data-late="${esc(late.join('|'))}"` : ''} data-fb="${esc(ph)}" onload="posterFit(this)" onerror="posterNext(this)">`;
 }
 function posterNext(img) {   // наступна обкладинка зі списку, а коли їх нема — заглушка
   const rest = img.dataset.alt ? img.dataset.alt.split('|') : [];
@@ -1737,7 +1756,7 @@ function todayHTML() {
     const badge = it.n > 0 && it.n % 5 === 0 ? ' td-round' : '';
     if (it.p) { const nm = nameLabel(it.p.raw);
       return `<a class="td-item${badge}" href="#w-${esc(it.p.raw)}"><div class="td-av">${avatarHTML(it.p, nm)}</div><div><b>${it.ic} ${esc(nm)}</b><small>${esc(it.txt(it.n))}</small></div></a>`; }
-    if (it.v) return `<a class="td-item${badge}" href="#v-${esc(it.v._id)}"><div class="td-av td-post">${it.v.poster ? `<img src="${esc(it.v.poster)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '📺'}</div><div><b>${it.ic} ${esc(it.v.title)}</b><small>${agoTxt(it.n)} · є в каталозі</small></div></a>`;
+    if (it.v) return `<a class="td-item${badge}" href="#v-${esc(it.v._id)}"><div class="td-av td-post">${it.v.poster ? `<img src="${esc(smallPoster(it.v.poster))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '📺'}</div><div><b>${it.ic} ${esc(it.v.title)}</b><small>${agoTxt(it.n)} · є в каталозі</small></div></a>`;
     if (it.ple) return `<a class="td-item${badge}" href="#ratings" data-goshows="PLE"><div class="td-av td-ic">🏟</div><div><b>${esc(it.ple[1].replace(/\s+/g, ' '))}</b><small>${agoTxt(it.n)} · ${esc(it.ple[2])}</small></div></a>`;
     return `<div class="td-item${badge}"><div class="td-av td-ic">⚔</div><div><b>${linkUA(it.match)}</b><small>${agoTxt(it.n)} · найкращий матч того дня</small></div></div>`;
   };
@@ -1914,7 +1933,7 @@ function openShow(s) {
   const line = m => /#/.test(m) ? linkTypes(withNames(m, fake), m) : linkUA(m);
   detail.innerHTML = `
     <div class="panel">
-      <div class="poster">${posterHTML({ title: s.title, poster: s.poster })}<button class="close" aria-label="Закрити">×</button></div>
+      <div class="poster">${posterHTML({ title: s.title, poster: s.poster }, true)}<button class="close" aria-label="Закрити">×</button></div>
       <div class="body">
         <div class="d-title">${esc(s.title)}</div>
         ${s.subtitle ? `<div class="d-sub">${esc(s.subtitle)}</div>` : ''}
@@ -3167,7 +3186,7 @@ function openVideo(v) {
   detail.innerHTML = `
     <div class="panel">
       <div class="poster">
-        ${posterHTML(v)}
+        ${posterHTML(v, true)}
         ${tgEmbedOf(v) ? `<button class="p-play p-embed" data-embed="${esc(tgEmbedOf(v))}" aria-label="Дивитися тут"><span>▶</span><small>Дивитися тут</small></button>`
           : `<a class="p-play" href="${esc(v.link)}" target="_blank" rel="noopener" aria-label="Дивитися в Telegram"><span>▶</span></a>`}
         <button class="close" aria-label="Закрити">×</button>
