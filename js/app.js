@@ -294,6 +294,22 @@ const grad = s => { const [a, b] = palettes[hash(s) % palettes.length]; return `
 
 /* ---------- Рестлери та імена ---------- */
 const TAG_RE = /#([\p{L}\p{N}_]+)/gu;
+/* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
+   Учасник — ключ профілю або [ключ, з дати, до дати, роль] (порожньо — без межі; з роллю, напр. «менеджерка», — лише поява, не матч). Команди зі складом, що часто мінявся, сюди не вносимо. */
+const TEAMS = {
+  TheUsos: ['JeyUso', 'JimmyUso'], TheStreetProfits: ['AngeloDawkins', 'MontezFord'], TheNewDay: ['KofiKingston', 'XavierWoods', ['BigE', '', '2022-03-12']],
+  DudleyBoyz: ['BubbaRayDudley', 'DVonDudley'], LosGarza: ['Angel', 'Berto'], TheBashamBrothers: ['DannyBasham', 'DougBasham'],
+  LaResistance: ['RobertConway', 'SylvainGrenier'], TheWarRaiders: ['Erik', 'Ivar'],   // і Viking Raiders (псевдонім)
+  MotorCityMachineGuns: ['AlexShelley', 'ChrisSabin'], Headbangers: ['Mosh', 'Thrasher'], AlphaAcademy: ['ChadGable', 'Otis'],
+  BellaTwins: ['BrieBella', 'NikkiBella'], TheIrresistibleForces: ['LashLegend', 'NiaJax'], KabukiWarriors: ['Asuka', 'KairiSane'],
+  PrettyDeadly: ['EltonPrince', 'KitWilson'], TheBrawlingBrutes: ['Butch', 'RidgeHolland'], NewAgeOutlaws: ['RoadDogg', 'BillyGunn'],
+  IndusSher: ['Sanga', 'VeerMahaan'], CageNCope: ['Edge', 'ChristianCage'], LOD2000: ['RoadWarriorAnimal', 'RoadWarriorHawk'],
+  TheShield: ['SethRollins', 'RomanReigns', 'JonMoxley'],
+  OTM: ['BroncoNima', 'LucienPrice', ['JaidaParker', '2024-01-09', '', 'менеджерка']],
+};
+/* Профіль команди, створений в адмінці (фото, дебют, бренд), — не рестлер: забираємо його з WRESTLERS, щоб не потрапляв у ростер, рейтинги й порівняння */
+const TEAM_INFO = {};
+for (const k of [...GROUPS, ...Object.keys(TEAMS)]) if (WRESTLERS[k]) { TEAM_INFO[k.toLowerCase()] = { ...WRESTLERS[k], key: k }; delete WRESTLERS[k]; }
 const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
 for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
 for (const k in BRAND_SWAP) { const w = WRESTLERS[k], [was, now] = BRAND_SWAP[k]; if (!w || (CAT.wrestlers[k] || {}).brandOk) continue; if (w.brand === was) w.brand = now; else if (/Суперзірка/.test(now)) w.brand = (w.brand || '').split(', ').map(b => b === 'Зірка' ? 'Суперзірка' : b).join(', '); }   // старий статус з адмінки → новий; змінять в адмінці — діє адмінка
@@ -410,18 +426,6 @@ const NAME_ALIASES = {
   Recon: 'BullBuchanan', Golga: 'Earthquake', LittleGuido: 'Nunzio', MarkCanterbury: 'HenryOGodwinn', Luna: 'LunaVachon', Pantera: 'ElPantera', Aguila: 'EssaRios', PapiChulo: 'EssaRios',
   RobEckos: 'RobertStone', RobbieE: 'RobertStone', LanceDiamond: 'SimonDiamond', MariaKanellis: 'Maria', TheHeadbangers: 'Headbangers', TheGodwinns: 'Godwinns',
 };
-/* Склад команд: матч, де в карді лише назва команди, зараховується й учасникам (кому ще не зарахований з того ж рядка).
-   Учасник — ключ профілю або [ключ, з дати, до дати, роль] (порожньо — без межі; з роллю, напр. «менеджерка», — лише поява, не матч). Команди зі складом, що часто мінявся, сюди не вносимо. */
-const TEAMS = {
-  TheUsos: ['JeyUso', 'JimmyUso'], TheStreetProfits: ['AngeloDawkins', 'MontezFord'], TheNewDay: ['KofiKingston', 'XavierWoods', ['BigE', '', '2022-03-12']],
-  DudleyBoyz: ['BubbaRayDudley', 'DVonDudley'], LosGarza: ['Angel', 'Berto'], TheBashamBrothers: ['DannyBasham', 'DougBasham'],
-  LaResistance: ['RobertConway', 'SylvainGrenier'], TheWarRaiders: ['Erik', 'Ivar'],   // і Viking Raiders (псевдонім)
-  MotorCityMachineGuns: ['AlexShelley', 'ChrisSabin'], Headbangers: ['Mosh', 'Thrasher'], AlphaAcademy: ['ChadGable', 'Otis'],
-  BellaTwins: ['BrieBella', 'NikkiBella'], TheIrresistibleForces: ['LashLegend', 'NiaJax'], KabukiWarriors: ['Asuka', 'KairiSane'],
-  PrettyDeadly: ['EltonPrince', 'KitWilson'], TheBrawlingBrutes: ['Butch', 'RidgeHolland'], NewAgeOutlaws: ['RoadDogg', 'BillyGunn'],
-  IndusSher: ['Sanga', 'VeerMahaan'], CageNCope: ['Edge', 'ChristianCage'], LOD2000: ['RoadWarriorAnimal', 'RoadWarriorHawk'],
-  OTM: ['BroncoNima', 'LucienPrice', ['JaidaParker', '2024-01-09', '', 'менеджерка']],
-};
 const TEAM_LOW = {}; for (const t in TEAMS) TEAM_LOW[t.toLowerCase()] = TEAMS[t];
 const teamOn = (low, date) => (TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? [m[0], !!m[3]] : [m, false]);   // [ключ, чи менеджер]
 /* Під одним іменем у різні роки виступали різні люди: [ім'я, основний профіль, лише випуски до цієї дати]. */
@@ -435,6 +439,7 @@ const STAFF_SET = new Set(STAFF.map(g => g.toLowerCase()));
 function nameLabel(raw) {
   const w = WRESTLERS[WKEY[raw.toLowerCase()]];
   if (w && w.name) return w.name;
+  const tm = TEAM_INFO[raw.toLowerCase()]; if (tm && tm.name) return tm.name;
   raw = NAME_ALIASES[raw] || ALIAS_LOW[raw.toLowerCase()] || raw;   // псевдонім без профілю — теж під основним іменем
   return NAMES[raw] || splitTag(raw);
 }
@@ -503,6 +508,7 @@ const appsOf = p => !(p.hid || []).length ? p.apps : [...p.apps, ...p.hid.filter
 const inCardOf = (v, low) => v._tags.has(low) || !!v._hidTags && v._hidTags.has(low) && hidLevel(v) > 0;
 const segRaw = v => (v.segments || []).map((s, i) => v._hid && v._hid[i] ? `${s} ||${v._hid[i]}||` : s);      // для редактора: рядок разом із прихованим
 for (const k in WRESTLERS) person(k);
+for (const l in TEAM_INFO) person(TEAM_INFO[l].key);
 /* Посилання на файлообмінники в описи не потрапляють (і з каналу, і з адмінки): рядок прибирається разом із підписом */
 const FILE_RE = /(fex|fax)\.net|gofile\.io/i;
 const noFileLinks = s => String(s || '').split('\n').filter(l => !FILE_RE.test(l)).join('\n').trim();
@@ -2177,7 +2183,7 @@ function avatarHTML(p, name, src) {
   const w = WRESTLERS[WKEY[p.low]];
   const bg = brandBg(p);
   const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
-  const photo = src || (w && w.photo) || EXTRA_LOW[p.low];
+  const photo = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low];
   const z = photo && topZoom(photo);
   if (photo) return `<div class="photo-bg" style="background:${photoBg(p)}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb"${z ? ` style="--z:${z}"` : ''}></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
   return ini;
@@ -3193,7 +3199,7 @@ function lastSeenHTML(apps) {
 const BRAND_LOGO = { Raw: 'raw', SmackDown: 'smackdown', NXT: 'nxt', AEW: 'aew', 'Зала слави': 'hof' };   // posters/brands/*.webp — tools/brand_logos.py (notes)
 // бренд — прозорим лого на фоні шапки (профіль і «Дивитися по порядку»); бренд без лого (TNA, AAA…) — так само назвою. Під фото лишаються тільки статуси (Легенда, Команда…)
 function brandParts(p) {
-  const w = WRESTLERS[WKEY[p.low]], HOF = 'Зала слави', tags = [GROUP_SET.has(p.low) ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...(w && w.brand ? w.brand.split(', ') : [])].filter(Boolean);
+  const w = WRESTLERS[WKEY[p.low]], HOF = 'Зала слави', tags = [GROUP_SET.has(p.low) ? 'Команда' : '', STAFF_SET.has(p.low) ? 'Персонал' : '', ...((w || TEAM_INFO[p.low] || {}).brand || '').split(', ')].filter(Boolean);
   const brand = tags.find(b => BRAND_LOGO[b] && b !== HOF) || tags.find(b => /^[A-Z]{2,5}$|^Stardom$/.test(b)) || tags.find(b => b === HOF);   // лого Зали слави — коли нема діючого бренду; позначка — лише коли на фоні лого іншого бренду
   const top = b => TIER_OF[b] ? 0 : isState(b) ? 2 : 1;
   return { marks: tags.filter(b => b !== brand).sort((a, b) => top(a) - top(b)), html: !brand ? '' : `<div class="wp-brand${brand === HOF ? ' hof' : ''}" role="img" aria-label="${brand === HOF ? '' : 'Бренд: '}${esc(brand)}">${BRAND_LOGO[brand] ? `<img src="posters/brands/${BRAND_LOGO[brand]}.webp" alt="">` : `<span>${esc(brand)}</span>`}</div>` };
@@ -3236,10 +3242,12 @@ function openWrestler(p) {
     info = `<div class="muted-note">Даних про цього рестлера поки немає.</div>`;
   }
 
+  const tm = TEAM_INFO[p.low];                 // команда з профілем із адмінки
+  if (tm) for (const [l, v] of [['Звідки', esc(tm.from || '')], ['Дебют у WWE', tm.debut && fmtDate(tm.debut)]]) if (v) facts += `<div class="wp-f"><small>${l}</small><b>${v}</b></div>`;
   if (w) info += `<div id="stBox" data-k="${esc(WKEY[p.low])}"></div>`;
   if (w) info += `<div id="rvBox" data-k="${esc(WKEY[p.low])}"></div>`;
   if (w) info += bestMatchesHTML(WKEY[p.low] || p.raw);
-  if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : 'new~' + p.raw)}">${w ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
+  if (isAdmin()) info += `<a class="alt adm-edit" href="#edit-w-${esc(w ? WKEY[p.low] : tm ? tm.key : 'new~' + p.raw)}">${w || tm ? '✏️ Редагувати профіль' : '➕ Створити профіль'}</a>`;
   if (w && w.cagematch) info += `<a class="alt" href="${esc(w.cagematch)}" target="_blank" rel="noopener">📖 Повний профіль на Cagematch ↗</a>`;
   if (w && w.updated) info += `<div class="d-hint" style="margin-top:8px;text-align:center">Дані оновлено ${fmtDate(w.updated)}</div>`;
   const appsHTML = apps.length ? `
@@ -4715,7 +4723,7 @@ function openWrestlerEditor(arg) {
   current = null;
   const isNew = arg === 'new' || arg.startsWith('new~');
   const key = isNew ? '' : arg;
-  const w = isNew ? { name: arg.startsWith('new~') ? nameLabel(arg.slice(4)) : '' } : WRESTLERS[key];
+  const w = isNew ? { name: arg.startsWith('new~') ? nameLabel(arg.slice(4)) : '' } : WRESTLERS[key] || TEAM_INFO[key.toLowerCase()];
   if (!w) { location.hash = '#admin'; return; }
   const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Суперзірка', 'Зірка', 'Зала слави', ST_IDLE, ST_DONE, 'Помер'];
   const titleNames = Object.keys(ALL_TITLES).sort();
@@ -4767,7 +4775,7 @@ function openWrestlerEditor(arg) {
     const name = fval('ewName'); if (!name) return admMsg($('ewMsg'), 'err', 'Потрібне ім\'я.');
     const k = isNew ? keyOf(name) : key;
     if (!k) return admMsg($('ewMsg'), 'err', 'Ім\'я має містити латинські літери — з нього робиться хештег.');
-    if (isNew && WRESTLERS[k]) return admMsg($('ewMsg'), 'err', 'Профіль з таким ім\'ям уже є — відкрий його і натисни «Редагувати».');
+    if (isNew && (WRESTLERS[k] || TEAM_INFO[k.toLowerCase()])) return admMsg($('ewMsg'), 'err', 'Профіль з таким ім\'ям уже є — відкрий його і натисни «Редагувати».');
     const num = id => { const n = parseInt(fval(id), 10); return n > 0 ? n : ''; };
     const f = { name, photo: fval('ewPhoto'), brand: fval('ewBrand'), from: fval('ewFrom'), born: fval('ewBorn'), debut: fval('ewDebut'), died: fval('ewDied'),
       height: num('ewH'), weight: num('ewW'), cagematch: fval('ewCage'), mdb: fval('ewMdb'), links: parseLinks($('ewLinks').value).map(x => `${x.name} — ${x.role}`).join('; '), titles: readRows('ewTitles'), awards: readRows('ewAwards') };
