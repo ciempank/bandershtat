@@ -1283,7 +1283,7 @@
 .th-d { flex: none; text-align: right; display: flex; align-items: center; gap: 14px; } .th-d > span { display: block; } .th-d .th-w { margin: 0; }
 @media (max-width: 600px) { .th-d { flex-direction: column; align-items: flex-end; gap: 6px; max-width: 34%; } }
  .th-d b { font-size: 14px; font-variant-numeric: tabular-nums; } .th > li.th-now { border-color: rgba(246,207,79,.55); } .th-now .th-d small { color: #f6cf4f; }
-.th .nw { white-space: nowrap; } .th-df i { font-style: normal; } @media (max-width: 600px) { .th-df { display: block; } .th-df i { display: none; } }
+.seg-sw.th-by { margin: 12px 0 10px; } .seg-sw.th-by[hidden] { display: none; } .th .nw { white-space: nowrap; } .th-df i { font-style: normal; } @media (max-width: 600px) { .th-df { display: block; } .th-df i { display: none; } }
 .th-vac .nm { color: var(--muted); } .th-vac .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .th > li.th-gap { justify-content: space-between; border-style: dashed; background: none; color: var(--muted); padding: 7px 14px; font-size: 13px; }
 /* «Коли виграв титули»: згорнуто — перша плашка повністю й верхня половина другої, що тане донизу */

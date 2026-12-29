@@ -3582,6 +3582,7 @@ for (const k in WRESTLERS) {
 }
 /* Історія титулу (js/title-history.js): від нинішнього чемпіона до першого + рекорди. Вік — на день перемоги. */
 const TH_SHOWN = 25;
+let thDraw = null;       // перемальовує список «Історії» відкритого титулу: 'date' | 'def'
 const thUTC = d => Date.parse(d + 'T00:00:00Z'), thDays = (a, b) => Math.max(0, Math.round((thUTC(b) - thUTC(a)) / 864e5));
 const pDays = n => plural(n, 'день', 'дні', 'днів');
 function thAge(born, d) { let y = +d.slice(0, 4) - +born.slice(0, 4); let last = born.slice(5) > d.slice(5) ? --y : y; const b = `${+born.slice(0, 4) + last}${born.slice(4)}`; return [y, thDays(b, d)]; }
@@ -3612,7 +3613,7 @@ const defSpan = (t, r) => `<span class="th-df" title="${DEF_HINT}" data-t="${esc
 function fillDefenses() {
   if (!detail.querySelector('.th-df')) return;
   loadDefenses().then(() => { let any = false; detail.querySelectorAll('.th-df').forEach(x => { x.innerHTML = defText(defCount(x.dataset.t, x.dataset.d, +x.dataset.i)); any ||= !!x.innerHTML; });
-    detail.querySelectorAll('.th-dh').forEach(x => { x.hidden = !any; }); }).catch(() => {});
+    detail.querySelectorAll('.th-dh').forEach(x => { x.hidden = !any; }); const by = detail.querySelector('.th-by'); if (by) by.hidden = !any; }).catch(() => {});
 }
 /* Зміна титулу → випуск у каталозі: та сама дата, те саме шоу (два шоу в один день не плутаються) бажано — новий чемпіон є в карді */
 const TITLE_ORG = t => /^NXT/.test(t) ? 'NXT' : /^AEW/.test(t) ? 'AEW' : /^TNA/.test(t) ? 'TNA' : 'WWE';
@@ -3644,18 +3645,25 @@ function titleHistoryHTML(t) {
   const ageS = x => `${x.a[0]} ${pYears(x.a[0])} ${x.a[1]} ${pDays(x.a[1])}`;
   const uniq = new Set(rs.flatMap(r => r.who.map(w => w.id))).size;
   const hasOld = new Set((BELT_DESIGNS[t] || []).filter(x => x.file).map(x => x.file)).size > 1;   // є картинки старих поясів — іконка того пояса біля дати
-  const row = r => {
+  const row = (r, _, __, no = r.no) => {
     if (r.gap === 'vac') { const n = r.days ?? thDays(r.d, isoDay(today));      // вакантний період: силует замість фото, без номера; триває досі — дні до сьогодні
       return `<li class="th-vac${r.open ? ' th-now' : ''}"><span class="th-no"></span><div class="avatar"><img src="posters/titles/vacant/${fem ? 'woman' : 'man'}${duo ? '-2' : ''}.webp" alt="" loading="lazy"></div>
       <div class="th-b"><div class="nm">Титул вакантний</div><small>${fmtDate(r.d)}</small></div><div class="th-d"><span><b>${n ? `${n.toLocaleString('uk-UA')} ${pDays(n)}` : 'менше доби'}</b>${r.open ? '<small>зараз</small>' : ''}</span></div></li>`; }
     if (r.gap) return `<li class="th-gap"><span>${r.gap === 'wwe' ? 'Далі — титул WWE' : 'Титул скасовано'}</span><small>${fmtDate(r.d)}</small></li>`;
     const w0 = r.who[0], p = w0.k && PEOPLE[w0.k.toLowerCase()];
     const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
-    return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm, w0.k && photoAt(w0.k, r.d))}</div>
+    return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm, w0.k && photoAt(w0.k, r.d))}</div>
       <div class="th-b"><div class="nm">${names(r)}</div><small>${hasOld ? `<span class="th-ob">${beltIcon(t, r.d, r.who.map(w => w.id))}</span>` : ''}${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
       <div class="th-d"><span><b>${dn(r)}${defSpan(t, r)}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`;
   };
-  const list = all.slice().reverse();
+  // «За датою» — від новіших, з вакантними періодами; «За захистами» — від найбільшого числа, порівну — спершу довше чемпіонство, номер стає місцем
+  const ul = (L, more) => `<ul class="th">${L.slice(0, TH_SHOWN).join('')}</ul>${L.length > TH_SHOWN ? `<details class="more-l"><summary>${more} (ще ${L.length - TH_SHOWN})</summary><ul class="th">${L.slice(TH_SHOWN).join('')}</ul></details>` : ''}`;
+  thDraw = by => {
+    if (by !== 'def') return ul(all.slice().reverse().map(r => row(r)), 'Показати всю історію');
+    const L = rs.map(r => [r, defCount(t, r.d, r.i)]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1] || b[0].days - a[0].days || b[0].no - a[0].no), miss = rs.length - L.length;
+    let pos = 0; const rows = L.map(([r, n], i) => { if (!i || n !== L[i - 1][1]) pos = i + 1; return row(r, 0, 0, pos); });
+    return ul(rows, 'Показати всі') + (miss ? `<div class="d-hint">Ще ${miss} ${plural(miss, 'чемпіонства', 'чемпіонств', 'чемпіонств')} тут нема: бракує даних про захисти.</div>` : '');
+  };
   return `<div class="stats th-stats">
       ${st('Найдовше', dn(max), names(max) + ' · ' + max.d.slice(0, 4) + (max.now ? ', триває' : ''))}
       ${min ? st('Найкоротше', dn(min), names(min) + ' · ' + min.d.slice(0, 4)) : ''}
@@ -3663,8 +3671,8 @@ function titleHistoryHTML(t) {
       ${old ? st(fem ? 'Найстарша' : 'Найстарший', ageS(old), thName(old.w) + ' · ' + old.r.d.slice(0, 4)) : ''}
     </div>
     <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. ${young ? 'Вік — на день перемоги.' : ''}<span class="th-dh" hidden> ${DEF_HINT}</span></div>
-    <ul class="th">${list.slice(0, TH_SHOWN).map(row).join('')}</ul>
-    ${list.length > TH_SHOWN ? `<details class="more-l"><summary>Показати всю історію (ще ${list.length - TH_SHOWN})</summary><ul class="th">${list.slice(TH_SHOWN).map(row).join('')}</ul></details>` : ''}`;
+    <div class="seg-sw th-by" role="group" aria-label="Порядок" hidden><button type="button" data-thby="date" aria-pressed="true">За датою</button><button type="button" data-thby="def" aria-pressed="false">За захистами</button></div>
+    <div class="th-l">${thDraw('date')}</div>`;
 }
 /* Профіль: коли й на якому шоу виграв кожен титул (з історії титулів), від новіших. WCW US окремо не йде — він уже в історії титулу США */
 function reignsHTML(k) {
@@ -3954,6 +3962,10 @@ document.addEventListener('click', e => {
   const p = detail.querySelector('.wpanel'); if (p) p.classList.toggle('no-t', saved.noTitles);
   if (tab === 'ratings' && (kSec === 'champs' || kSec === 'stats')) renderRatings();
   drawHomeChamps();
+});
+detail.addEventListener('click', e => {        // історія титулу: за датою / за захистами
+  const b = e.target.closest('[data-thby]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); detail.querySelector('.th-l').innerHTML = thDraw(b.dataset.thby);
 });
 detail.addEventListener('click', e => {
   const b = e.target.closest('[data-th]'); if (!b) return;
