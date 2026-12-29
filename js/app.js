@@ -2284,10 +2284,9 @@ const photoYearsHTML = k => { const L = photosOf(k); if (L.length < 2) return ''
   return `<div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || 'Головне'}</button>`).join('')}</div>
     <div class="wp-nav">${[[-1, 'Попереднє фото', 'M15 5l-7 7 7 7'], [1, 'Наступне фото', 'M9 5l7 7-7 7']].map(([d, t, path]) => `<button type="button" data-wstep="${d}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></button>`).join('')}</div>`; };
 /* Гортання фото (26.12.2026): стрілки по краях, на телефоні ще й свайп; по колу. Стан — кнопки з роками (.wp-yrs), самі вони не показуються */
-let wDir = 0;                // звідки «заїжджає» нове фото: 1 — справа, -1 — зліва, 0 — натиснули рік
 function stepPhoto(wp, d) {
   const L = [...wp.querySelectorAll('[data-wphoto]')]; if (L.length < 2) return;
-  const i = L.findIndex(x => x.getAttribute('aria-pressed') === 'true'); wDir = d; L[(i + d + L.length) % L.length].click(); wDir = 0;
+  const i = L.findIndex(x => x.getAttribute('aria-pressed') === 'true'); L[(i + d + L.length) % L.length].click();
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-wstep]'); if (b) stepPhoto(b.closest('.wp'), +b.dataset.wstep); });
 {
@@ -2306,32 +2305,47 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-wste
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-wphoto]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
-  const box = b.closest('.wp').querySelector('.wp-photo'), p = PEOPLE[box.dataset.low], src = b.dataset.wphoto, dir = wDir, year = /^\d{4}$/.test(b.textContent) ? b.textContent : '';
+  const box = b.closest('.wp').querySelector('.wp-photo'), auto = wAuto;
   b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  const auto = wAuto;
-  const put = () => { if (b.getAttribute('aria-pressed') !== 'true') return;   // встигли натиснути інший рік
-    box.querySelectorAll('.wp-flash').forEach(x => x.remove()); while (box.children.length > 1) box.firstElementChild.remove();   // недограний перехід
-    const old = box.firstElementChild, t = document.createElement('div'); t.innerHTML = avatarHTML(p, nameLabel(p.raw), src, true);
-    const nw = t.firstElementChild; nw.classList.add('wp-swap'); nw.style.setProperty('--sx', dir * 34 + 'px');
-    if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
-    if (!auto) return old.replaceWith(nw);
-    nw.classList.replace('wp-swap', 'wp-dis'); old.after(nw); nw.insertAdjacentHTML('afterend', '<i class="wp-flash" aria-hidden="true"></i>');
-    setTimeout(() => { if (nw.parentNode === box && old.parentNode === box) old.remove(); const f = nw.nextElementSibling; if (f) f.remove(); }, 3000); };
-  const im = new Image(); im.referrerPolicy = 'no-referrer'; im.onload = im.onerror = put; im.src = src;
+  const ready = box._next && box._next.src === b.dataset.wphoto ? box._next : slidePrep(box, b);   // кадр слайд-шоу вже намальовано, кадр після свайпу — ще ні
+  ready.done.then(() => { if (b.getAttribute('aria-pressed') === 'true' && box._next === ready) slideGo(box, auto); });   // встигли натиснути інший рік — цей кадр уже не потрібен
 });
+/* Кадр фото — окремий шар поверх попереднього. Спершу стоїть майже прозорим (.001, а не 0 — інакше браузер його не малює), поки фон, світіння й фото розкодуються і намалюються, і лише тоді проступає.
+   Шар лишається шаром і після переходу (will-change), нічого не перемальовується: інакше в Telegram на Android фон зникав і фото домальовувалось квадратами (відео власника, 29.12.2026) */
+function slidePrep(box, b) {
+  if (box._next) box._next.els.forEach(x => x.remove());
+  const p = PEOPLE[box.dataset.low], src = b.dataset.wphoto, year = /^\d{4}$/.test(b.textContent) ? b.textContent : '', t = document.createElement('div');
+  t.innerHTML = avatarHTML(p, nameLabel(p.raw), src, true).replaceAll(' loading="lazy"', ' decoding="sync"') + '<i class="wp-flash" aria-hidden="true"></i>';
+  const [nw, fl] = t.children, bg = /url\(["']?([^"')]+)/.exec(nw.style.backgroundImage || ''), imgs = [...nw.querySelectorAll('img')];
+  if (bg) { const i = new Image(); i.src = bg[1]; imgs.push(i); }
+  nw.classList.add('wp-dis');
+  if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
+  box.append(nw, fl);
+  const frames = n => new Promise(r => { const f = () => n-- > 0 ? requestAnimationFrame(f) : r(); f(); });
+  return box._next = { src, els: [nw, fl], done: Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]).then(() => frames(4)) };
+}
+function slideGo(box, auto) {
+  let [nw, fl] = box._next.els; if (!nw.isConnected) { nw = fl.previousElementSibling; nw.classList.add('wp-dis'); }   // фото не відкрилось — на його місці вже ініціали (onerror)
+  const old = [...box.children].filter(x => x !== nw && x !== fl); box._next = null;
+  nw.classList.toggle('fast', !auto); nw.classList.add('on'); if (auto) fl.classList.add('on'); else fl.remove();
+  setTimeout(() => { old.forEach(x => x.remove()); fl.remove(); }, auto ? 2900 : 700);
+}
 /* Слайд-шоу в профілі, телефон і ПК (прохання власника, 28–29.12.2026): фото міняються самі — нове м'яко проступає поверх старого, упоперек проходить світло.
    Стоїть, поки палець на фото, фото не видно чи сторінку згорнуто; свайп і стрілки — як були, відлік після них починається знову. «Зменшити рух» у телефоні — без слайд-шоу */
-const SHOW_MS = 6500; let wAuto = false, showT = 0, showHold = false;
+const SHOW_MS = 5000, SHOW_PREP = 1500; let wAuto = false, showT = 0, showHold = false;
 function photoShow(wp, wait = SHOW_MS) {
   clearTimeout(showT); const L = wp ? [...wp.querySelectorAll('[data-wphoto]')] : []; if (L.length < 2 || CALM.matches) return;
   showT = setTimeout(async () => {
     if (!wp.isConnected) return;
     const box = wp.querySelector('.wp-photo'), q = box.getBoundingClientRect();
     if (document.hidden || showHold || !q.height || q.bottom < q.height * .35 || !wp.contains(document.elementFromPoint(q.left + q.width / 2, Math.max(q.top, 0) + 70))) return photoShow(wp, 900);
-    const i = L.findIndex(x => x.getAttribute('aria-pressed') === 'true'), b = L[(i + 1) % L.length], im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = b.dataset.wphoto;
+    const i = L.findIndex(x => x.getAttribute('aria-pressed') === 'true'), b = L[(i + 1) % L.length], on = () => wp.isConnected && L[i].getAttribute('aria-pressed') === 'true', im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = b.dataset.wphoto;
     try { await im.decode(); } catch (e) { if (navigator.onLine !== false) b.remove(); return photoShow(wp, 300); }   // бите фото пропускаємо
-    if (!wp.isConnected || showHold || L[i].getAttribute('aria-pressed') !== 'true') return photoShow(wp, 900);
-    wAuto = true; b.click(); wAuto = false; photoShow(wp);
+    if (!on() || showHold) return photoShow(wp, 900);
+    const nx = slidePrep(box, b); await Promise.all([nx.done, new Promise(r => setTimeout(r, SHOW_PREP))]);   // кадр домальовується непомітно, поки видно попередній
+    if (!on() || box._next !== nx) return;   // за цей час гортнули самі — відлік уже почався знову
+    if (showHold || document.hidden) return photoShow(wp, 900);
+    wAuto = true; b.click(); wAuto = false; photoShow(wp, SHOW_MS);
   }, wait);
 }
 document.addEventListener('click', e => { if (!wAuto && e.target.closest('[data-wphoto]')) photoShow(e.target.closest('.wp'), SHOW_MS + 1500); });

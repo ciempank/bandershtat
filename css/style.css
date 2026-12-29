@@ -1617,8 +1617,6 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 @media (prefers-reduced-motion: reduce) { [data-look="leak"] .sec-h.lk-a h2::before { animation: none; } [data-look="leak"] body::after, [data-look="leak"] :is(.lk-side u, .lk-burn, .lk-film, .lk-a, .panel) { animation: none !important; } .lk-sweep { display: none; } }
 /* Кілька фото в профілі: кнопки з роками — лише стан для гортання (stepPhoto в app.js), не показуються */
 .wp-yrs { display: none; }
-.wp-photo .wp-swap img { animation: wpSwap .35s ease both; } @keyframes wpSwap { from { opacity: 0; transform: translateX(var(--sx, 0)); } }
-@media (prefers-reduced-motion: reduce) { .wp-photo .wp-swap img { animation: none; } }
 /* довгий натиск на фото й посиланнях не показує меню з адресою (решта — dragstart / contextmenu в app.js) */
 a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — href сховано на час наведення (кінець app.js) */
 
@@ -1773,15 +1771,14 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   .wpanel:not(.pt) .wp-nav button { opacity: .28; }
 }
 /* новий кадр — окремий шар поверх старого: тло те саме, тож яскравість не провалюється; рухаються лише opacity й transform */
-.wp-photo .wp-dis { position: absolute !important; inset: 0; animation: wpDis 2.6s cubic-bezier(.45,0,.55,1) both; }
-.wp-photo .wp-dis img { animation: wpDrift 8s cubic-bezier(.25,.5,.4,1) both; }
-.wp-flash { position: absolute; inset: -20% -90%; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 22%, rgba(255,246,232,.09) 36%, rgba(255,248,238,.26) 50%, rgba(255,246,232,.09) 64%, transparent 78%); animation: wpFlash 2.6s ease-in-out both; will-change: transform, opacity; }
-.wp-photo .wp-dis .wp-yr { animation-duration: 4.6s; }
-@media (min-width: 601px) { .wpanel:not(.pt) .wp-photo .wp-dis img:not(.fit) { animation-name: wpDriftPc; } }   /* на ПК фото росте від низу (--z) — зсув тримає маківку в кадрі */
+.wp:has(.wp-nav) .wp-photo > * { will-change: opacity; } .wp:has(.wp-nav) .wp-photo img { will-change: auto; }   /* кадр — один шар від початку й до кінця (slidePrep в app.js) */
+.wp-photo .wp-dis { position: absolute !important; inset: 0; opacity: .001; } .wp-photo .wp-dis.on { opacity: 1; transition: opacity 2.6s cubic-bezier(.45,0,.55,1); } .wp-photo .wp-dis.on.fast { transition: opacity .45s ease; }
+.wp-photo .wp-dis img { animation: none; } .wp-photo .wp-dis .wp-yr { animation-duration: 4.6s; } .wp-photo .wp-dis.fast .wp-yr { animation-duration: 2.8s; } .wp-photo .wp-dis:not(.on) .wp-yr { animation: none; }
+.wp-flash { position: absolute; inset: 0; pointer-events: none; opacity: .001; background: linear-gradient(105deg, rgba(255,246,232,.05), rgba(255,248,238,.24) 50%, rgba(255,246,232,.05)); } .wp-flash.on { animation: wpFlash 2.6s ease-in-out both; }
+@media (min-width: 601px) { .wpanel:not(.pt) .wp-photo .wp-dis.on:not(.fast) img:not(.fit) { animation: wpDriftPc 8s cubic-bezier(.25,.5,.4,1) both; } }   /* на ПК фото росте від низу (--z) — зсув тримає маківку в кадрі */
+@media (prefers-reduced-motion: reduce) { .wp-photo .wp-dis.on { transition: none !important; } }
 @keyframes wpDriftPc { from { transform: translateY(4.8%) scale(1.05); } to { transform: none; } }
-@keyframes wpDis { from { opacity: 0; } to { opacity: 1; } }
-@keyframes wpDrift { from { transform: scale(1.05); } to { transform: none; } }
-@keyframes wpFlash { 0% { opacity: 0; transform: translateX(-30%); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateX(30%); } }
+@keyframes wpFlash { 0%, 100% { opacity: .001; } 50% { opacity: 1; } }
 
 /* ---------- Телефон: вкладки внизу екрана (29.12.2026) ----------
    Шапка — лише на «Головній»: логотип і «Підписка», їде разом зі сторінкою. На інших вкладках її нема.
