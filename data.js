@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798579255906,
+ "updatedAt": 1798583188978,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6149,6 +6149,7 @@ window.CAT_DATA = {
     "00:27:02 — 2️⃣ #SolRuca vs #RaquelRodriguez",
     "00:32:59 — #JaidaParker і #LolaVice в кабінеті Адама Пірса",
     "00:34:22 — 3️⃣ #JoeHendry vs #EthanPage",
+    "||#ChadGable втручання||",
     "00:45:34 — Відео про повернення #ObaFemi",
     "00:46:12 — Бекстейдж розмова Адама Пірса з #BigCass і #LyraValkyria",
     "00:48:08 — 4️⃣ #Bayley vs #RoxannePerez",
@@ -6156,6 +6157,7 @@ window.CAT_DATA = {
     "00:59:04 — Анонси на наступний RAW",
     "00:59:58 — Інтервʼю з #ReyMysterio, до якого підходять #Penta і #JeVonEvans",
     "01:01:21 — 5️⃣ Six Man Tag Team Match: #TheBloodline (#JeyUso, #JimmyUso & #SoloSikoa) vs #The946 (#BroncoNima, #LucienPrice & #RoyceKeys)",
+    "||#JacobFatu напав на #SethRollins||",
     "01:17:10 — Бійка за лаштунками"
    ],
    "place": "benchmark"
