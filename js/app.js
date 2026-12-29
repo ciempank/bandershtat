@@ -2075,6 +2075,16 @@ function brandBg(p) {
   const [a, b] = st;   // два бренди — діагональний спліт кольорів, спільна легка текстура
   return `${SHADE}, repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px), linear-gradient(135deg,${a.c[0]} 0%,${a.c[1]} 50%,${b.c[1]} 50%,${b.c[0]} 100%)`;
 }
+/* Картинки-фони під фото (від власника, 29.12.2026): posters/brands/bg-*.webp, 720×960. Ступінь важливіший за бренд, бренд — за «Залу слави»; без бренду й ступеня — retro.
+   AEW, інші компанії, команди та ініціали (без фото) — намальований фон brandBg. Кут 175° — щоб не чіплялись правила [style*="(160deg…"] у css */
+const BG_IMG = { 'Легенда': 'legend', 'Суперзірка': 'star', 'Зірка': 'star', 'Raw': 'raw', 'SmackDown': 'smackdown', 'NXT': 'nxt', 'Зала слави': 'hof' };
+function photoBg(p) {
+  const w = WRESTLERS[WKEY[p.low]]; if (!w) return brandBg(p);
+  const bs = (w.brand || '').split(', ').filter(b => b && !isState(b) && b !== 'Помер' && b !== 'Вільний агент'), main = bs.filter(b => b !== 'Зала слави');
+  const b = tierTag(bs) || main[0] || bs[0], img = b ? BG_IMG[b] : 'retro'; if (!img) return brandBg(p);
+  const c = b ? BRAND_STYLE[b].c : OTHER_COLORS;
+  return `${SHADE}, url(posters/brands/bg-${img}.webp) 50% 0 / cover no-repeat, linear-gradient(175deg,${c[0]},${c[1]})`;
+}
 /* Українські слова для титулів (пошук, фільтри, сторінка титулу) — тут, бо потрібні вже під час відкриття за прямим посиланням */
 const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/\bUFC\b/, 'юфс юфсі'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
   [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/elimination chamber/i, 'камера знищення клітка ліквідація'], [/king of the ring/i, 'король рингу'], [/triple crown/i, 'потрійна корона'], [/grand slam/i, 'гранд слем великий шолом'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
@@ -2169,7 +2179,7 @@ function avatarHTML(p, name, src) {
   const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
   const photo = src || (w && w.photo) || EXTRA_LOW[p.low];
   const z = photo && topZoom(photo);
-  if (photo) return `<div class="photo-bg" style="background:${bg}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb"${z ? ` style="--z:${z}"` : ''}></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
+  if (photo) return `<div class="photo-bg" style="background:${photoBg(p)}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb"${z ? ` style="--z:${z}"` : ''}></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
   return ini;
 }
 function countApps(p) {
