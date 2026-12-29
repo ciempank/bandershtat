@@ -306,7 +306,75 @@ const TEAMS = {
   IndusSher: ['Sanga', 'VeerMahaan'], CageNCope: ['Edge', 'ChristianCage'], LOD2000: ['RoadWarriorAnimal', 'RoadWarriorHawk'],
   TheShield: ['SethRollins', 'RomanReigns', 'JonMoxley'],
   OTM: ['BroncoNima', 'LucienPrice', ['JaidaParker', '2024-01-09', '', 'менеджерка']],
+  // 29.12.2026, за картами каталогу: сталі команди
+  AussieOpen: ['MarkDavis', 'KyleFletcher'], AuthorsOfPain: ['Akam', 'Rezar'], ATownDownUnder: ['AustinTheory', 'GraysonWaller'], AwesomeTruth: ['TheMiz', 'RTruth'],
+  BestFriends: ['ChuckTaylor', 'TrentBeretta'], BoomAndDoom: ['BigBoomAJ', 'QTMarshall'], BritishStrongStyle: ['RayoAmericano', 'BravoAmericano'], Brodido: ['BrodyKing', 'Bandido'],
+  CRU: ['ActionAndretti', 'LioRush'], DIY: ['JohnnyGargano', 'TommasoCiampa'], DivineDominion: ['MeganBayne', 'LenaKross'], Fraxiom: ['Axiom', 'NathanFrazer'],
+  FTR: ['DaxHarwood', 'CashWheeler'], GatesOfAgony: ['BishopKaun', 'ToaLiona'], Godwinns: ['HenryOGodwinn', 'Mideon'], GoodBrothers: ['LukeGallows', 'KarlAnderson'],
+  GrizzledYoungVeterans: ['ZackGibson', 'JamesDrake'], HoundsOfHell: ['BrodyKing', 'BuddyMatthews'], JetSetRodeo: ['AdamPage', 'MikeBailey', 'KevinKnight'],
+  JetSpeed: ['MikeBailey', 'KevinKnight'], JurassicExpress: ['JackPerry', 'Luchasaurus'], KingsOfTheBlackThrone: ['AleisterBlack', 'BrodyKing'],
+  LegionOfDoom: ['RoadWarriorHawk', 'RoadWarriorAnimal'], LionHOOK: ['ChrisJericho', 'HOOK'], MSK: ['DezmondXavier', 'ZacharyWentz'], MegaBad: ['MeganBayne', 'PenelopeFord'],
+  MegaProblems: ['MeganBayne', 'MarinaShafir'], MeloDontMiz: ['CarmeloHayes', 'TheMiz'], MurderMachines: ['LanceArcher', 'BrianCage'], MxMCollection: ['Mansoor', 'MasonMadden'],
+  NewCatchRepublic: ['RayoAmericano', 'BravoAmericano'], PrivateParty: ['IsiahKassidy', 'MarqQuen'], ProtOkada: ['KyleFletcher', 'KazuchikaOkada'], RPGVice: ['TrentBeretta', 'RockyRomero'],
+  SistersOfSin: ['JuliaHart', 'SkyeBlue'], TayJay: ['TayMelo', 'AnnaJay'], TheAcclaimed: ['MaxCaster', 'AnthonyBowens'], TheBoys: ['BrandonTate', 'BrentTate'],
+  BabesOfWrath: ['WillowNightingale', 'HarleyCameron'], TheBrawlingBirds: ['JamieHayter', 'AlexWindsor'], TheCreedBrothers: ['DrewKasper', 'JacobKasper'],
+  TheKasperBrothers: ['DrewKasper', 'JacobKasper'], LosAmericanosHermanos: ['DrewKasper', 'JacobKasper'], TheDemand: ['Ricochet', 'BishopKaun', 'ToaLiona'],
+  TheDyad: ['RipFowler', 'JaggerReid'], TheGunns: ['AustinGunn', 'ColtenGunn'], TheHardys: ['MattHardy', 'JeffHardy'], TheInspiration: ['CassieLee', 'JessieMcKay'],
+  TheLuchaBrothers: ['Penta', 'ReyFenix'], TheNewLevel: ['KofiKingston', 'XavierWoods'], TheOutrunners: ['TruthMagnum', 'TurboFloyd'], TheRighteous: ['Dutch', 'Vincent'],
+  TheSwirl: ['BlakeChristian', 'LeeJohnson'], TheLethalTwist: ['JayLethal', 'BlakeChristian', 'LeeJohnson'], TheUnholyUnion: ['AlbaFyre', 'IslaDawn'],
+  TheWay: ['CandiceLeRae', 'IndiHartwell'], TheWolfDogs: ['BronBreakker', 'BaronCorbin'], TheWorkHorsemen: ['AnthonyHenry', 'JDDrake'], TheYoungBucks: ['MattJackson', 'NickJackson'],
+  TimelessLoveBombs: ['ToniStorm', 'MinaShirakawa'], TopFlight: ['DanteMartin', 'DariusMartin'], TriangleOfMadness: ['Thekla', 'JuliaHart', 'SkyeBlue'],
+  TrickMeloGang: ['TrickWilliams', 'CarmeloHayes'], Wrathlander: ['KrisStatlander', 'HarleyCameron'], GoldenLovers: ['KennyOmega', 'KotaIbushi'],
+  TheGoldenJets: ['ChrisJericho', 'KennyOmega'], TheInfantry: ['ShawnDean', 'CarlieBravo'], TheVendetta: ['DeonnaPurrazzo', 'TayaValkyrie'],
+  TheVonErichs: ['MarshallVonErich', 'RossVonErich'], StrongHearts: ['CIMA', 'THawk', 'ElLindaman'], SoCalUncensored: ['ChristopherDaniels', 'FrankieKazarian', 'ScorpioSky'],
+  DeathTriangle: ['PAC', 'Penta', 'ReyFenix'], CageOfAgony: ['BrianCage', 'BishopKaun', 'ToaLiona'], TeamMexico: ['ReyMysterio', 'Penta', 'ReyFenix', 'DragonLee', 'ElGrandeAmericano'],
+  TeamUSA: ['CMPunk', 'CodyRhodes', 'SethRollins', 'LAKnight', 'JeVonEvans'], LosLotharios: ['Angel', 'Berto'], MNM: ['JohnMorrison', 'JoeyMercury', ['Melina', '', '', 'менеджерка']],
+  TheHeartThrobs: ['Antonio', 'Romeo'], TheBodyDonnas: ['ChrisCandido', 'TomPrichard'], MenOnAMission: ['Mabel', 'Mo'], TheQuebecers: ['JacquesRougeau', 'Pierre'], TooMuch: ['BrianChristopher', 'Scotty2Hotty'],
+  TheMidnightExpress: ['BartGunn', 'HardcoreHolly'], APA: ['RonSimmons', 'JohnBradshawLayfield'], UltraNueva: ['NoamDar', 'RomeoMoreno'], DavisnDoyle: ['MarkDavis', 'JakeDoyle'],
+  TheVaudevillains: ['AidenEnglish', 'SimonGotch'],
 };
+/* Угруповання, де склад мінявся або виступають не всі: склад лише показуємо на сторінці, матчі й появи учасникам НЕ зараховуємо */
+const STABLES = {
+  TheBloodline: ['RomanReigns', 'JimmyUso', 'JeyUso', 'SoloSikoa', 'JacobFatu', 'TamaTonga', 'TongaLoa', ['SamiZayn', '', '2023-01-28'], ['PaulHeyman', '', '', 'менеджер']],
+  TheJudgmentDay: ['DominikMysterio', 'JDMcDonagh', 'LivMorgan', 'RaquelRodriguez', 'RoxannePerez', 'FinnBalor', ['DamianPriest', '', '2024-08-03'], ['RheaRipley', '', '2024-08-03'], ['Edge', '', '2022-06-06'], 'Carlito'],
+  DamageCTRL: ['IYOSKY', 'KairiSane', 'Asuka', 'DakotaKai', ['Bayley', '', '2024-02-02'], 'NikkiCross'], Imperium: ['Gunther', 'ElGrandeAmericano', 'GiovanniVinci'],
+  LWO: ['ReyMysterio', 'ZelinaVega', 'DragonLee', 'CruzDelToro', 'JoaquinWilde', 'Carlito', ['SantosEscobar', '', '2023-11-10']],
+  DGenerationX: ['ShawnMichaels', 'TripleH', 'Chyna', 'RoadDogg', 'BillyGunn', 'XPac'], LegadoDelFantasma: ['SantosEscobar', 'Angel', 'Berto', 'ZelinaVega', 'JoaquinWilde', 'CruzDelToro'],
+  TheWyattSicks: ['UncleHowdy', 'ErickRowan', 'DexterLumis', 'JoeGacy', 'NikkiCross'],
+  TheVision: ['BronBreakker', 'BronsonReed', 'AustinTheory', 'LoganPaul', ['PaulHeyman', '', '', 'менеджер'], ['SethRollins', '', '2025-10-13']],
+  TheOC: ['AJStyles', 'LukeGallows', 'KarlAnderson', 'Michin'], TheClub: ['AJStyles', 'LukeGallows', 'KarlAnderson'], HitRow: ['AshanteAdonis', 'TopDolla', 'BFab'],
+  TheMFTs: ['SoloSikoa', 'TamaTonga', 'TallaTonga', 'JCMateo', 'TongaLoa'], AmericanMade: ['ChadGable', 'DrewKasper', 'JacobKasper', 'IvyNile'],
+  MaximumMaleModels: ['Mace', 'Mansoor', 'MaxxineDuprie', 'LAKnight'], The946: ['CarmeloHayes', 'CruzMontana', 'BroncoNima', 'LucienPrice', 'RoyceKeys', 'JaidaParker'],
+  FatalInfluence: ['JacyJayne', 'FallonHenley', 'LaineyReid', 'JazmynNyx'], LosAmericanos: ['ElGrandeAmericano', 'RayoAmericano', 'BravoAmericano'],
+  ToxicAttraction: ['MandyRose', 'GigiDolin', 'JacyJayne'], VanityProject: ['JacksonDrake', 'BradBaylor', 'RickySmokes'], DisciplesOfApocalypse: ['Crush', 'Chainz', '8Ball', 'Skull'],
+  TheOddities: ['Earthquake', 'Kurrgan', 'LunaVachon'], TheLeagueOfNations: ['Sheamus', 'AlbertoDelRio', 'Rusev', 'WadeBarrett'],
+  TheWyattFamily: ['BrayWyatt', 'LukeHarper', 'ErickRowan', 'BraunStrowman'], Legacy: ['RandyOrton', 'CodyRhodes', 'TedDiBiase'], TheCrew: ['CortezCastro', 'MrCisco', 'Bael'],
+  ChaseU: ['AndreChase', 'DukeHudson', 'TheaHail', 'RileyOsborne', 'JacyJayne'], Gallus: ['JoeCoffey', 'MarkCoffey', 'Wolfgang'],
+  NoQuarterCatchCrew: ['CharlieDempsey', 'DamonKemp', 'MylesBorne', 'DrewGulak'], Schism: ['JoeGacy', 'RipFowler', 'JaggerReid', 'Ava'],
+  TheDAngeloFamily: ['TonyDAngelo', 'ChanningLorenzo', 'LucaCrusifino', 'AdrianaRizzo'], TheMetaFour: ['NoamDar', 'OroMensah', 'LashLegend', 'JakaraJackson'],
+  BangBangGang: ['JayWhite', 'JuiceRobinson', 'AustinGunn', 'ColtenGunn', 'AceAustin'], BulletClubGold: ['JayWhite', 'JuiceRobinson', 'AustinGunn', 'ColtenGunn'],
+  BulletClubWarDogs: ['DavidFinlay', 'GabeKidd', 'ClarkConnors', 'DrillaMoloney', 'RobbieX'], BlackpoolCombatClub: ['JonMoxley', 'ClaudioCastagnoli', 'WheelerYuta', 'DanielBryan', 'PAC'],
+  ElSkyTeam: ['Mistico', 'MascaraDorada', 'Neon'], ShaneTaylorPromotions: ['ShaneTaylor', 'LeeMoriarty', 'CarlieBravo', 'ShawnDean', 'AnthonyOgogo', 'TrishAdora'],
+  DonCallisFamily: [['DonCallis', '', '', 'менеджер'], 'KonosukeTakeshita', 'KyleFletcher', 'KazuchikaOkada', 'JoshAlexander', 'MarkDavis', 'Hechicero', 'LanceArcher', 'BrianCage', 'TrentBeretta', 'RockyRomero', 'KevinKnight', 'JakeDoyle', 'Wardlow', 'AndradeElIdolo', 'ElClon', 'WillOspreay', 'RoyceKeys', 'SammyGuevara'],
+  HouseOfBlack: ['AleisterBlack', 'BrodyKing', 'BuddyMatthews', 'JuliaHart'], HouseOfTorture: ['SHO', 'YoshinobuKanemaru'],
+  JerichoAppreciationSociety: ['ChrisJericho', 'SammyGuevara', 'DanielGarcia', 'JakeHager', 'MattMenard', 'AngeloParker', 'AnnaJay', 'TayMelo'],
+  LaFaccionIngobernable: ['Rush', 'Dralistico', 'TheBeastMortos', 'PrestonVance'], LosIngobernablesDeJapon: ['TetsuyaNaito', 'Kyoki', 'ShingoTakagi', 'YotaTsuji', 'Titan'],
+  MogulEmbassy: ['SwerveStrickland', 'ARFox', 'BrianCage', 'BishopKaun', 'ToaLiona', ['PrinceNana', '', '', 'менеджер']],
+  SkyFlight: ['ScorpioSky', 'DanteMartin', 'DariusMartin', 'ZaydaSteel', 'MattSydal', 'ChristopherDaniels'],
+  TMDK: ['ZackSabreJr', 'ShaneHaste', 'MikeyNicholls', 'BadDudeTito', 'KoseiFujita'],
+  TheConglomeration: ['OrangeCassidy', 'MarkBriscoe', 'KyleOReilly', 'RoderickStrong', 'TomohiroIshii', 'Hologram'],
+  TheCut: ['JayWhite', 'DavidFinlay', 'ClarkConnors', 'AustinGunn', 'ColtenGunn', 'AceAustin'], TheDarkOrder: ['EvilUno', 'AlexReynolds', 'JohnSilver'],
+  TheDeathRiders: ['JonMoxley', 'ClaudioCastagnoli', 'WheelerYuta', 'PAC', 'MarinaShafir', 'DanielGarcia', 'GabeKidd'],
+  TheDevilsMaskedMen: ['AdamCole', 'RoderickStrong', 'MattTaven', 'MikeBennett', 'Wardlow'], TheDogs: ['DavidFinlay', 'GabeKidd', 'ClarkConnors'],
+  TheElite: ['KennyOmega', 'MattJackson', 'NickJackson', 'AdamPage', 'KazuchikaOkada', 'JackPerry'], TheGoldenElite: ['KennyOmega', 'MattJackson', 'NickJackson', 'AdamPage', 'KotaIbushi'],
+  TheHurtSyndicate: ['BobbyLashley', 'SheltonBenjamin', 'MVP', 'MJF'], TheIronSavages: ['Boulder', 'Bronson', 'JackedJameson'], TheLearningTree: ['ChrisJericho', 'BigCass', 'BryanKeith'],
+  TheOpps: ['SamoaJoe', 'KatsuyoriShibata', 'RoyceKeys', 'HOOK', 'AnthonyBowens', 'ActionAndretti'], TheParagon: ['AdamCole', 'KyleOReilly', 'RoderickStrong'],
+  ThePatriarchy: ['ChristianCage', 'NickWayne', 'Luchasaurus', 'KipSabian', 'MotherWayne'],
+  ThePremierAthletes: ['TonyNese', 'AriyaDaivari', 'JoshWoods', ['MarkSterling', '', '', 'менеджер']], TheRascalz: ['DezmondXavier', 'ZacharyWentz', 'TreyMiguel', 'MyronReed'],
+  TheUndisputedKingdom: ['AdamCole', 'RoderickStrong', 'KyleOReilly', 'MattTaven', 'MikeBennett', 'Wardlow'], TheFratHouse: ['ColeKarter', 'GriffGarrison', 'PrestonVance', 'JackedJameson'],
+  UnitedEmpire: ['WillOspreay', 'GreatOKhan', 'JCMateo', 'HENARE', 'FrancescoAkira', 'CallumNewman', 'AndradeElIdolo'], UnboundCo: ['ShingoTakagi', 'Titan'],
+};
+Object.assign(TEAMS, STABLES);
 /* Профіль команди, створений в адмінці (фото, дебют, бренд), — не рестлер: забираємо його з WRESTLERS, щоб не потрапляв у ростер, рейтинги й порівняння */
 const TEAM_INFO = {};
 for (const k in WRESTLERS) { const m = WRESTLERS[k].team; if (Array.isArray(m) && m.length) TEAMS[k] = m; }   // поле «Склад команди» з адмінки: робить профіль командою або замінює склад вище
@@ -425,10 +493,12 @@ const NAME_ALIASES = {
   Tensai: 'Albert', LordTensai: 'Albert', ATrain: 'Albert', PrinceAlbert: 'Albert', JeffCobb: 'JCMateo', Matanza: 'JCMateo', MatanzaCueto: 'JCMateo', LeifCassidy: 'AlSnow', Avatar: 'AlSnow',
   // люди з випусків 1998 і 2005 років (24.12.2026)
   Recon: 'BullBuchanan', Golga: 'Earthquake', LittleGuido: 'Nunzio', MarkCanterbury: 'HenryOGodwinn', Luna: 'LunaVachon', Pantera: 'ElPantera', Aguila: 'EssaRios', PapiChulo: 'EssaRios',
-  RobEckos: 'RobertStone', RobbieE: 'RobertStone', LanceDiamond: 'SimonDiamond', MariaKanellis: 'Maria', TheHeadbangers: 'Headbangers', TheGodwinns: 'Godwinns',
+  RobEckos: 'RobertStone', RobbieE: 'RobertStone', LanceDiamond: 'SimonDiamond', MariaKanellis: 'Maria', TheHeadbangers: 'Headbangers', TheGodwinns: 'Godwinns', HenryGodwinn: 'HenryOGodwinn', PhineasGodwinn: 'Mideon',
+  TheBellaTwins: 'BellaTwins', MFT: 'TheMFTs', TheMFT: 'TheMFTs', Bloodline: 'TheBloodline', Dogs: 'TheDogs', BabesOfWraith: 'BabesOfWrath',
 };
 const TEAM_LOW = {}; for (const t in TEAMS) TEAM_LOW[t.toLowerCase()] = TEAMS[t];
-const teamOn = (low, date) => (TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? [m[0], !!m[3]] : [m, false]);   // [ключ, чи менеджер]
+const STABLE_LOW = new Set(Object.keys(STABLES).map(k => k.toLowerCase()));
+const teamOn = (low, date) => (STABLE_LOW.has(low) ? [] : TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? [m[0], !!m[3]] : [m, false]);   // [ключ, чи менеджер]
 /* Під одним іменем у різні роки виступали різні люди: [ім'я, основний профіль, лише випуски до цієї дати]. */
 const DATED_ALIASES = { sincara: ['Mistico', '2014-01-01'] };   // пізніший Sin Cara — це Hunico
 const tagFor = (raw, v) => { const a = DATED_ALIASES[String(raw).toLowerCase()]; return a && v && v.date && v.date < a[1] ? a[0] : raw; };
@@ -3237,7 +3307,7 @@ function openWrestler(p) {
     // усе, що видає результати, — в одному блоці, який ховає кнопка «Спойлери» (клас .no-t на панелі)
     if (info) info = `<div class="t-sp">${info}</div><div class="t-sp-n muted-note">Титули, рекорди й статистику сховано, щоб не було спойлерів. <button type="button" class="chip" data-notitles>👁 Показати</button></div>`;
   } else if (TEAM_LOW[p.low]) {               // команда: склад із TEAMS (хто був лише певний час — з роками)
-    info = `<div class="d-h">Склад</div><div class="rels">${TEAM_LOW[p.low].map(m => { const [k, a, b, role] = [].concat(m), q = person(k), nm = nameLabel(q.raw);
+    info = `<div class="d-h">${STABLE_LOW.has(p.low) ? 'У різний час у складі' : 'Склад'}</div><div class="rels">${TEAM_LOW[p.low].map(m => { const [k, a, b, role] = [].concat(m), q = person(k), nm = nameLabel(q.raw);
       return `<a class="rel" href="#w-${esc(q.raw)}"><div class="td-av">${avatarHTML(q, nm)}</div><div><b>${esc(nm)}</b>${a || b || role ? `<small>${role ? `${role} ` : ''}${a ? `з ${a.slice(0, 4)}` : ''} ${b ? `до ${b.slice(0, 4)}` : ''}</small>` : ''}</div></a>`; }).join('')}</div>`;
   } else if (!isGroup && !STAFF_SET.has(p.low)) {
     info = `<div class="muted-note">Даних про цього рестлера поки немає.</div>`;
@@ -4892,8 +4962,9 @@ const qMatch = (hay, q) => normQ(q).split(/\s+/).filter(Boolean).every(w => hay.
   for (const k in WRESTLERS) { const n = WRESTLERS[k].name; if (n && !(n in UA_NAMES) && !WORDS.has(n) && (n.length >= 4 || /^[A-Z0-9]+$/.test(n))) UA_NAMES[n] = k; } }
 /* Команди зі складом (TEAMS) у кардах анонсів і таблицях оцінок: «Pretty Deadly», «The Dudley Boyz» → учасники (без тих, хто вже пішов) */
 for (const t in TEAMS) {
-  const l = splitTag(t).replace(/^The /, ''), who = TEAMS[t].filter(m => !m[2] || !Array.isArray(m)).map(m => [].concat(m)[0]);
-  for (const n of [l, 'The ' + l, ...(t === 'CageNCope' ? ['Cage & Cope', 'Cage and Cope'] : [])]) if (!(n in UA_NAMES)) UA_NAMES[n] = who.map(k => WKEY[aliasLow(k)] || k);
+  if (t in STABLES) continue;
+  const l = splitTag(t).replace(/^The /, ''), WORD = /^(Way|Boys|Demand|Inspiration|Righteous|Infantry|Vendetta|Swirl|Dyad|Too Much)$/, who = TEAMS[t].filter(m => !m[2] || !Array.isArray(m)).map(m => [].concat(m)[0]);
+  for (const n of [...(WORD.test(l) ? [] : [l]), 'The ' + l, ...(t === 'CageNCope' ? ['Cage & Cope', 'Cage and Cope'] : [])]) if (!(n in UA_NAMES)) UA_NAMES[n] = who.map(k => WKEY[aliasLow(k)] || k);
 }
 const UA_RE = new RegExp('(?<![\\p{L}\'’])(' + Object.keys(UA_NAMES).sort((a, b) => b.length - a.length)
   .map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![\\p{L}\'’])', 'gu');
