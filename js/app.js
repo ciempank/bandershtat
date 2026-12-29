@@ -259,11 +259,11 @@ document.addEventListener('click', e => {
 // 3) поки йде анімація, нові перемикання ігноруємо.
 (() => {
   const bar = $('topbar');
-  let on = false, lock = 0, delta = 60;
+  let on = false, lock = 0, delta = 60; const phone = matchMedia('(max-width: 600px)');
   const upd = () => {
     if (Date.now() < lock) return;
     const y = window.scrollY, room = document.documentElement.scrollHeight - innerHeight;
-    const want = on ? y > 4 : (y > 90 && room - delta > 140);
+    const want = !phone.matches && (on ? y > 4 : (y > 90 && room - delta > 140));      // телефон: шапка лише на «Головній» і їде разом зі сторінкою
     if (want === on) return;
     const h0 = bar.offsetHeight;
     on = want; bar.classList.toggle('compact', on);
@@ -854,6 +854,7 @@ function setTab(t, over) {                   // over — щойно була в�
   if (t === 'videos' && tab !== t) newPicks();
   tab = t;
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+  document.body.dataset.tab = t; document.querySelectorAll('#botNav button').forEach(b => { const a = b.dataset.nb === t; b.classList.toggle('on', a); a ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); });
   search.placeholder = t === 'home' ? 'Пошук: випуск, рестлер, матч…' : t === 'roster' ? 'Пошук рестлера…' : t === 'ratings' ? 'Пошук у рейтингах…' : 'Пошук: випуск, рестлер, матч…';
   search.value = t === 'roster' ? $('rSearch').value : t === 'ratings' ? kq : vq; sDot();
   const show = () => {
@@ -881,6 +882,15 @@ $('homeLink').addEventListener('click', e => {
 document.querySelector('.tb-nav').addEventListener('click', e => {
   const b = e.target.closest('button.tab'); if (!b) return;
   goTab(TAB_HASH[b.dataset.tab] || '');
+});
+// телефон: вкладки внизу екрана. Натиск на ту саму вкладку — нагору сторінки
+$('botNav').addEventListener('click', e => {
+  const b = e.target.closest('button'), t = b && b.dataset.nb; if (!t) return;
+  if (t === 'back') { goBack(); return; }
+  if (t === 'search') { sOpen(); return; }
+  if (t === tab && !sOver()) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  const was = location.hash; goTab(TAB_HASH[t] || '');
+  if (location.hash !== was) addEventListener('hashchange', () => window.scrollTo({ top: 0, behavior: 'instant' }), { once: true });   // нова вкладка — згори, щойно її намальовано
 });
 
 /* ---------- Каталог випусків ---------- */
@@ -2118,21 +2128,25 @@ $('rowsBtn').addEventListener('click', () => { saved.compact = !saved.compact; p
 $('ppvBtn').addEventListener('click', () => { ppvOnly = !ppvOnly; render(); });
 $('rateBtn').addEventListener('click', () => { saved.showRatings = !saved.showRatings; persist(); render(); if (current) openVideo(current); });
 /* пошук-іконка: відкрити / закрити поле; червона крапка — якщо пошук активний */
-function sDot() { const b = document.getElementById('searchBtn'), i = document.getElementById('search'); if (b && i) b.classList.toggle('has-q', !!i.value); }
+function sDot() { const i = document.getElementById('search'); if (i) document.querySelectorAll('#searchBtn, #botNav [data-nb="search"]').forEach(b => b.classList.toggle('has-q', !!i.value && !sOver())); }
+// телефон: пошук відкрито поверх сторінки випуску чи рестлера — лише підказки, список під нею не міняється; Enter — усі результати у «Випусках»
+const sOver = () => PHONE.matches && detail.classList.contains('open');
 const sOpen = () => { (window.requestIdleCallback || setTimeout)(() => LQ || lqBuild());   // рядки для пошуку готуються, поки людина починає писати
+  if (sOver() && !$('topbar').classList.contains('searching')) search.value = '';
   $('topbar').classList.add('searching'); setTimeout(() => search.focus(), 30); };
-const sClose = (clear) => { if (clear && search.value) { search.value = ''; search.dispatchEvent(new Event('input')); } $('topbar').classList.remove('searching'); sDot(); };
+const sClose = (clear) => { if (sOver()) search.value = tab === 'roster' ? $('rSearch').value : tab === 'ratings' ? kq : vq; else if (clear && search.value) { search.value = ''; search.dispatchEvent(new Event('input')); } $('topbar').classList.remove('searching'); sDot(); };
 $('searchBtn').addEventListener('click', sOpen);
 $('searchClose').addEventListener('click', e => { e.preventDefault(); sClose(true); });
 search.addEventListener('keydown', e => { if (e.key === 'Escape') sClose(true); if (e.key === 'Enter') search.blur(); });
 document.addEventListener('pointerdown', e => {
-  if ($('topbar').classList.contains('searching') && !e.target.closest('#searchBox, #searchBtn')) sClose(false);
+  if ($('topbar').classList.contains('searching') && !e.target.closest('#searchBox, #searchBtn, #botNav [data-nb="search"]')) sClose(false);
 });
 document.addEventListener('keydown', e => {      // «/» на ПК — швидко відкрити пошук
   if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); sOpen(); }
 });
 search.addEventListener('input', sDot);
 search.addEventListener('input', () => {
+  if (sOver()) return;
   if (tab === 'roster') { $('rSearch').value = search.value; renderRoster(); }
   else if (tab === 'ratings') { kq = search.value; renderRatings(); }
   else if (tab === 'home') { vq = search.value; showAll = false; location.hash = videosHash(); }
@@ -5554,7 +5568,8 @@ function updateBack() {
   const can = detail.classList.contains('open') || tab !== 'home';
   if (inTelegram) can ? tg.BackButton.show() : tg.BackButton.hide();
   // маленька кнопка внизу — лише на відкритій сторінці (випуск, рестлер…), на вкладках вона не потрібна
-  const f = document.getElementById('backFab'); if (f) f.hidden = !detail.classList.contains('open');
+  const op = detail.classList.contains('open'), f = document.getElementById('backFab'); if (f) f.hidden = !op;
+  $('botNav').classList.toggle('has-back', op);      // до 600 px замість неї — перша кнопка нижньої панелі
 }
 function showOverlay() {
   detail.classList.add('open'); detail.classList.toggle('full', !!detail.querySelector('.pt'));      // шлях рестлера — ціла сторінка під шапкою сайту, решта — віконце
@@ -5879,12 +5894,13 @@ function sgGo(it) {
   if (it.href) { sClose(true); location.hash = it.href; return; }
   if (it.place) { sClose(true); rPlaces.clear(); rTitles.clear(); rPlaces.add(it.place); rCat = 'Усі'; $('rSearch').value = ''; location.hash = '#roster'; window.scrollTo(0, 0); return; }
   if (it.cat) { sClose(true); activeCat = it.cat; activeYear = ALL_YEARS; activeName = null; vq = ''; location.hash = videosHash(); render(); window.scrollTo(0, 0); return; }
-  if (it.q) { search.value = it.q; $('sugg').hidden = true; vq = it.q; showAll = false; activeCat = 'Усі'; activeYear = ALL_YEARS; if (tab !== 'videos') location.hash = videosHash(); render(); sClose(false); window.scrollTo(0, 0); }
+  if (it.q) { search.value = it.q; $('sugg').hidden = true; vq = it.q; showAll = false; activeCat = 'Усі'; activeYear = ALL_YEARS; if (tab !== 'videos' || sOver()) location.hash = videosHash(); render(); sClose(false); window.scrollTo(0, 0); }
 }
 search.addEventListener('input', sgRender); search.addEventListener('input', gcSearch);
 $('sugg').addEventListener('pointerdown', e => e.preventDefault());       // не губимо фокус поля
 $('sugg').addEventListener('click', e => { const a = e.target.closest('[data-sg]'); if (!a) return; e.preventDefault(); sgGo(sgList[+a.dataset.sg]); });
 search.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && sOver() && sgOn < 0 && search.value.trim()) { e.preventDefault(); e.stopImmediatePropagation(); const q = search.value.trim(); search.blur(); sgGo({ q }); return; }
   const box = $('sugg'); if (box.hidden || !sgList.length) return;
   if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sgOn = (sgOn + (e.key === 'ArrowDown' ? 1 : -1) + sgList.length) % sgList.length;
     box.querySelectorAll('.sg').forEach((a, i) => a.classList.toggle('on', i === sgOn)); box.querySelector('.sg.on')?.scrollIntoView({ block: 'nearest' }); }

@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preload" as="image" href="posters/wwelookslogo.webp">
-<link rel="stylesheet" href="css/style.css?v=7d18f8ce7f">
+<link rel="stylesheet" href="css/style.css?v=548eab9cee">
 <script>/* «Засвітка» — до першого кадру; вимикається кнопкою внизу сторінки (js/leak.js) */
 var lk = ''; try { lk = localStorage.getItem('look'); } catch (e) {} if (lk !== 'off') document.documentElement.dataset.look = 'leak';</script>
 </head>
@@ -113,6 +113,15 @@ var lk = ''; try { lk = localStorage.getItem('look'); } catch (e) {} if (lk !== 
 
 <div class="detail" id="detail"></div>
 <button class="back-fab" id="backFab" hidden aria-label="Назад">← Назад</button>
+<!-- телефон: вкладки внизу екрана, під великим пальцем; «Назад» — лише на відкритій сторінці (стилі — кінець style.css) -->
+<nav class="nb" id="botNav" aria-label="Розділи">
+  <button type="button" data-nb="back" aria-label="Назад"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span>Назад</span></button>
+  <button type="button" data-nb="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Головна</span></button>
+  <button type="button" data-nb="videos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/></svg><span>Випуски</span></button>
+  <button type="button" data-nb="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Пошук</span></button>
+  <button type="button" data-nb="roster"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg><span>Рестлери</span></button>
+  <button type="button" data-nb="ratings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg><span>Рейтинги</span></button>
+</nav>
 
 <script>
 // правки з режиму адміна (data.js): адреса стала, тож незмінений файл удруге не качається. Свіжість: GitHub Pages дозволяє тримати його 10 хв,
@@ -132,7 +141,7 @@ var lk = ''; try { lk = localStorage.getItem('look'); } catch (e) {} if (lk !== 
 <script src="js/places-data.js?v=8864a9c26a"></script>
 <script src="js/segments-data.js?v=d5e392c894"></script>
 <script src="js/best-data.js?v=bd543c3d78"></script>
-<script src="js/app.js?v=be4b8fd741"></script>
+<script src="js/app.js?v=3fba499798"></script>
 <script src="js/leak.js?v=5b671e815b"></script>
 </body>
 </html>
