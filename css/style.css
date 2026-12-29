@@ -1817,23 +1817,25 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .wp-photo :is(.g-retro, .g-hof, .g-legend) img { animation: none !important; }
 @media (max-width: 600px) { .wp-photo .g-retro { --gw: 60px; } .wp-photo :is(.g-hof, .g-legend) { --gw: 42px; } }
 @media (max-width: 600px) {
-  .wpanel:not(.pt) { --lo: #0b0f18; --lo: color-mix(in srgb, rgb(var(--lk)) 34%, #05070d); --wh: calc(100vh - var(--nbh)); --wh: calc(100svh - var(--nbh)); --ph: clamp(136vw, var(--wh) * .87, 168vw); }
+  .wpanel:not(.pt) { --wh: calc(100vh - var(--nbh)); --wh: calc(100svh - var(--nbh)); --ph: clamp(136vw, var(--wh) * .87, 168vw); }
   .wpanel:not(.pt) .wp { position: relative; --pm: linear-gradient(to top, rgba(0,0,0,0.00) 0.0%, rgba(0,0,0,0.04) 1.6%, rgba(0,0,0,0.16) 3.2%, rgba(0,0,0,0.32) 4.9%, rgba(0,0,0,0.50) 6.5%, rgba(0,0,0,0.68) 8.1%, rgba(0,0,0,0.84) 9.8%, rgba(0,0,0,0.96) 11.4%, rgba(0,0,0,1.00) 13.0%); }   /* --pm — як фото розчиняється знизу */
   .wpanel:not(.pt) :is(.wp-photo, .wp-photo:has(.initials), .wp-nav) { height: var(--wh); }
   .wpanel:not(.pt) .wp-nav { padding-top: calc(var(--wh) * .46); }
   .wpanel:not(.pt) .wp-photo .initials { padding-bottom: 40vw; }
   [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent, #000 34px); mask-image: linear-gradient(to top, transparent, #000 34px); }
-  .wpanel:not(.pt) .wp-photo::after, [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, color-mix(in srgb, var(--lo) 100%, transparent) 8%, color-mix(in srgb, var(--lo) 97%, transparent) 14%, color-mix(in srgb, var(--lo) 90%, transparent) 19%, color-mix(in srgb, var(--lo) 77%, transparent) 24%, color-mix(in srgb, var(--lo) 59%, transparent) 29%, color-mix(in srgb, var(--lo) 39%, transparent) 34%, color-mix(in srgb, var(--lo) 21%, transparent) 39%, color-mix(in srgb, var(--lo) 8%, transparent) 44%, transparent 50%); }   /* довгий перехід без зламів: контур тіла тоне в темному, а не обривається */
+  .wpanel:not(.pt) .wp-photo::after, [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, rgba(var(--sc),1.00) 0%, rgba(var(--sc),0.99) 4%, rgba(var(--sc),0.96) 6%, rgba(var(--sc),0.92) 8%, rgba(var(--sc),0.85) 10%, rgba(var(--sc),0.76) 12%, rgba(var(--sc),0.64) 14%, rgba(var(--sc),0.51) 16%, rgba(var(--sc),0.38) 18%, rgba(var(--sc),0.25) 20%, rgba(var(--sc),0.15) 22%, rgba(var(--sc),0.08) 24%, rgba(var(--sc),0.04) 26%, rgba(var(--sc),0.01) 28%, rgba(var(--sc),0.00) 31%); }   /* тінь: відстань, розмір і прозорість — точно за макетом власника (30.12.2026), більше не затемнювати; колір — темний відтінок фону профілю (--sc нижче) */
+  .wpanel:not(.pt) .wp-photo { --sc: 19,21,27; }
+  .wpanel:not(.pt) .wp-photo:has([style*="#3a3a3a"]) { --sc: 20,16,8; } .wpanel:not(.pt) .wp-photo:has([style*="#e23b3b"]) { --sc: 52,9,14; } .wpanel:not(.pt) .wp-photo:has([style*="#2f6be2"]) { --sc: 9,21,66; } .wpanel:not(.pt) .wp-photo:has([style*="#d9b52b"]) { --sc: 50,24,4; } .wpanel:not(.pt) .wp-photo:has([style*="#8a3be2"]) { --sc: 24,14,66; } .wpanel:not(.pt) .wp-photo:has([style*="#f0b545"]) { --sc: 42,27,5; } .wpanel:not(.pt) .wp-photo:has([style*="bg-star"]) { --sc: 4,34,52; } .wpanel:not(.pt) .wp-photo:has([style*="bg-retro"]) { --sc: 24,20,62; }
   .wpanel:is(.rk-legend, .rk-super, .rk-star):not(.pt) .wp-photo { box-shadow: none; }
   .wpanel:not(.pt) .wp-photo img.fit { --H: calc(var(--ph) * var(--fz)); --W: calc(var(--H) * .75); position: absolute; width: var(--W); height: var(--H); max-width: none; object-fit: cover; object-position: top center;
     left: min(var(--mx) * 100vw, max(100vw - var(--W) + var(--mn) * 100vw, 50vw - var(--W) * var(--cx)));
     top: min(var(--mt), calc(max(var(--wh) * .234, var(--H) * var(--hd) + 10px) - var(--H) * var(--ey)));
     -webkit-mask-image: var(--pm); mask-image: var(--pm); }
-  .wpanel:not(.pt) .wp-photo img:not(.fit) { -webkit-mask-image: var(--pm); mask-image: var(--pm); }
+  /* фото не дістає до низу кадру: тіло продовжує віддзеркалення (під тінню не помітне), тож край не видно; де його нема (Firefox) — фото розчиняється (--pm) */
+  @supports (-webkit-box-reflect: below 0) { .wpanel:not(.pt) .wp-photo img.fit { -webkit-mask-image: none; mask-image: none; -webkit-box-reflect: below -1px; } }
 
   /* ретро (макет власника, 29.12.2026): фон більший і зсунутий — стовп біля краю, W і F по боках від голови; за рестлером рожеве світіння */
   .wpanel:not(.pt) .photo-bg.g-retro { --bh: max(var(--wh) * 1.05, min(var(--wh) * 1.26, 196vw)); --bp: calc(7vw - var(--bh) * .186) calc(var(--bh) * -.039) / auto var(--bh); }
-  .wpanel:not(.pt):has(.g-hof) { --lo: #170852; } .wpanel:not(.pt):has(.g-legend) { --lo: #21160a; }
 
   .wpanel:not(.pt) .wp-over { display: flex; flex-direction: column; align-items: center; gap: 0; grid-area: 1 / 1 / 2 / 2; align-self: end; position: relative; z-index: 1; padding: 0 10px 8px; }
   .wpanel:not(.pt) .w-name { padding: 0 6px; margin: 0; align-self: stretch; }
