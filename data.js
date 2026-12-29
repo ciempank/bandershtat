@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798568418303,
+ "updatedAt": 1798568486690,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6139,16 +6139,15 @@ window.CAT_DATA = {
    "link": "",
    "draft": true,
    "segments": [
-    "WWE World Tag Team Title Match",
-    "Je'Von Evans & Penta (c) vs The 946 (Carmelo Hayes & Cruz Montana) (w/Jaida Parker)",
-    "Singles Match",
-    "Raquel Rodriguez vs Sol Ruca",
-    "Singles Match",
-    "Ethan Page vs Joe Hendry",
-    "Singles Match",
-    "Bayley vs Roxanne Perez (w/Liv Morgan)",
-    "Six Man Tag Team Match",
-    "The Bloodline (Jey Uso, Jimmy Uso & Solo Sikoa) vs The 946 (Bronco Nima, Lucien Price & Royce Keys) (w/Jaida Parker)"
+    "Ось відформатований матчкард:",
+    "### 📝 Ваш Відформатований Матчкард",
+    "1️⃣ \\#JeVonEvans & \\#Penta (c) vs. \\#CarmeloHayes & \\#CruzMontana (w/\\#JaidaParker)",
+    "(WWE World Tag Team Title Match)",
+    "2️⃣ \\#RaquelRodriguez vs. \\#SolRuca",
+    "3️⃣ \\#EthanPage vs. \\#JoeHendry",
+    "4️⃣ \\#Bayley vs. \\#RoxannePerez (w/\\#LivMorgan)",
+    "5️⃣ \\#JeyUso, \\#JimmyUso & \\#SoloSikoa vs. \\#BroncoNima, \\#LucienPrice & \\#RoyceKeys (w/\\#JaidaParker)",
+    "(Six Man Tag Team Match)"
    ],
    "place": "benchmark"
   }
