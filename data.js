@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798568486690,
+ "updatedAt": 1798579108808,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6134,20 +6134,29 @@ window.CAT_DATA = {
   "2026-12-29-o64eqz": {
    "title": "RAW — 28.12.2026",
    "category": "Raw",
-   "date": "2026-12-29",
+   "date": "2026-12-28",
    "poster": "posters/by-date/20261228.webp",
-   "link": "",
-   "draft": true,
+   "link": "https://t.me/c/2154937311/2306",
+   "hosts": "Андрєєв, Нікіфоров",
+   "quality": "1080p · 60fps",
+   "age": "16+",
    "segments": [
-    "Ось відформатований матчкард:",
-    "### 📝 Ваш Відформатований Матчкард",
-    "1️⃣ \\#JeVonEvans & \\#Penta (c) vs. \\#CarmeloHayes & \\#CruzMontana (w/\\#JaidaParker)",
-    "(WWE World Tag Team Title Match)",
-    "2️⃣ \\#RaquelRodriguez vs. \\#SolRuca",
-    "3️⃣ \\#EthanPage vs. \\#JoeHendry",
-    "4️⃣ \\#Bayley vs. \\#RoxannePerez (w/\\#LivMorgan)",
-    "5️⃣ \\#JeyUso, \\#JimmyUso & \\#SoloSikoa vs. \\#BroncoNima, \\#LucienPrice & \\#RoyceKeys (w/\\#JaidaParker)",
-    "(Six Man Tag Team Match)"
+    "00:00:36 — 1️⃣ World Tag Team Title Match: #JeVonEvans & #Penta (c) vs. #CarmeloHayes & #CruzMontana",
+    "00:21:41 — Клубхаус Судного Дня",
+    "00:23:18 — Бекстейдж розмова між Адамом Пірсом і #TheBloodline, до якої приєднується #SethRollins",
+    "00:24:44 — Інтервʼю з #Bayley",
+    "00:25:56 — Інтервʼю з #946",
+    "00:27:02 — 2️⃣ #SolRuca vs. #RaquelRodriguez",
+    "00:32:59 — #JaidaParker і #LolaVice в кабінеті Адама Пірса",
+    "00:34:22 — 3️⃣ #JoeHendry vs. #EthanPage",
+    "00:45:34 — Відео про повернення #ObaFemi",
+    "00:46:12 — Бекстейдж розмова Адама Пірса з #BigCass і #LyraValkyria",
+    "00:48:08 — 4️⃣ #Bayley vs. #RoxannePerez",
+    "00:58:36 — Бекстейдж розмова між #LivMorgan, #RoxannePerez і #RaquelRodriguez",
+    "00:59:04 — Анонси на наступний RAW",
+    "00:59:58 — Інтервʼю з #ReyMysterio, до якого підходять #Penta і #JeVonEvans",
+    "01:01:21 — 5️⃣ Six Man Tag Team Match: #TheBloodline (#JeyUso, #JimmyUso & #SoloSikoa) vs. #946 (#BroncoNima, #LucienPrice & #RoyceKeys)",
+    "01:17:10 — Бійка за лаштунками"
    ],
    "place": "benchmark"
   }
