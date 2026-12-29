@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798520339048,
+ "updatedAt": 1798530191822,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -621,6 +621,29 @@ window.CAT_DATA = {
   "TheShield": {
    "debut": "2012-11-18",
    "name": "The Shield",
+   "photo": ""
+  },
+  "TheBloodline": {
+   "team": [
+    "RomanReigns",
+    "JimmyUso",
+    "JeyUso",
+    "SoloSikoa",
+    "JacobFatu",
+    "TamaTonga",
+    "TongaLoa",
+    [
+     "SamiZayn",
+     "",
+     "2023-01-28"
+    ],
+    [
+     "PaulHeyman",
+     "",
+     "2025-04-21"
+    ]
+   ],
+   "name": "The Bloodline",
    "photo": ""
   }
  },
