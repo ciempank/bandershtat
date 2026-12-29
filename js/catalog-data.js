@@ -222,6 +222,7 @@ const TITLE_FAMILIES = [
 /* Фото за роками: posters/wrestlers/<Ключ>-<рік>.webp. Друге фото за той самий рік — '2025b'; котре стоїть першим, те й береться біля чемпіонства. У профілі — кнопки з роками; біля чемпіонства — найближче до дати перемоги (photoAt в app.js).
    Поле photo рестлера — головне фото; порожнє — головним стає найновіше з цих. */
 const PHOTO_YEARS = {
+  AJLee: [2013, '2013b'],
   Akio: [2005],
   Albert: [2000, 2012],
   AlexaBliss: [2018],
@@ -231,8 +232,10 @@ const PHOTO_YEARS = {
   Batista: [2005],
   Bayley: [2015],
   BeckyLynch: [2015, 2017, 2018, 2023],
+  BigE: [2012],
   BigShow: [2005],
   BraunStrowman: [2016, 2017],
+  BrayWyatt: [2013, 2017, 2019, 2020, 2021, 2022],
   BretHart: [1994, 1995],
   BrockLesnar: [2009, 2012, 2013, 2014],
   BullBuchanan: [1998],
@@ -242,15 +245,16 @@ const PHOTO_YEARS = {
   ChelseaGreen: [2026],
   ChrisBenoit: [2005],
   ChrisJericho: [2002, 2004, 2005],
-  ChristianCage: [2005],
+  ChristianCage: [2005, 2011],
   Chyna: [1998, 2000],
+  ClaudioCastagnoli: [2012, 2017],
   CMPunk: [2007, '2025b', 2025],
   CodyRhodes: [2011],
   DiamondDallasPage: [2001],
-  DolphZiggler: [2014],
+  DolphZiggler: [2009, 2014, 2018],
   DrewMcIntyre: [2013, 2023],
   EddieGuerrero: ['2004b', 2004],
-  Edge: [2005, 2006],
+  Edge: [2005, 2006, '2006b'],
   FinnBalor: [2014, 2026],
   GeneSnitsky: [2005],
   JadeCargill: [2024, 2026],
@@ -264,6 +268,7 @@ const PHOTO_YEARS = {
   KurtAngle: [1999],
   Lita: [2003, 2004],
   LivMorgan: [2024],
+  LukeHarper: [2014],
   Mabel: [2005],
   MarkJindrak: [2005],
   MattCardona: [2011, 2026],
@@ -275,7 +280,7 @@ const PHOTO_YEARS = {
   OrlandoJordan: [2005],
   Paige: [2014, 2015],
   PaulLondon: [2005],
-  RandyOrton: [2005, '2005b'],
+  RandyOrton: [2005, '2005b', 2012, 2014, 2017, 2021],
   ReneDupree: [2005],
   ReyMysterio: [1995, 2003, 2006],
   RheaRipley: [2023],
@@ -302,16 +307,18 @@ const PHOTO_YEARS = {
   TatumPaxley: [2025],
   TheHurricane: [2006],
   TheMiz: [2007, 2010, 2012, 2014, 2015, 2016, '2016b', 2018, 2020, 2022],
-  TheRock: [1998],
+  TheRock: [1998, 1999, 2000, 2012, 2013],
   TripleH: [1998, 2002, 2013, 2014, '2014b'],
   Umaga: [2001],
-  Undertaker: [1998, 2007, 2009],
+  UncleHowdy: [2014],
+  Undertaker: [1995, 1998, 1999, 2001, 2006, 2007, 2008, 2009, '2009b', 2012, 2017, 2024],
   Vader: [1997],
   VelveteenDream: [2018],
+  WadeBarrett: [2012, 2015],
   XPac: [1998],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BookerT: 2005, BraunStrowman: 2016, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, DrewMcIntyre: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2009 };
+const PHOTO_MAIN_YEAR = { Batista: 2010, BigE: 2016, BookerT: 2005, BraunStrowman: 2016, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, DrewMcIntyre: 2022, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2008 };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = {
   'UFC Heavyweight Championship': { BrockLesnar: 2009 },
@@ -1575,7 +1582,7 @@ const WRESTLERS = {
   BigE: {
     name: "Big E",
     brand: "Зірка",
-    photo: "https://www.wwe.com/f/styles/talent_champion_lg/public/2025/08/big_profile.png",
+    photo: "posters/wrestlers/BigE.webp",
     born: "1986-03-01",
     height: 180,
     weight: 130,
