@@ -2139,7 +2139,7 @@ document.addEventListener('click', e => {
     setTimeout(() => { if (nw.parentNode === box && old.parentNode === box) old.remove(); const f = nw.nextElementSibling; if (f) f.remove(); }, 3000); };
   const im = new Image(); im.referrerPolicy = 'no-referrer'; im.onload = im.onerror = put; im.src = src;
 });
-/* Слайд-шоу на телефоні (прохання власника, 28.12.2026): фото міняються самі — нове м'яко проступає поверх старого, упоперек проходить світло.
+/* Слайд-шоу в профілі, телефон і ПК (прохання власника, 28–29.12.2026): фото міняються самі — нове м'яко проступає поверх старого, упоперек проходить світло.
    Стоїть, поки палець на фото, фото не видно чи сторінку згорнуто; свайп і стрілки — як були, відлік після них починається знову. «Зменшити рух» у телефоні — без слайд-шоу */
 const SHOW_MS = 6500; let wAuto = false, showT = 0, showHold = false;
 function photoShow(wp, wait = SHOW_MS) {
@@ -2147,7 +2147,7 @@ function photoShow(wp, wait = SHOW_MS) {
   showT = setTimeout(async () => {
     if (!wp.isConnected) return;
     const box = wp.querySelector('.wp-photo'), q = box.getBoundingClientRect();
-    if (innerWidth > 600 || document.hidden || showHold || !q.height || q.bottom < q.height * .35 || !box.contains(document.elementFromPoint(q.left + q.width / 2, Math.max(q.top, 0) + 70))) return photoShow(wp, 900);
+    if (document.hidden || showHold || !q.height || q.bottom < q.height * .35 || !wp.contains(document.elementFromPoint(q.left + q.width / 2, Math.max(q.top, 0) + 70))) return photoShow(wp, 900);
     const i = L.findIndex(x => x.getAttribute('aria-pressed') === 'true'), b = L[(i + 1) % L.length], im = new Image(); im.referrerPolicy = 'no-referrer'; im.src = b.dataset.wphoto;
     try { await im.decode(); } catch (e) { if (navigator.onLine !== false) b.remove(); return photoShow(wp, 300); }   // бите фото пропускаємо
     if (!wp.isConnected || showHold || L[i].getAttribute('aria-pressed') !== 'true') return photoShow(wp, 900);
