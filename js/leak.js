@@ -5,7 +5,10 @@
   // [колір світла r,g,b, бік: l — зліва, r — справа, b — з обох]
   const T = { home: ['178,16,18', 'l'], Raw: ['226,26,22', 'l'], SmackDown: ['44,146,240', 'r'], 'Безкоштовно': ['26,168,88', 'r'], PLE: ['136,52,236', 'b'], NXT: ['236,158,16', 'l'],
     AEW: ['158,164,176', 'r'], 'Класика': ['222,98,18', 'l'], legend: ['236,168,44', 'l'], hof: ['128,48,214', 'l'], super: ['92,190,230', 'l'], star: ['150,164,186', 'l'], 'Спецвипуски': ['230,92,36', 'b'], 'Lucha Underground': ['214,34,84', 'r'], roster: ['168,14,20', 'r'], ratings: ['190,20,18', 'l'] };
-  document.body.insertAdjacentHTML('beforeend', '<div class="lk-fx" aria-hidden="true"><div class="lk-side lk-sl"><u></u></div><div class="lk-side lk-sr"><u></u></div><div class="lk-film"></div><div class="lk-burn"><u></u></div></div>');
+  document.body.insertAdjacentHTML('beforeend', '<div class="lk-fx" aria-hidden="true"><div class="lk-side lk-sl"><u></u></div><div class="lk-side lk-sr"><u></u></div><div class="lk-film"></div><div class="lk-burn"><u></u></div></div><div class="lk-top" aria-hidden="true"></div>');
+  // телефон: верхня смуга — поверх стрічки, картки заходять під неї, а поки гортаєш, жар під нею розгоряється. ПК — смуга на фоні, за картками
+  const burn = $q('.lk-burn'), topL = $q('.lk-top'), place = () => (lite.matches ? topL : $q('.lk-fx')).append(burn); place(); lite.addEventListener('change', place);
+  let hotT = 0; document.addEventListener('scroll', e => { if (!lite.matches || e.target !== document && e.target !== detail) return; topL.classList.toggle('over', e.target === detail && detail.scrollTop > 120); if (!hotT) topL.classList.add('hot'); clearTimeout(hotT); hotT = setTimeout(() => { hotT = 0; topL.classList.remove('hot'); }, 160); }, { passive: true, capture: true });
   const byBrand = b => T[b] ? b : /легенд/i.test(b || '') ? 'legend' : /суперзірка/i.test(b || '') ? 'super' : /зірка/i.test(b || '') ? 'star' : /зала слави/i.test(b || '') ? 'hof' : null;
   function page() {   // що видно у списку під відкритою карткою
     if (tab === 'videos') return T[activeCat] ? activeCat : 'home';

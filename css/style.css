@@ -1533,7 +1533,7 @@ html[data-look="leak"] .detail:not(.full) { background: rgba(0,0,0,.66); }
 [data-look="leak"] .detail.open .panel:not(.still) { animation: lkExpose .5s ease-out; }
 /* сторінка рестлера: крізь неї видно те саме живе світло */
 html[data-look="leak"] .detail.full { background: var(--g0); }
-@supports selector(:has(a)) { html[data-look="leak"] .detail.full { background: none; } html[data-look="leak"] body:has(> .detail.full.open) > :not(.topbar, .detail, .lk-fx, .lk-sweep, .back-fab, .nb, .splash) { visibility: hidden; } }
+@supports selector(:has(a)) { html[data-look="leak"] .detail.full { background: none; } html[data-look="leak"] body:has(> .detail.full.open) > :not(.topbar, .detail, .lk-fx, .lk-top, .lk-sweep, .back-fab, .nb, .splash) { visibility: hidden; } }
 @media (max-width: 600px) { html[data-look="leak"] body:has(> .detail.full.open) > .topbar:not(.searching) { visibility: hidden; } }
 [data-look="leak"] .pt .w-name { text-shadow: none; } [data-look="leak"] .pt-y b { text-shadow: 0 0 34px rgba(var(--lk),.9); }
 
@@ -1588,6 +1588,17 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
   .detail:not(.full), html[data-look="leak"] .detail:not(.full) { background: var(--g0); backdrop-filter: none; -webkit-backdrop-filter: none; }   /* суцільний фон: список під сторінкою не просвічує */
   [data-look="leak"] .topbar::before { background: rgba(var(--gr),.96); } [data-look="leak"] :is(.badge, .detail) { backdrop-filter: none; -webkit-backdrop-filter: none; }
   [data-look="leak"] .topbar::before { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+/* Телефон: верхня смуга засвітки — поверх стрічки, картки «згоряють» під нею (прохання власника, 29.12.2026). Під шапкою (40) і відкритою сторінкою (50); над «Шляхом» (.detail.full) — лише коли його прогорнули (.over), щоб не лежала на кнопках угорі. Рухаються лише transform і opacity */
+.lk-top { display: none; }
+@media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
+  [data-look="leak"] .lk-top { display: block; position: fixed; inset: 0 0 auto; height: 110px; z-index: 39; overflow: hidden; pointer-events: none; }
+  [data-look="leak"] .lk-top .lk-burn { height: 32px; z-index: 1; }
+  .lk-top::before, .lk-top::after { content: ''; position: absolute; inset: 0; }
+  .lk-top::before { background: linear-gradient(rgba(var(--lk),.5) 14px, rgba(var(--lk),.24) 34px, rgba(var(--lk),.08) 54px, rgba(var(--lk),0) 76px); }
+  .lk-top::after { background: linear-gradient(rgba(255,196,130,.5) 16px, rgba(255,170,100,.2) 34px, rgba(var(--lk),.2) 52px, rgba(var(--lk),.07) 78px, rgba(var(--lk),0) 106px); opacity: 0; transition: opacity .8s ease-out; will-change: opacity; }
+  body:has(> .detail.full.open) > .lk-top.over { z-index: 51; }
+  .lk-top.hot::after { opacity: 1; transition-duration: .2s; }
 }
 @keyframes lkDustS { 0% { transform: none; } 25% { transform: translate(60px, -45px); } 50% { transform: translate(-50px, 70px) scaleX(-1); } 75% { transform: translate(35px, 50px) scaleY(-1); } }
 @keyframes lkLeakS { from { transform: translateX(-9vw) scaleX(.94); } to { transform: translateX(13vw) scaleX(1.12); } }
