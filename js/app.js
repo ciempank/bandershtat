@@ -3509,7 +3509,7 @@ function openWrestler(p) {
       <div class="body">${info}${appsHTML}</div>
     </div>`;
   showOverlay(); photoShow(detail.querySelector('.wp'));
-  if (w) { fillStats(WKEY[p.low]); fillRivals(WKEY[p.low]); }
+  if (w) { fillStats(WKEY[p.low]); fillRivals(WKEY[p.low]); fillDefenses(); }
 }
 
 
@@ -3587,15 +3587,32 @@ const pDays = n => plural(n, 'день', 'дні', 'днів');
 function thAge(born, d) { let y = +d.slice(0, 4) - +born.slice(0, 4); let last = born.slice(5) > d.slice(5) ? --y : y; const b = `${+born.slice(0, 4) + last}${born.slice(4)}`; return [y, thDays(b, d)]; }
 function titleReigns(t) {
   const rows = typeof TITLE_HISTORY === 'object' && TITLE_HISTORY[t]; if (!rows) return null;
-  const n = {}, out = []; let no = 0;
+  const n = {}, out = [], same = {}; let no = 0;
   rows.forEach((x, i) => {
     const next = rows[i + 1], end = next ? next[0] : isoDay(today);
     if (!Array.isArray(x[1])) { out.push({ d: x[0], gap: x[1] === 2 ? 'wwe' : x[1] ? 'end' : 'vac', days: next ? thDays(x[0], end) : null, open: !next }); return; }
     const who = x[1].map(nm => { const [k, b] = TITLE_PEOPLE[nm] || ['', '']; const id = k || nm; n[id] = (n[id] || 0) + 1;
       return { nm, k, id, born: (k && WRESTLERS[k] && WRESTLERS[k].born) || b, n: n[id] }; });
-    out.push({ d: x[0], ev: x[2] || '', who, no: ++no, days: thDays(x[0], end), to: end, now: !next });
+    same[x[0]] = (same[x[0]] ?? -1) + 1;
+    out.push({ d: x[0], i: same[x[0]], ev: x[2] || '', who, no: ++no, days: thDays(x[0], end), to: end, now: !next });
   });
   return out;
+}
+/* Захисти за кожне чемпіонство (29.12.2026): js/defenses-data.js — титул → день перемоги → число, генерує tools/titles/defenses.py (notes).
+   Вантажиться лише на сторінці титулу й у профілі, число дописується біля днів (.th-df). Не знаємо — не пишемо нічого, а не «0». */
+const DEFENSES_V = '8ea145ac';
+let defWait = null;
+const loadDefenses = () => window.TITLE_DEFENSES ? Promise.resolve() : defWait ||= new Promise((ok, no) => {
+  const s = document.createElement('script'); s.src = 'js/defenses-data.js?v=' + DEFENSES_V; s.onload = ok; s.onerror = no; document.head.append(s);
+}).catch(() => { defWait = null; throw new Error('defenses'); });
+const DEF_HINT = 'Захисти — на ТБ, PLE і PPV, без house shows. Де даних бракує, число не показуємо.';
+function defCount(t, d, i) { const x = ((window.TITLE_DEFENSES || {})[t] || {})[d], n = Array.isArray(x) ? x[i] : i ? null : x; return n >= 0 && n != null ? n : null; }
+const defText = n => n == null ? '' : `<i> · </i><span class="nw">${n ? `${n} ${plural(n, 'захист', 'захисти', 'захистів')}` : 'без захистів'}</span>`;
+const defSpan = (t, r) => `<span class="th-df" title="${DEF_HINT}" data-t="${esc(t)}" data-d="${r.d}" data-i="${r.i}">${defText(defCount(t, r.d, r.i))}</span>`;
+function fillDefenses() {
+  if (!detail.querySelector('.th-df')) return;
+  loadDefenses().then(() => { let any = false; detail.querySelectorAll('.th-df').forEach(x => { x.innerHTML = defText(defCount(x.dataset.t, x.dataset.d, +x.dataset.i)); any ||= !!x.innerHTML; });
+    detail.querySelectorAll('.th-dh').forEach(x => { x.hidden = !any; }); }).catch(() => {});
 }
 /* Зміна титулу → випуск у каталозі: та сама дата, те саме шоу (два шоу в один день не плутаються) бажано — новий чемпіон є в карді */
 const TITLE_ORG = t => /^NXT/.test(t) ? 'NXT' : /^AEW/.test(t) ? 'AEW' : /^TNA/.test(t) ? 'TNA' : 'WWE';
@@ -3636,7 +3653,7 @@ function titleHistoryHTML(t) {
     const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
     return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${r.no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm, w0.k && photoAt(w0.k, r.d))}</div>
       <div class="th-b"><div class="nm">${names(r)}</div><small>${hasOld ? `<span class="th-ob">${beltIcon(t, r.d, r.who.map(w => w.id))}</span>` : ''}${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
-      <div class="th-d"><span><b>${dn(r)}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`;
+      <div class="th-d"><span><b>${dn(r)}${defSpan(t, r)}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`;
   };
   const list = all.slice().reverse();
   return `<div class="stats th-stats">
@@ -3645,7 +3662,7 @@ function titleHistoryHTML(t) {
       ${young ? st(fem ? 'Наймолодша' : 'Наймолодший', ageS(young), thName(young.w) + ' · ' + young.r.d.slice(0, 4)) : ''}
       ${old ? st(fem ? 'Найстарша' : 'Найстарший', ageS(old), thName(old.w) + ' · ' + old.r.d.slice(0, 4)) : ''}
     </div>
-    <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. ${young ? 'Вік — на день перемоги.' : ''}</div>
+    <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. ${young ? 'Вік — на день перемоги.' : ''}<span class="th-dh" hidden> ${DEF_HINT}</span></div>
     <ul class="th">${list.slice(0, TH_SHOWN).map(row).join('')}</ul>
     ${list.length > TH_SHOWN ? `<details class="more-l"><summary>Показати всю історію (ще ${list.length - TH_SHOWN})</summary><ul class="th">${list.slice(TH_SHOWN).map(row).join('')}</ul></details>` : ''}`;
 }
@@ -3658,9 +3675,9 @@ function reignsHTML(k) {
   const row = ([t, r], i) => { const mates = r.who.filter(w => w.id !== k);
     return `<li class="${r.now ? 'th-now' : ''}"${i ? ' inert' : ''}>${beltImg(t, 'th-bg', beltFile(t, beltAt(t, r.d, [k])))}<span class="th-belt">${beltIcon(t, r.d, [k])}</span><div class="th-b"><div class="nm"><a class="name" href="#t-${encodeURIComponent(t)}">${esc(t)}</a></div>
       <small>${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${mates.length ? ` · разом з ${mates.map(thName).join(', ')}` : ''}</small></div>
-      <div class="th-d"><span><b>${r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби'}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`; };
+      <div class="th-d"><span><b>${r.days ? `${r.days.toLocaleString('uk-UA')} ${pDays(r.days)}` : 'менше доби'}${defSpan(t, r)}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`; };
   // згорнуто: перша плашка повністю (посилання в ній працюють) і верх другої; натиск на них чи на кнопку відкриває весь список. Один титул — без кнопки
-  return `<div class="d-h">Коли ${FEMALE.has(k) ? 'виграла' : 'виграв'} титули · ${L.length}</div>${L.length < 2 ? `<ul class="th">${L.map(row).join('')}</ul>` : `<div class="rg" data-rg><ul class="th" id="rgList">${L.map(row).join('')}</ul>
+  return `<div class="d-h">Коли ${FEMALE.has(k) ? 'виграла' : 'виграв'} титули · ${L.length}</div><div class="d-hint th-dh" hidden>${DEF_HINT}</div>${L.length < 2 ? `<ul class="th">${L.map(row).join('')}</ul>` : `<div class="rg" data-rg><ul class="th" id="rgList">${L.map(row).join('')}</ul>
     <button type="button" class="rg-b" aria-expanded="false" aria-controls="rgList">Показати всі · ${L.length}</button></div>`}`;
 }
 
@@ -3920,6 +3937,7 @@ function openTitle(t) {
         ${otherTitlesHTML(t)}
       </div>
     </div>`;
+  fillDefenses();
   showOverlay();
 }
 
