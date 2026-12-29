@@ -4,7 +4,7 @@
 const SITE = {
   name: 'WWE Looks',                                   // назва в шапці
   subtitle: 'WWE українською · каталог випусків',      // рядок під назвою
-  logo: 'https://raw.githubusercontent.com/ciempank/bandershtat/main/posters/wwelookslogo.png',             // логотип (пряме посилання)
+  logo: 'posters/wwelookslogo.webp',             // логотип (пряме посилання)
   channel: 'https://t.me/CCOLooksBot',                 // кнопка «Підписка»
   news: 'https://t.me/TheWWELooks',                    // кнопка «Канал»
   donate: 'https://monobase.com.ua/@wwelooks/donate',  // кнопка «Задонатити»
@@ -108,7 +108,13 @@ const CAT = (() => {
 const tgPost = l => ((String(l || '').match(/\/(\d+)\/?$/) || [])[1] || '');
 // пост = канал + номер: однакові номери в різних каналах (приватний і FreeWWELooks) — різні пости
 const tgKey = l => (String(l || '').match(/t\.me\/(?:c\/)?([^/?#]+)\/(\d+)\/?$/) || []).slice(1).join('/');
-const sameShow = (a, b) => (a.link && tgKey(a.link) && tgKey(a.link) === tgKey(b.link)) || (a.category === b.category && a.date === b.date && a.date);
+// те саме шоу — той самий пост або та сама категорія й дата. showFinder(list) → x => перший такий випуск у list (через Map: порівнювати кожен з кожним на телефоні — третина секунди)
+function showFinder(list) {
+  const at = new Map(), put = (k, i) => { if (!at.has(k)) at.set(k, i); };
+  const keys = v => { const p = tgKey(v.link); return [p && 'p|' + p, v.date && `d|${v.category}|${v.date}`].filter(Boolean); };
+  list.forEach((v, i) => keys(v).forEach(k => put(k, i)));
+  return x => { const n = keys(x).map(k => at.get(k)).filter(i => i !== undefined); return n.length ? list[Math.min(...n)] : undefined; };
+}
 // автообкладинка: posters/t/<номер поста>.webp (якщо файлу нема — показується кольорова заглушка)
 const POSTER_AUTO_DIR = 'posters/t/';
 // PPV AEW — за назвою (правка з адмінки замінює випуск цілком, тож поле ppv з імпорту може зникнути). Grand Slam — ТВ-спецвипуск, не PPV.
@@ -118,9 +124,9 @@ const autoPoster = x => /\/c\/2154937311\//.test(x.link || '') ? POSTER_AUTO_DIR
   : /\/c\/3010870480\//.test(x.link || '') ? 'posters/aew/' + tgPost(x.link) + '.webp' : '';                   // AEW «Елітняк»: posters/aew/<номер поста>.webp
 (function mergeImported(list) {
   if (!Array.isArray(list)) return;
-  const own = VIDEOS.slice();
+  const same = showFinder(VIDEOS.slice());
   for (const x of list) {
-    const o = own.find(v => sameShow(v, x));
+    const o = same(x);
     if (o) { if (!o.extraLinks && x.extraLinks) o.extraLinks = x.extraLinks; if (!o.dur && x.dur) o.dur = x.dur; if (!o.thumb) o.thumb = x.thumb;
       if (!o.poster) o.poster = autoPoster(x); continue; }
     if (!x.poster) x.poster = autoPoster(x);
@@ -162,9 +168,10 @@ const BUILTIN_W = {};   // як було до правок — щоб у пра�
   // чернетка (draft) — випуск, який ще не виклали: бачать лише адміни; глядачам її немає ніде (списки, профілі, рейтинги, пошук)
   if (!(adminCfg() || {}).token) for (let i = VIDEOS.length - 1; i >= 0; i--) if (VIDEOS[i].draft) VIDEOS.splice(i, 1);
   // випуск, доданий вручну через адмінку, важливіший за автоматично перенесений
-  for (let i = VIDEOS.length - 1; i >= 0; i--) { const x = VIDEOS[i];
-    if (x._imp && VIDEOS.some(v => !v._imp && v !== x && sameShow(v, x))) {
-      const o = VIDEOS.find(v => !v._imp && sameShow(v, x)); if (!o.extraLinks && x.extraLinks) o.extraLinks = x.extraLinks; if (!o.dur && x.dur) o.dur = x.dur;
+  const same = showFinder(VIDEOS.filter(v => !v._imp));
+  for (let i = VIDEOS.length - 1; i >= 0; i--) { const x = VIDEOS[i], o = x._imp && same(x);
+    if (o) {
+      if (!o.extraLinks && x.extraLinks) o.extraLinks = x.extraLinks; if (!o.dur && x.dur) o.dur = x.dur;
       VIDEOS.splice(i, 1); } }
 })(CAT);
 
@@ -1918,18 +1925,18 @@ function openShow(s) {
 }
 
 /* ---------- Вкладка «Головна» ---------- */
-/* Фони плиток: свої картинки клади в posters/ з такими назвами (brand-raw.webp …).
+/* Фони плиток: свої картинки клади в posters/ з такими назвами (brand-raw.webp …), далі — python tools/light_images.py (notes): сайт бере легкі копії з posters/site/tiles/.
    Поки картинки немає — показується кольоровий градієнт. Затемнення знизу — щоб текст читався. */
 const HOME_BRANDS = [
-  { c: 'Raw', bg: 'linear-gradient(135deg,#b3121b,#4a0508)', sub: 'щовівторка', img: 'posters/brand-raw.webp' },
-  { c: 'SmackDown', bg: 'linear-gradient(135deg,#1747c9,#0a1a4d)', sub: 'щосуботи', img: 'posters/brand-smackdown.webp' },
-  { c: 'AEW', bg: 'linear-gradient(135deg,#2a2a2a,#000)', sub: 'All Elite Wrestling', img: 'posters/brand-aew.webp' },
-  { c: 'Класика', label: 'Класика', bg: 'linear-gradient(135deg,#8a5a2b,#2a1808)', sub: 'шоу до 2010 року', img: 'posters/brand-classic.webp' },
-  { c: 'PLE', label: 'PLE / Супершоу', bg: 'linear-gradient(135deg,#7a2bd1,#250b45)', sub: 'преміальні шоу', wide: true, img: 'posters/brand-ple.webp' },
-  { c: 'Безкоштовно', label: '🆓 Безкоштовно', bg: 'linear-gradient(135deg,#1f9d5c,#0a3320)', sub: 'відкритий доступ для всіх', wide: true, img: 'posters/brand-free.webp' },
-  { c: 'Спецвипуски', label: '🎞 Спецвипуски', bg: 'linear-gradient(135deg,#c2410c,#3b1204)', sub: 'документалки, найкраще', third: true, img: 'posters/brand-special.webp' },
-  { c: 'Lucha Underground', label: 'Lucha Underground', bg: 'linear-gradient(135deg,#9a1c1c,#1a0505)', sub: 'перший сезон', third: true, img: 'posters/brand-lucha.webp' },
-  { c: 'NXT', bg: 'linear-gradient(135deg,#c9a227,#3d3206)', sub: 'нове покоління', third: true, img: 'posters/brand-nxt.webp' },
+  { c: 'Raw', bg: 'linear-gradient(135deg,#b3121b,#4a0508)', sub: 'щовівторка', img: 'posters/site/tiles/brand-raw.webp' },
+  { c: 'SmackDown', bg: 'linear-gradient(135deg,#1747c9,#0a1a4d)', sub: 'щосуботи', img: 'posters/site/tiles/brand-smackdown.webp' },
+  { c: 'AEW', bg: 'linear-gradient(135deg,#2a2a2a,#000)', sub: 'All Elite Wrestling', img: 'posters/site/tiles/brand-aew.webp' },
+  { c: 'Класика', label: 'Класика', bg: 'linear-gradient(135deg,#8a5a2b,#2a1808)', sub: 'шоу до 2010 року', img: 'posters/site/tiles/brand-classic.webp' },
+  { c: 'PLE', label: 'PLE / Супершоу', bg: 'linear-gradient(135deg,#7a2bd1,#250b45)', sub: 'преміальні шоу', wide: true, img: 'posters/site/tiles/brand-ple.webp' },
+  { c: 'Безкоштовно', label: '🆓 Безкоштовно', bg: 'linear-gradient(135deg,#1f9d5c,#0a3320)', sub: 'відкритий доступ для всіх', wide: true, img: 'posters/site/tiles/brand-free.webp' },
+  { c: 'Спецвипуски', label: '🎞 Спецвипуски', bg: 'linear-gradient(135deg,#c2410c,#3b1204)', sub: 'документалки, найкраще', third: true, img: 'posters/site/tiles/brand-special.webp' },
+  { c: 'Lucha Underground', label: 'Lucha Underground', bg: 'linear-gradient(135deg,#9a1c1c,#1a0505)', sub: 'перший сезон', third: true, img: 'posters/site/tiles/brand-lucha.webp' },
+  { c: 'NXT', bg: 'linear-gradient(135deg,#c9a227,#3d3206)', sub: 'нове покоління', third: true, img: 'posters/site/tiles/brand-nxt.webp' },
 ];
 /* «З чого почати» — для новачка: зникає, щойно людина щось почала чи переглянула */
 const START_PATHS = ['RomanReigns', 'CodyRhodes'];
@@ -2404,6 +2411,17 @@ function renderAdv() {
     ${advSearchHTML('p', 'Пошук: Чикаго, Техас, Канада…')}
     ${n ? '<button class="tool reset" data-reset>Скинути фільтри</button>' : ''}`;
 }
+/* Список рестлерів — частинами: перші R_STEP карток, решта — коли до кінця лишилось пару екранів. Усі одразу — понад 800 карток, телефон гортає ривками.
+   Ті самі фільтри й порядок — показане лишається (повернення з профілю не збиває місце) */
+const R_STEP = 60;
+let rRest = [], rShown = 0, rSig = '';
+const rIO = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) rosterMore(); }, { rootMargin: '1600px 0px' });
+function rosterMore(n = R_STEP) {
+  const box = document.querySelector('#rosterGrid .roster'), end = $('rosterEnd'); if (!box || !end) return;
+  const part = rRest.splice(0, n); rShown += part.length;
+  box.insertAdjacentHTML('beforeend', part.map(x => x()).join(''));
+  rIO.unobserve(end); if (rRest.length) rIO.observe(end); else end.remove();      // знову observe — щоб спрацювало, навіть коли кінець і далі видно
+}
 function renderRoster() {
   chipsRow($('rFilters'), ROSTER_CATS.map(c =>
     `<button class="chip ${c === rCat ? 'active' : ''}" data-rcat="${esc(c)}">${esc(c)}</button>`));
@@ -2446,7 +2464,8 @@ function renderRoster() {
   ];
   $('rActive').innerHTML = pills.length ? pills.join(' ') + ` <span class="found">Знайдено: <b>${list.length}</b></span>` : '';
   $('rActive').classList.toggle('show', pills.length > 0);
-  $('rosterGrid').innerHTML = list.length ? `<div class="roster">${list.map(({ p, name }) => {
+  const sig = JSON.stringify([rCat, rSort, q, [...rTitles], [...rPlaces], [...rStatus]]), keep = sig === rSig ? rShown : 0; rSig = sig; rShown = 0;
+  rRest = list.map(({ p, name }) => () => {
     const w = WRESTLERS[WKEY[p.low]];
     const c = countApps(p);
     const ts = srt[0] === 'titles' ? srt[2](w, p) : 0, tAll = ts ? titleSum(w) : 0;
@@ -2459,7 +2478,10 @@ function renderRoster() {
       <div class="title">${esc(name)}</div>
       <div class="meta">${esc(meta)}</div>
     </a>`;
-  }).join('')}</div>` : '<div class="empty" style="display:block">Нікого не знайдено 🤷<br><small>Спробуй прибрати якийсь фільтр</small></div>';
+  });
+  rIO.disconnect();
+  $('rosterGrid').innerHTML = list.length ? '<div class="roster"></div><i id="rosterEnd" style="display:block;height:1px"></i>' : '<div class="empty" style="display:block">Нікого не знайдено 🤷<br><small>Спробуй прибрати якийсь фільтр</small></div>';
+  rosterMore(Math.max(R_STEP, keep));
 }
 $('rFilters').addEventListener('click', e => {
   const b = e.target.closest('[data-rcat]'); if (!b) return;
@@ -4522,7 +4544,7 @@ function openImport() {
 
 /* ---------- Режим адміна: редагування прямо в застосунку ----------
    Ключ GitHub (fine-grained token, тільки цей репозиторій, Contents: Read and write) зберігається
-   лише на пристрої адміна. Кожне збереження — коміт у data.js; глядачі бачать зміни за 1–2 хв. */
+   лише на пристрої адміна. Кожне збереження — коміт у data.js; глядачі бачать зміни за кілька хвилин (до 10). */
 function adminCfg() { try { return JSON.parse(localStorage.getItem(ADMIN_LS) || 'null'); } catch (e) { return null; } }
 const isAdmin = () => !!(adminCfg() || {}).token;
 const b64enc = str => btoa(unescape(encodeURIComponent(str)));
@@ -4552,7 +4574,7 @@ async function runSave(btn, msgEl, mutate, message, goHash) {
   admMsg(msgEl, 'wait', 'Записую зміни в GitHub…');
   try {
     await saveCat(mutate, message);
-    admMsg(msgEl, 'ok', '✅ Збережено! У тебе вже видно, у глядачів оновиться за 1–2 хвилини.');
+    admMsg(msgEl, 'ok', '✅ Збережено! У тебе вже видно, у глядачів оновиться за кілька хвилин (до 10).');
     setTimeout(() => { if (goHash) location.hash = goHash; location.reload(); }, 900);
   } catch (e) { admMsg(msgEl, 'err', '❌ ' + esc(e.message || String(e))); btn.disabled = false; btn.textContent = t; }
 }

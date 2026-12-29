@@ -23,7 +23,8 @@
 <meta property="og:image:alt" content="Логотип WWE Looks">
 <meta name="twitter:card" content="summary_large_image">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="css/style.css?v=202612290759">
+<link rel="preload" as="image" href="posters/wwelookslogo.webp">
+<link rel="stylesheet" href="css/style.css?v=7d18f8ce7f">
 <script>/* «Засвітка» — до першого кадру; вимикається кнопкою внизу сторінки (js/leak.js) */
 var lk = ''; try { lk = localStorage.getItem('look'); } catch (e) {} if (lk !== 'off') document.documentElement.dataset.look = 'leak';</script>
 </head>
@@ -32,7 +33,7 @@ var lk = ''; try { lk = localStorage.getItem('look'); } catch (e) {} if (lk !== 
 <header class="topbar" id="topbar">
   <div class="tb-in">
     <a class="tb-logo" href="#" id="homeLink" title="На головну">
-      <img id="siteLogo" alt=""><span id="siteTitle"></span>
+      <img id="siteLogo" alt="" width="800" height="408"><span id="siteTitle"></span>
     </a>
     <label class="tb-search" id="searchBox">
       <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -114,19 +115,24 @@ var lk = ''; try { lk = localStorage.getItem('look'); } catch (e) {} if (lk !== 
 <button class="back-fab" id="backFab" hidden aria-label="Назад">← Назад</button>
 
 <script>
-// правки з режиму адміна лежать у data.js поруч з index.html; підвантажуємо його в обхід кешу
-try { document.write('<script src="data.js?v=' + Math.floor(Date.now() / 20000) + '"><\/script>'); } catch (e) {}
-// усі випуски, перенесені з каналу (videos.js), — кеш на годину
-try { document.write('<script src="videos.js?v=' + Math.floor(Date.now() / 3600000) + '"><\/script>'); } catch (e) {}
+// правки з режиму адміна (data.js): адреса стала, тож незмінений файл удруге не качається. Свіжість: GitHub Pages дозволяє тримати його 10 хв,
+// а після відкриття сайт сам звіряє копію з сервером (відповідь «не змінилось» — без самого файлу). На пристрої адміна — завжди в обхід кешу
+(function () {
+  var adm = false; try { adm = !!(JSON.parse(localStorage.getItem('catAdmin') || 'null') || {}).token; } catch (e) {}
+  try { document.write('<script src="data.js' + (adm ? '?v=' + Date.now() : '') + '"><\/script>'); } catch (e) {}
+  if (!adm && /^http/.test(location.protocol) && window.fetch) addEventListener('load', function () { setTimeout(function () { fetch('data.js', { cache: 'no-cache' }).then(function (r) { return r.text(); }).catch(function () {}); }, 4000); });
+})();
 </script>
-<script src="js/catalog-data.js?v=202612290759"></script>
-<script src="js/young-data.js?v=202612290759"></script>
-<script src="js/photo-tops.js?v=202612290759"></script>
-<script src="js/title-history.js?v=202612290759"></script>
-<script src="js/places-data.js?v=202612290759"></script>
-<script src="js/segments-data.js?v=202612290759"></script>
-<script src="js/best-data.js?v=202612290759"></script>
-<script src="js/app.js?v=202612290759"></script>
-<script src="js/leak.js?v=202612290759"></script>
+<!-- усі випуски, перенесені з каналу; версію міняє tools/bump.py, коли змінився файл -->
+<script src="videos.js?v=4e05c07962"></script>
+<script src="js/catalog-data.js?v=e96f782d44"></script>
+<script src="js/young-data.js?v=2e411cab2b"></script>
+<script src="js/photo-tops.js?v=6e56b44e88"></script>
+<script src="js/title-history.js?v=75b257822d"></script>
+<script src="js/places-data.js?v=8864a9c26a"></script>
+<script src="js/segments-data.js?v=d5e392c894"></script>
+<script src="js/best-data.js?v=bd543c3d78"></script>
+<script src="js/app.js?v=be4b8fd741"></script>
+<script src="js/leak.js?v=5b671e815b"></script>
 </body>
 </html>
