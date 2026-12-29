@@ -329,10 +329,13 @@ const TITLE_PHOTO = {
   "Women's World Championship": { RheaRipley: 2023, StephanieVaquer: 2026 },
   'Intercontinental Championship': { DolphZiggler: 2014 },
   'WWE Tag Team Championship': { SoloSikoa: 2026 },
+  'Universal Championship': { BrayWyatt: 2020 },
   'NXT Championship': { CarmeloHayes: 2023, SamiZayn: 2015 },
   'Divas Championship': { Paige: 2014 },
   "NXT Women's Championship": { MercedesMone: 2015 },
 };
+/* Фото на конкретну дату (титул чи матч), коли найближче за часом не пасує: ключ → { дата: рік з PHOTO_YEARS }. Bray Wyatt виграв титул 31.10.2019 як Fiend */
+const DATE_PHOTO = { BrayWyatt: { '2019-10-31': 2020 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
 /* Статуси, що лишились в адмінці (data.js) зі старим змістом «Легенди» (27.12.2026): [було, стало]. Діє, поки в адмінці те саме значення */
 const BRAND_SWAP = { Asuka: ['Легенда', ''], Carlito: ['Легенда, Вільний агент', 'Зірка, Вільний агент'],

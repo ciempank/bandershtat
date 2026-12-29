@@ -2275,6 +2275,7 @@ function photosOf(k) {
 }
 /* Фото, найближче до дати (коли виграно титул); однаково близькі — раніше */
 function photoAt(k, d) {
+  const own = (DATE_PHOTO[k] || {})[String(d).slice(0, 10)]; if (own) return yearPhoto(k, own);
   const L = photosOf(k); if (L.length < 2 || !d) return (WRESTLERS[k] || {}).photo || '';
   const far = x => Math.abs(new Date(x.d) - new Date(d));
   return L.reduce((a, b) => far(b) < far(a) ? b : a).src;
