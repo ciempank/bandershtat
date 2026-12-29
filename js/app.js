@@ -309,6 +309,7 @@ const TEAMS = {
 };
 /* Профіль команди, створений в адмінці (фото, дебют, бренд), — не рестлер: забираємо його з WRESTLERS, щоб не потрапляв у ростер, рейтинги й порівняння */
 const TEAM_INFO = {};
+for (const k in WRESTLERS) { const m = WRESTLERS[k].team; if (Array.isArray(m) && m.length) TEAMS[k] = m; }   // поле «Склад команди» з адмінки: робить профіль командою або замінює склад вище
 for (const k of [...GROUPS, ...Object.keys(TEAMS)]) if (WRESTLERS[k]) { TEAM_INFO[k.toLowerCase()] = { ...WRESTLERS[k], key: k }; delete WRESTLERS[k]; }
 const WKEY = {};                       // 'cmpunk' -> 'CMPunk'
 for (const k in WRESTLERS) WKEY[k.toLowerCase()] = k;
@@ -4443,7 +4444,7 @@ function openAdmin() {
       <div class="body imp">
         <div class="adm-btns">
           <a class="watch" href="#edit-v-new">➕ Новий випуск</a>
-          <a class="watch" href="#edit-w-new">➕ Новий рестлер</a>
+          <a class="watch" href="#edit-w-new">➕ Новий рестлер чи команда</a>
           <a class="watch" href="#edit-sched">📅 Розклад і великі шоу</a>
         </div>
         <div class="d-hint" style="margin-top:12px">Щоб змінити існуючий випуск чи профіль — відкрий його і натисни <b>✏️ Редагувати</b>.</div>
@@ -4719,23 +4720,46 @@ function openShowEditor(id) {
     runSave(b, $('esMsg'), d => { (d.shows ||= {})[s.id] = null; }, `Каталог: видалено велике шоу «${s.title}»`, '#edit-sched');
   };
 }
+/* «Склад команди» в адмінці: рядок = учасник, після тире — «з 09.01.2024», «до 12.03.2022», роль; формат запису той самий, що в TEAMS */
+const teamText = list => (list || []).map(m => { const [k, a, b, role] = [].concat(m), x = [a && 'з ' + fmtDate(a), b && 'до ' + fmtDate(b), role].filter(Boolean).join(', '); return nameLabel(k) + (x ? ' — ' + x : ''); }).join('\n');
+function parseTeam(text) {
+  const out = [], byName = {}; for (const k in WRESTLERS) byName[WRESTLERS[k].name.toLowerCase()] = k;
+  for (const line of text.split('\n').map(x => x.trim()).filter(Boolean)) {
+    const [, n, rest] = line.match(/^(.+?)(?:\s+[—–-]\s+(.+))?$/), low = aliasLow(n.replace(/^#/, '').normalize('NFKD').replace(/[^A-Za-z0-9]/g, '')), k = byName[n.toLowerCase()] || WKEY[low] || (PEOPLE[low] || {}).raw;
+    if (!k || GROUP_SET.has(k.toLowerCase())) return { err: `Не знайшов рестлера «${n}». Перевір ім'я або спершу створи йому профіль.` };
+    if (out.some(m => [].concat(m)[0] === k)) return { err: `«${n}» у складі двічі.` };
+    const m = [k, '', '', ''];
+    for (const x of (rest || '').split(',').map(y => y.trim()).filter(Boolean)) {
+      const d = x.match(/^(з|до)\s+(\d{2})\.(\d{2})\.(\d{4})$/i);
+      if (d) m[d[1].toLowerCase() === 'з' ? 1 : 2] = `${d[4]}-${d[3]}-${d[2]}`;
+      else if (/\d/.test(x)) return { err: `Не зрозумів «${x}» біля «${n}». Дата — так: з 09.01.2024 або до 12.03.2022.` };
+      else m[3] = x;
+    }
+    while (m.length > 1 && !m[m.length - 1]) m.pop();
+    out.push(m.length > 1 ? m : k);
+  }
+  return { list: out };
+}
 function openWrestlerEditor(arg) {
   current = null;
   const isNew = arg === 'new' || arg.startsWith('new~');
   const key = isNew ? '' : arg;
   const w = isNew ? { name: arg.startsWith('new~') ? nameLabel(arg.slice(4)) : '' } : WRESTLERS[key] || TEAM_INFO[key.toLowerCase()];
   if (!w) { location.hash = '#admin'; return; }
+  const teamKey = n => [...GROUPS, ...Object.keys(TEAMS)].find(t => t.toLowerCase() === aliasLow(n)), ownTeam = TEAMS[teamKey(arg.replace(/^new~/, ''))];
   const brands = ['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA', 'AAA', 'NJPW', 'ROH', 'MLW', 'CMLL', 'Вільний агент', 'Легенда', 'Суперзірка', 'Зірка', 'Зала слави', ST_IDLE, ST_DONE, 'Помер'];
   const titleNames = Object.keys(ALL_TITLES).sort();
   const ownAwards = Object.fromEntries(Object.entries(w.awards || {}).filter(([t]) => !isCrown(t)));   // корони й Гранд-слеми рахуються самі
   const rowsHTML = (obj, list) => Object.entries(obj || {}).map(([t, n]) => rowHTML(t, n, list)).join('');
   const rowHTML = (t, n, list) => `<div class="adm-row"><input list="${list}" value="${esc(t)}" placeholder="назва"><input type="number" min="0" value="${esc(n)}"><button type="button" class="adm-x" title="Прибрати">✕</button></div>`;
   detail.innerHTML = `<div class="panel">
-    <div class="t-head"><div class="t-icon">${isNew ? '➕' : '✏️'}</div><div class="t-name">${isNew ? 'Новий рестлер' : 'Редагування профілю'}</div>
+    <div class="t-head"><div class="t-icon">${isNew ? '➕' : '✏️'}</div><div class="t-name">${isNew ? 'Новий рестлер чи команда' : 'Редагування профілю'}</div>
       <div class="t-sub">${isNew ? 'Ключ профілю = ім\'я без пробілів (для #хештегів)' : esc(w.name) + ' · #' + esc(key)}</div><button class="close" aria-label="Закрити">×</button></div>
     <div class="body imp">
       <label>Ім'я<input id="ewName" value="${esc(w.name || '')}"></label>
       ${isNew ? `<div class="d-hint" id="ewKeyInfo"></div>` : ''}
+      <label>Склад команди (лише для команд, кожен учасник з нового рядка)<textarea id="ewTeam" rows="3" placeholder="Seth Rollins&#10;Big E — до 12.03.2022&#10;Jaida Parker — з 09.01.2024, менеджерка">${esc(teamText(ownTeam))}</textarea></label>
+      <div class="d-hint">Заповнено — профіль стає командою: вкладка «Команди», склад на сторінці, матчі команди зараховуються учасникам. Для рестлера лиши порожнім.</div>
       <label>Фото (пряме посилання)<input id="ewPhoto" value="${esc(w.photo || '')}" placeholder="https://…"></label>
       <div class="adm-prev"><img id="ewPrev" alt=""><span class="d-hint">прев'ю фото</span></div>
       <div class="imp-grid">
@@ -4773,7 +4797,7 @@ function openWrestlerEditor(arg) {
   const readRows = id => { const o = {}; $(id).querySelectorAll('.adm-row').forEach(r => { const [a, b] = r.querySelectorAll('input'); const t = a.value.trim(), n = parseInt(b.value, 10); if (t && n > 0) o[t] = n; }); return o; };
   $('ewSave').onclick = () => {
     const name = fval('ewName'); if (!name) return admMsg($('ewMsg'), 'err', 'Потрібне ім\'я.');
-    const k = isNew ? keyOf(name) : key;
+    const k = isNew ? teamKey(keyOf(name)) || keyOf(name) : (TEAM_INFO[key.toLowerCase()] || { key }).key;
     if (!k) return admMsg($('ewMsg'), 'err', 'Ім\'я має містити латинські літери — з нього робиться хештег.');
     if (isNew && (WRESTLERS[k] || TEAM_INFO[k.toLowerCase()])) return admMsg($('ewMsg'), 'err', 'Профіль з таким ім\'ям уже є — відкрий його і натисни «Редагувати».');
     const num = id => { const n = parseInt(fval(id), 10); return n > 0 ? n : ''; };
@@ -4781,6 +4805,9 @@ function openWrestlerEditor(arg) {
       height: num('ewH'), weight: num('ewW'), cagematch: fval('ewCage'), mdb: fval('ewMdb'), links: parseLinks($('ewLinks').value).map(x => `${x.name} — ${x.role}`).join('; '), titles: readRows('ewTitles'), awards: readRows('ewAwards') };
     const badLink = $('ewLinks').value.split(/[;\n]/).find(x => x.trim() && !parseLinks(x).length);
     if (badLink) return admMsg($('ewMsg'), 'err', `Не зрозумів зв'язок «${esc(badLink.trim())}». Потрібно: Ім'я — хто.`);
+    const tm = parseTeam($('ewTeam').value); if (tm.err) return admMsg($('ewMsg'), 'err', esc(tm.err));
+    if (tm.list.length && (f.born || f.height || Object.keys(f.titles).length)) return admMsg($('ewMsg'), 'err', 'У профілі є дата народження, зріст чи титули — це рестлер. Прибери склад або ці дані.');
+    if (!tm.list.length && ownTeam && !w.team) return admMsg($('ewMsg'), 'err', 'Це команда зі списку сайту — порожнім її склад не зробити.');
     // різниця з поточними даними: змінене → значення, очищене → null
     const patch = {};
     for (const [fk, val] of Object.entries(f)) {
@@ -4789,11 +4816,12 @@ function openWrestlerEditor(arg) {
       if (empty) { if (!oldEmpty) patch[fk] = null; continue; }
       if (JSON.stringify(val) !== JSON.stringify(old)) patch[fk] = val;
     }
+    if (JSON.stringify(tm.list) !== JSON.stringify(parseTeam(teamText(ownTeam)).list)) patch.team = tm.list.length ? tm.list : null;
     if ('brand' in patch) patch.brandOk = 1;   // статус вибрано в адмінці — BRAND_SWAP його вже не міняє
     if (isNew) { patch.name = name; patch.photo = f.photo; }
     if (!Object.keys(patch).length) return admMsg($('ewMsg'), 'ok', 'Нічого не змінено.');
     runSave($('ewSave'), $('ewMsg'), d => { d.wrestlers[k] = { ...(d.wrestlers[k] || {}), ...patch }; delete d.wrestlers[k]._delete; },
-      `Каталог: ${isNew ? 'новий рестлер' : 'профіль'} ${name}`, '#w-' + k);
+      `Каталог: ${tm.list.length ? 'команда' : isNew ? 'новий рестлер' : 'профіль'} ${name}`, '#w-' + k);
   };
   if (!isNew) $('ewDel').onclick = () => {
     const b = $('ewDel');
