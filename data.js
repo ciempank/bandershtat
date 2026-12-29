@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798568346486,
+ "updatedAt": 1798568369988,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6140,17 +6140,17 @@ window.CAT_DATA = {
    "draft": true,
    "segments": [
     "WWE World Tag Team Title Match",
-    "Je'Von Evans & Penta (c) vs. The 946 (Carmelo Hayes & Cruz Montana) (w/Jaida Parker)",
+    "Je'Von Evans & Penta (c) vs The 946 (Carmelo Hayes & Cruz Montana) (w/Jaida Parker)",
     "Singles Match",
-    "Raquel Rodriguez vs. Sol Ruca",
+    "Raquel Rodriguez vs Sol Ruca",
     "Singles Match",
-    "Ethan Page vs. Joe Hendry",
+    "Ethan Page vs Joe Hendry",
     "Singles Match",
-    "Bayley vs. Roxanne Perez (w/Liv Morgan)",
+    "Bayley vs Roxanne Perez (w/Liv Morgan)",
     "Six Man Tag Team Match",
-    "The Bloodline (Jey Uso, Jimmy Uso & Solo Sikoa) vs. The 946 (Bronco Nima, Lucien Price & Royce Keys) (w/Jaida Parker)"
+    "The Bloodline (Jey Uso, Jimmy Uso & Solo Sikoa) vs The 946 (Bronco Nima, Lucien Price & Royce Keys) (w/Jaida Parker)"
    ],
-   "place": "@tampa"
+   "place": "benchmark"
   }
  },
  "videosDeleted": [
