@@ -2345,12 +2345,17 @@ function topZoom(src) {
 }
 /* Велике фото профілю на телефоні (макет власника, 29.12.2026): тіло й очі — на лінії центру екрана, очі — на 23 % висоти кадру.
    Дані — PHOTO_TOP: [над головою, центр, лінія очей, зрізані краї]. Розмір і зсув рахує css (.wp-photo .fit) з цих змінних; фото з власним фоном (AEW) лишається на весь кадр */
-function fitVars(src) {
+function fitVars(src, card) {
   const k = src.split('?')[0].split('/').pop().replace(/\.\w+$/, ''), v = PHOTO_TOP[k] || (/^posters\/wrestlers\//.test(src) ? [5, 50, 25, 3] : 0);
   if (!v) return '';
   const [t, c, e, cut] = v, L = cut & 1, R = cut & 2;
   const zoom = Math.min(1.12, Math.max(1, L ? 48.5 / c : 1, R ? 48.5 / (100 - c) : 1));   // зрізаний край ховаємо за екран: фото трохи більше
-  return `--cx:${c / 100};--ey:${e / 100};--hd:${((e - t) / 100).toFixed(3)};--fz:${zoom.toFixed(3)};--mn:${R ? 0 : -9};--mx:${L ? 0 : 9}`;
+  // кадр 3:4 (картка в «Рестлерах», профіль на ПК): ті самі правила, але рахуємо тут — у відсотках кадру; фото завжди дістає до низу
+  const E = .235, e1 = e / 100, t1 = t / 100, P = x => +(x * 100).toFixed(1);
+  const S = Math.max(zoom, Math.min((1 - E) / (1 - e1), .985 / (1 - t1))), left = Math.min(L ? 0 : 9, Math.max(R ? 1 - S : -9, .5 - S * c / 100));
+  const top = Math.min(t < 1.2 ? 0 : 9, Math.max(E - S * e1, .015 - S * t1)), box = `--s:${P(S)}%;--l:${P(left)}%;--t:${P(top)}%`;   // фото, зрізане згори, вниз не з'їжджає
+  if (card) return box;
+  return `${box};--mt:${t < 1.2 ? 0 : 999}px;--cx:${c / 100};--ey:${e / 100};--hd:${((e - t) / 100).toFixed(3)};--fz:${zoom.toFixed(3)};--mn:${R ? 0 : -9};--mx:${L ? 0 : 9}`;
 }
 function avatarHTML(p, name, src, big) {
   const w = WRESTLERS[WKEY[p.low]];
@@ -2359,10 +2364,10 @@ function avatarHTML(p, name, src, big) {
   const photo = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low];
   const z = photo && topZoom(photo);
   if (!photo) return ini;
-  const bg2 = photoBg(p), fv = big ? fitVars(photo) : '', glow = fv && (/bg-(retro|hof|legend)\./.exec(bg2) || [])[1] || '', st = (z ? `--z:${z};` : '') + fv;
+  const bg2 = photoBg(p), card = big === 'card', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
   const im = `<img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="const b=this.closest('.photo-bg');b.outerHTML=b.dataset.fb"${st ? ` style="${st}"` : ''}${fv ? ' class="fit"' : ''}>`;
   // світіння за рестлером (css .wp-glow): ретро — рожеве; Зала слави — блакитне («жорстке змішення» в макеті), легенди — жовте («лінійне світло»): вони розпалюють сам фон, тому окремим шаром під фото. Фільтр рахується один раз, а не щокадру
-  return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${glow && glow !== 'retro' ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit" style="${st}"></span>${im}` : glow ? `<span class="wp-glow">${im}</span>` : im}</div>`;
+  return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${lit && glow !== 'retro' ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit" style="${st}"></span>${im}` : lit ? `<span class="wp-glow">${im}</span>` : im}</div>`;
 }
 function countApps(p) {
   const A = appsOf(p), eps = new Set(A.map(a => a.v));
@@ -2519,7 +2524,7 @@ function renderRoster() {
     const meta = [hw, extra, w && w.brand, c.matches ? `${c.matches} ${plural(c.matches, 'матч', 'матчі', 'матчів')}` : c.eps ? `${c.eps} ${pEp(c.eps)}` : 'ще немає у випусках']
       .filter(Boolean).join(' · ');
     return `<a class="wcard ${w ? '' : 'nodata'}${tierCls(p)}" href="#w-${esc(p.raw)}"${tAll > ts ? ` title="Чемпіонств усього ${tAll}; Hardcore і 24/7 тут рахуються по одному разу"` : ''}>
-      <div class="avatar">${avatarHTML(p, name)}</div>
+      <div class="avatar">${avatarHTML(p, name, '', 'card')}</div>
       <div class="title">${esc(name)}</div>
       <div class="meta">${esc(meta)}</div>
     </a>`;

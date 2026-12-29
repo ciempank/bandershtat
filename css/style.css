@@ -1145,8 +1145,8 @@
 .wp-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(var(--gr),.96) 0%, rgba(var(--gr),.82) 18%, rgba(var(--gr),.35) 38%, transparent 56%); animation: wpDark 1s ease .35s both; }
 .wp-photo img { animation: wpZoom 1.5s cubic-bezier(.2,.7,.2,1) both; transform-origin: 50% 20%; }
 /* Маківки в один рівень (topZoom в app.js): фото росте від нижнього краю. scale не заважає анімаціям transform */
-.wcard .avatar img { scale: var(--z, 1); transform-origin: 50% 100%; }
-@media (min-width: 601px) { .wpanel:not(.pt) .wp-photo img { scale: var(--z, 1); transform-origin: 50% 100%; } }
+.wcard .avatar img:not(.fit) { scale: var(--z, 1); transform-origin: 50% 100%; }
+@media (min-width: 601px) { .wpanel:not(.pt) .wp-photo img:not(.fit) { scale: var(--z, 1); transform-origin: 50% 100%; } }
 /* накладка того ж розміру, що й фото: ім'я тримається його низу, навіть коли права колонка вища */
 .wp-over { grid-area: ph; align-self: start; aspect-ratio: 3 / 4; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; text-align: center; position: relative; z-index: 1; padding: 0 18px 16px; min-width: 0; text-shadow: 0 1px 6px rgba(0,0,0,.7); animation: wpUp .7s ease .6s both; }
 .wp-info { grid-area: info; min-width: 0; padding: 4px 150px 0 0; } .wp.has-rel .wp-info { padding: 0; }
@@ -1766,7 +1766,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .wp-photo .wp-dis img { animation: wpDrift 8s cubic-bezier(.25,.5,.4,1) both; }
 .wp-flash { position: absolute; inset: -20% -90%; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 22%, rgba(255,246,232,.09) 36%, rgba(255,248,238,.26) 50%, rgba(255,246,232,.09) 64%, transparent 78%); animation: wpFlash 2.6s ease-in-out both; will-change: transform, opacity; }
 .wp-photo .wp-dis .wp-yr { animation-duration: 4.6s; }
-@media (min-width: 601px) { .wpanel:not(.pt) .wp-photo .wp-dis img { animation-name: wpDriftPc; } }   /* на ПК фото росте від низу (--z) — зсув тримає маківку в кадрі */
+@media (min-width: 601px) { .wpanel:not(.pt) .wp-photo .wp-dis img:not(.fit) { animation-name: wpDriftPc; } }   /* на ПК фото росте від низу (--z) — зсув тримає маківку в кадрі */
 @keyframes wpDriftPc { from { transform: translateY(4.8%) scale(1.05); } to { transform: none; } }
 @keyframes wpDis { from { opacity: 0; } to { opacity: 1; } }
 @keyframes wpDrift { from { transform: scale(1.05); } to { transform: none; } }
@@ -1805,7 +1805,17 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 /* ---------- Профіль на телефоні: фото на весь перший екран (макет власника, 29.12.2026) ----------
    Кадр --wh — від верху до нижньої панелі. Рестлер стоїть по центру (тіло й очі), очі на 23 % висоти (fitVars в app.js), знизу розчиняється у фоні.
    На фото: ⚔ ліворуч угорі, × праворуч, «спойлери» ліворуч унизу; позначка, ім'я, рядок із даними. Дебют, кнопки й решта — нижче, після гортання */
-.wp-mt, .wp-row { display: none; } @media (min-width: 601px) { :is(.g-hof, .g-legend) .wp-glow { display: none; } .g-retro .wp-glow { display: contents; } }
+.wp-mt, .wp-row { display: none; }
+/* Рестлер і фон по центру — і в профілі на ПК, і на картках «Рестлери» (30.12.2026): --s, --l, --t рахує fitVars у відсотках кадру 3:4 */
+.wcard .photo-bg { position: relative; overflow: hidden; }
+.wcard .photo-bg img.fit, .wp-photo .photo-bg img.fit { position: absolute; width: var(--s); height: var(--s); max-width: none; left: var(--l); top: var(--t); object-fit: cover; object-position: top center; }
+.g-retro { --bp: 93% 19% / auto 126%; --gw: 44px; } .g-legend { --bp: 37% 100% / auto 120%; --gc: #dcc23c; --gw: 32px; } .g-hof { --gc: #96ffff; --gw: 32px; }
+.wp-glow { position: absolute; inset: 0; } .g-retro .wp-glow { filter: drop-shadow(0 0 var(--gw) #ff66dd); } :is(.g-hof, .g-legend):has(.wp-glow) { isolation: isolate; }
+:is(.g-hof, .g-legend) .wp-glow { overflow: hidden; background: #000; } .g-hof .wp-glow { mix-blend-mode: color-dodge; } .g-legend .wp-glow { mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
+.wpanel:not(.pt) :is(.g-hof, .g-legend) .wp-glow img.fit { -webkit-mask-image: none; mask-image: none; filter: brightness(0) drop-shadow(0 0 var(--gw) var(--gc)); }
+:is(.g-hof, .g-legend) .wp-glow::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, #000 45%, transparent); }
+.wp-photo :is(.g-retro, .g-hof, .g-legend) img { animation: none !important; }
+@media (max-width: 600px) { .wp-photo .g-retro { --gw: 60px; } .wp-photo :is(.g-hof, .g-legend) { --gw: 42px; } }
 @media (max-width: 600px) {
   .wpanel:not(.pt) { --lo: #0b0f18; --lo: color-mix(in srgb, rgb(var(--lk)) 34%, #05070d); --wh: calc(100vh - var(--nbh)); --wh: calc(100svh - var(--nbh)); --ph: clamp(136vw, var(--wh) * .87, 168vw); }
   .wpanel:not(.pt) .wp { position: relative; }
@@ -1817,17 +1827,13 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   .wpanel:is(.rk-legend, .rk-super, .rk-star):not(.pt) .wp-photo { box-shadow: none; }
   .wpanel:not(.pt) .wp-photo img.fit { --H: calc(var(--ph) * var(--fz)); --W: calc(var(--H) * .75); position: absolute; width: var(--W); height: var(--H); max-width: none; object-fit: cover; object-position: top center;
     left: min(var(--mx) * 100vw, max(100vw - var(--W) + var(--mn) * 100vw, 50vw - var(--W) * var(--cx)));
-    top: calc(max(var(--wh) * .234, var(--H) * var(--hd) + 10px) - var(--H) * var(--ey));
+    top: min(var(--mt), calc(max(var(--wh) * .234, var(--H) * var(--hd) + 10px) - var(--H) * var(--ey)));
     -webkit-mask-image: linear-gradient(to top, transparent, #000 9%); mask-image: linear-gradient(to top, transparent, #000 9%); }
   .wpanel:not(.pt) .wp-photo img:not(.fit) { -webkit-mask-image: linear-gradient(to top, transparent, #000 30%); mask-image: linear-gradient(to top, transparent, #000 30%); }
 
   /* ретро (макет власника, 29.12.2026): фон більший і зсунутий — стовп біля краю, W і F по боках від голови; за рестлером рожеве світіння */
-  .wpanel:not(.pt) .photo-bg.g-retro { --bh: max(var(--wh) * 1.05, min(var(--wh) * 1.26, 196vw)); --bp: calc(7vw - var(--bh) * .186) calc(var(--bh) * -.039) / auto var(--bh); } .wpanel:not(.pt) .wp-glow { position: absolute; inset: 0; } .wpanel:not(.pt) .g-retro .wp-glow { filter: drop-shadow(0 0 60px #ff66dd); }
-  .wpanel:not(.pt):has(.g-hof) { --lo: #170852; } .wpanel:not(.pt) :is(.g-hof, .g-legend) { isolation: isolate; } .wpanel:not(.pt) :is(.g-hof, .g-legend) .wp-glow { overflow: hidden; background: #000; }
-  .wpanel:not(.pt) :is(.g-hof, .g-legend) .wp-glow img { -webkit-mask-image: none; mask-image: none; filter: brightness(0) drop-shadow(0 0 42px var(--gc)); }
-  .g-hof { --gc: #96ffff; } .g-hof .wp-glow { mix-blend-mode: color-dodge; } .g-legend { --gc: #dcc23c; --bp: 37% 100% / auto 120%; } .wpanel:not(.pt):has(.g-legend) { --lo: #21160a; }
-  .wpanel:not(.pt) :is(.g-hof, .g-legend) .wp-glow::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, #000 45%, transparent); }   .g-legend .wp-glow { mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
-  .wpanel:not(.pt) :is(.g-retro, .g-hof, .g-legend) img { animation: none !important; }
+  .wpanel:not(.pt) .photo-bg.g-retro { --bh: max(var(--wh) * 1.05, min(var(--wh) * 1.26, 196vw)); --bp: calc(7vw - var(--bh) * .186) calc(var(--bh) * -.039) / auto var(--bh); }
+  .wpanel:not(.pt):has(.g-hof) { --lo: #170852; } .wpanel:not(.pt):has(.g-legend) { --lo: #21160a; }
 
   .wpanel:not(.pt) .wp-over { display: flex; flex-direction: column; align-items: center; gap: 0; grid-area: 1 / 1 / 2 / 2; align-self: end; position: relative; z-index: 1; padding: 0 10px 8px; }
   .wpanel:not(.pt) .w-name { padding: 0 6px; margin: 0; align-self: stretch; }
