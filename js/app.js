@@ -2253,7 +2253,7 @@ function photoBg(p) {
   const bs = (w.brand || '').split(', ').filter(b => b && !isState(b) && b !== 'Помер' && b !== 'Вільний агент'), main = bs.filter(b => b !== 'Зала слави');
   const b = tierTag(bs) || main[0] || bs[0], img = b ? BG_IMG[b] : 'retro'; if (!img) return brandBg(p);
   const c = b ? BRAND_STYLE[b].c : OTHER_COLORS;
-  return `${SHADE}, url(posters/brands/bg-${img}.webp) 50% 0 / cover no-repeat, linear-gradient(175deg,${c[0]},${c[1]})`;
+  return `${SHADE}, url(posters/brands/bg-${img}.webp) var(--bp, 50% 0 / cover) no-repeat, linear-gradient(175deg,${c[0]},${c[1]})`;
 }
 /* Українські слова для титулів (пошук, фільтри, сторінка титулу) — тут, бо потрібні вже під час відкриття за прямим посиланням */
 const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/\bUFC\b/, 'юфс юфсі'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
@@ -2311,7 +2311,7 @@ document.addEventListener('click', e => {
   const auto = wAuto;
   const put = () => { if (b.getAttribute('aria-pressed') !== 'true') return;   // встигли натиснути інший рік
     box.querySelectorAll('.wp-flash').forEach(x => x.remove()); while (box.children.length > 1) box.firstElementChild.remove();   // недограний перехід
-    const old = box.firstElementChild, t = document.createElement('div'); t.innerHTML = avatarHTML(p, nameLabel(p.raw), src);
+    const old = box.firstElementChild, t = document.createElement('div'); t.innerHTML = avatarHTML(p, nameLabel(p.raw), src, true);
     const nw = t.firstElementChild; nw.classList.add('wp-swap'); nw.style.setProperty('--sx', dir * 34 + 'px');
     if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
     if (!auto) return old.replaceWith(nw);
@@ -2340,17 +2340,29 @@ for (const t of ['touchend', 'touchcancel']) document.addEventListener(t, () => 
 /* Маківки в один рівень: PHOTO_TOP (js/photo-tops.js) — скільки % порожнечі над головою у файлі; фото росте від нижнього краю, доки над головою не лишиться 1,5 %.
    Діє там, де в css є var(--z): вкладка «Рестлери» й профіль на ПК. Своє фото, ще не виміряне, — за стандартом 5 % */
 function topZoom(src) {
-  const k = src.split('?')[0].split('/').pop().replace(/\.\w+$/, ''), t = k in PHOTO_TOP ? PHOTO_TOP[k] : /^posters\/wrestlers\//.test(src) ? 5 : 0;
+  const k = src.split('?')[0].split('/').pop().replace(/\.\w+$/, ''), t = k in PHOTO_TOP ? PHOTO_TOP[k][0] : /^posters\/wrestlers\//.test(src) ? 5 : 0;
   return t > 1.6 ? Math.min(1.12, 1 + (t - 1.5) / (100 - t)).toFixed(3) : 0;
 }
-function avatarHTML(p, name, src) {
+/* Велике фото профілю на телефоні (макет власника, 29.12.2026): тіло й очі — на лінії центру екрана, очі — на 23 % висоти кадру.
+   Дані — PHOTO_TOP: [над головою, центр, лінія очей, зрізані краї]. Розмір і зсув рахує css (.wp-photo .fit) з цих змінних; фото з власним фоном (AEW) лишається на весь кадр */
+function fitVars(src) {
+  const k = src.split('?')[0].split('/').pop().replace(/\.\w+$/, ''), v = PHOTO_TOP[k] || (/^posters\/wrestlers\//.test(src) ? [5, 50, 25, 3] : 0);
+  if (!v) return '';
+  const [t, c, e, cut] = v, L = cut & 1, R = cut & 2;
+  const zoom = Math.min(1.12, Math.max(1, L ? 48.5 / c : 1, R ? 48.5 / (100 - c) : 1));   // зрізаний край ховаємо за екран: фото трохи більше
+  return `--cx:${c / 100};--ey:${e / 100};--hd:${((e - t) / 100).toFixed(3)};--fz:${zoom.toFixed(3)};--mn:${R ? 0 : -9};--mx:${L ? 0 : 9}`;
+}
+function avatarHTML(p, name, src, big) {
   const w = WRESTLERS[WKEY[p.low]];
   const bg = brandBg(p);
   const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
   const photo = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low];
   const z = photo && topZoom(photo);
-  if (photo) return `<div class="photo-bg" style="background:${photoBg(p)}"><img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.outerHTML=this.parentNode.dataset.fb"${z ? ` style="--z:${z}"` : ''}></div>`.replace('class="photo-bg"', `class="photo-bg" data-fb="${esc(ini)}"`);
-  return ini;
+  if (!photo) return ini;
+  const bg2 = photoBg(p), fv = big ? fitVars(photo) : '', glow = fv && (/bg-(retro|hof|legend)\./.exec(bg2) || [])[1] || '', st = (z ? `--z:${z};` : '') + fv;
+  const im = `<img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="const b=this.closest('.photo-bg');b.outerHTML=b.dataset.fb"${st ? ` style="${st}"` : ''}${fv ? ' class="fit"' : ''}>`;
+  // світіння за рестлером (css .wp-glow): ретро — рожеве; Зала слави — блакитне («жорстке змішення» в макеті), легенди — жовте («лінійне світло»): вони розпалюють сам фон, тому окремим шаром під фото. Фільтр рахується один раз, а не щокадру
+  return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${glow && glow !== 'retro' ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit" style="${st}"></span>${im}` : glow ? `<span class="wp-glow">${im}</span>` : im}</div>`;
 }
 function countApps(p) {
   const A = appsOf(p), eps = new Set(A.map(a => a.v));
@@ -3451,12 +3463,17 @@ function openWrestler(p) {
   const rel = w ? relationsHTML(WKEY[p.low]) : '', relN = w ? relationsOf(WKEY[p.low]).length : 0;
   const { html: brandHTML, marks } = brandParts(p);
   const hasT = !!w || info.includes('class="t-sp"');
+  // телефон (макет власника, 29.12.2026): над іменем — позначки, під ним одним рядком зріст і вага, вік, звідки; на ПК сховано (css .wp-mt, .wp-row)
+  const mTags = marks.length ? `<div class="wp-mt">${marks.map(b => `<span class="tag${TIER_OF[b] ? ' t-' + TIER_OF[b] : isState(b) ? ' t-state' : ''}">${esc(b)}</span>`).join('')}</div>` : '';
+  const plc = w ? placesOf(w).map((pl, i, L) => `<button class="wp-pl" data-place="${esc(pl)}" title="Усі рестлери звідси">${esc(pl)}${i < L.length - 1 ? ',' : ''}</button>`).join(' ') : TEAM_INFO[p.low] ? esc(TEAM_INFO[p.low].from || '') : '';
+  const mNums = w ? [['Зріст', w.height && `${w.height} см`], ['Вага', w.weight && `${w.weight} кг`]].filter(x => x[1]).map(([l, v]) => `<div><small>${l}</small><b>${v}</b></div>`).join('') : '';
+  const mRow = `<div class="wp-row${hasT ? ' has-t' : ''}">${mNums ? `<div class="wr-n">${mNums}</div>` : ''}${who.replace('class="wp-age', 'class="wr-a')}${plc ? `<div class="wr-p">${plc}</div>` : ''}</div>`;
   detail.innerHTML = `
     <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}${tierCls(p)}">
       <div class="wp${rel ? relN <= 2 ? ' has-rel' : ' many-rel' : ''}">
-        <div class="wp-photo" data-low="${esc(p.low)}">${avatarHTML(p, name)}</div>
+        <div class="wp-photo" data-low="${esc(p.low)}">${avatarHTML(p, name, '', true)}</div>
         ${photoYearsHTML(WKEY[p.low])}
-        <div class="wp-over"><h1 class="w-name">${esc(name)}</h1>${who}</div>
+        <div class="wp-over">${mTags}<h1 class="w-name">${esc(name)}</h1>${who}${mRow}</div>
         <div class="wp-mid"><div class="wp-info">${facts}</div>${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}${rel && relN <= 2 ? `<div class="wp-rel">${rel}</div>` : ''}</div>
         ${brandHTML}
         ${marks.length || pathBtn ? `<div class="wp-side">${marks.length ? `<div class="wp-tags">${marks.map(b => `<span class="tag${TIER_OF[b] ? ' t-' + TIER_OF[b] : isState(b) ? ' t-state' : ''}">${esc(b)}</span>`).join('')}</div>` : ''}${pathBtn}</div>` : ''}
