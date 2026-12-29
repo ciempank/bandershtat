@@ -1592,11 +1592,11 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 /* Телефон: верхня смуга засвітки — поверх стрічки, картки «згоряють» під нею (прохання власника, 29.12.2026). Під шапкою (40) і відкритою сторінкою (50); над «Шляхом» (.detail.full) — лише коли його прогорнули (.over), щоб не лежала на кнопках угорі. Рухаються лише transform і opacity */
 .lk-top { display: none; }
 @media (max-width: 600px), (pointer: coarse) and (max-height: 600px) {
-  [data-look="leak"] .lk-top { display: block; position: fixed; inset: 0 0 auto; height: 110px; z-index: 39; overflow: hidden; pointer-events: none; }
-  [data-look="leak"] .lk-top .lk-burn { height: 32px; z-index: 1; }
+  [data-look="leak"] .lk-top { display: block; position: fixed; inset: 0 0 auto; height: 80px; z-index: 39; overflow: hidden; pointer-events: none; }
+  [data-look="leak"] .lk-top .lk-burn { top: -13px; height: 32px; z-index: 1; } .lk-top .lk-burn::after { display: none; }   /* без світлої кромки, лише колір; піднята, щоб не закривати картки */
   .lk-top::before, .lk-top::after { content: ''; position: absolute; inset: 0; }
-  .lk-top::before { background: linear-gradient(rgba(var(--lk),.5) 14px, rgba(var(--lk),.24) 34px, rgba(var(--lk),.08) 54px, rgba(var(--lk),0) 76px); }
-  .lk-top::after { background: linear-gradient(rgba(255,196,130,.5) 16px, rgba(255,170,100,.2) 34px, rgba(var(--lk),.2) 52px, rgba(var(--lk),.07) 78px, rgba(var(--lk),0) 106px); opacity: 0; transition: opacity .8s ease-out; will-change: opacity; }
+  .lk-top::before { background: linear-gradient(rgba(var(--lk),.45), rgba(var(--lk),.2) 20px, rgba(var(--lk),.06) 38px, rgba(var(--lk),0) 56px); }
+  .lk-top::after { background: linear-gradient(rgba(var(--lk),.6), rgba(var(--lk),.3) 24px, rgba(var(--lk),.1) 48px, rgba(var(--lk),0) 76px); opacity: 0; transition: opacity .8s ease-out; will-change: opacity; }
   body:has(> .detail.full.open) > .lk-top.over { z-index: 51; }
   .lk-top.hot::after { opacity: 1; transition-duration: .2s; }
 }
