@@ -499,6 +499,55 @@ const NAME_ALIASES = {
 const TEAM_LOW = {}; for (const t in TEAMS) TEAM_LOW[t.toLowerCase()] = TEAMS[t];
 const STABLE_LOW = new Set(Object.keys(STABLES).map(k => k.toLowerCase()));
 const teamOn = (low, date) => (STABLE_LOW.has(low) ? [] : TEAM_LOW[low] || []).filter(m => !Array.isArray(m) || ((!m[1] || (date || '') >= m[1]) && (!m[2] || (date || '') < m[2]))).map(m => Array.isArray(m) ? [m[0], !!m[3]] : [m, false]);   // [ключ, чи менеджер]
+const NOT_MATCH = /погодиться|добився|сказати|отримав матч|прийшли на допомогу/i;   // рядок з номером, але це розмова про матч
+/* Матч команди, де в карді немає її назви, а лише учасники («#JeffHardy & #MattHardy», WM 17): зараховуємо команді, якщо вони на одному боці (29.12.2026).
+   Стала команда: усі разом (від 4 учасників або з TEAM_TWO — досить двох). TEAM_ERA — [з, до], коли та сама пара звалася саме так; false — лише за назвою в карді.
+   STABLE_ERA — для угруповань: [з, до, хто тоді був]; досить двох із них. Імена в дужках після назви іншої команди рахуються, лише якщо там рівно ця команда. */
+const TEAM_TWO = new Set(['TheNewDay', 'AlphaAcademy']), TEAM_ERA = {
+  BritishStrongStyle: ['', '2024-02-16'], NewCatchRepublic: ['2024-02-16', '2025-09-01'], LosLotharios: ['', '2023-07-01'], LosGarza: ['2023-07-01', ''], LegionOfDoom: ['', '1998-03-29'], LOD2000: ['1998-03-29', ''],
+  TheCreedBrothers: ['', '2026-05-01'], LosAmericanosHermanos: false, TheKasperBrothers: ['2026-06-01', ''], TheNewDay: ['', '2026-06-01'], TheNewLevel: ['2026-06-01', ''], CageNCope: ['2025-01-01', ''],
+  TheGoldenJets: ['2023-10-01', '2024-01-01'], Brodido: ['2025-07-01', ''], BabesOfWrath: ['2025-10-01', ''], Wrathlander: ['2026-08-01', ''], TrickMeloGang: ['', '2024-02-05'], APA: ['1998-11-01', ''],
+  OTM: ['', '2026-08-01'], TeamMexico: false, TeamUSA: false, TheShield: ['2012-11-18', '2014-06-03'],
+}, STABLE_ERA = {
+  TheJudgmentDay: [['2022-06-06', '2024-08-03', 'FinnBalor DamianPriest RheaRipley DominikMysterio JDMcDonagh Carlito'], ['2024-08-03', '', 'FinnBalor DominikMysterio JDMcDonagh Carlito LivMorgan RaquelRodriguez RoxannePerez']],
+  TheBloodline: [['2020-08-30', '2023-01-28', 'RomanReigns JimmyUso JeyUso SoloSikoa SamiZayn'], ['2023-01-28', '2023-06-16', 'RomanReigns JimmyUso JeyUso SoloSikoa'], ['2023-06-16', '2024-04-08', 'RomanReigns SoloSikoa JimmyUso'],
+    ['2024-04-08', '2025-05-25', 'SoloSikoa TamaTonga TongaLoa JacobFatu'], ['2024-11-01', '2025-01-07', 'RomanReigns JimmyUso JeyUso SamiZayn'], ['2026-08-01', '', 'RomanReigns JimmyUso JeyUso SoloSikoa JacobFatu']],
+  TheMFTs: [['2025-07-01', '', 'SoloSikoa TamaTonga TallaTonga JCMateo TongaLoa']], TheVision: [['2025-05-10', '2025-10-13', 'SethRollins BronBreakker BronsonReed'], ['2025-10-13', '', 'BronBreakker BronsonReed AustinTheory LoganPaul']],
+  DamageCTRL: [['2022-07-30', '2023-11-04', 'Bayley IYOSKY DakotaKai'], ['2023-11-04', '2024-02-02', 'Bayley IYOSKY DakotaKai KairiSane Asuka'], ['2024-02-02', '2025-05-02', 'IYOSKY DakotaKai KairiSane Asuka']],
+  Imperium: [['', '2025-01-01', 'Gunther ElGrandeAmericano GiovanniVinci']], LWO: [['2023-03-31', '2023-11-10', 'ReyMysterio SantosEscobar ZelinaVega CruzDelToro JoaquinWilde Carlito'], ['2023-11-10', '', 'ReyMysterio ZelinaVega CruzDelToro JoaquinWilde DragonLee']],
+  LegadoDelFantasma: [['2022-10-07', '2023-03-31', 'SantosEscobar ZelinaVega JoaquinWilde CruzDelToro'], ['2023-11-10', '2025-06-01', 'SantosEscobar Angel Berto']],
+  DGenerationX: [['1997-08-01', '1998-03-30', 'ShawnMichaels TripleH Chyna'], ['1998-03-30', '1999-08-01', 'TripleH Chyna RoadDogg BillyGunn XPac'], ['2006-06-01', '2010-04-01', 'ShawnMichaels TripleH']],
+  TheOC: [['2022-10-10', '2025-01-01', 'AJStyles LukeGallows KarlAnderson Michin']], AmericanMade: [['2024-07-01', '2026-05-01', 'ChadGable DrewKasper JacobKasper IvyNile']], LosAmericanos: [['2025-09-01', '', 'ElGrandeAmericano RayoAmericano BravoAmericano']],
+  TheWyattSicks: [['2024-06-17', '', 'UncleHowdy ErickRowan DexterLumis JoeGacy NikkiCross']], FatalInfluence: [['2024-06-01', '', 'JacyJayne FallonHenley LaineyReid JazmynNyx']], Legacy: [['2008-12-01', '2010-04-01', 'RandyOrton CodyRhodes TedDiBiase']],
+  DisciplesOfApocalypse: [['1997-06-01', '1999-01-01', 'Crush Chainz 8Ball Skull']], ChaseU: [['', '2025-01-01', 'AndreChase DukeHudson TheaHail RileyOsborne']], Gallus: [['', '', 'JoeCoffey MarkCoffey Wolfgang']],
+  TheDAngeloFamily: [['', '', 'TonyDAngelo ChanningLorenzo LucaCrusifino AdrianaRizzo']], TheMetaFour: [['', '2025-01-01', 'NoamDar OroMensah LashLegend JakaraJackson']], NoQuarterCatchCrew: [['2023-09-01', '', 'CharlieDempsey DamonKemp MylesBorne DrewGulak']],
+  TheCrew: [['', '', 'CortezCastro MrCisco Bael']], TheOpps: [['2025-02-01', '', 'SamoaJoe KatsuyoriShibata RoyceKeys HOOK']], TheLearningTree: [['2024-05-01', '2025-06-01', 'ChrisJericho BigCass BryanKeith']], ThePremierAthletes: [['', '', 'TonyNese AriyaDaivari JoshWoods']],
+  TheConglomeration: [['2024-07-01', '', 'OrangeCassidy MarkBriscoe KyleOReilly TomohiroIshii Hologram'], ['2025-10-01', '', 'OrangeCassidy MarkBriscoe KyleOReilly TomohiroIshii RoderickStrong']],
+  DonCallisFamily: [['2026-01-01', '2026-06-20', 'KonosukeTakeshita KyleFletcher KazuchikaOkada JoshAlexander MarkDavis Hechicero LanceArcher BrianCage JakeDoyle ElClon'], ['2026-06-20', '', 'KyleFletcher KazuchikaOkada JoshAlexander MarkDavis Hechicero LanceArcher BrianCage JakeDoyle ElClon KevinKnight Wardlow']],
+};
+const inEra = (e, d) => (!e[0] || d >= e[0]) && (!e[1] || d < e[1]);
+let teamIdx = null, teamBy = null;
+function teamsInMatch(s, v, seen) {         // seen — усі, хто є в рядку; команди, що б'ються в цьому рядку, хоч їх у ньому не названо
+  if (!v.date) return [];
+  if (!teamIdx) { const low = k => aliasLow(k);
+    teamIdx = Object.keys(TEAMS).filter(t => t in STABLES ? STABLE_ERA[t] : TEAM_ERA[t] !== false).map(t => ({ t, low: low(t), era: t in STABLES ? STABLE_ERA[t].map(e => [e[0], e[1], e[2].split(' ').map(low)]) : null,
+      m: TEAMS[t].filter(m => !Array.isArray(m) || !m[3]).map(m => { const [k, a, b] = [].concat(m); return [a, b, low(k)]; }) }));
+    teamBy = {}; for (const x of teamIdx) for (const k of new Set(x.era ? x.era.flatMap(e => e[2]) : x.m.map(e => e[2]))) (teamBy[k] ||= []).push(x); }
+  const hit = new Map(); for (const k of seen) for (const x of teamBy[k] || []) hit.set(x, (hit.get(x) || 0) + 1);
+  const cand = [...hit].filter(([x, n]) => n > 1 && !seen.has(x.low)).map(([x]) => x);   // двоє з однієї команди в рядку — рідкість, решту не розбираємо
+  if (!cand.length || NOT_MATCH.test(s) || !/\bvs\b|проти/i.test(s)) return [];
+  const tags = x => [...x.matchAll(TAG_RE)].filter(m => !/^\d+$/.test(m[1])).map(m => aliasLow(tagFor(m[1], v)));
+  const sides = [], named = [], out = [];
+  for (const x of fightersText(s).split(/\bvs\b\.?|проти/i)) sides.push(tags(x.replace(/#[\p{L}\p{N}_]+\s*\(((?:[^()]|\([^()]*\))*)\)/gu, (q, inn) => { const g = tags(inn); if (g.length) named.push(g); return g.length ? ' ' : q; })));
+  for (const { t, low, era, m } of cand) {
+    if (era) { if (era.some(e => inEra(e, v.date) && sides.some(x => x.length < 8 && x.filter(k => e[2].includes(k)).length > 1))) out.push([t, low]); continue; }
+    if (TEAM_ERA[t] && !inEra(TEAM_ERA[t], v.date)) continue;
+    const M = m.filter(e => inEra(e, v.date)).map(e => e[2]), need = TEAM_TWO.has(t) || t === 'TheShield' || M.length > 3 ? 2 : M.length;
+    if (M.length < 2) continue;
+    if (sides.some(x => x.length < 8 && M.filter(k => x.includes(k)).length >= need) || named.some(x => x.length === M.length && M.every(k => x.includes(k)))) out.push([t, low]);
+  }
+  return out;
+}
 /* Під одним іменем у різні роки виступали різні люди: [ім'я, основний профіль, лише випуски до цієї дати]. */
 const DATED_ALIASES = { sincara: ['Mistico', '2014-01-01'] };   // пізніший Sin Cara — це Hunico
 const tagFor = (raw, v) => { const a = DATED_ALIASES[String(raw).toLowerCase()]; return a && v && v.date && v.date < a[1] ? a[0] : raw; };
@@ -647,6 +696,10 @@ VIDEOS.forEach(v => {
       seen.add(ml); v._tags.add(ml);
       const tm = String(s).match(TIME_RE);
       person(m).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: inRing.has(t) && !mgr, tags: seen });
+    }
+    if (line) for (const [t, low] of teamsInMatch(String(s), v, seen)) {   // а учасники без назви → команді
+      if (seen.has(low)) continue; seen.add(low); v._tags.add(low);
+      const tm = String(s).match(TIME_RE); person(t).apps.push({ v, text: tm ? s.slice(tm[0].length) : s, time: tm ? tm[1] : '', line, match: true, tags: seen });
     }
   }
   for (const i in v._hid || {}) {
@@ -3831,7 +3884,6 @@ function cardSides(s, v) {
     return [...o];
   }).filter(x => x.length);
 }
-const NOT_MATCH = /погодиться|добився|сказати|отримав матч|прийшли на допомогу/i;   // рядок з номером, але це розмова про матч
 function cardDuels(a, b, same) {             // same — вони в одній команді, інакше по різні боки
   const A = a.toLowerCase(), B = b.toLowerCase(), out = [];
   for (const v of VIDEOS) {
