@@ -1,6 +1,6 @@
 /* Списки «Найкращі матчі»: робить tools/best/best.py --data (приватний репозиторій), руками не правити. Правки власника — у data.js (best). */
 window.BEST_LISTS = {
- "SethRollins": { m: [
+ "SethRollins": { ok: 1, m: [
   ["p527", ["SethRollins", "RandyOrton"], "L", 4.25],
   ["p1152", ["SethRollins", "RomanReigns"], "L", 4],
   ["p449", ["SethRollins", "Riddle"], "L", 4.75],
@@ -16,6 +16,7 @@ window.BEST_LISTS = {
   ["p552", ["SethRollins", "CodyRhodes", "RomanReigns", "TheRock"], "L", 4],
   ["p583", ["SethRollins", "DrewMcIntyre"], "L", 4.25],
   ["p1146", ["SethRollins", "DamianPriest"], "L", 4],
+  ["p942", ["SethRollins", "FinnBalor"], "V"],
   ["p971", ["SethRollins", "CMPunk"], "L", 4],
   ["p1787", ["SethRollins", "CMPunk", "RomanReigns"], "L", 4.5],
   ["p1090", ["SethRollins", "JeyUso"], "V"],
@@ -23,35 +24,13 @@ window.BEST_LISTS = {
   ["2025-10-11-gfrhtl", ["SethRollins", "CodyRhodes"], "L", 4],
   ["p1833", ["SethRollins", "Gunther"], "L", 4.25],
   ["p1950", ["SethRollins", "BronBreakker"], "L", 4.25],
+  ["p1961", ["SethRollins", "JeVonEvans", "RickySaints", "TallaTonga"], "V"],
   ["p2007", ["SethRollins", "BronBreakker"], "V"],
   ["2026-08-02-rs83qm", ["SethRollins", "RomanReigns"], "V"],
-  ["2026-11-29-5h4qde", ["SethRollins", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
+  ["2026-11-29-5h4qde", ["SethRollins", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5],
+  ["2026-12-12-jqn2vw", ["SethRollins", "CarmeloHayes", "CruzMontana", "CMPunk"], "V"]
  ] },
- "CodyRhodes": { m: [
-  ["p632", ["CodyRhodes", "ShawnMichaels", "TripleH", "TedDiBiase"], "L", 4],
-  ["p885", ["CodyRhodes", "DamienSandow", "DanielBryan", "Kane"], "L", 4],
-  ["p527", ["CodyRhodes", "WadeBarrett", "DanielBryan", "RTruth"], "L", 4.25],
-  ["p1724", ["CodyRhodes", "KevinOwens", "SamiZayn", "TheMiz"], "L", 4],
-  ["a123", ["CodyRhodes", "DustinRhodes"], "L", 4.75],
-  ["p522", ["CodyRhodes", "RomanReigns"], "L", 4.5],
-  ["p423", ["CodyRhodes", "BrockLesnar"], "L", 4],
-  ["p477", ["CodyRhodes", "DamianPriest"], "L", 4],
-  ["p482", ["CodyRhodes", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
-  ["p552", ["CodyRhodes", "SethRollins", "RomanReigns", "TheRock"], "L", 4],
-  ["p583", ["CodyRhodes", "RomanReigns"], "L", 4.75],
-  ["p571", ["CodyRhodes", "AJStyles"], "L", 4.5],
-  ["p591", ["CodyRhodes", "LoganPaul"], "L", 4],
-  ["p17", ["CodyRhodes", "AJStyles"], "L", 4.25],
-  ["p713", ["CodyRhodes", "KevinOwens"], "L", 4.25],
-  ["p907", ["CodyRhodes", "KevinOwens"], "V"],
-  ["p1307", ["CodyRhodes", "JohnCena"], "L", 4],
-  ["2025-10-11-gfrhtl", ["CodyRhodes", "SethRollins"], "L", 4],
-  ["p1584", ["CodyRhodes", "DrewMcIntyre"], "V"],
-  ["p2007", ["CodyRhodes", "SamiZayn", "Gunther"], "L", 4],
-  ["2026-08-01-rs83qm", ["CodyRhodes", "CMPunk"], "V"],
-  ["2026-11-29-5h4qde", ["CodyRhodes", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
- ] },
- "CMPunk": { m: [
+ "CMPunk": { ok: 1, m: [
   ["p632", ["CMPunk", "JeffHardy"], "L", 4.5],
   ["p932", ["CMPunk", "ChrisJericho", "JohnMorrison", "RTruth"], "L", 4.25],
   ["p645", ["CMPunk", "JohnCena"], "L", 5],
@@ -67,37 +46,47 @@ window.BEST_LISTS = {
   ["p1787", ["CMPunk", "SethRollins", "RomanReigns"], "L", 4.5],
   ["p1221", ["CMPunk", "JohnCena"], "L", 4],
   ["p1348", ["CMPunk", "SethRollins", "LAKnight", "JeyUso"], "L", 4],
+  ["p1429", ["CMPunk", "JeyUso", "LAKnight"], "V"],
   ["p1579", ["CMPunk", "BronBreakker"], "V"],
+  ["p1603", ["CMPunk", "FinnBalor"], "V"],
   ["p1820", ["CMPunk", "RomanReigns"], "L", 4.5],
+  ["p2042", ["CMPunk", "CodyRhodes", "Gunther", "SamiZayn"], "V"],
   ["2026-08-01-rs83qm", ["CMPunk", "CodyRhodes"], "V"],
   ["p2112", ["CMPunk", "KevinOwens"], "L", 4],
+  ["p2149", ["CMPunk", "Gunther", "FinnBalor"], "V"],
   ["p2207", ["CMPunk", "KevinOwens"], "V"],
-  ["2026-11-29-5h4qde", ["CMPunk", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
+  ["2026-11-29-5h4qde", ["CMPunk", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5],
+  ["2026-12-12-jqn2vw", ["CMPunk", "CarmeloHayes", "CruzMontana", "SethRollins"], "V"]
  ] },
- "DamianPriest": { m: [
-  ["f51", ["DamianPriest", "Edge"], "L", 4],
-  ["p449", ["DamianPriest", "Edge", "ReyMysterio", "FinnBalor"], "L", 4],
-  ["p507", ["DamianPriest", "AustinTheory", "SethRollins", "JohnnyGargano"], "L", 4.25],
-  ["p567", ["DamianPriest", "BadBunny"], "L", 4.5],
-  ["p411", ["DamianPriest", "ShinsukeNakamura", "Ricochet", "LAKnight"], "L", 4],
-  ["p428", ["DamianPriest", "KevinOwens", "SamiZayn", "FinnBalor"], "L", 4.5],
-  ["p477", ["DamianPriest", "CodyRhodes"], "L", 4],
-  ["p482", ["DamianPriest", "DrewMcIntyre", "DominikMysterio", "FinnBalor"], "L", 4],
-  ["p502", ["DamianPriest", "FinnBalor", "RayoAmericano", "BravoAmericano"], "L", 4.25],
-  ["p552", ["DamianPriest", "FinnBalor", "RTruth", "TheMiz"], "L", 4],
-  ["p571", ["DamianPriest", "JeyUso"], "L", 4.25],
-  ["p17", ["DamianPriest", "DrewMcIntyre"], "L", 4.5],
-  ["p1146", ["DamianPriest", "SethRollins"], "L", 4],
-  ["p671", ["DamianPriest", "Gunther"], "L", 4.25],
-  ["p821", ["DamianPriest", "Gunther"], "L", 4],
-  ["p936", ["DamianPriest", "JacobFatu", "BraunStrowman"], "V"],
-  ["p1108", ["DamianPriest", "JacobFatu", "DrewMcIntyre", "LAKnight"], "L", 4.25],
-  ["p1131", ["DamianPriest", "DrewMcIntyre"], "L", 4],
-  ["p1416", ["DamianPriest", "AleisterBlack"], "V"],
-  ["p1570", ["DamianPriest", "AleisterBlack"], "V"],
-  ["p1612", ["DamianPriest", "RandyOrton", "SamiZayn", "TrickWilliams"], "L", 4]
+ "CodyRhodes": { ok: 1, m: [
+  ["p632", ["CodyRhodes", "ShawnMichaels", "TripleH", "TedDiBiase"], "L", 4],
+  ["p885", ["CodyRhodes", "DamienSandow", "DanielBryan", "Kane"], "L", 4],
+  ["p527", ["CodyRhodes", "WadeBarrett", "DanielBryan", "RTruth"], "L", 4.25],
+  ["p1724", ["CodyRhodes", "KevinOwens", "SamiZayn", "TheMiz"], "L", 4],
+  ["a123", ["CodyRhodes", "DustinRhodes"], "L", 4.75],
+  ["p522", ["CodyRhodes", "RomanReigns"], "L", 4.5],
+  ["p423", ["CodyRhodes", "BrockLesnar"], "L", 4],
+  ["p477", ["CodyRhodes", "DamianPriest"], "L", 4],
+  ["p482", ["CodyRhodes", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
+  ["p552", ["CodyRhodes", "SethRollins", "RomanReigns", "TheRock"], "L", 4],
+  ["p583", ["CodyRhodes", "RomanReigns"], "L", 4.75],
+  ["p571", ["CodyRhodes", "AJStyles"], "L", 4.5],
+  ["p591", ["CodyRhodes", "LoganPaul"], "L", 4],
+  ["p17", ["CodyRhodes", "AJStyles"], "L", 4.25],
+  ["p671", ["CodyRhodes", "SoloSikoa"], "V"],
+  ["p713", ["CodyRhodes", "KevinOwens"], "L", 4.25],
+  ["p758", ["CodyRhodes", "RomanReigns", "SoloSikoa", "JacobFatu"], "V"],
+  ["p907", ["CodyRhodes", "KevinOwens"], "V"],
+  ["p1307", ["CodyRhodes", "JohnCena"], "L", 4],
+  ["2025-10-11-gfrhtl", ["CodyRhodes", "SethRollins"], "L", 4],
+  ["p1584", ["CodyRhodes", "DrewMcIntyre"], "V"],
+  ["p2007", ["CodyRhodes", "SamiZayn", "Gunther"], "L", 4],
+  ["p2042", ["CodyRhodes", "CMPunk", "Gunther", "SamiZayn"], "V"],
+  ["2026-08-01-rs83qm", ["CodyRhodes", "CMPunk"], "V"],
+  ["p2155", ["CodyRhodes", "KevinOwens", "JohnnyGargano"], "V"],
+  ["2026-11-29-5h4qde", ["CodyRhodes", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
  ] },
- "Gunther": { m: [
+ "Gunther": { ok: 1, m: [
   ["p449", ["Gunther", "Sheamus"], "L", 4.75],
   ["f9", ["Gunther", "ElGrandeAmericano", "GiovanniVinci", "Sheamus"], "L", 4],
   ["f11", ["Gunther", "Sheamus"], "L", 4],
@@ -116,10 +105,59 @@ window.BEST_LISTS = {
   ["p821", ["Gunther", "DamianPriest"], "L", 4],
   ["p1017", ["Gunther", "JimmyUso"], "L", 4],
   ["p1486", ["Gunther", "JeVonEvans"], "V"],
+  ["p1494", ["Gunther", "CarmeloHayes"], "V"],
   ["p1833", ["Gunther", "SethRollins"], "L", 4.25],
-  ["p2007", ["Gunther", "CodyRhodes", "SamiZayn"], "L", 4]
+  ["p2007", ["Gunther", "CodyRhodes", "SamiZayn"], "L", 4],
+  ["p2042", ["Gunther", "CMPunk", "CodyRhodes", "SamiZayn"], "V"],
+  ["p2120", ["Gunther", "FinnBalor", "KevinOwens"], "V"],
+  ["p2149", ["Gunther", "CMPunk", "FinnBalor"], "V"]
  ] },
- "ReyMysterio": { m: [
+ "DamianPriest": { ok: 1, m: [
+  ["f51", ["DamianPriest", "Edge"], "L", 4],
+  ["p449", ["DamianPriest", "Edge", "ReyMysterio", "FinnBalor"], "L", 4],
+  ["p507", ["DamianPriest", "AustinTheory", "SethRollins", "JohnnyGargano"], "L", 4.25],
+  ["p567", ["DamianPriest", "BadBunny"], "L", 4.5],
+  ["p411", ["DamianPriest", "ShinsukeNakamura", "Ricochet", "LAKnight"], "L", 4],
+  ["p428", ["DamianPriest", "KevinOwens", "SamiZayn", "FinnBalor"], "L", 4.5],
+  ["p477", ["DamianPriest", "CodyRhodes"], "L", 4],
+  ["p482", ["DamianPriest", "DrewMcIntyre", "DominikMysterio", "FinnBalor"], "L", 4],
+  ["p502", ["DamianPriest", "FinnBalor", "RayoAmericano", "BravoAmericano"], "L", 4.25],
+  ["p552", ["DamianPriest", "FinnBalor", "RTruth", "TheMiz"], "L", 4],
+  ["p571", ["DamianPriest", "JeyUso"], "L", 4.25],
+  ["p17", ["DamianPriest", "DrewMcIntyre"], "L", 4.5],
+  ["p1146", ["DamianPriest", "SethRollins"], "L", 4],
+  ["p671", ["DamianPriest", "Gunther"], "L", 4.25],
+  ["p821", ["DamianPriest", "Gunther"], "L", 4],
+  ["p936", ["DamianPriest", "JacobFatu", "BraunStrowman"], "V"],
+  ["p1794", ["DamianPriest", "DrewMcIntyre"], "V"],
+  ["p1108", ["DamianPriest", "JacobFatu", "DrewMcIntyre", "LAKnight"], "L", 4.25],
+  ["p1131", ["DamianPriest", "DrewMcIntyre"], "L", 4],
+  ["p1416", ["DamianPriest", "AleisterBlack"], "V"],
+  ["p1570", ["DamianPriest", "AleisterBlack"], "V"],
+  ["p1612", ["DamianPriest", "RandyOrton", "SamiZayn", "TrickWilliams"], "L", 4]
+ ] },
+ "SamiZayn": { ok: 1, m: [
+  ["p1724", ["SamiZayn", "KevinOwens", "TheMiz", "DolphZiggler"], "L", 4],
+  ["p1152", ["SamiZayn", "ClaudioCastagnoli", "ChrisJericho", "AlbertoDelRio"], "L", 4.5],
+  ["p507", ["SamiZayn", "RomanReigns"], "L", 4.5],
+  ["p517", ["SamiZayn", "JeyUso", "JimmyUso", "KevinOwens"], "L", 4.5],
+  ["p428", ["SamiZayn", "KevinOwens", "DamianPriest", "FinnBalor"], "L", 4.5],
+  ["p482", ["SamiZayn", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
+  ["p169", ["SamiZayn", "DrewMcIntyre"], "L", 4],
+  ["p349", ["SamiZayn", "BronsonReed", "ChadGable", "JDMcDonagh"], "L", 4],
+  ["p552", ["SamiZayn", "Gunther"], "L", 4.75],
+  ["p364", ["SamiZayn", "ChadGable"], "L", 4],
+  ["p591", ["SamiZayn", "ChadGable", "BronsonReed"], "L", 4],
+  ["p17", ["SamiZayn", "ChadGable"], "L", 4.25],
+  ["p921", ["SamiZayn", "CMPunk"], "L", 4.25],
+  ["p957", ["SamiZayn", "KevinOwens"], "V"],
+  ["p1360", ["SamiZayn", "JohnCena"], "V"],
+  ["p1365", ["SamiZayn", "ReyFenix"], "V"],
+  ["p1612", ["SamiZayn", "RandyOrton", "DamianPriest", "TrickWilliams"], "L", 4],
+  ["p2007", ["SamiZayn", "CodyRhodes", "Gunther"], "L", 4],
+  ["p2042", ["SamiZayn", "CMPunk", "CodyRhodes", "Gunther"], "V"]
+ ] },
+ "ReyMysterio": { ok: 1, m: [
   ["p1600", ["ReyMysterio", "HardcoreHolly", "SimonDean", "MarkJindrak"], "L", 4.25],
   ["p1743", ["ReyMysterio", "EddieGuerrero"], "L", 4.25],
   ["p1865", ["ReyMysterio", "ChavoGuerrero"], "L", 4],
@@ -138,26 +176,7 @@ window.BEST_LISTS = {
   ["p2192", ["ReyMysterio", "ChadGable", "DragonLee"], "L", 4.25],
   ["2026-11-29-5h4qde", ["ReyMysterio", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
  ] },
- "SamiZayn": { m: [
-  ["p1724", ["SamiZayn", "KevinOwens", "TheMiz", "DolphZiggler"], "L", 4],
-  ["p1152", ["SamiZayn", "ClaudioCastagnoli", "ChrisJericho", "AlbertoDelRio"], "L", 4.5],
-  ["p507", ["SamiZayn", "RomanReigns"], "L", 4.5],
-  ["p517", ["SamiZayn", "JeyUso", "JimmyUso", "KevinOwens"], "L", 4.5],
-  ["p428", ["SamiZayn", "KevinOwens", "DamianPriest", "FinnBalor"], "L", 4.5],
-  ["p482", ["SamiZayn", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
-  ["p169", ["SamiZayn", "DrewMcIntyre"], "L", 4],
-  ["p349", ["SamiZayn", "BronsonReed", "ChadGable", "JDMcDonagh"], "L", 4],
-  ["p552", ["SamiZayn", "Gunther"], "L", 4.75],
-  ["p364", ["SamiZayn", "ChadGable"], "L", 4],
-  ["p591", ["SamiZayn", "ChadGable", "BronsonReed"], "L", 4],
-  ["p17", ["SamiZayn", "ChadGable"], "L", 4.25],
-  ["p921", ["SamiZayn", "CMPunk"], "L", 4.25],
-  ["p957", ["SamiZayn", "KevinOwens"], "V"],
-  ["p1360", ["SamiZayn", "JohnCena"], "V"],
-  ["p1612", ["SamiZayn", "RandyOrton", "DamianPriest", "TrickWilliams"], "L", 4],
-  ["p2007", ["SamiZayn", "CodyRhodes", "Gunther"], "L", 4]
- ] },
- "JohnCena": { m: [
+ "JohnCena": { ok: 1, m: [
   ["p1600", ["JohnCena", "HardcoreHolly", "SimonDean", "MarkJindrak"], "L", 4.25],
   ["p1908", ["JohnCena", "JohnBradshawLayfield"], "L", 5],
   ["p576", ["JohnCena", "ShawnMichaels", "Edge", "RandyOrton"], "L", 4.75],
@@ -176,7 +195,25 @@ window.BEST_LISTS = {
   ["p1486", ["JohnCena", "ReyMysterio", "Sheamus", "DominikMysterio"], "L", 4],
   ["p1508", ["JohnCena", "DominikMysterio"], "L", 4]
  ] },
- "DrewMcIntyre": { m: [
+ "FinnBalor": { ok: 1, m: [
+  ["p449", ["FinnBalor", "Edge", "ReyMysterio", "DamianPriest"], "L", 4],
+  ["p456", ["FinnBalor", "Edge"], "L", 4.25],
+  ["p522", ["FinnBalor", "Edge"], "L", 4],
+  ["p423", ["FinnBalor", "SethRollins"], "L", 4.5],
+  ["p428", ["FinnBalor", "KevinOwens", "SamiZayn", "DamianPriest"], "L", 4.5],
+  ["p482", ["FinnBalor", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
+  ["p502", ["FinnBalor", "DamianPriest", "RayoAmericano", "BravoAmericano"], "L", 4.25],
+  ["p552", ["FinnBalor", "DamianPriest", "RTruth", "TheMiz"], "L", 4],
+  ["p942", ["FinnBalor", "SethRollins"], "V"],
+  ["p1794", ["FinnBalor", "BronBreakker", "Penta", "DominikMysterio"], "V"],
+  ["p1443", ["FinnBalor", "JDMcDonagh", "AJStyles", "DragonLee"], "L", 4],
+  ["p1486", ["FinnBalor", "JohnCena", "ReyMysterio", "Sheamus"], "L", 4],
+  ["p1603", ["FinnBalor", "CMPunk"], "V"],
+  ["p1906", ["FinnBalor", "JDMcDonagh"], "V"],
+  ["p2120", ["FinnBalor", "Gunther", "KevinOwens"], "V"],
+  ["p2149", ["FinnBalor", "CMPunk", "Gunther"], "V"]
+ ] },
+ "DrewMcIntyre": { ok: 1, m: [
   ["p449", ["DrewMcIntyre", "RomanReigns"], "L", 4.75],
   ["p522", ["DrewMcIntyre", "Gunther", "Sheamus"], "L", 4.75],
   ["p423", ["DrewMcIntyre", "Gunther"], "L", 4.25],
@@ -189,11 +226,12 @@ window.BEST_LISTS = {
   ["p671", ["DrewMcIntyre", "CMPunk"], "V"],
   ["p713", ["DrewMcIntyre", "CMPunk"], "L", 4],
   ["p758", ["DrewMcIntyre", "CMPunk"], "L", 4.75],
+  ["p1794", ["DrewMcIntyre", "DamianPriest"], "V"],
   ["p1108", ["DrewMcIntyre", "JacobFatu", "LAKnight", "DamianPriest"], "L", 4.25],
   ["p1131", ["DrewMcIntyre", "DamianPriest"], "L", 4],
   ["p1584", ["DrewMcIntyre", "CodyRhodes"], "V"]
  ] },
- "RomanReigns": { m: [
+ "RomanReigns": { ok: 1, m: [
   ["p527", ["RomanReigns", "BrockLesnar"], "L", 5],
   ["p1152", ["RomanReigns", "SethRollins"], "L", 4],
   ["p449", ["RomanReigns", "DrewMcIntyre"], "L", 4.75],
@@ -203,13 +241,14 @@ window.BEST_LISTS = {
   ["p411", ["RomanReigns", "JeyUso", "JimmyUso", "SoloSikoa"], "L", 4.5],
   ["p552", ["RomanReigns", "CodyRhodes", "SethRollins", "TheRock"], "L", 4],
   ["p583", ["RomanReigns", "CodyRhodes"], "L", 4.75],
+  ["p758", ["RomanReigns", "CodyRhodes", "SoloSikoa", "JacobFatu"], "V"],
   ["p1787", ["RomanReigns", "CMPunk", "SethRollins"], "L", 4.5],
   ["p1348", ["RomanReigns", "BronsonReed"], "L", 4],
   ["p1820", ["RomanReigns", "CMPunk"], "L", 4.5],
   ["2026-08-02-rs83qm", ["RomanReigns", "SethRollins"], "V"],
   ["p2137", ["RomanReigns", "Penta"], "L", 4.5]
  ] },
- "Edge": { m: [
+ "Edge": { ok: 1, m: [
   ["p512", ["Edge", "BubbaRayDudley", "DVonDudley", "ChristianCage"], "L", 4.75],
   ["p1552", ["Edge", "TripleH", "ChrisBenoit", "ChrisJericho"], "L", 4.5],
   ["p1600", ["Edge", "HardcoreHolly", "SimonDean", "MarkJindrak"], "L", 4.25],
@@ -225,7 +264,52 @@ window.BEST_LISTS = {
   ["p100", ["Edge", "Sheamus"], "L", 4],
   ["a98", ["Edge", "ChristianCage"], "L", 4.5]
  ] },
- "RandyOrton": { m: [
+ "ChadGable": { ok: 1, m: [
+  ["f93", ["ChadGable", "JimmyUso", "JeyUso", "Otis"], "L", 4],
+  ["p34", ["ChadGable", "Gunther"], "L", 4],
+  ["p349", ["ChadGable", "BronsonReed", "JDMcDonagh", "Ricochet"], "L", 4],
+  ["p364", ["ChadGable", "SamiZayn"], "L", 4],
+  ["p591", ["ChadGable", "SamiZayn", "BronsonReed"], "L", 4],
+  ["p17", ["ChadGable", "SamiZayn"], "L", 4.25],
+  ["p1135", ["ChadGable", "Penta", "DragonLee"], "L", 4.25],
+  ["2026-08-02-rs83qm", ["ChadGable", "Penta"], "V"],
+  ["p2108", ["ChadGable", "ReyMysterio"], "L", 4.25],
+  ["p2137", ["ChadGable", "DragonLee"], "L", 4.5],
+  ["p2181", ["ChadGable", "ReyFenix"], "V"],
+  ["p2192", ["ChadGable", "DragonLee", "ReyMysterio"], "L", 4.25],
+  ["2026-12-12-jqn2vw", ["ChadGable", "EthanPage"], "L", 4.25]
+ ] },
+ "JeyUso": { ok: 1, m: [
+  ["f16", ["JeyUso", "JimmyUso", "KofiKingston", "XavierWoods"], "L", 4.25],
+  ["p517", ["JeyUso", "JimmyUso", "KevinOwens", "SamiZayn"], "L", 4.5],
+  ["f93", ["JeyUso", "JimmyUso", "ChadGable", "Otis"], "L", 4],
+  ["p411", ["JeyUso", "JimmyUso", "RomanReigns", "SoloSikoa"], "L", 4.5],
+  ["p482", ["JeyUso", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
+  ["p169", ["JeyUso", "SethRollins"], "L", 4],
+  ["p340", ["JeyUso", "Gunther"], "L", 4.25],
+  ["p571", ["JeyUso", "DamianPriest"], "L", 4.25],
+  ["p1090", ["JeyUso", "SethRollins"], "V"],
+  ["p1348", ["JeyUso", "SethRollins", "CMPunk", "LAKnight"], "L", 4],
+  ["p1429", ["JeyUso", "CMPunk", "LAKnight"], "V"],
+  ["p1567", ["JeyUso", "AJStyles", "DragonLee", "JimmyUso"], "L", 4],
+  ["p2228", ["JeyUso", "CarmeloHayes", "CruzMontana", "JimmyUso"], "L", 4]
+ ] },
+ "KevinOwens": { ok: 1, m: [
+  ["p1724", ["KevinOwens", "SamiZayn", "TheMiz", "DolphZiggler"], "L", 4],
+  ["p1152", ["KevinOwens", "ClaudioCastagnoli", "ChrisJericho", "AlbertoDelRio"], "L", 4.5],
+  ["p493", ["KevinOwens", "RomanReigns"], "L", 4.25],
+  ["p517", ["KevinOwens", "JeyUso", "JimmyUso", "SamiZayn"], "L", 4.5],
+  ["p428", ["KevinOwens", "SamiZayn", "DamianPriest", "FinnBalor"], "L", 4.5],
+  ["p571", ["KevinOwens", "RandyOrton", "SoloSikoa", "TamaTonga"], "L", 4.25],
+  ["p713", ["KevinOwens", "CodyRhodes"], "L", 4.25],
+  ["p907", ["KevinOwens", "CodyRhodes"], "V"],
+  ["p957", ["KevinOwens", "SamiZayn"], "V"],
+  ["p2112", ["KevinOwens", "CMPunk"], "L", 4],
+  ["p2120", ["KevinOwens", "FinnBalor", "Gunther"], "V"],
+  ["p2155", ["KevinOwens", "CodyRhodes", "JohnnyGargano"], "V"],
+  ["p2207", ["KevinOwens", "CMPunk"], "V"]
+ ] },
+ "RandyOrton": { ok: 1, m: [
   ["p543", ["RandyOrton", "MickFoley", "TheRock", "Batista"], "L", 4],
   ["p1552", ["RandyOrton", "TripleH", "ChrisBenoit", "ChrisJericho"], "L", 4.5],
   ["p1743", ["RandyOrton", "Undertaker"], "L", 4.5],
@@ -240,49 +324,7 @@ window.BEST_LISTS = {
   ["p1108", ["RandyOrton", "JohnCena"], "L", 4],
   ["p1612", ["RandyOrton", "SamiZayn", "DamianPriest", "TrickWilliams"], "L", 4]
  ] },
- "ChadGable": { m: [
-  ["f93", ["ChadGable", "JimmyUso", "JeyUso", "Otis"], "L", 4],
-  ["p34", ["ChadGable", "Gunther"], "L", 4],
-  ["p349", ["ChadGable", "BronsonReed", "JDMcDonagh", "Ricochet"], "L", 4],
-  ["p364", ["ChadGable", "SamiZayn"], "L", 4],
-  ["p591", ["ChadGable", "SamiZayn", "BronsonReed"], "L", 4],
-  ["p17", ["ChadGable", "SamiZayn"], "L", 4.25],
-  ["p1135", ["ChadGable", "Penta", "DragonLee"], "L", 4.25],
-  ["p2108", ["ChadGable", "ReyMysterio"], "L", 4.25],
-  ["p2137", ["ChadGable", "DragonLee"], "L", 4.5],
-  ["p2181", ["ChadGable", "ReyFenix"], "V"],
-  ["p2192", ["ChadGable", "DragonLee", "ReyMysterio"], "L", 4.25],
-  ["2026-12-12-jqn2vw", ["ChadGable", "EthanPage"], "L", 4.25]
- ] },
- "JeyUso": { m: [
-  ["f16", ["JeyUso", "JimmyUso", "KofiKingston", "XavierWoods"], "L", 4.25],
-  ["p517", ["JeyUso", "JimmyUso", "KevinOwens", "SamiZayn"], "L", 4.5],
-  ["f93", ["JeyUso", "JimmyUso", "ChadGable", "Otis"], "L", 4],
-  ["p411", ["JeyUso", "JimmyUso", "RomanReigns", "SoloSikoa"], "L", 4.5],
-  ["p482", ["JeyUso", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
-  ["p169", ["JeyUso", "SethRollins"], "L", 4],
-  ["p340", ["JeyUso", "Gunther"], "L", 4.25],
-  ["p571", ["JeyUso", "DamianPriest"], "L", 4.25],
-  ["p1090", ["JeyUso", "SethRollins"], "V"],
-  ["p1348", ["JeyUso", "SethRollins", "CMPunk", "LAKnight"], "L", 4],
-  ["p1567", ["JeyUso", "AJStyles", "DragonLee", "JimmyUso"], "L", 4],
-  ["p2228", ["JeyUso", "CarmeloHayes", "CruzMontana", "JimmyUso"], "L", 4]
- ] },
- "FinnBalor": { m: [
-  ["p449", ["FinnBalor", "Edge", "ReyMysterio", "DamianPriest"], "L", 4],
-  ["p456", ["FinnBalor", "Edge"], "L", 4.25],
-  ["p522", ["FinnBalor", "Edge"], "L", 4],
-  ["p423", ["FinnBalor", "SethRollins"], "L", 4.5],
-  ["p428", ["FinnBalor", "KevinOwens", "SamiZayn", "DamianPriest"], "L", 4.5],
-  ["p482", ["FinnBalor", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
-  ["p502", ["FinnBalor", "DamianPriest", "RayoAmericano", "BravoAmericano"], "L", 4.25],
-  ["p552", ["FinnBalor", "DamianPriest", "RTruth", "TheMiz"], "L", 4],
-  ["p1794", ["FinnBalor", "BronBreakker", "Penta", "DominikMysterio"], "V"],
-  ["p1443", ["FinnBalor", "JDMcDonagh", "AJStyles", "DragonLee"], "L", 4],
-  ["p1486", ["FinnBalor", "JohnCena", "ReyMysterio", "Sheamus"], "L", 4],
-  ["p1906", ["FinnBalor", "JDMcDonagh"], "V"]
- ] },
- "Sheamus": { m: [
+ "Sheamus": { ok: 1, m: [
   ["p932", ["Sheamus", "JohnCena", "KofiKingston", "RandyOrton"], "L", 4],
   ["p1200", ["Sheamus", "AlbertoDelRio"], "L", 4],
   ["p449", ["Sheamus", "Gunther"], "L", 4.75],
@@ -293,10 +335,11 @@ window.BEST_LISTS = {
   ["p100", ["Sheamus", "Edge"], "L", 4],
   ["p373", ["Sheamus", "Gunther"], "L", 4.25],
   ["p609", ["Sheamus", "DrewMcIntyre", "IljaDragunov"], "L", 4],
+  ["p821", ["Sheamus", "BronBreakker", "ElGrandeAmericano"], "V"],
   ["p1348", ["Sheamus", "Rusev"], "L", 5],
   ["p1486", ["Sheamus", "JohnCena", "ReyMysterio", "DominikMysterio"], "L", 4]
  ] },
- "DanielBryan": { m: [
+ "DanielBryan": { ok: 1, m: [
   ["p1200", ["DanielBryan", "KofiKingston", "RTruth", "Kane"], "L", 4],
   ["p885", ["DanielBryan", "CodyRhodes", "DamienSandow", "Kane"], "L", 4],
   ["p562", ["DanielBryan", "TripleH"], "L", 4],
@@ -310,20 +353,33 @@ window.BEST_LISTS = {
   ["a83", ["DanielBryan", "DaxHarwood", "CashWheeler", "DarbyAllin"], "L", 4.25],
   ["a78", ["DanielBryan", "SwerveStrickland"], "L", 4.5]
  ] },
- "KevinOwens": { m: [
-  ["p1724", ["KevinOwens", "SamiZayn", "TheMiz", "DolphZiggler"], "L", 4],
-  ["p1152", ["KevinOwens", "ClaudioCastagnoli", "ChrisJericho", "AlbertoDelRio"], "L", 4.5],
-  ["p493", ["KevinOwens", "RomanReigns"], "L", 4.25],
-  ["p517", ["KevinOwens", "JeyUso", "JimmyUso", "SamiZayn"], "L", 4.5],
-  ["p428", ["KevinOwens", "SamiZayn", "DamianPriest", "FinnBalor"], "L", 4.5],
-  ["p571", ["KevinOwens", "RandyOrton", "SoloSikoa", "TamaTonga"], "L", 4.25],
-  ["p713", ["KevinOwens", "CodyRhodes"], "L", 4.25],
-  ["p907", ["KevinOwens", "CodyRhodes"], "V"],
-  ["p957", ["KevinOwens", "SamiZayn"], "V"],
-  ["p2112", ["KevinOwens", "CMPunk"], "L", 4],
-  ["p2207", ["KevinOwens", "CMPunk"], "V"]
+ "DragonLee": { ok: 1, m: [
+  ["p993", ["DragonLee", "ElGrandeAmericano"], "L", 4],
+  ["p1027", ["DragonLee", "DrewKasper", "ElGrandeAmericano", "JacobKasper"], "L", 4],
+  ["p1135", ["DragonLee", "Penta", "ChadGable"], "L", 4.25],
+  ["p1443", ["DragonLee", "FinnBalor", "JDMcDonagh", "AJStyles"], "L", 4],
+  ["p1567", ["DragonLee", "AJStyles", "JeyUso", "JimmyUso"], "L", 4],
+  ["p1820", ["DragonLee", "Penta", "ReyMysterio", "Rusev"], "V"],
+  ["p2116", ["DragonLee", "ReyFenix"], "V"],
+  ["p2137", ["DragonLee", "ChadGable"], "L", 4.5],
+  ["p2192", ["DragonLee", "ChadGable", "ReyMysterio"], "L", 4.25],
+  ["p2204", ["DragonLee", "AustinTheory", "BronBreakker", "BronsonReed"], "V"],
+  ["2026-11-29-5h4qde", ["DragonLee", "ElGrandeAmericano", "Penta", "ReyFenix"], "L", 4.5]
  ] },
- "ShawnMichaels": { m: [
+ "Penta": { ok: 1, m: [
+  ["p1275", ["Penta", "SonOfHavoc", "Ricochet", "Drago"], "L", 4],
+  ["p1794", ["Penta", "BronBreakker", "FinnBalor", "DominikMysterio"], "V"],
+  ["p1135", ["Penta", "DragonLee", "ChadGable"], "L", 4.25],
+  ["p1820", ["Penta", "ReyMysterio", "DragonLee", "Rusev"], "V"],
+  ["p1950", ["Penta", "CarmeloHayes", "SoloSikoa", "ObaFemi"], "V"],
+  ["p1961", ["Penta", "ReyMysterio"], "V"],
+  ["2026-08-02-rs83qm", ["Penta", "ChadGable"], "V"],
+  ["p2122", ["Penta", "ReyFenix"], "L", 4],
+  ["p2137", ["Penta", "RomanReigns"], "L", 4.5],
+  ["p2204", ["Penta", "AustinTheory", "BronBreakker", "BronsonReed"], "V"],
+  ["2026-11-29-5h4qde", ["Penta", "DragonLee", "ElGrandeAmericano", "ReyFenix"], "L", 4.5]
+ ] },
+ "ShawnMichaels": { ok: 1, m: [
   ["p558", ["ShawnMichaels", "ScottHall"], "L", 5],
   ["p1042", ["ShawnMichaels", "Undertaker"], "L", 4.25],
   ["p1292", ["ShawnMichaels", "SteveAustin"], "L", 4.5],
@@ -336,7 +392,20 @@ window.BEST_LISTS = {
   ["p1754", ["ShawnMichaels", "Undertaker"], "L", 5],
   ["p632", ["ShawnMichaels", "TripleH", "CodyRhodes", "TedDiBiase"], "L", 4]
  ] },
- "Undertaker": { m: [
+ "BronBreakker": { ok: 1, m: [
+  ["p81", ["BronBreakker", "SethRollins"], "L", 4],
+  ["p88", ["BronBreakker", "IljaDragunov"], "L", 4],
+  ["p31", ["BronBreakker", "VonWagner"], "L", 4],
+  ["p486", ["BronBreakker", "BravoAmericano", "Dijak", "joshbriggs"], "L", 4.5],
+  ["p548", ["BronBreakker", "BaronCorbin", "Axiom", "NathanFrazer"], "L", 4.5],
+  ["p821", ["BronBreakker", "Sheamus", "ElGrandeAmericano"], "V"],
+  ["p1794", ["BronBreakker", "Penta", "FinnBalor", "DominikMysterio"], "V"],
+  ["p1579", ["BronBreakker", "CMPunk"], "V"],
+  ["p1950", ["BronBreakker", "SethRollins"], "L", 4.25],
+  ["p2007", ["BronBreakker", "SethRollins"], "V"],
+  ["p2204", ["BronBreakker", "AustinTheory", "BronsonReed", "DragonLee"], "V"]
+ ] },
+ "Undertaker": { ok: 1, m: [
   ["p433", ["Undertaker", "MickFoley"], "L", 4],
   ["p1042", ["Undertaker", "ShawnMichaels"], "L", 4.25],
   ["p1292", ["Undertaker", "Kane"], "L", 4.25],
@@ -349,19 +418,70 @@ window.BEST_LISTS = {
   ["p932", ["Undertaker", "ChrisJericho", "CMPunk", "JohnMorrison"], "L", 4.25],
   ["p533", ["Undertaker", "TripleH"], "L", 5]
  ] },
- "DragonLee": { m: [
-  ["p993", ["DragonLee", "ElGrandeAmericano"], "L", 4],
-  ["p1027", ["DragonLee", "DrewKasper", "ElGrandeAmericano", "JacobKasper"], "L", 4],
-  ["p1135", ["DragonLee", "Penta", "ChadGable"], "L", 4.25],
-  ["p1443", ["DragonLee", "FinnBalor", "JDMcDonagh", "AJStyles"], "L", 4],
-  ["p1567", ["DragonLee", "AJStyles", "JeyUso", "JimmyUso"], "L", 4],
-  ["p1820", ["DragonLee", "Penta", "ReyMysterio", "Rusev"], "V"],
-  ["p2116", ["DragonLee", "ReyFenix"], "V"],
-  ["p2137", ["DragonLee", "ChadGable"], "L", 4.5],
-  ["p2192", ["DragonLee", "ChadGable", "ReyMysterio"], "L", 4.25],
-  ["2026-11-29-5h4qde", ["DragonLee", "ElGrandeAmericano", "Penta", "ReyFenix"], "L", 4.5]
+ "BeckyLynch": { ok: 1, m: [
+  ["p1724", ["BeckyLynch", "MercedesMone", "CharlotteFlair"], "L", 4.25],
+  ["p463", ["BeckyLynch", "AlexaBliss", "Asuka", "BiancaBelair"], "L", 4],
+  ["p428", ["BeckyLynch", "TrishStratus"], "L", 4],
+  ["p469", ["BeckyLynch", "TiffanyStratton"], "L", 4],
+  ["p135", ["BeckyLynch", "LyraValkyria"], "L", 4],
+  ["p482", ["BeckyLynch", "BiancaBelair", "CharlotteFlair", "Shotzi"], "L", 4],
+  ["p552", ["BeckyLynch", "RheaRipley"], "L", 4],
+  ["p1169", ["BeckyLynch", "LyraValkyria"], "V"],
+  ["p1256", ["BeckyLynch", "LyraValkyria", "Bayley"], "V"],
+  ["p1307", ["BeckyLynch", "LyraValkyria"], "V"],
+  ["p1486", ["BeckyLynch", "MaxxineDuprie"], "V"]
  ] },
- "Ricochet": { m: [
+ "IYOSKY": { ok: 1, m: [
+  ["p463", ["IYOSKY", "AlexaBliss", "Asuka", "BeckyLynch"], "L", 4],
+  ["p64", ["IYOSKY", "Asuka"], "L", 4],
+  ["p482", ["IYOSKY", "BeckyLynch", "BiancaBelair", "CharlotteFlair"], "L", 4],
+  ["p1146", ["IYOSKY", "Naomi", "ZoeyStark", "ChelseaGreen"], "L", 4],
+  ["p963", ["IYOSKY", "RheaRipley"], "V"],
+  ["p1794", ["IYOSKY", "BiancaBelair", "RheaRipley"], "V"],
+  ["p1071", ["IYOSKY", "StephanieVaquer"], "V"],
+  ["p1256", ["IYOSKY", "RheaRipley"], "L", 4.5],
+  ["p1307", ["IYOSKY", "Naomi", "RheaRipley"], "V"],
+  ["p1384", ["IYOSKY", "StephanieVaquer"], "L", 4],
+  ["p1888", ["IYOSKY", "Asuka"], "V"]
+ ] },
+ "Axiom": { ok: 1, m: [
+  ["p490", ["Axiom", "JDMcDonagh", "JoeGacy", "CarmeloHayes"], "L", 4.5],
+  ["p548", ["Axiom", "BaronCorbin", "BronBreakker", "NathanFrazer"], "L", 4.5],
+  ["p620", ["Axiom", "NathanFrazer", "AndreChase", "DukeHudson"], "L", 4],
+  ["p834", ["Axiom", "NathanFrazer", "MylesBorne", "TavionHeights"], "L", 4],
+  ["p938", ["Axiom", "NathanFrazer", "joshbriggs", "yoshikiinamura"], "L", 4.5],
+  ["p974", ["Axiom", "NathanFrazer", "JeffHardy", "MattHardy"], "L", 4],
+  ["p1062", ["Axiom", "NathanFrazer", "HankWalker", "TankLedger"], "L", 4.75],
+  ["p1098", ["Axiom", "NathanFrazer", "MontezFord", "AngeloDawkins"], "V"],
+  ["p1119", ["Axiom", "NathanFrazer", "JohnnyGargano", "TommasoCiampa"], "V"],
+  ["p1128", ["Axiom", "MontezFord", "AngeloDawkins", "NathanFrazer"], "V"],
+  ["p1307", ["Axiom", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
+ ] },
+ "JeVonEvans": { ok: 1, m: [
+  ["p620", ["JeVonEvans", "TrickWilliams", "ShawnSpears", "EthanPage"], "L", 4.5],
+  ["p938", ["JeVonEvans", "EthanPage"], "V"],
+  ["p974", ["JeVonEvans", "EthanPage"], "L", 4.75],
+  ["p1062", ["JeVonEvans", "ObaFemi", "TrickWilliams"], "L", 4.75],
+  ["a129", ["JeVonEvans", "LeonSlater", "TrickWilliams", "RickySaints"], "V"],
+  ["p1486", ["JeVonEvans", "Gunther"], "V"],
+  ["p1820", ["JeVonEvans", "Penta", "ReyMysterio", "DragonLee"], "V"],
+  ["p1961", ["JeVonEvans", "RickySaints", "SethRollins", "TallaTonga"], "V"],
+  ["p2204", ["JeVonEvans", "AustinTheory", "BronBreakker", "BronsonReed"], "V"],
+  ["2026-11-29-5h4qde", ["JeVonEvans", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
+ ] },
+ "ObaFemi": { ok: 1, m: [
+  ["p548", ["ObaFemi", "Dijak", "joshbriggs"], "L", 5],
+  ["p8", ["ObaFemi", "joecoffey", "DezmondXavier"], "L", 4.25],
+  ["p620", ["ObaFemi", "DezmondXavier"], "L", 4.25],
+  ["p938", ["ObaFemi", "AustinTheory", "GraysonWaller"], "L", 4],
+  ["p974", ["ObaFemi", "moose"], "L", 4.75],
+  ["p1062", ["ObaFemi", "TrickWilliams", "JeVonEvans"], "L", 4.75],
+  ["p1133", ["ObaFemi", "MylesBorne"], "V"],
+  ["p1253", ["ObaFemi"], "V"],
+  ["p1943", ["ObaFemi", "BrockLesnar"], "L", 4.25],
+  ["p1950", ["ObaFemi", "Penta", "CarmeloHayes", "SoloSikoa"], "V"]
+ ] },
+ "Ricochet": { ok: 1, m: [
   ["p1212", ["Ricochet", "JohnMorrison"], "L", 4.25],
   ["p1274", ["Ricochet", "JohnMorrison", "EzekielJackson"], "L", 4],
   ["p1275", ["Ricochet", "SonOfHavoc", "Drago", "EzekielJackson"], "L", 4],
@@ -373,19 +493,53 @@ window.BEST_LISTS = {
   ["a50", ["Ricochet", "KennyOmega", "MikeBailey"], "L", 4],
   ["a46", ["Ricochet", "MarkBriscoe"], "L", 4.25]
  ] },
- "Axiom": { m: [
-  ["p490", ["Axiom", "JDMcDonagh", "JoeGacy", "CarmeloHayes"], "L", 4.5],
-  ["p548", ["Axiom", "BaronCorbin", "BronBreakker", "NathanFrazer"], "L", 4.5],
-  ["p620", ["Axiom", "NathanFrazer", "AndreChase", "DukeHudson"], "L", 4],
-  ["p834", ["Axiom", "NathanFrazer", "MylesBorne", "TavionHeights"], "L", 4],
-  ["p938", ["Axiom", "NathanFrazer", "joshbriggs", "yoshikiinamura"], "L", 4.5],
-  ["p974", ["Axiom", "NathanFrazer", "JeffHardy", "MattHardy"], "L", 4],
-  ["p1062", ["Axiom", "NathanFrazer", "HankWalker", "TankLedger"], "L", 4.75],
-  ["p1098", ["Axiom", "NathanFrazer", "MontezFord", "AngeloDawkins"], "V"],
-  ["p1119", ["Axiom", "NathanFrazer", "JohnnyGargano", "TommasoCiampa"], "V"],
-  ["p1307", ["Axiom", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
+ "JohnnyGargano": { ok: 1, m: [
+  ["p507", ["JohnnyGargano", "AustinTheory", "SethRollins", "BronsonReed"], "L", 4.25],
+  ["p169", ["JohnnyGargano", "TommasoCiampa", "ElGrandeAmericano", "GiovanniVinci"], "L", 4],
+  ["p552", ["JohnnyGargano", "DamianPriest", "FinnBalor", "RTruth"], "L", 4],
+  ["p755", ["JohnnyGargano", "TamaTonga", "TongaLoa", "TommasoCiampa"], "L", 4],
+  ["p978", ["JohnnyGargano", "TommasoCiampa", "MontezFord", "AngeloDawkins"], "V"],
+  ["p1077", ["JohnnyGargano", "AngeloDawkins", "MontezFord", "AlexShelley"], "L", 4.5],
+  ["p1119", ["JohnnyGargano", "Axiom", "NathanFrazer", "TommasoCiampa"], "V"],
+  ["p1209", ["JohnnyGargano", "TommasoCiampa", "AndradeElIdolo", "ReyFenix"], "V"],
+  ["p1307", ["JohnnyGargano", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"],
+  ["p2155", ["JohnnyGargano", "KevinOwens", "CodyRhodes"], "V"]
  ] },
- "TripleH": { m: [
+ "NathanFrazer": { ok: 1, m: [
+  ["p548", ["NathanFrazer", "BaronCorbin", "BronBreakker", "Axiom"], "L", 4.5],
+  ["p620", ["NathanFrazer", "Axiom", "AndreChase", "DukeHudson"], "L", 4],
+  ["p834", ["NathanFrazer", "Axiom", "MylesBorne", "TavionHeights"], "L", 4],
+  ["p938", ["NathanFrazer", "Axiom", "joshbriggs", "yoshikiinamura"], "L", 4.5],
+  ["p974", ["NathanFrazer", "Axiom", "JeffHardy", "MattHardy"], "L", 4],
+  ["p1062", ["NathanFrazer", "Axiom", "HankWalker", "TankLedger"], "L", 4.75],
+  ["p1098", ["NathanFrazer", "Axiom", "MontezFord", "AngeloDawkins"], "V"],
+  ["p1119", ["NathanFrazer", "Axiom", "JohnnyGargano", "TommasoCiampa"], "V"],
+  ["p1128", ["NathanFrazer", "MontezFord", "AngeloDawkins", "Axiom"], "V"],
+  ["p1307", ["NathanFrazer", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
+ ] },
+ "LAKnight": { ok: 1, m: [
+  ["p411", ["LAKnight", "ShinsukeNakamura", "Ricochet", "SantosEscobar"], "L", 4],
+  ["p583", ["LAKnight", "AJStyles"], "L", 4],
+  ["p671", ["LAKnight", "LoganPaul"], "L", 4.25],
+  ["p789", ["LAKnight", "AndradeElIdolo", "CarmeloHayes"], "L", 4],
+  ["p1108", ["LAKnight", "JacobFatu", "DrewMcIntyre", "DamianPriest"], "L", 4.25],
+  ["p1348", ["LAKnight", "SethRollins", "CMPunk", "JeyUso"], "L", 4],
+  ["p1429", ["LAKnight", "CMPunk", "JeyUso"], "V"],
+  ["p2228", ["LAKnight", "TheMiz"], "V"],
+  ["2026-11-29-5h4qde", ["LAKnight", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
+ ] },
+ "CarmeloHayes": { ok: 1, m: [
+  ["p490", ["CarmeloHayes", "JDMcDonagh", "JoeGacy", "Axiom"], "L", 4.5],
+  ["p419", ["CarmeloHayes", "IljaDragunov"], "L", 4.25],
+  ["p548", ["CarmeloHayes", "TrickWilliams"], "L", 4],
+  ["p789", ["CarmeloHayes", "AndradeElIdolo", "LAKnight"], "L", 4],
+  ["p1494", ["CarmeloHayes", "Gunther"], "V"],
+  ["p1561", ["CarmeloHayes", "IljaDragunov"], "V"],
+  ["p1950", ["CarmeloHayes", "Penta", "SoloSikoa", "ObaFemi"], "V"],
+  ["p2228", ["CarmeloHayes", "CruzMontana", "JeyUso", "JimmyUso"], "L", 4],
+  ["2026-12-12-jqn2vw", ["CarmeloHayes", "CruzMontana", "CMPunk", "SethRollins"], "V"]
+ ] },
+ "TripleH": { ok: 1, m: [
   ["p1182", ["TripleH", "MickFoley", "TerryFunk", "OwenHart"], "L", 4],
   ["p512", ["TripleH", "Undertaker"], "L", 4.25],
   ["p543", ["TripleH", "ChrisBenoit", "ShawnMichaels"], "L", 4.75],
@@ -396,29 +550,18 @@ window.BEST_LISTS = {
   ["p533", ["TripleH", "Undertaker"], "L", 5],
   ["p562", ["TripleH", "DanielBryan"], "L", 4]
  ] },
- "BronBreakker": { m: [
-  ["p81", ["BronBreakker", "SethRollins"], "L", 4],
-  ["p88", ["BronBreakker", "IljaDragunov"], "L", 4],
-  ["p31", ["BronBreakker", "VonWagner"], "L", 4],
-  ["p486", ["BronBreakker", "BravoAmericano", "Dijak", "joshbriggs"], "L", 4.5],
-  ["p548", ["BronBreakker", "BaronCorbin", "Axiom", "NathanFrazer"], "L", 4.5],
-  ["p1794", ["BronBreakker", "Penta", "FinnBalor", "DominikMysterio"], "V"],
-  ["p1579", ["BronBreakker", "CMPunk"], "V"],
-  ["p1950", ["BronBreakker", "SethRollins"], "L", 4.25],
-  ["p2007", ["BronBreakker", "SethRollins"], "V"]
+ "RheaRipley": { ok: 1, m: [
+  ["p463", ["RheaRipley", "AlexaBliss", "Asuka", "BeckyLynch"], "L", 4],
+  ["p517", ["RheaRipley", "CharlotteFlair"], "L", 5],
+  ["p552", ["RheaRipley", "BeckyLynch"], "L", 4],
+  ["p671", ["RheaRipley", "LivMorgan"], "V"],
+  ["p963", ["RheaRipley", "IYOSKY"], "V"],
+  ["p1794", ["RheaRipley", "IYOSKY", "BiancaBelair"], "V"],
+  ["p1256", ["RheaRipley", "IYOSKY"], "L", 4.5],
+  ["p1307", ["RheaRipley", "Naomi", "IYOSKY"], "V"],
+  ["p1943", ["RheaRipley", "JadeCargill"], "L", 4]
  ] },
- "ObaFemi": { m: [
-  ["p548", ["ObaFemi", "Dijak", "joshbriggs"], "L", 5],
-  ["p8", ["ObaFemi", "joecoffey", "DezmondXavier"], "L", 4.25],
-  ["p620", ["ObaFemi", "DezmondXavier"], "L", 4.25],
-  ["p938", ["ObaFemi", "AustinTheory", "GraysonWaller"], "L", 4],
-  ["p974", ["ObaFemi", "moose"], "L", 4.75],
-  ["p974", ["ObaFemi"], "V"],
-  ["p1062", ["ObaFemi", "TrickWilliams", "JeVonEvans"], "L", 4.75],
-  ["p1253", ["ObaFemi"], "V"],
-  ["p1943", ["ObaFemi", "BrockLesnar"], "L", 4.25]
- ] },
- "JonMoxley": { m: [
+ "JonMoxley": { ok: 1, m: [
   ["p527", ["JonMoxley", "WadeBarrett", "DanielBryan", "RTruth"], "L", 4.25],
   ["p1152", ["JonMoxley", "ClaudioCastagnoli", "ChrisJericho", "AlbertoDelRio"], "L", 4.5],
   ["a487", ["JonMoxley", "joeyjanela"], "C"],
@@ -429,39 +572,28 @@ window.BEST_LISTS = {
   ["a32", ["JonMoxley", "GabeKidd", "ClaudioCastagnoli", "MattJackson"], "L", 4],
   ["a141", ["JonMoxley", "DarbyAllin"], "L", 4]
  ] },
- "IYOSKY": { m: [
-  ["p463", ["IYOSKY", "AlexaBliss", "Asuka", "BeckyLynch"], "L", 4],
-  ["p64", ["IYOSKY", "Asuka"], "L", 4],
-  ["p482", ["IYOSKY", "BeckyLynch", "BiancaBelair", "CharlotteFlair"], "L", 4],
-  ["p1146", ["IYOSKY", "Naomi", "ZoeyStark", "ChelseaGreen"], "L", 4],
-  ["p963", ["IYOSKY", "RheaRipley"], "V"],
-  ["p1794", ["IYOSKY", "BiancaBelair", "RheaRipley"], "V"],
-  ["p1256", ["IYOSKY", "RheaRipley"], "L", 4.5],
-  ["p1384", ["IYOSKY", "StephanieVaquer"], "L", 4],
-  ["p1888", ["IYOSKY", "Asuka"], "V"]
+ "TommasoCiampa": { ok: 1, m: [
+  ["p57", ["TommasoCiampa", "Gunther"], "L", 4],
+  ["p169", ["TommasoCiampa", "JohnnyGargano", "ElGrandeAmericano", "GiovanniVinci"], "L", 4],
+  ["p552", ["TommasoCiampa", "DamianPriest", "FinnBalor", "RTruth"], "L", 4],
+  ["p755", ["TommasoCiampa", "TamaTonga", "TongaLoa", "JohnnyGargano"], "L", 4],
+  ["p978", ["TommasoCiampa", "JohnnyGargano", "MontezFord", "AngeloDawkins"], "V"],
+  ["p1077", ["TommasoCiampa", "AngeloDawkins", "MontezFord", "AlexShelley"], "L", 4.5],
+  ["p1119", ["TommasoCiampa", "Axiom", "NathanFrazer", "JohnnyGargano"], "V"],
+  ["p1209", ["TommasoCiampa", "JohnnyGargano", "AndradeElIdolo", "ReyFenix"], "V"],
+  ["p1307", ["TommasoCiampa", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
  ] },
- "NathanFrazer": { m: [
-  ["p548", ["NathanFrazer", "BaronCorbin", "BronBreakker", "Axiom"], "L", 4.5],
-  ["p620", ["NathanFrazer", "Axiom", "AndreChase", "DukeHudson"], "L", 4],
-  ["p834", ["NathanFrazer", "Axiom", "MylesBorne", "TavionHeights"], "L", 4],
-  ["p938", ["NathanFrazer", "Axiom", "joshbriggs", "yoshikiinamura"], "L", 4.5],
-  ["p974", ["NathanFrazer", "Axiom", "JeffHardy", "MattHardy"], "L", 4],
-  ["p1062", ["NathanFrazer", "Axiom", "HankWalker", "TankLedger"], "L", 4.75],
-  ["p1098", ["NathanFrazer", "Axiom", "MontezFord", "AngeloDawkins"], "V"],
-  ["p1119", ["NathanFrazer", "Axiom", "JohnnyGargano", "TommasoCiampa"], "V"],
-  ["p1307", ["NathanFrazer", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
+ "ReyFenix": { ok: 1, m: [
+  ["p1275", ["ReyFenix", "SonOfHavoc", "Ricochet", "Drago"], "L", 4],
+  ["p1209", ["ReyFenix", "JohnnyGargano", "TommasoCiampa", "AndradeElIdolo"], "V"],
+  ["p1307", ["ReyFenix", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"],
+  ["p1365", ["ReyFenix", "SamiZayn"], "V"],
+  ["p2116", ["ReyFenix", "DragonLee"], "V"],
+  ["p2122", ["ReyFenix", "Penta"], "L", 4],
+  ["p2181", ["ReyFenix", "ChadGable"], "V"],
+  ["2026-11-29-5h4qde", ["ReyFenix", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
  ] },
- "Penta": { m: [
-  ["p1275", ["Penta", "SonOfHavoc", "Ricochet", "Drago"], "L", 4],
-  ["p1794", ["Penta", "BronBreakker", "FinnBalor", "DominikMysterio"], "V"],
-  ["p1135", ["Penta", "DragonLee", "ChadGable"], "L", 4.25],
-  ["p1820", ["Penta", "ReyMysterio", "DragonLee", "Rusev"], "V"],
-  ["p1961", ["Penta", "ReyMysterio"], "V"],
-  ["p2122", ["Penta", "ReyFenix"], "L", 4],
-  ["p2137", ["Penta", "RomanReigns"], "L", 4.5],
-  ["2026-11-29-5h4qde", ["Penta", "DragonLee", "ElGrandeAmericano", "ReyFenix"], "L", 4.5]
- ] },
- "WillOspreay": { m: [
+ "WillOspreay": { ok: 1, m: [
   ["a119", ["WillOspreay", "ChrisJericho"], "L", 4.25],
   ["a93", ["WillOspreay", "KonosukeTakeshita"], "L", 4.5],
   ["a88", ["WillOspreay", "DanielBryan"], "L", 4.5],
@@ -471,26 +603,45 @@ window.BEST_LISTS = {
   ["a32", ["WillOspreay", "GabeKidd", "JonMoxley", "ClaudioCastagnoli"], "L", 4],
   ["a390", ["WillOspreay", "KennyOmega"], "L", 4]
  ] },
- "BeckyLynch": { m: [
-  ["p1724", ["BeckyLynch", "MercedesMone", "CharlotteFlair"], "L", 4.25],
-  ["p463", ["BeckyLynch", "AlexaBliss", "Asuka", "BiancaBelair"], "L", 4],
-  ["p428", ["BeckyLynch", "TrishStratus"], "L", 4],
-  ["p469", ["BeckyLynch", "TiffanyStratton"], "L", 4],
-  ["p135", ["BeckyLynch", "LyraValkyria"], "L", 4],
-  ["p482", ["BeckyLynch", "BiancaBelair", "CharlotteFlair", "Shotzi"], "L", 4],
-  ["p552", ["BeckyLynch", "RheaRipley"], "L", 4],
-  ["p1256", ["BeckyLynch", "LyraValkyria", "Bayley"], "V"]
+ "TrickWilliams": { ok: 1, m: [
+  ["p486", ["TrickWilliams", "BravoAmericano", "Dijak", "joshbriggs"], "L", 4.5],
+  ["p498", ["TrickWilliams", "IljaDragunov"], "L", 4.75],
+  ["p548", ["TrickWilliams", "CarmeloHayes"], "L", 4],
+  ["p405", ["TrickWilliams", "IljaDragunov"], "L", 4.25],
+  ["p620", ["TrickWilliams", "ShawnSpears", "EthanPage", "JeVonEvans"], "L", 4.5],
+  ["p1062", ["TrickWilliams", "ObaFemi", "JeVonEvans"], "L", 4.75],
+  ["a129", ["TrickWilliams", "LeonSlater", "JeVonEvans", "RickySaints"], "V"],
+  ["p1612", ["TrickWilliams", "RandyOrton", "SamiZayn", "DamianPriest"], "L", 4]
  ] },
- "LAKnight": { m: [
-  ["p411", ["LAKnight", "ShinsukeNakamura", "Ricochet", "SantosEscobar"], "L", 4],
-  ["p583", ["LAKnight", "AJStyles"], "L", 4],
-  ["p671", ["LAKnight", "LoganPaul"], "L", 4.25],
-  ["p789", ["LAKnight", "AndradeElIdolo", "CarmeloHayes"], "L", 4],
-  ["p1108", ["LAKnight", "JacobFatu", "DrewMcIntyre", "DamianPriest"], "L", 4.25],
-  ["p1348", ["LAKnight", "SethRollins", "CMPunk", "JeyUso"], "L", 4],
-  ["2026-11-29-5h4qde", ["LAKnight", "DragonLee", "ElGrandeAmericano", "Penta"], "L", 4.5]
+ "MontezFord": { ok: 1, m: [
+  ["p507", ["MontezFord", "AustinTheory", "SethRollins", "JohnnyGargano"], "L", 4.25],
+  ["p583", ["MontezFord", "AngeloDawkins", "BobbyLashley", "Akam"], "L", 4],
+  ["p755", ["MontezFord", "TamaTonga", "TongaLoa", "JohnnyGargano"], "L", 4],
+  ["p978", ["MontezFord", "JohnnyGargano", "TommasoCiampa", "AngeloDawkins"], "V"],
+  ["p1077", ["MontezFord", "AngeloDawkins", "AlexShelley", "ChrisSabin"], "L", 4.5],
+  ["p1098", ["MontezFord", "Axiom", "NathanFrazer", "AngeloDawkins"], "V"],
+  ["p1128", ["MontezFord", "AngeloDawkins", "Axiom", "NathanFrazer"], "V"],
+  ["p1307", ["MontezFord", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
  ] },
- "JimmyUso": { m: [
+ "EthanPage": { ok: 1, m: [
+  ["p620", ["EthanPage", "TrickWilliams", "ShawnSpears", "JeVonEvans"], "L", 4.5],
+  ["p938", ["EthanPage", "JeVonEvans"], "V"],
+  ["p974", ["EthanPage", "JeVonEvans"], "L", 4.75],
+  ["p1253", ["EthanPage", "RickySaints"], "V"],
+  ["p1413", ["EthanPage", "MustafaAli"], "L", 4],
+  ["a129", ["EthanPage"], "V"],
+  ["2026-12-12-jqn2vw", ["EthanPage", "ChadGable"], "L", 4.25]
+ ] },
+ "ElGrandeAmericano": { ok: 1, m: [
+  ["f9", ["ElGrandeAmericano", "Gunther", "GiovanniVinci", "Sheamus"], "L", 4],
+  ["p456", ["ElGrandeAmericano", "GiovanniVinci", "Gunther", "RayoAmericano"], "L", 4.25],
+  ["p169", ["ElGrandeAmericano", "JohnnyGargano", "TommasoCiampa", "GiovanniVinci"], "L", 4],
+  ["p821", ["ElGrandeAmericano", "BronBreakker", "Sheamus"], "V"],
+  ["p993", ["ElGrandeAmericano", "DragonLee"], "L", 4],
+  ["p1027", ["ElGrandeAmericano", "DrewKasper", "JacobKasper", "CruzDelToro"], "L", 4],
+  ["2026-11-29-5h4qde", ["ElGrandeAmericano", "DragonLee", "Penta", "ReyFenix"], "L", 4.5]
+ ] },
+ "JimmyUso": { ok: 1, m: [
   ["f16", ["JimmyUso", "JeyUso", "KofiKingston", "XavierWoods"], "L", 4.25],
   ["p517", ["JimmyUso", "JeyUso", "KevinOwens", "SamiZayn"], "L", 4.5],
   ["f93", ["JimmyUso", "JeyUso", "ChadGable", "Otis"], "L", 4],
@@ -499,7 +650,7 @@ window.BEST_LISTS = {
   ["p1567", ["JimmyUso", "AJStyles", "DragonLee", "JeyUso"], "L", 4],
   ["p2228", ["JimmyUso", "CarmeloHayes", "CruzMontana", "JeyUso"], "L", 4]
  ] },
- "Batista": { m: [
+ "Batista": { ok: 1, m: [
   ["p543", ["Batista", "MickFoley", "TheRock", "RandyOrton"], "L", 4],
   ["p1552", ["Batista", "TripleH", "ChrisBenoit", "ChrisJericho"], "L", 4.5],
   ["p1589", ["Batista", "RobertConway", "SylvainGrenier"], "L", 5],
@@ -508,16 +659,7 @@ window.BEST_LISTS = {
   ["p576", ["Batista", "Undertaker"], "L", 4.5],
   ["p562", ["Batista", "RandyOrton", "DanielBryan"], "L", 4.5]
  ] },
- "RheaRipley": { m: [
-  ["p463", ["RheaRipley", "AlexaBliss", "Asuka", "BeckyLynch"], "L", 4],
-  ["p517", ["RheaRipley", "CharlotteFlair"], "L", 5],
-  ["p552", ["RheaRipley", "BeckyLynch"], "L", 4],
-  ["p963", ["RheaRipley", "IYOSKY"], "V"],
-  ["p1794", ["RheaRipley", "IYOSKY", "BiancaBelair"], "V"],
-  ["p1256", ["RheaRipley", "IYOSKY"], "L", 4.5],
-  ["p1943", ["RheaRipley", "JadeCargill"], "L", 4]
- ] },
- "ChrisJericho": { m: [
+ "ChrisJericho": { ok: 1, m: [
   ["p1552", ["ChrisJericho", "TripleH", "ChrisBenoit", "Edge"], "L", 4.5],
   ["p1743", ["ChrisJericho", "Edge", "SheltonBenjamin", "ChrisBenoit"], "L", 4.5],
   ["p587", ["ChrisJericho", "RickySteamboat"], "C"],
@@ -526,7 +668,16 @@ window.BEST_LISTS = {
   ["p1152", ["ChrisJericho", "ClaudioCastagnoli", "AlbertoDelRio", "KevinOwens"], "L", 4.5],
   ["a119", ["ChrisJericho", "WillOspreay"], "L", 4.25]
  ] },
- "AdamPage": { m: [
+ "TheMiz": { ok: 1, m: [
+  ["p645", ["TheMiz", "RTruth", "ReyMysterio", "AlbertoDelRio"], "L", 4],
+  ["p1724", ["TheMiz", "KevinOwens", "SamiZayn", "DolphZiggler"], "L", 4],
+  ["p579", ["TheMiz", "DolphZiggler"], "L", 4],
+  ["p148", ["TheMiz", "BronsonReed", "Ivar", "Ricochet"], "L", 4],
+  ["p181", ["TheMiz", "Gunther"], "L", 4.25],
+  ["p552", ["TheMiz", "DamianPriest", "FinnBalor", "RTruth"], "L", 4],
+  ["p2228", ["TheMiz", "LAKnight"], "V"]
+ ] },
+ "AdamPage": { ok: 1, m: [
   ["a109", ["AdamPage", "SwerveStrickland"], "L", 4],
   ["a102", ["AdamPage", "SwerveStrickland"], "L", 5],
   ["a542", ["AdamPage", "SwerveStrickland"], "L", 4.25],
@@ -535,16 +686,7 @@ window.BEST_LISTS = {
   ["a32", ["AdamPage", "MJF"], "L", 4],
   ["a249", ["AdamPage", "MJF"], "L", 4.5]
  ] },
- "TrickWilliams": { m: [
-  ["p486", ["TrickWilliams", "BravoAmericano", "Dijak", "joshbriggs"], "L", 4.5],
-  ["p498", ["TrickWilliams", "IljaDragunov"], "L", 4.75],
-  ["p548", ["TrickWilliams", "CarmeloHayes"], "L", 4],
-  ["p405", ["TrickWilliams", "IljaDragunov"], "L", 4.25],
-  ["p620", ["TrickWilliams", "ShawnSpears", "EthanPage", "JeVonEvans"], "L", 4.5],
-  ["p1062", ["TrickWilliams", "ObaFemi", "JeVonEvans"], "L", 4.75],
-  ["p1612", ["TrickWilliams", "RandyOrton", "SamiZayn", "DamianPriest"], "L", 4]
- ] },
- "AJStyles": { m: [
+ "AJStyles": { ok: 1, m: [
   ["p583", ["AJStyles", "LAKnight"], "L", 4],
   ["p571", ["AJStyles", "CodyRhodes"], "L", 4.5],
   ["p17", ["AJStyles", "CodyRhodes"], "L", 4.25],
@@ -553,7 +695,7 @@ window.BEST_LISTS = {
   ["p1567", ["AJStyles", "DragonLee", "JeyUso", "JimmyUso"], "L", 4],
   ["p1612", ["AJStyles", "ShinsukeNakamura"], "L", 4]
  ] },
- "JDMcDonagh": { m: [
+ "JDMcDonagh": { ok: 1, m: [
   ["p490", ["JDMcDonagh", "JoeGacy", "CarmeloHayes", "Axiom"], "L", 4.5],
   ["p482", ["JDMcDonagh", "DrewMcIntyre", "DamianPriest", "DominikMysterio"], "L", 4],
   ["p349", ["JDMcDonagh", "BronsonReed", "ChadGable", "Ricochet"], "L", 4],
@@ -562,7 +704,7 @@ window.BEST_LISTS = {
   ["p1820", ["JDMcDonagh", "Penta", "ReyMysterio", "DragonLee"], "V"],
   ["p1906", ["JDMcDonagh", "FinnBalor"], "V"]
  ] },
- "MickFoley": { m: [
+ "MickFoley": { ok: 1, m: [
   ["p433", ["MickFoley", "Undertaker"], "L", 4],
   ["p1182", ["MickFoley", "TerryFunk", "OwenHart", "SteveAustin"], "L", 4],
   ["p1292", ["MickFoley", "BillyGunn", "RoadDogg", "TerryFunk"], "L", 4],
@@ -571,7 +713,7 @@ window.BEST_LISTS = {
   ["p1525", ["MickFoley", "Undertaker"], "L", 5],
   ["p543", ["MickFoley", "TheRock", "Batista", "RandyOrton"], "L", 4]
  ] },
- "DarbyAllin": { m: [
+ "DarbyAllin": { ok: 1, m: [
   ["a114", ["DarbyAllin", "Luchasaurus"], "L", 4.25],
   ["a109", ["DarbyAllin", "ChristianCage"], "L", 4],
   ["a542", ["DarbyAllin", "RickySaints", "BigCass", "Sting"], "L", 4],
@@ -580,7 +722,16 @@ window.BEST_LISTS = {
   ["a32", ["DarbyAllin", "GabeKidd", "JonMoxley", "ClaudioCastagnoli"], "L", 4],
   ["a141", ["DarbyAllin", "JonMoxley"], "L", 4]
  ] },
- "TheRock": { m: [
+ "BronsonReed": { ok: 1, m: [
+  ["p507", ["BronsonReed", "AustinTheory", "SethRollins", "JohnnyGargano"], "L", 4.25],
+  ["p148", ["BronsonReed", "Ivar", "Ricochet", "TheMiz"], "L", 4],
+  ["p349", ["BronsonReed", "ChadGable", "JDMcDonagh", "Ricochet"], "L", 4],
+  ["p591", ["BronsonReed", "ChadGable", "SamiZayn"], "L", 4],
+  ["p750", ["BronsonReed", "BraunStrowman"], "L", 4],
+  ["p1348", ["BronsonReed", "RomanReigns"], "L", 4],
+  ["p2204", ["BronsonReed", "AustinTheory", "BronBreakker", "DragonLee"], "V"]
+ ] },
+ "TheRock": { ok: 1, m: [
   ["p1292", ["TheRock", "KenShamrock"], "L", 4],
   ["p1525", ["TheRock", "KenShamrock"], "C"],
   ["p512", ["TheRock", "SteveAustin"], "L", 5],
@@ -589,16 +740,7 @@ window.BEST_LISTS = {
   ["p885", ["TheRock", "CMPunk"], "L", 4.25],
   ["p552", ["TheRock", "CodyRhodes", "SethRollins", "RomanReigns"], "L", 4]
  ] },
- "JohnnyGargano": { m: [
-  ["p507", ["JohnnyGargano", "AustinTheory", "SethRollins", "BronsonReed"], "L", 4.25],
-  ["p169", ["JohnnyGargano", "TommasoCiampa", "ElGrandeAmericano", "GiovanniVinci"], "L", 4],
-  ["p552", ["JohnnyGargano", "DamianPriest", "FinnBalor", "RTruth"], "L", 4],
-  ["p755", ["JohnnyGargano", "TamaTonga", "TongaLoa", "TommasoCiampa"], "L", 4],
-  ["p1077", ["JohnnyGargano", "AngeloDawkins", "MontezFord", "AlexShelley"], "L", 4.5],
-  ["p1119", ["JohnnyGargano", "Axiom", "NathanFrazer", "TommasoCiampa"], "V"],
-  ["p1307", ["JohnnyGargano", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
- ] },
- "IljaDragunov": { m: [
+ "IljaDragunov": { ok: 1, m: [
   ["p88", ["IljaDragunov", "BronBreakker"], "L", 4],
   ["p419", ["IljaDragunov", "CarmeloHayes"], "L", 4.25],
   ["p498", ["IljaDragunov", "TrickWilliams"], "L", 4.75],
@@ -607,13 +749,13 @@ window.BEST_LISTS = {
   ["p609", ["IljaDragunov", "Sheamus", "DrewMcIntyre"], "L", 4],
   ["p1561", ["IljaDragunov", "CarmeloHayes"], "V"]
  ] },
- "TommasoCiampa": { m: [
-  ["p57", ["TommasoCiampa", "Gunther"], "L", 4],
-  ["p169", ["TommasoCiampa", "JohnnyGargano", "ElGrandeAmericano", "GiovanniVinci"], "L", 4],
-  ["p552", ["TommasoCiampa", "DamianPriest", "FinnBalor", "RTruth"], "L", 4],
-  ["p755", ["TommasoCiampa", "TamaTonga", "TongaLoa", "JohnnyGargano"], "L", 4],
-  ["p1077", ["TommasoCiampa", "AngeloDawkins", "MontezFord", "AlexShelley"], "L", 4.5],
-  ["p1119", ["TommasoCiampa", "Axiom", "NathanFrazer", "JohnnyGargano"], "V"],
-  ["p1307", ["TommasoCiampa", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
+ "AngeloDawkins": { ok: 1, m: [
+  ["p583", ["AngeloDawkins", "BobbyLashley", "MontezFord", "Akam"], "L", 4],
+  ["p755", ["AngeloDawkins", "TamaTonga", "TongaLoa", "JohnnyGargano"], "L", 4],
+  ["p978", ["AngeloDawkins", "JohnnyGargano", "TommasoCiampa", "MontezFord"], "V"],
+  ["p1077", ["AngeloDawkins", "MontezFord", "AlexShelley", "ChrisSabin"], "L", 4.5],
+  ["p1098", ["AngeloDawkins", "Axiom", "NathanFrazer", "MontezFord"], "V"],
+  ["p1128", ["AngeloDawkins", "MontezFord", "Axiom", "NathanFrazer"], "V"],
+  ["p1307", ["AngeloDawkins", "UncleHowdy", "NikkiCross", "ErickRowan"], "V"]
  ] }
 };

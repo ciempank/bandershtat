@@ -3057,7 +3057,7 @@ function pathsHomeHTML() {
    #best-<Ключ>[-r] — сторінка списку (r — найвищі оцінки спочатку). Дані: js/best-data.js (чернетка, робить tools/best/best.py), поверх — правки з адмінки (CAT.best).
    Запис: [id випуску, [ключі учасників], 'L' — наша оцінка | 'C' — класика | 'V' — глядачі, наша оцінка (для 'L')]. Матч шукаємо за випуском і учасниками, а не за номером рядка.
    ok — власник затвердив; без ok список бачать лише адміни. Глядачам — лише списки від BEST_MIN матчів */
-const BEST = { ...(window.BEST_LISTS || {}), ...(CAT.best || {}) }, BEST_MIN = 7, BEST_R = 4;
+const BEST = { ...(window.BEST_LISTS || {}), ...(CAT.best || {}) }, BEST_MIN = 7, BEST_R = 3.8;
 const bestHash = (k, r) => `#best-${k}${r ? '-r' : ''}`;
 const segKeys = (s, v) => cardSides(s, v).flat().map(l => WKEY[l] || l);
 function findMatch(v, keys) {                // → номер рядка в карді або -1
@@ -3112,9 +3112,9 @@ function bestHomeHTML() {
     return `<a class="bm-w" href="${esc(bestHash(k))}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] }, nm)}</div><b>${esc(nm)}</b><small>${R.length} ${pMatch(R.length)}${n ? ` · ${n} ✓` : ''}</small>${bestDraft(k)}</a>`; });
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Найкращі матчі</h2></div><div class="bm-ws">${l.join('')}</div></section>` : '';
 }
-// матчі, які глядачі оцінили на 4.0 і вище, а в списку їх нема, — власникові як пропозиція
+// матчі, які глядачі оцінили на 3.8 і вище, а в списку їх нема, — власникові як пропозиція
 const bestIdeas = key => wrestlerMatches(key).filter(x => x.r >= BEST_R).map(x => { const v = episodeFor(x.d, x.n); return v && { v, keys: uaKeys(x.n), r: x.r, n: x.n }; })
-  .filter(x => x && !((BEST[key] || {}).m || []).some(m => m[0] === x.v._id && x.keys.filter(k => m[1].includes(k)).length >= 2));
+  .filter(x => x && !((BEST[key] || {}).m || []).some(m => m[0] === x.v._id && x.keys.filter(k => m[1].includes(k)).length >= Math.min(2, x.keys.length)));
 const bestKeys = (key, K) => [key, ...K.filter(k => k !== key)].slice(0, 4);
 function openBestEditor(key) {
   current = null; const w = WRESTLERS[key], p = PEOPLE[key.toLowerCase()]; if (!w || !p) { location.hash = '#admin'; return; }
@@ -3123,7 +3123,7 @@ function openBestEditor(key) {
   detail.innerHTML = `<div class="panel"><div class="t-head"><div class="t-icon">🔥</div><div class="t-name">Найкращі матчі: ${esc(w.name)}</div><div class="t-sub">Глядачі бачать список від ${BEST_MIN} матчів і лише затверджений</div><button class="close" aria-label="Закрити">×</button></div>
     <div class="body imp"><label class="imp-chk"><input type="checkbox" id="ebOk" ${(BEST[key] || {}).ok ? 'checked' : ''}> Затверджено — показувати всім</label><div id="ebList"></div>
       <label>Додати матч із наших випусків<select id="ebAdd"><option value="">— вибери —</option>${A.map((a, i) => `<option value="${i}">${esc(`${fmtDate(a.v.date)} · ${a.v.title} — ${a.text}`.slice(0, 170))}</option>`).join('')}</select></label>
-      ${I.length ? `<div class="d-h">Пропозиції: глядачі поставили ${BEST_R}.0 і вище</div>${I.map((x, i) => `<div class="adm-row"><span>★ ${fmtR(x.r)} · ${esc(vDate(x.v))} · ${esc(x.n)}</span><button type="button" class="tool" data-ebi="${i}">➕ Додати</button></div>`).join('')}` : ''}
+      ${I.length ? `<div class="d-h">Пропозиції: глядачі поставили ${BEST_R} і вище</div>${I.map((x, i) => `<div class="adm-row"><span>★ ${fmtR(x.r)} · ${esc(vDate(x.v))} · ${esc(x.n)}</span><button type="button" class="tool" data-ebi="${i}">➕ Додати</button></div>`).join('')}` : ''}
       <div class="adm-btns"><button class="watch" id="ebSave">💾 Зберегти</button></div><div id="ebMsg" hidden></div></div></div>`;
   showOverlay();
   const draw = () => { $('ebList').innerHTML = L.map((x, i) => `<div class="adm-row"><span>${i + 1}. ${esc(label(x))}${x[3] ? ` · наша ${x[3]}` : ''}</span><button type="button" class="tool" data-ebu="${i}" aria-label="Вище"${i ? '' : ' disabled'}>↑</button><button type="button" class="tool" data-ebd="${i}" aria-label="Нижче"${i < L.length - 1 ? '' : ' disabled'}>↓</button><button type="button" class="adm-x" data-ebx="${i}" title="Прибрати">✕</button></div>`).join('') || '<div class="d-hint">Список порожній</div>'; };
