@@ -2005,16 +2005,15 @@ function renderHome() {
     ${todayHTML()}
     ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
     ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}`;
-  tdSize.disconnect(); const td = document.querySelector('#homeBody .td-list'); if (td) tdSize.observe(td);
+  tdSize.disconnect(); document.querySelectorAll('#homeBody .td-list').forEach(l => tdSize.observe(l));
 }
-/* «Цей день в історії»: стрілки для миші; видно лише ту, куди ще є що гортати */
-function tdArrows() {
-  const l = document.querySelector('#homeBody .td-list'); if (!l) return;
+/* «Цей день в історії», «Найкращі матчі»: стрілки для миші; видно лише ту, куди ще є що гортати */
+function tdArrows(l) {
   const max = l.scrollWidth - l.clientWidth, [a, b] = l.parentElement.querySelectorAll('.td-ar');
   a.hidden = l.scrollLeft < 4; b.hidden = l.scrollLeft > max - 4;
 }
-const tdSize = new ResizeObserver(tdArrows);
-$('homeBody').addEventListener('scroll', e => { if (e.target.matches('.td-list')) tdArrows(); }, true);
+const tdSize = new ResizeObserver(E => E.forEach(e => tdArrows(e.target)));
+$('homeBody').addEventListener('scroll', e => { if (e.target.matches('.td-list')) tdArrows(e.target); }, true);
 $('homeBody').addEventListener('click', e => {
   const ar = e.target.closest('[data-td]'); if (ar) { const l = ar.parentElement.querySelector('.td-list'); l.scrollBy({ left: +ar.dataset.td * l.clientWidth * .8, behavior: 'smooth' }); return; }
   const ex = e.target.closest('a[data-ext]'); if (ex) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(ex.href); } return; }
@@ -3110,7 +3109,7 @@ detail.addEventListener('click', e => { const a = e.target.closest('a[data-jump]
 function bestHomeHTML() {
   const l = Object.keys(BEST).filter(bestShown).map(k => { const R = bestRows(k), n = bestDone(R), nm = WRESTLERS[k].name;
     return `<a class="bm-w" href="${esc(bestHash(k))}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] }, nm)}</div><b>${esc(nm)}</b><small>${R.length} ${pMatch(R.length)}${n ? ` · ${n} ✓` : ''}</small>${bestDraft(k)}</a>`; });
-  return l.length ? `<section class="sec"><div class="sec-h"><h2>Найкращі матчі</h2></div><div class="bm-ws">${l.join('')}</div></section>` : '';
+  return l.length ? `<section class="sec"><div class="sec-h"><h2>Найкращі матчі</h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list bm-ws">${l.join('')}</div></div></section>` : '';
 }
 // матчі, які глядачі оцінили на 3.8 і вище, а в списку їх нема, — власникові як пропозиція
 const bestIdeas = key => wrestlerMatches(key).filter(x => x.r >= BEST_R).map(x => { const v = episodeFor(x.d, x.n); return v && { v, keys: uaKeys(x.n), r: x.r, n: x.n }; })
