@@ -1233,6 +1233,7 @@ const NAMED_RATINGS = [
   { name: 'Crown Jewel 2026', 'Дік': 4, 'Фос': 4 },
   { name: 'Survivor Series 2026', 'Дік': 4, 'Фос': 3, matches: [2.93, 3.99, 2.31, 2.87] },
   { name: 'Wrestlepalooza 2026', 'Дік': 6, 'Фос': 6 },
+  { name: 'Worlds End 2026', 'Дік': 6 },
 ];
 /* Google-таблиця «Оцінки» (вкладки «Народний Рейтинг PLE WWE», «Оцінки 2024/2025/2026»).
    PLE_VIEWERS: дата → [оцінка глядачів, назва, бренд]. MATCH_LIST: дата → [[матч, оцінка з 5], …]. */
@@ -1390,9 +1391,10 @@ function viewerRating(v) {
   const r = row[Math.ceil(d / 7) - 1];
   return r == null ? null : r;
 }
+const EXTRA_AUTHORS = { '2026-12-14-1gvcuu': { 'Дік': 1, 'Фос': 1 } };
 function ratingsOf(v) {
   const viewers = viewerRating(v);
-  const src = Object.assign({}, byDateR(v), v.authors || {});
+  const src = Object.assign({}, byDateR(v), EXTRA_AUTHORS[v._id], v.authors || {});
   const authors = AUTHORS.filter(a => src[a] != null).map(a => [a, +src[a]]);
   const votes = v.votes != null ? v.votes : byDateR(v).votes;
   const matches = (v.matchRatings || byDateR(v).matches || !(v.segments && v.segments.length)) ? [] : matchList(v);
@@ -2737,7 +2739,7 @@ function typeNames(S) {
 }
 function typeRow(x) {
   const n = x.S ? x.S.flat().length : 0, full = n > 6 ? `<div class="ty-all"><b>${n} ${plural(n, 'учасник', 'учасники', 'учасників')}:</b> ${typeNames(x.S)}</div>` : '';
-  if (x.v) return appRow({ ...x, match: true }, vDate(x.v), withNames(x.text, x.v)).replace(/<\/div><\/li>$/, '') + (full && x.ids.size > typeSides(x.text, x.v).flat().length ? `<div class="${spoilOn(x.v) ? 'spoil' : ''}">${full}</div>` : '') + '</div></li>';
+  if (x.v) return appRow({ ...x, match: true }, vDate(x.v), titled(x.text, x.v)).replace(/<\/div><\/li>$/, '') + (full && x.ids.size > typeSides(x.text, x.v).flat().length ? `<div class="${spoilOn(x.v) ? 'spoil' : ''}">${full}</div>` : '') + '</div></li>';
   const ev = x.ev.replace(/^(raw|smackdown)\b/i, t => t.toUpperCase());
   return `<li class="ty-r"><div class="ty-h"><b>${esc(ev)}</b><small>${fmtDate(x.d)}${x.tape ? ' · зйомка' : ''}</small></div>${full || `<div class="ty-m">${typeNames(x.S)}</div>`}</li>`;
 }
@@ -2874,7 +2876,7 @@ const TITLE_THEN = {
 };
 const titleThen = (t, d) => ((d && TITLE_THEN[t] || []).find(x => d < x[0]) || [0, t])[1];
 const titleKey = (phrase, date) => { const p = phrase.toLowerCase().replace(/&#39;|’/g, "'");
-  if (/money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualif(?:ying|ication)\b|eliminator|tournament|non[- ]title|winner received|претендент/.test(p)) return null;
+  if (NON_TITLE.test(p)) return null;
   for (const [re, t] of TITLE_RULES) if (re.test(p)) { const x = titleThen(t, date); return ALL_TITLES[x] ? x : null; } return null; };
 /* Значок титулу в карді — центральна пластина пояса у власній формі, без кружечка (posters/titles/icons/, робить tools/titles_icons.py); без фото — кубок */
 const beltIcon = (t, d, ks) => { const u = beltFile(t, beltAt(t, d, ks)); return u ? `<img class="tl-ic" src="${esc(u.replace(/^posters\/titles\//, '$&icons/'))}" alt="" loading="lazy" onerror="this.replaceWith('🏆 ')">` : '🏆 '; };
@@ -3002,7 +3004,7 @@ function openPath(p, f, nw) {
   const name = nameLabel(p.raw), L = pathList(p, f), done = L.filter(isWatched).length, nx = pathNext(p, L), st = (saved.paths || {})[p.raw];
   gcHit('/p/' + p.raw, 'Шлях: ' + name);
   const line = v => { const A = appsOf(p).filter(a => a.v === v), M = A.filter(a => a.match), show = (M.length ? M : A).slice(0, 2), more = A.length - show.length;
-    return show.map(a => `<div class="line ${a.match ? 'match' : ''} ${spoilOn(v) ? 'spoil' : ''}"><span class="txt">${appText(a)}</span></div>`).join('') + (more ? `<small class="pt-more">і ще ${more} ${plural(more, 'поява', 'появи', 'появ')}</small>` : ''); };
+    return show.map(a => { const h = appText(a); return `<div class="line ${a.match ? 'match' : ''} ${spoilOn(v) ? 'spoil' : isTtl(h) ? 'ttl' : ''}"><span class="txt">${h}</span></div>`; }).join('') + (more ? `<small class="pt-more">і ще ${more} ${plural(more, 'поява', 'появи', 'появ')}</small>` : ''); };
   let y = 0, html = '', years = '';
   const ny = nx && !nw ? +(nx.date || '').slice(0, 4) : 0, num = new Map(L.map((v, i) => [v, i + 1]));
   (nw ? [...L].reverse() : L).forEach(v => { const Y = +(v.date || '').slice(0, 4), w = isWatched(v), h = nw ? '#v-' + v._id : pathVHash(p, f, v), cur = v === nx && !nw;
@@ -3086,11 +3088,12 @@ function bestCard(x, key) {
   const mine = S => low(S.main).some(l => WKEY[l] === key), side = P ? [...P.sides].sort((a, b) => mine(b) - mine(a)) : [];
   const face = l => { const k = WKEY[l]; return `<span class="mc-f">${avatarHTML(PEOPLE[l] || { low: l, raw: k || l, apps: [] }, nameLabel(k || l), k && photoAt(k, v.date))}</span>`; };
   const F = side.flatMap(S => low(S.main).slice(0, side.length > 2 ? 1 : 2)), names = side.map(S => plain(S.team || S.main)), many = names.length > 4;
-  return `<a class="bm-i${isWatched(v) ? ' seen' : ''}" href="#v-${esc(v._id)}" data-jump="${esc(v._id)}~${x.i}">
+  const tt = x.ua ? null : titleOf(x.text, v);
+  return `<a class="bm-i${isWatched(v) ? ' seen' : ''}${tt != null ? ' ttl' : ''}" href="#v-${esc(v._id)}" data-jump="${esc(v._id)}~${x.i}">
     <div class="bm-p">${posterHTML(v)}<span class="bm-b">${x.own ? `<i title="Наша оцінка матчу">★ ${x.own} наша</i>` : ''}${x.r >= BEST_R ? `<i class="v" title="Оцінка глядачів каналу">★ ${fmtR(x.r)} глядачі</i>` : ''}</span>${isWatched(v) ? '<span class="bm-s">✓ Переглянуто</span>' : ''}</div>
     <div class="bm-t"><span class="mc-fs" aria-hidden="true">${F.slice(0, 4).map(face).join('')}${F.length > 4 ? `<span class="mc-f mc-x">+${F.length - 4}</span>` : ''}</span>
       <b>${P ? names.slice(0, many ? 3 : 4).join(' <u>vs</u> ') + (many ? ` <u>і ще ${names.length - 3}</u>` : '') : plain(x.text)}</b>
-      ${P && P.type ? `<small class="bm-ty">${plain(P.type)}</small>` : ''}<small>${titleHTML(v)} · ${vDate(v)}</small></div></a>`;
+      ${P && P.type ? `<small class="bm-ty">${tt ? beltIcon(tt, v.date) : ''}${plain(P.type)}</small>` : ''}<small>${titleHTML(v)} · ${vDate(v)}</small></div></a>`;
 }
 let bestPos = {}, jump = null;               // де були у списку; до якого матчу прокрутити випуск
 function openBest(p, byR) {
@@ -3429,14 +3432,39 @@ function countrymenHTML(cid) {
       return `<a class="rel" href="#w-${esc(k)}"><div class="td-av">${avatarHTML(p, w.name)}</div><div><b>${esc(w.name)}</b><small>${esc(w.brand || placesOf(w).map(x => PLACE_UA[x] || x).join(', '))}</small></div></a>`; }).join('')}</div>`;
 }
 
+/* Титульний матч у списках (профіль, порівняння, команда, тип матчу, пошук, рейтинги): значок титулу й золота смужка (.ttl) — прохання власника, 30.12.2026.
+   titleOf → null — матч не титульний; '' — титульний, але сторінки титулу нема (кубок); інакше — назва титулу */
+const NON_TITLE = /money in the bank|#1 contender|contendership|№ ?1|no\.? ?1 contender|\bqualif(?:ying|ication)\b|eliminator|tournament|non[- ]title|winner received|претендент/;
+function heldBy(text, v) {                   // у підписі титулу нема, але є (c) — чий це пояс на день шоу
+  const S = fightersText(text).split(/\s+vs\.?\s+/i).find(s => /\((c|ч)\)/i.test(s)); if (!S) return null;
+  const K = [...S.matchAll(TAG_RE)].map(m => WKEY[tagFor(m[1], v).toLowerCase()]).filter(Boolean), d = showDate(v);
+  const T = Object.keys(TITLE_HISTORY).filter(t => { const r = TITLE_HISTORY[t].filter(x => x[0] < d).pop(), H = r && Array.isArray(r[1]) ? r[1].map(n => (TITLE_PEOPLE[n] || [])[0]) : [];
+    return H.length && (H.length > 1) === (K.length > 1) && H.every(k => K.includes(k)); });
+  return T.length === 1 ? T[0] : null;
+}
+function titleOf(text, v) {
+  const p = String(text).toLowerCase(); if (NON_TITLE.test(p)) return null;
+  const a = linkTitle(withNames(text, v), v.date).match(/class="tlink" href="#t-([^"]+)"/); if (a) return decodeURIComponent(a[1]);
+  const said = /heritage cup/.test(p) || TITLE_PHRASE.test(p);
+  if (!said && /singles match/.test(p)) return null;
+  return heldBy(text, v) || (said ? '' : null);
+}
+const titleMark = (t, d) => t ? `<a class="tlink tl-nb" href="#t-${encodeURIComponent(t)}" title="${esc(t)}">${beltIcon(t, d)}</a>` : '<span class="tl-nb" title="Титульний матч">🏆 </span>';
+function titled(text, v) {                   // рядок матчу з титулом: підпис стає посиланням зі значком, а без підпису значок — на початку
+  const h = withNames(text, v), t = titleOf(text, v); if (t == null) return h;
+  const l = linkTitle(h, v.date); return l.includes('class="tlink"') ? l : titleMark(t, v.date) + h;
+}
+const isBout = a => a.match || (IS_MATCH.test(a.text || '') && !NOT_MATCH.test(a.text));      // і матч, де людина була лише менеджером
+const isTtl = html => html.includes('tl-nb');
+const epTitle = (v, keys) => { const i = v ? findMatch(v, keys) : -1, t = i < 0 ? null : titleOf(v.segments[i], v); return t == null ? '' : titleMark(t, v.date); };   // рядок рейтингу: матч шукаємо в карді випуску
 /* Рядок списку матчів / появ: маленька обкладинка ліворуч, назва випуску й текст із таймлайну (профіль, команда, тип матчу, порівняння) */
-const appRow = (a, date, body) => `<li class="ap"><a class="ap-p" href="#v-${esc(a.v._id)}" tabindex="-1" aria-hidden="true">${posterHTML(a.v)}</a><div class="ap-b">
+const appRow = (a, date, body) => `<li class="ap${!spoilOn(a.v) && isTtl(body) ? ' ttl' : ''}"><a class="ap-p" href="#v-${esc(a.v._id)}" tabindex="-1" aria-hidden="true">${posterHTML(a.v)}</a><div class="ap-b">
         <a class="ep" href="#v-${esc(a.v._id)}"><span>${esc(a.v.title)}</span><small>${date}</small></a>
         <div class="line ${a.match ? 'match' : ''} ${spoilOn(a.v) ? 'spoil' : ''}">${a.time ? `<span class="t">${esc(a.time)}</span>` : ''}<span class="txt">${body}</span></div>
       </div></li>`;
 /* Обкладинка випуску в рядку рейтингу («Матчі», «Шоу», «Найкращі матчі» в профілі); випуску в каталозі нема — порожнє місце, щоб рядки були рівні */
 const epPic = v => v ? `<a class="ap-p" href="#v-${esc(v._id)}" tabindex="-1" aria-hidden="true">${posterHTML(v)}</a>` : '<span class="ap-p no"></span>';
-const appText = a => a.line ? linkTypes(withNames(a.text, a.v), a.text) : withNames(a.text, a.v);
+const appText = a => { const h = isBout(a) ? titled(a.text, a.v) : withNames(a.text, a.v); return a.line ? linkTypes(h, a.text) : h; };
 const APPS_SHOWN = 9;                       // у профілі — лише найновіші появи, решта — кнопкою в каталозі
 /* Остання поява в наших випусках: окремо матч і будь-яка згадка в таймлайні. apps — від новіших до старіших */
 function lastSeenHTML(apps) {
@@ -5357,7 +5385,7 @@ function lineBlocks(q) {
   if (!q) return ''; const R = lineFind(q), n1 = k => lqOpen === k + q ? 60 : LQ_SHOWN;
   const block = (k, title, L) => { L = L.filter(l => baseFilter(l.v)); if (!L.length) return ''; const n = n1(k);
     return `<section class="sec lq" data-lq="${k}"><div class="sec-h"><h2>${title} <small>${L.length}</small></h2>${k === 'm' && R.pair && R.pair.length < 5 ? `<a class="sec-more" href="#vs-${R.pair.map(esc).join('~')}">Уся історія →</a>` : ''}</div>
-      <ul class="apps">${L.slice(0, n).map(l => appRow({ v: l.v, time: cardHidden(l.v) ? '' : l.time, match: l.match }, fmtDate(l.v.date), cardHidden(l.v) ? 'Є у цьому випуску' : withNames(l.text, l.v)).replace(' spoil"', '"')).join('')}</ul>
+      <ul class="apps">${L.slice(0, n).map(l => appRow({ v: l.v, time: cardHidden(l.v) ? '' : l.time, match: l.match }, fmtDate(l.v.date), cardHidden(l.v) ? 'Є у цьому випуску' : l.match ? titled(l.text, l.v) : withNames(l.text, l.v)).replace(' spoil"', '"')).join('')}</ul>
       ${L.length > n ? `<button type="button" class="tool k-more" data-lqall="${k}">Показати ще (${Math.min(L.length, 60) - n})</button>` : ''}</section>`; };
   return block('m', 'Матчі', R.m) + block('s', R.pair || R.s.length < 2 ? 'Сегменти' : 'Схожі сегменти', R.s);
 }
@@ -5393,9 +5421,9 @@ function awardsHTML(key) {
 function bestMatchesHTML(key) {
   const list = wrestlerMatches(key); if (!list.length) return '';
   const avg = list.reduce((s, x) => s + x.r, 0) / list.length;
-  const row = (x, pos, cls) => { const ep = episodeFor(x.d, x.n);
-    return `<li class="k-ep ${cls}"><span class="k-pos">${pos}</span>${epPic(ep)}
-      <div><div class="k-nm">${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
+  const row = (x, pos, cls) => { const ep = episodeFor(x.d, x.n), T = epTitle(ep, uaKeys(x.n));
+    return `<li class="k-ep ${cls}${T ? ' ttl' : ''}"><span class="k-pos">${pos}</span>${epPic(ep)}
+      <div><div class="k-nm">${T}${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
       <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; };
   // найгірші — тільки ті, що не потрапили в найкращі
   const worst = list.slice(Math.max(5, list.length - 5)).reverse();
@@ -5542,9 +5570,9 @@ function renderRatings() {
     const shown = all.slice(0, kLimit);
     html = `<section class="sec"><div class="sec-h"><h2>Рейтинг матчів <small>${all.length} ${plural(all.length, 'матч', 'матчі', 'матчів')}</small></h2></div>
       <div class="k-note">Оцінки підписників каналу, з 5. ⚠️ Тут видно результати оцінювання — можливі спойлери.</div>
-      <ul class="k-list">${rankRows(shown, x => x.r, (x, p) => { const ep = episodeFor(x.d, x.n);
-        return `<li class="k-ep ${p <= 3 ? 'top' + p : ''}"><span class="k-pos">${medalOf(p)}</span>${epPic(ep)}
-          <div><div class="k-nm">${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
+      <ul class="k-list">${rankRows(shown, x => x.r, (x, p) => { const ep = episodeFor(x.d, x.n), T = epTitle(ep, uaKeys(x.n));
+        return `<li class="k-ep ${p <= 3 ? 'top' + p : ''}${T ? ' ttl' : ''}"><span class="k-pos">${medalOf(p)}</span>${epPic(ep)}
+          <div><div class="k-nm">${T}${linkUA(x.n)}</div><div class="k-sub">${fmtDate(x.d)}${ep ? ` · <a href="#v-${esc(ep._id)}">${esc(ep.title)}</a>` : ''}</div></div>
           <span class="rt rt-chip ${tierOf(x.r * 2)[1]}">★ ${fmtR(x.r)}</span></li>`; })}</ul>
       ${all.length > kLimit ? `<button class="tool k-more" data-kmore>Показати ще (${all.length - kLimit})</button>` : ''}</section>`;
   } else if (kSec === 'shows') {

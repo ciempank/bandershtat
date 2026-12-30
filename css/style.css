@@ -1863,4 +1863,8 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   .wpanel.no-t:not(.pt) .wp-spoil { background: none; } .wpanel.no-t:not(.pt) .wp-spoil::before { background: var(--accent); }
   .wpanel:not(.pt) .wp-info, .wpanel:not(.pt) .wp:has(.wp-age) .wp-info:not(:has(.wp-pl)) { padding: 14px 16px 12px !important; }
 }
-
+/* Титульні матчі в списках: золота смужка ліворуч і ледь золотий фон (titleOf в app.js) */
+.apps li.ap.ttl, .k-list li.k-ep.ttl { border-color: rgba(233,196,106,.38); background: linear-gradient(90deg, rgba(233,196,106,.13), rgba(233,196,106,.03) 60%); box-shadow: inset 4px 0 0 #e9c46a; }
+.apps li.ap.ttl:hover { border-color: #e9c46a; } .bm-i.ttl { border-color: rgba(233,196,106,.55); }
+.apps .line.ttl { margin-top: 4px; padding-left: 10px !important; box-shadow: inset 3px 0 0 #e9c46a; }
+.k-nm a.tlink { text-decoration: none; }
