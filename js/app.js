@@ -12,6 +12,7 @@ const SITE = {
   goatcounter: 'ciempank',  // лічильник відвідувань: код з GoatCounter (порожньо — вимкнено); цифри — на ciempank.goatcounter.com, на сайті їх не показуємо
   repo: 'ciempank/bandershtat',  // репозиторій GitHub, де лежить сайт (для режиму адміна)
   branch: 'main',
+  url: 'https://ciempank.github.io/bandershtat/',     // адреса сайту (для сторінок-прев'ю)
   miniApp: 'https://t.me/BazaLooksBot/based',  // посилання на Mini App — тоді «Поділитися» відкриває сторінку прямо в Telegram (порожньо — посилання на сайт)
 };
 
@@ -1132,7 +1133,7 @@ const VIEWER_RATINGS = {
       9:  [6.00, 8.01, 6.70, 7.00],
       10: [6.31, 6.38, 6.10, 6.00],
       11: [7.90, 6.45, 7.00, 6.38, 4.85],
-      12: [6.50],
+      12: [6.50, 6.50],
     },
   },
   SmackDown: {
@@ -1176,7 +1177,7 @@ const VIEWER_RATINGS = {
       9:  [6.70, 6.82, 5.43, 6.55],
       10: [6.82, 6.90, 5.00, 5.53, 6.90],
       11: [6.50, 5.60, 6.00, 6.33],
-      12: [5.00],
+      12: [5.00, 6.17, 7.11],
     },
   },
 };
@@ -1376,7 +1377,10 @@ function matchOwners(d, n) {
 const matchList = v => { const l = nearDate(v, MATCH_LIST); if (!l) return [];
   const d = Object.keys(MATCH_LIST).find(k => MATCH_LIST[k] === l);
   return l.filter(m => matchOwners(d, m[0]).includes(v)).sort((a, b) => a[0].localeCompare(b[0], 'uk')); };
+// два випуски шоу в один день: оцінка глядачів другого — за id випуску
+const EXTRA_VIEWERS = { '2026-12-14-1gvcuu': 6.55 };   // RAW John Cena Classic
 function viewerRating(v) {
+  if (EXTRA_VIEWERS[v._id] != null) return EXTRA_VIEWERS[v._id];
   if (v.viewers != null) return +v.viewers;
   if (pleViewers(v)) return pleViewers(v)[0];
   if (byDateR(v).viewers != null) return byDateR(v).viewers;
@@ -3187,8 +3191,44 @@ function autoMatchesHTML(v) {
 const listCode = h => '#l-' + btoa(String.fromCharCode(...new TextEncoder().encode(h.split('?')[1] || ''))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 const shareURL = h => SITE.miniApp ? SITE.miniApp + '?startapp=' + (h.startsWith('#videos') ? listCode(h) : h).slice(1).replace(/[^A-Za-z0-9_-]/g, '_') : location.origin + location.pathname + h;
 const shareBtnHTML = (h, text, cls = 'mark share') => `<button class="${cls}" data-share="${esc(h)}" data-stext="${esc(text)}">↗ Поділитися</button>`;
+/* Сторінки-прев'ю s/<код>.html: Telegram не виконує скриптів і не бачить, що після «#», тож обкладинку й назву бере звідси; людину сторінка одразу веде в застосунок.
+   Робить їх tools/share_pages.py (notes), а для випуску, збереженого в адмінці, — savePage. Нема сторінки — звичайне посилання. */
+const shareCode = h => h.slice(1).replace(/[^A-Za-z0-9_-]/g, '_');
+function shareInfo(h, v) {                   // → { title, desc, imgs, wide } або null
+  const m = h.match(/^#(v|w|best|p)-(.+)$/); if (!m) return null; const [, t, id] = m;
+  if (t === 'v') { v = v || VIDEOS.find(x => x._id === id); if (!v || v.draft) return null;
+    const auto = !v.poster || v.poster.startsWith(POSTER_AUTO_DIR);
+    return { title: v.title, desc: [v.category, vDate(v), hostsOf(v).length && 'Озвучення: ' + hostsOf(v).join(', ')].filter(Boolean).join(' · '), imgs: [...(auto ? datePosters(v) : []), v.poster].filter(Boolean), wide: true }; }
+  const k = WKEY[id.toLowerCase()], w = WRESTLERS[k]; if (!w) return null; const imgs = [w.photo].filter(Boolean);
+  if (t === 'w') return { title: w.name, desc: 'Профіль, титули й усі випуски — ' + SITE.name, imgs };
+  if (t === 'p') return { title: 'Дивитися по порядку: ' + w.name, desc: 'Усі появи в каталозі від першої до останньої', imgs };
+  const n = BEST[k] && BEST[k].ok ? bestRows(k).length : 0; return n >= BEST_MIN ? { title: 'Найкращі матчі: ' + w.name, desc: `${n} ${pMatch(n)} — з випусками, які можна подивитися`, imgs } : null;
+}
+function sharePage(h, x, img) {              // img — картинка, яка точно є (або '')
+  const app = shareURL(h), site = SITE.url + h, pic = new URL(img || 'posters/site/preview.jpg', SITE.url).href, T = esc(x.title), D = esc(x.desc), wide = x.wide || !img;
+  return `<!DOCTYPE html>
+<html lang="uk"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>${T}</title><meta name="description" content="${D}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${esc(SITE.name)}"><meta property="og:title" content="${T}"><meta property="og:description" content="${D}"><meta property="og:image" content="${esc(pic)}"><meta name="twitter:card" content="${wide ? 'summary_large_image' : 'summary'}">
+<style>body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:14px;padding:20px;box-sizing:border-box;background:#0e0f13;color:#fff;font:16px/1.4 system-ui,sans-serif;text-align:center}img{max-width:min(100%,480px);max-height:50vh;border-radius:14px}h1{font-size:22px;margin:0}p{margin:0;color:#aaa}a{color:#fff;text-decoration:none;padding:13px 24px;border-radius:99px;background:#d42a2a;font-weight:700}a+a{background:#2a2c34}</style></head>
+<body><img src="${esc(pic)}" alt="" referrerpolicy="no-referrer"><h1>${T}</h1><p>${D}</p><a href="${esc(app)}">Відкрити в Telegram</a><a href="${esc(site)}">Відкрити на сайті</a>
+<script>location.href=${JSON.stringify(app)}</script></body></html>
+`;
+}
+async function shareLink(h) {
+  const url = shareURL(h); if (!shareInfo(h) || !/^https?:$/.test(location.protocol)) return url;
+  const p = 's/' + shareCode(h) + '.html';
+  try { const c = new AbortController(), t = setTimeout(() => c.abort(), 1500), r = await fetch(p, { method: 'HEAD', signal: c.signal }); clearTimeout(t); return r.ok ? SITE.url + p : url; } catch (e) { return url; }
+}
+async function savePage(id, o) {             // адмінка: прев'ю щойно збереженого випуску; не вийшло — не біда, зробить share_pages.py
+  const A = adminCfg(), h = '#v-' + id, x = shareInfo(h, { ...o, _id: id }); if (!x) return;
+  let img = ''; for (const u of x.imgs) { if (/^https?:/.test(u)) { img = u; break; } try { if ((await fetch(u, { method: 'HEAD' })).ok) { img = u; break; } } catch (e) {} }
+  const url = `https://api.github.com/repos/${A.repo}/contents/s/${shareCode(h)}.html`, r = await fetch(`${url}?ref=${encodeURIComponent(A.branch)}&t=${Date.now()}`, { headers: ghHead(A), cache: 'no-store' });
+  const j = r.ok ? await r.json() : {}, page = sharePage(h, x, img); if (j.content && b64dec(j.content) === page) return;
+  await fetch(url, { method: 'PUT', headers: { ...ghHead(A), 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `Прев'ю посилання: ${o.title}`, content: b64enc(page), branch: A.branch, ...(j.sha ? { sha: j.sha } : {}) }) });
+}
 async function doShare(b) {
-  const url = shareURL(b.dataset.share), text = b.dataset.stext || SITE.name;
+  const url = await shareLink(b.dataset.share), text = b.dataset.stext || SITE.name;
   if (inTelegram) { tg.openTelegramLink('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text)); return; }
   if (navigator.share) { try { await navigator.share({ title: text, url }); } catch (e) {} return; }
   try { await navigator.clipboard.writeText(url); b.textContent = '✓ Посилання скопійовано'; setTimeout(() => { b.textContent = '↗ Поділитися'; }, 2500); }
@@ -3600,7 +3640,7 @@ function titleReigns(t) {
 }
 /* Захисти за кожне чемпіонство (29.12.2026): js/defenses-data.js — титул → день перемоги → число, генерує tools/titles/defenses.py (notes).
    Вантажиться лише на сторінці титулу й у профілі, число дописується біля днів (.th-df). Не знаємо — не пишемо нічого, а не «0». */
-const DEFENSES_V = '8ea145ac';
+const DEFENSES_V = 'a53d2c4f';
 let defWait = null;
 const loadDefenses = () => window.TITLE_DEFENSES ? Promise.resolve() : defWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/defenses-data.js?v=' + DEFENSES_V; s.onload = ok; s.onerror = no; document.head.append(s);
@@ -3731,10 +3771,12 @@ function wikiRows(html) {                    // таблиці сторінки 
   });
   return out;
 }
+// зняте наперед: до дня після ефіру зміну титулу з Вікіпедії не показуємо (титул|дата матчу → з якого дня можна)
+const AIRS = { "United States Women's Championship|2026-12-28": '2027-01-02' };
 function applyChamps(rows) {
   let n = 0; const now = isoDay(today);
   for (const [t, d, who, ev] of rows) {
-    const h = TITLE_HISTORY[t], last = h && h[h.length - 1]; if (!last || last[1] === 1 || last[1] === 2 || !/^\d{4}-\d\d-\d\d$/.test(d) || d <= last[0] || d > now) continue;
+    const h = TITLE_HISTORY[t], last = h && h[h.length - 1]; if (!last || last[1] === 1 || last[1] === 2 || !/^\d{4}-\d\d-\d\d$/.test(d) || d <= last[0] || d > now || now < AIRS[t + '|' + d]) continue;
     if (!who) { if (last[1]) { h.push([d, 0]); n++; } continue; }
     if (who.some(k => !WRESTLERS[k])) continue;
     const had = Array.isArray(last[1]) ? last[1].map(x => (TITLE_PEOPLE[x] || [x])[0]).sort().join() : '';
@@ -4668,11 +4710,11 @@ async function saveCat(mutate, message) {
   return data;
 }
 function admMsg(el, kind, html) { el.className = 'adm-msg ' + kind; el.innerHTML = html; el.hidden = false; }
-async function runSave(btn, msgEl, mutate, message, goHash) {
+async function runSave(btn, msgEl, mutate, message, goHash, after) {
   btn.disabled = true; const t = btn.textContent; btn.textContent = '⏳ Зберігаю…';
   admMsg(msgEl, 'wait', 'Записую зміни в GitHub…');
   try {
-    await saveCat(mutate, message);
+    await saveCat(mutate, message); if (after) try { await after(); } catch (e) {}
     admMsg(msgEl, 'ok', '✅ Збережено! У тебе вже видно, у глядачів оновиться за кілька хвилин (до 10).');
     setTimeout(() => { if (goHash) location.hash = goHash; location.reload(); }, 900);
   } catch (e) { admMsg(msgEl, 'err', '❌ ' + esc(e.message || String(e))); btn.disabled = false; btn.textContent = t; }
@@ -4812,7 +4854,7 @@ function openVideoEditor(id) {
     if (pl.raw !== (isNew ? '' : placeRaw(v))) o.place = pl.raw; else if (v.place != null) o.place = v.place;      // не мінялось — лишається з довідника
     const vid = isNew ? (o.date + '-' + hash(o.title).toString(36)) : v._id;
     runSave($('evSave'), $('evMsg'), d => { savePlace(d, pl); d.videos[vid] = o; d.videosDeleted = d.videosDeleted.filter(x => x !== vid); },
-      `Каталог: ${isNew ? 'новий випуск' : 'правка випуску'} «${o.title}»`, '#v-' + vid);
+      `Каталог: ${isNew ? 'новий випуск' : 'правка випуску'} «${o.title}»`, '#v-' + vid, () => savePage(vid, o));
   };
   if (!isNew) $('evDel').onclick = () => {
     const b = $('evDel');
