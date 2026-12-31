@@ -313,7 +313,6 @@ const PHOTO_YEARS = {
   Rhyno: [2004],
   RoadDogg: [1998],
   RobertConway: [2005],
-  RoddyPiper: [1985],
   RomanReigns: [2012, 2015, 2017, 2018],
   Rosey: [2001, 2005],
   Rusev: [2014],
@@ -352,9 +351,9 @@ const PHOTO_YEARS = {
   XavierWoods: [2012, 2013, 2015, 2025],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { AlbertoDelRio: 2010, Batista: 2010, BigE: 2016, BookerT: 2005, BraunStrowman: 2016, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, ChrisBenoit: 2007, DamianPriest: 2025, DrewMcIntyre: 2022, EddieGuerrero: 2005, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2008 };
+const PHOTO_MAIN_YEAR = { AlbertoDelRio: 2010, RoddyPiper: 1985, Batista: 2010, BigE: 2016, BookerT: 2005, BraunStrowman: 2016, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, ChrisBenoit: 2007, DamianPriest: 2025, DrewMcIntyre: 2022, EddieGuerrero: 2005, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2008 };
 /* Перше фото в профілі, коли головне (для списку «Рестлери») — з wwe.com чи сайту AEW (рішення власника, 31.12.2026): ключ → рік з PHOTO_YEARS. Щойно головним стане своє фото — не діє */
-const PROFILE_PHOTO = { AJLee: 2013, AleisterBlack: 2020, AlexaBliss: 2021, Asuka: 2023, AustinTheory: 2022, BaronCorbin: 2017, Bayley: 2022, BigCass: 2015, BrianKendrick: 2016, BrockLesnar: 2014, Carmella: 2019, CarmeloHayes: 2023, ChrisJericho: 2013, ChristianCage: 2011, ClaudioCastagnoli: 2017, CodyRhodes: 2013, DamienSandow: 2013, DanielBryan: 2014, DominikMysterio: 2025, DustyRhodes: 2007, Edge: 2011, EveTorres: 0, Gunther: 2019, HulkHogan: 2004, IYOSKY: 2026, JadeCargill: 2026, JeyUso: 2025, JoeyMercury: 2005, JonMoxley: 2014, KarrionKross: 2022, KevinNash: 2011, KevinOwens: 2026, KofiKingston: 2012, KurtAngle: 2005, LAKnight: 2023, LivMorgan: 2024, LolaVice: 2025, LukeHarper: 2014, MattCardona: 2026, MercedesMone: 2020, MickFoley: 2000, Naomi: 2025, NikkiBella: 2025, Paige: 2015, RandyOrton: 2021, RheaRipley: 2023, RoddyPiper: 1985, RomanReigns: 2018, Rosey: 2001, Rusev: 2014, Ryback: 2014, SamiZayn: 2015, ScottHall: 2002, SethRollins: 2022, SheltonBenjamin: 2004, ShinsukeNakamura: 2018, SoloSikoa: 2026, StacyKeibler: 2001, StephanieMcMahon: 2014, SteveAustin: 1997, Sting: 2014, Tajiri: 2005, TheHurricane: 2006, TommasoCiampa: 2018, TrishStratus: 2004, Vader: 1997, VinceMcMahon: 1999, WadeBarrett: 2015, XavierWoods: 2025 };
+const PROFILE_PHOTO = { AJLee: 2013, AleisterBlack: 2020, AlexaBliss: 2021, Asuka: 2023, AustinTheory: 2022, BaronCorbin: 2017, Bayley: 2022, BigCass: 2015, BrianKendrick: 2016, BrockLesnar: 2014, Carmella: 2019, CarmeloHayes: 2023, ChrisJericho: 2013, ChristianCage: 2011, ClaudioCastagnoli: 2017, CodyRhodes: 2013, DamienSandow: 2013, DanielBryan: 2014, DominikMysterio: 2025, DustyRhodes: 2007, Edge: 2011, EveTorres: 0, Gunther: 2019, HulkHogan: 2004, IYOSKY: 2026, JadeCargill: 2026, JeyUso: 2025, JoeyMercury: 2005, JonMoxley: 2014, KarrionKross: 2022, KevinNash: 2011, KevinOwens: 2026, KofiKingston: 2012, KurtAngle: 2005, LAKnight: 2023, LivMorgan: 2024, LolaVice: 2025, LukeHarper: 2014, MattCardona: 2026, MercedesMone: 2020, MickFoley: 2000, Naomi: 2025, NikkiBella: 2025, Paige: 2015, RandyOrton: 2021, RheaRipley: 2023, RomanReigns: 2018, Rosey: 2001, Rusev: 2014, Ryback: 2014, SamiZayn: 2015, ScottHall: 2002, SethRollins: 2022, SheltonBenjamin: 2004, ShinsukeNakamura: 2018, SoloSikoa: 2026, StacyKeibler: 2001, StephanieMcMahon: 2014, SteveAustin: 1997, Sting: 2014, Tajiri: 2005, TheHurricane: 2006, TommasoCiampa: 2018, TrishStratus: 2004, Vader: 1997, VinceMcMahon: 1999, WadeBarrett: 2015, XavierWoods: 2025 };
 /* Точніша дата фото, коли відомий місяць: ключ → { рік з PHOTO_YEARS: дата }; без неї — середина року */
 const PHOTO_DAY = { AJStyles: { 2016: '2016-04-15', '2016b': '2016-10-15' }, CMPunk: { '2012b': '2012-10-15', 2013: '2013-08-15', '2013b': '2013-03-15' }, CodyRhodes: { '2012b': '2012-12-15' }, DanielBryan: { '2012b': '2012-07-15' }, JohnCena: { 2011: '2011-10-15', '2014b': '2014-07-15' } };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
@@ -406,6 +405,7 @@ const BELT_DESIGNS = {
   ],
 };
 const PHOTO_SWAP = {
+  "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Roddy_Piper_pro.png": "posters/wrestlers/RoddyPiper.webp",
   "https://www.wwe.com/f/styles/talent_champion_lg/public/rd-talent/Profile/Victoria_pro.png": "posters/wrestlers/Victoria.webp",
   "https://freepngimg.com/thumb/wwe/35097-9-chris-benoit-transparent-image.png": "posters/wrestlers/ChrisBenoit.webp",
   "https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/0c782e4c-fae0-4a87-b7b1-a752598d9df9/daq3l02-d57dd8b5-63f2-43bc-beb1-a37e1144ba9a.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8wYzc4MmU0Yy1mYWUwLTRhODctYjdiMS1hNzUyNTk4ZDlkZjkvZGFxM2wwMi1kNTdkZDhiNS02M2YyLTQzYmMtYmViMS1hMzdlMTE0NGJhOWEucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.IgUyjOZ73keyLwbdNeNrwOZxipd1oiF6DrG15g-nTNY": "posters/wrestlers/Batista.webp",
