@@ -3837,6 +3837,29 @@ const watchLink = v => v ? `<a class="th-w" href="#v-${esc(v._id)}" title="${esc
 const thName = w => w.k && WRESTLERS[w.k] ? `<a class="name" href="#w-${esc(w.k)}">${esc(w.nm)}</a>` : `<span>${esc(w.nm)}</span>`;
 // наймолодший / найстарший — лише коли дати народження відомі майже для всіх чемпіонів, інакше це неправда
 const agesKnown = rs => { const w = rs.flatMap(r => r.who); return w.filter(x => x.born).length >= w.length * .9; };
+/* Дизайни пояса на сторінці титулу (31.12.2026): кожна картинка — раз, з роками; натиск лишає в історії тільки чемпіонства з нею */
+function beltsIn(t, r) {                     // картинки, з якими було чемпіонство r; іменний пояс — замість звичайного
+  const L = (BELT_DESIGNS[t] || []).filter(x => x.file), own = L.find(x => x.who && r.who.some(w => w.id === x.who) && x.from <= r.d && r.d < x.to);
+  if (own) return [own.file];
+  const G = (BELT_DESIGNS[t] || []).filter(x => !x.who);
+  return G.filter((x, i) => x.file && (x.from <= r.d || x.from < r.to) && (!G[i + 1] || G[i + 1].from > r.d)).map(x => x.file);
+}
+function beltDesigns(t, all) {               // → [{file, names, spans: [[з, до | '']], who}], від нинішнього до першого
+  const G = (BELT_DESIGNS[t] || []).filter(x => !x.who), M = new Map(), end = all[all.length - 1].gap && all[all.length - 1].gap !== 'vac' ? all[all.length - 1].d : '', first = all[0].d;
+  G.forEach((x, i) => { const to = G[i + 1] ? G[i + 1].from : end, from = x.from < first ? first : x.from; if (!x.file) return;
+    const m = M.get(x.file) || { file: x.file, names: [], spans: [] }, s = m.spans[m.spans.length - 1]; M.set(x.file, m);
+    if (!m.names.includes(x.name)) m.names.push(x.name); if (s && s[1] === from) s[1] = to; else m.spans.push([from, to]); });
+  for (const x of BELT_DESIGNS[t] || []) if (x.who && x.file) { const m = M.get(x.file); if (m) m.spans.push([x.from, x.to]); else M.set(x.file, { file: x.file, names: [x.name], spans: [[x.from, x.to]], who: x.who }); }
+  const L = [...M.values()].filter(m => all.some(r => r.who && beltsIn(t, r).includes(m.file)));
+  return L.sort((a, b) => b.spans[b.spans.length - 1][0].localeCompare(a.spans[a.spans.length - 1][0]));
+}
+const beltYears = s => s.map(([a, b]) => { const x = a.slice(0, 4), y = b.slice(0, 4); return !b ? `з ${x}` : x === y ? x : `${x}–${y}`; }).join(', ');
+const beltName = m => m.names.length > 1 ? [...new Set(m.names.map(n => n.replace(/\s*[(,].*/, '')))].join(' / ') : m.names[0];
+function beltDesignsHTML(t, all) {
+  const L = beltDesigns(t, all); if (L.length < 2) return '';
+  return `<div class="d-h">Дизайни пояса · ${L.length}</div><div class="d-hint">Натисни на пояс — у списку вгорі лишаться тільки чемпіонства з ним</div>
+    <div class="bds" role="group" aria-label="Дизайни пояса">${L.map(m => `<button type="button" class="bd" data-bd="${esc(m.file)}" aria-pressed="false"><img src="posters/titles/${esc(m.file)}" alt="" loading="lazy"><b>${esc(beltName(m))}</b><small>${beltYears(m.spans)}${m.who && WRESTLERS[m.who] ? ` · лише ${esc(WRESTLERS[m.who].name)}` : ''}</small></button>`).join('')}</div>`;
+}
 function titleHistoryHTML(t) {
   const all = titleReigns(t); if (!all) return '';
   const rs = all.filter(r => r.who), max = rs.reduce((a, b) => b.days > a.days ? b : a), done = rs.filter(r => !r.now), min = done.length && done.reduce((a, b) => b.days < a.days ? b : a);
@@ -3848,6 +3871,7 @@ function titleHistoryHTML(t) {
   const ageS = x => `${x.a[0]} ${pYears(x.a[0])} ${x.a[1]} ${pDays(x.a[1])}`;
   const uniq = new Set(rs.flatMap(r => r.who.map(w => w.id))).size;
   const hasOld = new Set((BELT_DESIGNS[t] || []).filter(x => x.file).map(x => x.file)).size > 1;   // є картинки старих поясів — іконка того пояса біля дати
+  let pick = '';                             // обраний дизайн: лише його чемпіонства, без вакантних періодів
   const row = (r, _, __, no = r.no) => {
     if (r.gap === 'vac') { const n = r.days ?? thDays(r.d, isoDay(today));      // вакантний період: силует замість фото, без номера; триває досі — дні до сьогодні
       return `<li class="th-vac${r.open ? ' th-now' : ''}"><span class="th-no"></span><div class="avatar"><img src="posters/titles/vacant/${fem ? 'woman' : 'man'}${duo ? '-2' : ''}.webp" alt="" loading="lazy"></div>
@@ -3856,16 +3880,18 @@ function titleHistoryHTML(t) {
     const w0 = r.who[0], p = w0.k && PEOPLE[w0.k.toLowerCase()];
     const again = r.who.filter(w => w.n > 1).map(w => r.who.length > 1 ? `${esc(w.nm)} — ${w.n}-й раз` : `${w.n}-й раз`).join(', ');
     return `<li class="${r.now ? 'th-now' : ''}"><span class="th-no">${no}</span><div class="avatar">${avatarHTML(p || { low: norm0(w0.nm), raw: w0.nm, apps: [] }, w0.nm, w0.k && photoAt(w0.k, r.d))}</div>
-      <div class="th-b"><div class="nm">${names(r)}</div><small>${hasOld ? `<span class="th-ob">${beltIcon(t, r.d, r.who.map(w => w.id))}</span>` : ''}${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
+      <div class="th-b"><div class="nm">${names(r)}</div><small>${hasOld ? `<span class="th-ob">${pick ? `<img class="tl-ic" src="posters/titles/icons/${esc(pick)}" alt="" loading="lazy">` : beltIcon(t, r.d, r.who.map(w => w.id))}</span>` : ''}${fmtDate(r.d)}${r.ev ? ` · ${esc(r.ev)}` : ''}${again ? ` · ${again.replace(/(\d+-й) раз/g, '<span class="nw">$1 раз</span>')}` : ''}</small></div>
       <div class="th-d"><span><b>${dn(r)}${defSpan(t, r)}</b>${r.now ? '<small>зараз</small>' : ''}</span>${watchLink(reignEpisode(t, r))}</div></li>`;
   };
   // «За датою» — від новіших, з вакантними періодами; «За захистами» — від найбільшого числа, порівну — спершу довше чемпіонство, номер стає місцем
   const ul = (L, more) => `<ul class="th">${L.slice(0, TH_SHOWN).join('')}</ul>${L.length > TH_SHOWN ? `<details class="more-l"><summary>${more} (ще ${L.length - TH_SHOWN})</summary><ul class="th">${L.slice(TH_SHOWN).join('')}</ul></details>` : ''}`;
-  thDraw = by => {
-    if (by !== 'def') return ul(all.slice().reverse().map(r => row(r)), 'Показати всю історію');
-    const L = rs.map(r => [r, defCount(t, r.d, r.i)]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1] || b[0].days - a[0].days || b[0].no - a[0].no), miss = rs.length - L.length;
+  thDraw = (by, file = '') => {
+    pick = file; const all1 = file ? all.filter(r => r.who && beltsIn(t, r).includes(file)) : all, rs1 = all1.filter(r => r.who);
+    const ds = file && beltDesigns(t, all).find(m => m.file === file), top = ds ? `<button type="button" class="bd-x" data-bd="${esc(file)}" aria-pressed="true"><b>${esc(beltName(ds))}</b> · показати всіх ✕</button>` : '';
+    if (by !== 'def') return top + ul(all1.slice().reverse().map(r => row(r)), 'Показати всю історію');
+    const L = rs1.map(r => [r, defCount(t, r.d, r.i)]).filter(x => x[1] != null).sort((a, b) => b[1] - a[1] || b[0].days - a[0].days || b[0].no - a[0].no), miss = rs1.length - L.length;
     let pos = 0; const rows = L.map(([r, n], i) => { if (!i || n !== L[i - 1][1]) pos = i + 1; return row(r, 0, 0, pos); });
-    return ul(rows, 'Показати всі') + (miss ? `<div class="d-hint">Ще ${miss} ${plural(miss, 'чемпіонства', 'чемпіонств', 'чемпіонств')} тут нема: бракує даних про захисти.</div>` : '');
+    return top + ul(rows, 'Показати всі') + (miss ? `<div class="d-hint">Ще ${miss} ${plural(miss, 'чемпіонства', 'чемпіонств', 'чемпіонств')} тут нема: бракує даних про захисти.</div>` : '');
   };
   return `<div class="stats th-stats">
       ${st('Найдовше', dn(max), names(max) + ' · ' + max.d.slice(0, 4) + (max.now ? ', триває' : ''))}
@@ -3875,7 +3901,8 @@ function titleHistoryHTML(t) {
     </div>
     <div class="d-hint">${rs.length} ${plural(rs.length, 'чемпіонство', 'чемпіонства', 'чемпіонств')}, ${uniq} ${fem ? plural(uniq, 'чемпіонка', 'чемпіонки', 'чемпіонок') : plural(uniq, 'чемпіон', 'чемпіони', 'чемпіонів')}. ${young ? 'Вік — на день перемоги.' : ''}<span class="th-dh" hidden> ${DEF_HINT}</span></div>
     <div class="seg-sw th-by" role="group" aria-label="Порядок" hidden><button type="button" data-thby="date" aria-pressed="true">За датою</button><button type="button" data-thby="def" aria-pressed="false">За захистами</button></div>
-    <div class="th-l">${thDraw('date')}</div>`;
+    <div class="th-l">${thDraw('date')}</div>
+    ${beltDesignsHTML(t, all)}`;
 }
 /* Профіль: коли й на якому шоу виграв кожен титул (з історії титулів), від новіших. WCW US окремо не йде — він уже в історії титулу США */
 function reignsHTML(k) {
@@ -4154,6 +4181,14 @@ function openTitle(t) {
   showOverlay();
 }
 
+detail.addEventListener('click', e => {        // сторінка титулу: дизайн пояса — велика картинка й лише його чемпіонства; ще раз — усі
+  const b = e.target.closest('[data-bd]'); if (!b) return;
+  const on = b.getAttribute('aria-pressed') !== 'true', by = detail.querySelector('[data-thby][aria-pressed="true"]'), big = detail.querySelector('.t-belt img');
+  detail.querySelectorAll('.bd').forEach(x => x.setAttribute('aria-pressed', on && x === b));
+  if (big) { big.dataset.src ||= big.getAttribute('src'); big.src = on ? 'posters/titles/' + b.dataset.bd : big.dataset.src; }
+  detail.querySelector('.th-l').innerHTML = thDraw(by ? by.dataset.thby : 'date', on ? b.dataset.bd : '');
+  if (on) detail.querySelector('.th-l').scrollIntoView({ block: 'start' });   // дизайни — під списком, тож повертаємо до нього
+});
 detail.addEventListener('click', e => {        // профіль: «Коли виграв титули» — розгорнути / згорнути
   const g = e.target.closest('[data-rg]'); if (!g || e.target.closest('a')) return;
   const open = g.classList.contains('open'), b = g.querySelector('.rg-b'); if (open && !e.target.closest('.rg-b')) return;
@@ -4170,7 +4205,7 @@ document.addEventListener('click', e => {
 });
 detail.addEventListener('click', e => {        // історія титулу: за датою / за захистами
   const b = e.target.closest('[data-thby]'); if (!b || b.getAttribute('aria-pressed') === 'true') return;
-  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); detail.querySelector('.th-l').innerHTML = thDraw(b.dataset.thby);
+  b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); const pk = detail.querySelector('.bd[aria-pressed="true"]'); detail.querySelector('.th-l').innerHTML = thDraw(b.dataset.thby, pk ? pk.dataset.bd : '');
 });
 detail.addEventListener('click', e => {
   const b = e.target.closest('[data-th]'); if (!b) return;

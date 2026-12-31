@@ -391,9 +391,6 @@ const BELT_DESIGNS = {
     { from: '1983-01-01', name: 'Big Green', file: 'WWE_Championship_1983_1984.webp' },
     { from: '1984-04-01', name: 'Hogan ’84 / ’85', file: 'WWE_Championship_1984_1985.webp' },
     { from: '1985-10-01', name: 'Hogan ’86', file: 'WWE_Championship_1985_1988.webp' },
-    /* великий пояс для André перед WrestleMania III (1987): чемпіоном з ним ніхто не ставав; дні приблизні */
-    { from: '1987-03-01', name: 'Andre ’87', file: 'WWE_Championship_1987.webp' },
-    { from: '1987-03-30', name: 'Hogan ’86', file: 'WWE_Championship_1985_1988.webp' },
     { from: '1988-02-05', name: 'Winged Eagle', file: 'WWE_Championship_1988_1998.webp' },
     { from: '1998-03-30', name: 'Big Eagle, синій ремінь', file: 'WWE_Championship_1998_2002.webp' },
     { from: '1998-11-15', name: 'Big Eagle (Attitude Era)', file: 'WWE_Championship_1998_2002.webp' },
@@ -403,6 +400,8 @@ const BELT_DESIGNS = {
     { from: '2013-02-18', name: 'Big Logo', file: 'WWE_Championship_2013_2014.webp' },
     { from: '2014-08-18', name: 'Network Logo', file: 'WWE_Championship_2014_2023.webp' },
     { from: '2023-06-02', name: 'Undisputed (чорно-золотий)', file: 'WWE_Championship.webp' },
+    /* пояс, зроблений для André 1987-го, — на його чемпіонство 05.02.1988 (рішення власника, 31.12.2026) */
+    { from: '1988-02-05', to: '1988-02-13', who: 'AndreTheGiant', name: 'Andre ’87', file: 'WWE_Championship_1987.webp' },
     { from: '1998-08-17', to: '1998-09-27', who: 'SteveAustin', name: 'Smoking Skull', file: '' },
     { from: '1999-04-25', to: '1999-05-23', who: 'SteveAustin', name: 'Smoking Skull', file: '' },
     { from: '2006-07-17', to: '2006-09-17', who: 'Edge', name: 'Rated R Spinner', file: '' },
@@ -420,7 +419,7 @@ const BELT_DESIGNS = {
     { from: '2011-10-02', name: 'Класичний, білий ремінь', file: 'Intercontinental_Championship_2011_2019.webp' },
     { from: '2019-11-22', name: 'Чорно-золотий', file: 'Intercontinental_Championship_2019_2024.webp' },
     { from: '2024-09-30', name: 'Чорно-золотий із синім', file: 'Intercontinental_Championship.webp' },
-    { from: '1989-08-28', to: '1990-04-03', who: 'UltimateWarrior', name: 'Жовтий ремінь', file: 'Intercontinental_Championship_Yellow.webp' },
+    { from: '1989-08-28', to: '1990-04-03', who: 'TheUltimateWarrior', name: 'Жовтий ремінь', file: 'Intercontinental_Championship_Yellow.webp' },
   ],
   'United States Championship': [
     { from: '1974-12-31', name: 'Пояс WCW', file: 'WCW_United_States_Championship.webp' },

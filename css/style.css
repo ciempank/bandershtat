@@ -1724,6 +1724,13 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 /* Старі пояси (Ї1): решта дизайнів — маленькими під головним */
 .tb-old { display: flex; justify-content: center; gap: 6px; margin-top: 4px; } .tb-old img { width: 34%; max-width: 84px; aspect-ratio: 20 / 9; object-fit: contain; opacity: .85; }
 .th-ob .tl-ic { margin-right: 6px; }
+/* сторінка титулу: дизайни пояса (під списком чемпіонств) */
+.th-l { scroll-margin-top: 70px; } .bd-x { display: block; margin: 10px auto 0; min-height: 38px; padding: 6px 16px; border: 1px solid #f6cf4f; border-radius: 999px; background: rgba(246,207,79,.1); color: var(--text); font: inherit; font-size: 13.5px; cursor: pointer; }
+.bds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 10px 0 16px; }
+.bd { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; padding: 10px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; text-align: center; cursor: pointer; }
+.bd img { width: 100%; aspect-ratio: 20 / 9; object-fit: contain; } .bd b { font-size: 13px; line-height: 1.25; overflow-wrap: anywhere; } .bd small { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.bd[aria-pressed="true"] { border-color: #f6cf4f; background: rgba(246,207,79,.1); } @media (hover: hover) { .bd:hover { border-color: rgba(246,207,79,.55); } }
+@media (max-width: 600px) { .bds { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 6px; } .bd { padding: 8px 5px; } .bd b { font-size: 12px; } .bd small { font-size: 11.5px; } }
 
 /* Кард випуску (Ї8): матч — картка, розмови — тонкі рядки між картками */
 .actions .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .actions .two .mark { width: 100%; margin: 0; padding-inline: 8px; }
