@@ -321,7 +321,7 @@ const PHOTO_YEARS = {
   ScottHall: [2002],
   SethRollins: [2012, 2013, 2015, '2015b', 2018, 2021, 2022],
   ShannonMoore: [2005],
-  ShawnMichaels: [1992, 1996, 1997, 1998, 2006, 2007],
+  ShawnMichaels: [1992, '1992b', 1993, 1994, 1996, 1997, 1998, 2006, 2007],
   SheltonBenjamin: [2004],
   ShinsukeNakamura: [2016, 2018],
   Sid: [1993],
@@ -355,7 +355,7 @@ const PHOTO_MAIN_YEAR = { AlbertoDelRio: 2010, RoddyPiper: 1985, Batista: 2010, 
 /* Перше фото в профілі, коли головне (для списку «Рестлери») — з wwe.com чи сайту AEW (рішення власника, 31.12.2026): ключ → рік з PHOTO_YEARS. Щойно головним стане своє фото — не діє. Якщо головного фото не вписано зовсім — цей рік стає головним скрізь (замість найновішого) */
 const PROFILE_PHOTO = { Albert: 2000, Chyna: 1998, AleisterBlack: 2020, AlexaBliss: 2021, Asuka: 2023, AustinTheory: 2022, BaronCorbin: 2017, Bayley: 2022, BigCass: 2015, BrockLesnar: 2014, Carmella: 2019, CarmeloHayes: 2023, ChrisJericho: 2013, ChristianCage: 2011, ClaudioCastagnoli: 2017, CodyRhodes: 2013, DamienSandow: 2013, DanielBryan: 2014, DominikMysterio: 2025, DustyRhodes: 2007, Edge: 2011, EveTorres: 0, Gunther: 2019, HulkHogan: 2004, IYOSKY: 2026, JeyUso: 2025, JoeyMercury: 2005, JonMoxley: 2014, KarrionKross: 2022, KevinNash: 2011, KevinOwens: 2026, KofiKingston: 2012, KurtAngle: 2005, LAKnight: 2023, LivMorgan: 2024, MattCardona: 2026, MercedesMone: 2020, MickFoley: 2000, Naomi: 2025, Paige: 2015, RandyOrton: 2021, RheaRipley: 2023, RomanReigns: 2018, Rosey: 2001, Rusev: 2014, Ryback: 2014, SamiZayn: 2015, ScottHall: 2002, SethRollins: 2022, SheltonBenjamin: 2004, ShinsukeNakamura: 2018, SoloSikoa: 2026, StacyKeibler: 2001, StephanieMcMahon: 2014, SteveAustin: 1997, Sting: 2014, Tajiri: 2005, TheHurricane: 2006, TommasoCiampa: 2018, TrishStratus: 2004, Vader: 1997, WadeBarrett: 2015, XavierWoods: 2025 };
 /* Точніша дата фото, коли відомий місяць: ключ → { рік з PHOTO_YEARS: дата }; без неї — середина року */
-const PHOTO_DAY = { AJStyles: { 2016: '2016-04-15', '2016b': '2016-10-15' }, CMPunk: { '2012b': '2012-10-15', 2013: '2013-08-15', '2013b': '2013-03-15' }, CodyRhodes: { '2012b': '2012-12-15' }, DanielBryan: { '2012b': '2012-07-15' }, JohnCena: { 2011: '2011-10-15', '2014b': '2014-07-15' } };
+const PHOTO_DAY = { ShawnMichaels: { '1992b': '1992-11-15' }, AJStyles: { 2016: '2016-04-15', '2016b': '2016-10-15' }, CMPunk: { '2012b': '2012-10-15', 2013: '2013-08-15', '2013b': '2013-03-15' }, CodyRhodes: { '2012b': '2012-12-15' }, DanielBryan: { '2012b': '2012-07-15' }, JohnCena: { 2011: '2011-10-15', '2014b': '2014-07-15' } };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = {
   'UFC Heavyweight Championship': { BrockLesnar: 2009 },
@@ -364,7 +364,7 @@ const TITLE_PHOTO = {
   'World Heavyweight Championship 2002–2013': { AlbertoDelRio: 2013, Batista: 2005, ReyMysterio: 2006 },
   "WWE Women's Championship": { AlexaBliss: 2017, ChelseaGreen: 2026 },
   "Women's World Championship": { RheaRipley: 2023, StephanieVaquer: 2026 },
-  'Intercontinental Championship': { DolphZiggler: 2014, DominikMysterio: 2025, SheltonBenjamin: 2004 },
+  'Intercontinental Championship': { DolphZiggler: 2014, DominikMysterio: 2025, ShawnMichaels: 1994, SheltonBenjamin: 2004 },
   'WWE Tag Team Championship': { SoloSikoa: 2026 },
   'Universal Championship': { BrayWyatt: 2020 },
   'NXT Championship': { CarmeloHayes: 2023, KevinOwens: '2015b', SamiZayn: 2015 },
@@ -373,7 +373,7 @@ const TITLE_PHOTO = {
   'Light Heavyweight Championship': { ChristianCage: 2000 },
 };
 /* Фото на конкретну дату (титул чи матч), коли найближче за часом не пасує: ключ → { дата: рік з PHOTO_YEARS }. Bray Wyatt виграв титул 31.10.2019 як Fiend */
-const DATE_PHOTO = { BrayWyatt: { '2019-10-31': 2020 } };
+const DATE_PHOTO = { BrayWyatt: { '2019-10-31': 2020 }, ShawnMichaels: { '1995-07-23': 1994 } };
 /* Головні фото, вписані колись в адмінці (data.js), які замінено своїми: діє, лише поки в адмінці те саме старе посилання */
 /* Статуси, що лишились в адмінці (data.js) зі старим змістом «Легенди» (27.12.2026): [було, стало]. Діє, поки в адмінці те саме значення */
 const BRAND_SWAP = { Asuka: ['Легенда', ''], Carlito: ['Легенда, Вільний агент', 'Зірка, Вільний агент'],
