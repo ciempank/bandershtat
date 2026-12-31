@@ -1839,6 +1839,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
     left: min(var(--mx) * 100vw, max(100vw - var(--W) + var(--mn) * 100vw, 50vw - var(--W) * var(--cx)));
     top: min(var(--mt), calc(max(var(--wh) * .234, var(--H) * var(--hd) + 10px) - var(--H) * var(--ey)));
     -webkit-mask-image: var(--pm); mask-image: var(--pm); }
+  .wpanel:not(.pt) .wp-photo img.fit.own { height: auto; }   /* свої фото бувають довші за 3:4 — тіло видно до низу оригіналу; картки й ПК показують верхні 3:4 */
   /* фото не дістає до низу кадру: тіло продовжує віддзеркалення (під тінню не помітне), тож край не видно; де його нема (Firefox) — фото розчиняється (--pm) */
   @supports (-webkit-box-reflect: below 0) { .wpanel:not(.pt) .wp-photo img.fit { -webkit-mask-image: none; mask-image: none; -webkit-box-reflect: below -1px; } }
 

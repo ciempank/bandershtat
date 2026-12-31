@@ -2384,10 +2384,10 @@ function avatarHTML(p, name, src, big) {
   const photo = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low];
   const z = photo && topZoom(photo);
   if (!photo) return ini;
-  const bg2 = photoBg(p), card = big === 'card', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
-  const im = `<img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="const b=this.closest('.photo-bg');b.outerHTML=b.dataset.fb"${st ? ` style="${st}"` : ''}${fv ? ' class="fit"' : ''}>`;
+  const bg2 = photoBg(p), card = big === 'card', own = /^posters\/wrestlers\//.test(photo) ? ' own' : '', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
+  const im = `<img src="${esc(photo)}" alt="${esc(name)}" ${fv && !card ? '' : 'loading="lazy"'} referrerpolicy="no-referrer" onerror="const b=this.closest('.photo-bg');b.outerHTML=b.dataset.fb"${st ? ` style="${st}"` : ''}${fv ? ` class="fit${own}"` : ''}>`;
   // світіння за рестлером (css .wp-glow): ретро — рожеве; Зала слави — блакитне («жорстке змішення» в макеті), легенди — жовте («лінійне світло»): вони розпалюють сам фон, тому окремим шаром під фото. Фільтр рахується один раз, а не щокадру
-  return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${lit && glow !== 'retro' ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit" style="${st}"></span>${im}` : lit ? `<span class="wp-glow">${im}</span>` : im}</div>`;
+  return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${lit && glow !== 'retro' ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit${own}" style="${st}"></span>${im}` : lit ? `<span class="wp-glow">${im}</span>` : im}</div>`;
 }
 function countApps(p) {
   const A = appsOf(p), eps = new Set(A.map(a => a.v));
