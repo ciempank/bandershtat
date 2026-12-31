@@ -80,3 +80,25 @@ NEVER_Openweight_Championship.webp  ->  NEVER Openweight Championship
 Lucha_Underground_Championship.webp  ->  Lucha Underground Championship
 UFC_Championship.webp  ->  UFC Heavyweight Championship, UFC Women's Bantamweight Championship
 UFC_Superfight_Championship.webp  ->  UFC Superfight Championship
+
+Старі версії поясів (роки в назві; дати — BELT_DESIGNS у js/catalog-data.js), 1800x810:
+ECW_Heavyweight_Championship_2008_2010.webp
+Intercontinental_Championship_1985_1998.webp
+Intercontinental_Championship_1998_2011.webp
+Intercontinental_Championship_2011_2019.webp
+Intercontinental_Championship_2019_2024.webp
+Intercontinental_Championship_Yellow.webp
+NXT_Championship_2012_2017.webp
+NXT_Championship_2017_2024.webp
+United_States_Championship_2003_2020.webp
+Universal_Championship_2016_2019.webp
+Womens_World_Championship_2016_2023.webp
+World_Tag_Team_Championship_2002_2010.webp
+World_Tag_Team_Championship_2010_2016.webp
+World_Tag_Team_Championship_2016_2024.webp
+WWE_Championship_1998_2002.webp
+WWE_Championship_2002_2005.webp
+WWE_Championship_2005_2013.webp
+WWE_Championship_2013_2014.webp
+WWE_Championship_2014_2023.webp
+WWE_Womens_Championship_2016_2023.webp

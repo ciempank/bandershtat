@@ -382,7 +382,7 @@ const BRAND_SWAP = { Asuka: ['Легенда', ''], Carlito: ['Легенда, �
 /* Стан кар'єри (28.12.2026) — кому «Inactive» з адмінки означає інше: «» — стану не показуємо (керівники). Діє, поки статус не змінять в адмінці */
 const STATE_SWAP = { BubbaRayDudley: "Кар'єру завершено", DVonDudley: "Кар'єру завершено", VinceMcMahon: '', StephanieMcMahon: '' };
 /* Який пояс був насправді (Ї1): титул → дизайни за датами появи (англійська Вікіпедія, «Belt designs», 27.12.2026).
-   file — картинка в posters/titles/ (прозора 1200×540, як решта; після додавання — tools/titles_icons.py). Порожньо — картинки ще нема, показується сучасний пояс.
+   file — картинка в posters/titles/ (прозора, 20:9 — 1800×810 або 1200×540; після додавання — tools/titles_icons.py). Порожньо — картинки ще нема, показується сучасний пояс.
    who + to — іменний пояс: лише ця людина й лише до цієї дати. «Весна 1984», «жовтень 1985» — точного дня джерело не дає, взято перше число; дні іменних поясів звірити перед додаванням картинок */
 const BELT_DESIGNS = {
   'WWE Championship': [
@@ -390,18 +390,59 @@ const BELT_DESIGNS = {
     { from: '1984-04-01', name: 'Hogan ’84 / ’85', file: '' },
     { from: '1985-10-01', name: 'Hogan ’86', file: '' },
     { from: '1988-02-05', name: 'Winged Eagle', file: '' },
-    { from: '1998-03-30', name: 'Big Eagle, синій ремінь', file: '' },
-    { from: '1998-11-15', name: 'Big Eagle (Attitude Era)', file: '' },
-    { from: '2002-04-01', name: 'Undisputed (WWF)', file: '' },
-    { from: '2002-05-06', name: 'Undisputed (WWE)', file: '' },
-    { from: '2005-04-12', name: 'Spinner', file: '' },
-    { from: '2013-02-18', name: 'Big Logo', file: '' },
-    { from: '2014-08-18', name: 'Network Logo', file: '' },
+    { from: '1998-03-30', name: 'Big Eagle, синій ремінь', file: 'WWE_Championship_1998_2002.webp' },
+    { from: '1998-11-15', name: 'Big Eagle (Attitude Era)', file: 'WWE_Championship_1998_2002.webp' },
+    { from: '2002-04-01', name: 'Undisputed (WWF)', file: 'WWE_Championship_2002_2005.webp' },
+    { from: '2002-05-06', name: 'Undisputed (WWE)', file: 'WWE_Championship_2002_2005.webp' },
+    { from: '2005-04-12', name: 'Spinner', file: 'WWE_Championship_2005_2013.webp' },
+    { from: '2013-02-18', name: 'Big Logo', file: 'WWE_Championship_2013_2014.webp' },
+    { from: '2014-08-18', name: 'Network Logo', file: 'WWE_Championship_2014_2023.webp' },
     { from: '2023-06-02', name: 'Undisputed (чорно-золотий)', file: 'WWE_Championship.webp' },
     { from: '1998-08-17', to: '1998-09-27', who: 'SteveAustin', name: 'Smoking Skull', file: '' },
     { from: '1999-04-25', to: '1999-05-23', who: 'SteveAustin', name: 'Smoking Skull', file: '' },
     { from: '2006-07-17', to: '2006-09-17', who: 'Edge', name: 'Rated R Spinner', file: '' },
     { from: '2019-01-29', to: '2019-04-07', who: 'DanielBryan', name: 'Planet’s Championship', file: '' },
+  ],
+  /* Решта титулів — 31.12.2026. Приблизні дні: IC 01.01.1998 (новий пояс після того, як Austin викинув старий; точного дня джерело не дає), ECW 01.05.1998.
+     NXT: на пояс NXT 2.0 (05.04.2022 – 01.10.2024) картинки нема — стоїть попередній, він майже такий самий. Жовтий ремінь IC — лише Ultimate Warrior, друге чемпіонство */
+  'Universal Championship': [
+    { from: '2016-08-21', name: 'Червоний ремінь (Raw)', file: 'Universal_Championship_2016_2019.webp' },
+    { from: '2019-11-15', name: 'Синій ремінь (SmackDown)', file: 'Universal_Championship.webp' },
+  ],
+  'Intercontinental Championship': [
+    { from: '1985-07-06', name: 'Класичний, чорний ремінь', file: 'Intercontinental_Championship_1985_1998.webp' },
+    { from: '1998-01-01', name: 'Овальний (Attitude Era)', file: 'Intercontinental_Championship_1998_2011.webp' },
+    { from: '2011-10-02', name: 'Класичний, білий ремінь', file: 'Intercontinental_Championship_2011_2019.webp' },
+    { from: '2019-11-22', name: 'Чорно-золотий', file: 'Intercontinental_Championship_2019_2024.webp' },
+    { from: '2024-09-30', name: 'Чорно-золотий із синім', file: 'Intercontinental_Championship.webp' },
+    { from: '1989-08-28', to: '1990-04-03', who: 'UltimateWarrior', name: 'Жовтий ремінь', file: 'Intercontinental_Championship_Yellow.webp' },
+  ],
+  'United States Championship': [
+    { from: '2003-07-27', name: 'Із прапором США', file: 'United_States_Championship_2003_2020.webp' },
+    { from: '2020-07-06', name: 'З орлом', file: 'United_States_Championship.webp' },
+  ],
+  'NXT Championship': [
+    { from: '2012-07-26', name: 'Перший, велика X', file: 'NXT_Championship_2012_2017.webp' },
+    { from: '2017-04-01', name: 'Друга X', file: 'NXT_Championship_2017_2024.webp' },
+    { from: '2024-10-01', name: 'Із глобусом', file: 'NXT_Championship.webp' },
+  ],
+  'World Tag Team Championship': [
+    { from: '2002-10-20', name: 'WWE Tag Team, з орлом', file: 'World_Tag_Team_Championship_2002_2010.webp' },
+    { from: '2010-08-16', name: 'Мідний, зі шоломами', file: 'World_Tag_Team_Championship_2010_2016.webp' },
+    { from: '2016-12-19', name: 'Raw, червоний ремінь', file: 'World_Tag_Team_Championship_2016_2024.webp' },
+    { from: '2024-04-15', name: 'З драконами', file: 'World_Tag_Team_Championship.webp' },
+  ],
+  'WWE Women\'s Championship': [
+    { from: '2016-04-03', name: 'Червоний (Raw)', file: 'WWE_Womens_Championship_2016_2023.webp' },
+    { from: '2023-06-09', name: 'Золотий', file: 'WWE_Womens_Championship.webp' },
+  ],
+  'Women\'s World Championship': [
+    { from: '2016-09-11', name: 'Синій (SmackDown)', file: 'Womens_World_Championship_2016_2023.webp' },
+    { from: '2023-06-12', name: 'Золотий', file: 'Womens_World_Championship.webp' },
+  ],
+  'ECW Heavyweight Championship': [
+    { from: '1998-05-01', name: 'Золотий ECW', file: 'ECW_Heavyweight_Championship.webp' },
+    { from: '2008-07-22', name: 'Срібний (WWE)', file: 'ECW_Heavyweight_Championship_2008_2010.webp' },
   ],
 };
 const PHOTO_SWAP = {
