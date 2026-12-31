@@ -2272,7 +2272,7 @@ for (const k in WRESTLERS) { const n = PHOTO_SWAP[WRESTLERS[k].photo]; if (n) WR
 function yearPhoto(k, y) { return `posters/wrestlers/${k}-${y}.webp`; }
 function photosOf(k) {
   const w = WRESTLERS[k]; if (!w) return [];
-  const L = (PHOTO_YEARS[k] || []).map(v => { const y = parseInt(v); return { src: yearPhoto(k, v), y, d: `${y}-07-01` }; });   // '2025b' — друге фото за рік
+  const L = (PHOTO_YEARS[k] || []).map(v => { const y = parseInt(v); return { src: yearPhoto(k, v), y, d: (PHOTO_DAY[k] || {})[v] || (y ? `${y}-07-01` : '') }; });   // '2025b' — друге фото за рік; 0 — рік невідомий
   if (w.photo && !L.some(x => x.src === w.photo)) {
     const y = PHOTO_MAIN_YEAR[k] || 0;   // рік відомий — стає серед інших за порядком
     L.push({ src: w.photo, y, d: y ? `${y}-07-01` : w.died || new Date().toISOString().slice(0, 10) }); if (y) L.sort((a, b) => a.y - b.y); }
@@ -2282,12 +2282,16 @@ function photosOf(k) {
 function photoAt(k, d) {
   const own = (DATE_PHOTO[k] || {})[String(d).slice(0, 10)]; if (own) return yearPhoto(k, own);
   const L = photosOf(k); if (L.length < 2 || !d) return (WRESTLERS[k] || {}).photo || '';
-  const far = x => Math.abs(new Date(x.d) - new Date(d));
+  const far = x => x.d ? Math.abs(new Date(x.d) - new Date(d)) : Infinity;
   return L.reduce((a, b) => far(b) < far(a) ? b : a).src;
 }
+/* Фото, яким відкривається профіль: своє з архіву, навіть коли в списку стоїть фото з wwe.com чи AEW (PROFILE_PHOTO) */
+const profilePhoto = k => { const m = (WRESTLERS[k] || {}).photo || '', y = PROFILE_PHOTO[k]; return y == null || /^posters\/wrestlers\//.test(m) ? m : yearPhoto(k, y); };
+/* Маленька копія свого фото — для карток і списків (tools/photo_small.py); велике — лише в профілі */
+const thumb = src => src.replace(/^posters\/wrestlers\/(?!s\/)/, 'posters/wrestlers/s/');
 const photoYearsHTML = k => { const L = photosOf(k); if (L.length < 2) return '';
-  const cur = WRESTLERS[k].photo;
-  return `<div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || 'Головне'}</button>`).join('')}</div>
+  const cur = profilePhoto(k);
+  return `<div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || (x.src === WRESTLERS[k].photo ? 'Головне' : 'Без року')}</button>`).join('')}</div>
     <div class="wp-nav">${[[-1, 'Попереднє фото', 'M15 5l-7 7 7 7'], [1, 'Наступне фото', 'M9 5l7 7-7 7']].map(([d, t, path]) => `<button type="button" data-wstep="${d}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></button>`).join('')}</div>`; };
 /* Гортання фото (26.12.2026): стрілки по краях, на телефоні ще й свайп; по колу. Стан — кнопки з роками (.wp-yrs), самі вони не показуються */
 function stepPhoto(wp, d) {
@@ -2383,7 +2387,7 @@ function avatarHTML(p, name, src, big) {
   const w = WRESTLERS[WKEY[p.low]];
   const bg = brandBg(p);
   const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
-  const photo = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low];
+  const full = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low], photo = full && big !== true ? thumb(full) : full;
   const z = photo && topZoom(photo);
   if (!photo) return ini;
   const bg2 = photoBg(p), card = big === 'card', own = /^posters\/wrestlers\//.test(photo) ? ' own' : '', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
@@ -3560,7 +3564,7 @@ function openWrestler(p) {
   detail.innerHTML = `
     <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}${tierCls(p)}">
       <div class="wp${rel ? relN <= 2 ? ' has-rel' : ' many-rel' : ''}">
-        <div class="wp-photo" data-low="${esc(p.low)}">${avatarHTML(p, name, '', true)}</div>
+        <div class="wp-photo" data-low="${esc(p.low)}">${avatarHTML(p, name, w ? profilePhoto(WKEY[p.low]) : '', true)}</div>
         ${photoYearsHTML(WKEY[p.low])}
         <div class="wp-over">${mTags}<h1 class="w-name">${esc(name)}</h1>${who}${mRow}</div>
         <div class="wp-mid"><div class="wp-info">${facts}</div>${w ? awardsHTML(WKEY[p.low] || p.raw) : ''}${rel && relN <= 2 ? `<div class="wp-rel">${rel}</div>` : ''}</div>
@@ -5963,7 +5967,7 @@ function sgBuild() {
   const words = t => low(t).replace(/[^a-z0-9&' ]/g, ' ').split(/\s+/).filter(Boolean);
   for (const k in WRESTLERS) { const w = WRESTLERS[k]; if (!w || !w.name) continue;
     const al = Object.entries(NAME_ALIASES || {}).filter(([, v]) => v === k).map(([a]) => a.replace(/([a-z])([A-Z])/g, '$1 $2'));
-    L.push({ kind: 'Рестлер', ic: 'user', img: w.photo, label: w.name, sub: (w.brand || '').replace(/,\s*/g, ' · '), href: '#w-' + k,
+    L.push({ kind: 'Рестлер', ic: 'user', img: w.photo && thumb(w.photo), label: w.name, sub: (w.brand || '').replace(/,\s*/g, ' · '), href: '#w-' + k,
       keys: [low(w.name), low(k), cy(w.name), ...uaNamesOf(k).map(normQ), ...al.map(low), ...al.map(cy)], w: (w.photo ? 3 : 1) + Math.min(((PEOPLE[k.toLowerCase()] || {}).apps || []).length, 900) / 1000 }); }   // за рівних — хто частіше у випусках («reigns» → Roman, а не Luther)
   for (const [t, m] of Object.entries(ALL_TITLES || {})) {
     const ua = SG_TITLE_UA.filter(([re]) => re.test(t)).map(([, u]) => normQ(u)).join(' ');
