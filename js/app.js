@@ -2370,12 +2370,13 @@ function fitVars(src, card) {
   if (!v) return '';
   const [t, c, e, cut] = v, L = cut & 1, R = cut & 2;
   const zoom = Math.min(1.12, Math.max(1, L ? 48.5 / c : 1, R ? 48.5 / (100 - c) : 1));   // зрізаний край ховаємо за екран: фото трохи більше
+  // low — очі у файлі низько (капелюх або короткий оригінал): лишаємо їх трохи нижче, а не збільшуємо людину
   // кадр 3:4 (картка в «Рестлерах», профіль на ПК): ті самі правила, але рахуємо тут — у відсотках кадру; фото завжди дістає до низу
-  const E = .235, e1 = e / 100, t1 = t / 100, P = x => +(x * 100).toFixed(1);
+  const low = Math.max(0, e / 100 - .26), E = .235 + low, e1 = e / 100, t1 = t / 100, P = x => +(x * 100).toFixed(1);
   const S = Math.max(zoom, Math.min((1 - E) / (1 - e1), .985 / (1 - t1))), left = Math.min(L ? 0 : 9, Math.max(R ? 1 - S : -9, .5 - S * c / 100));
   const top = Math.min(t < 1.2 ? 0 : 9, Math.max(E - S * e1, .015 - S * t1)), box = `--s:${P(S)}%;--l:${P(left)}%;--t:${P(top)}%`;   // фото, зрізане згори, вниз не з'їжджає
   if (card) return box;
-  return `${box};--mt:${t < 1.2 ? 0 : 999}px;--cx:${c / 100};--ey:${e / 100};--hd:${((e - t) / 100).toFixed(3)};--fz:${zoom.toFixed(3)};--mn:${R ? 0 : -9};--mx:${L ? 0 : 9}`;
+  return `${box};--dy:${(low * .45).toFixed(3)};--mt:${t < 1.2 ? 0 : 999}px;--cx:${c / 100};--ey:${e / 100};--hd:${((e - t) / 100).toFixed(3)};--fz:${zoom.toFixed(3)};--mn:${R ? 0 : -9};--mx:${L ? 0 : 9}`;
 }
 function avatarHTML(p, name, src, big) {
   const w = WRESTLERS[WKEY[p.low]];
