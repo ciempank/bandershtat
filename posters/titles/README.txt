@@ -102,3 +102,12 @@ WWE_Championship_2005_2013.webp
 WWE_Championship_2013_2014.webp
 WWE_Championship_2014_2023.webp
 WWE_Womens_Championship_2016_2023.webp
+NXT_Tag_Team_Championship_2013_2017.webp
+NXT_Womens_Championship_2017_2024.webp
+WCW_World_Heavyweight_Championship_1991_1994.webp
+World_Tag_Team_Championship_1986_2002.webp
+WWE_Championship_1983_1984.webp
+WWE_Championship_1988_1998.webp
+WWE_Championship_1984_1985.webp
+WWE_Championship_1985_1988.webp
+WWE_Championship_1987.webp

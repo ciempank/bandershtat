@@ -386,10 +386,15 @@ const STATE_SWAP = { BubbaRayDudley: "Кар'єру завершено", DVonDud
    who + to — іменний пояс: лише ця людина й лише до цієї дати. «Весна 1984», «жовтень 1985» — точного дня джерело не дає, взято перше число; дні іменних поясів звірити перед додаванням картинок */
 const BELT_DESIGNS = {
   'WWE Championship': [
-    { from: '1983-01-01', name: 'Big Green', file: '' },
-    { from: '1984-04-01', name: 'Hogan ’84 / ’85', file: '' },
-    { from: '1985-10-01', name: 'Hogan ’86', file: '' },
-    { from: '1988-02-05', name: 'Winged Eagle', file: '' },
+    /* справжніх поясів WWWF 1963–1982 нема: стоїть Big Green (файл власника «wwwf-championship»), на ньому — дати тих чемпіонів */
+    { from: '1963-04-01', name: 'WWWF (на фото — Big Green)', file: 'WWE_Championship_1983_1984.webp' },
+    { from: '1983-01-01', name: 'Big Green', file: 'WWE_Championship_1983_1984.webp' },
+    { from: '1984-04-01', name: 'Hogan ’84 / ’85', file: 'WWE_Championship_1984_1985.webp' },
+    { from: '1985-10-01', name: 'Hogan ’86', file: 'WWE_Championship_1985_1988.webp' },
+    /* великий пояс для André перед WrestleMania III (1987): чемпіоном з ним ніхто не ставав; дні приблизні */
+    { from: '1987-03-01', name: 'Andre ’87', file: 'WWE_Championship_1987.webp' },
+    { from: '1987-03-30', name: 'Hogan ’86', file: 'WWE_Championship_1985_1988.webp' },
+    { from: '1988-02-05', name: 'Winged Eagle', file: 'WWE_Championship_1988_1998.webp' },
     { from: '1998-03-30', name: 'Big Eagle, синій ремінь', file: 'WWE_Championship_1998_2002.webp' },
     { from: '1998-11-15', name: 'Big Eagle (Attitude Era)', file: 'WWE_Championship_1998_2002.webp' },
     { from: '2002-04-01', name: 'Undisputed (WWF)', file: 'WWE_Championship_2002_2005.webp' },
@@ -444,6 +449,26 @@ const BELT_DESIGNS = {
   'ECW Heavyweight Championship': [
     { from: '1998-05-01', name: 'Золотий ECW', file: 'ECW_Heavyweight_Championship.webp' },
     { from: '2008-07-22', name: 'Срібний (WWE)', file: 'ECW_Heavyweight_Championship_2008_2010.webp' },
+  ],
+  /* Друга частина — 31.12.2026. World Tag Team: рік 1986 — від власника (Вікіпедія: 1985), жовтень 2002 — приблизно.
+     NXT Women's: нова X з'явилась 01.04.2017, але на перший пояс (2013–2017) картинки нема, тож X стоїть з Asuka (2016 — рік у файлі власника).
+     WCW: пояс із глобусом — з липня 1991 до об'єднання з International 23.06.1994, до і після — Big Gold */
+  'World Tag Team Championship 1971–2010': [
+    { from: '1986-01-01', name: 'Класичний WWF', file: 'World_Tag_Team_Championship_1986_2002.webp' },
+    { from: '2002-10-14', name: 'Із червоним глобусом', file: 'World_Tag_Team_Championship_1971_2010.webp' },
+  ],
+  'NXT Tag Team Championship': [
+    { from: '2013-01-31', name: 'Перший, золотий', file: 'NXT_Tag_Team_Championship_2013_2017.webp' },
+    { from: '2017-04-01', name: 'Чорно-золотий зі сріблом', file: 'NXT_Tag_Team_Championship.webp' },
+  ],
+  'NXT Women\'s Championship': [
+    { from: '2016-04-01', name: 'Велика X', file: 'NXT_Womens_Championship_2017_2024.webp' },
+    { from: '2024-10-01', name: 'Білий, із глобусом', file: 'NXT_Womens_Championship.webp' },
+  ],
+  'WCW World Heavyweight Championship': [
+    { from: '1991-01-11', name: 'Big Gold', file: 'WCW_World_Heavyweight_Championship.webp' },
+    { from: '1991-07-14', name: 'Із глобусом', file: 'WCW_World_Heavyweight_Championship_1991_1994.webp' },
+    { from: '1994-06-23', name: 'Big Gold', file: 'WCW_World_Heavyweight_Championship.webp' },
   ],
 };
 const PHOTO_SWAP = {
