@@ -418,6 +418,7 @@ const BELT_DESIGNS = {
     { from: '1989-08-28', to: '1990-04-03', who: 'UltimateWarrior', name: 'Жовтий ремінь', file: 'Intercontinental_Championship_Yellow.webp' },
   ],
   'United States Championship': [
+    { from: '1974-12-31', name: 'Пояс WCW', file: 'WCW_United_States_Championship.webp' },
     { from: '2003-07-27', name: 'Із прапором США', file: 'United_States_Championship_2003_2020.webp' },
     { from: '2020-07-06', name: 'З орлом', file: 'United_States_Championship.webp' },
   ],

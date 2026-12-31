@@ -3756,7 +3756,8 @@ function titleFamiliesHTML(titles, key) {
   if (!groups.length) return '';
   const total = groups.reduce((s, g) => s + g.n, 0);
   // пояси, з якими він справді був чемпіоном: найдовший — великий, решта — маленькими під ним
-  const mine = t => BELT_DESIGNS[t] ? beltsOf(t, (titleReigns(t) || []).filter(r => r.who && r.who.some(w => w.id === key)).map(r => [r.d, r.now ? isoDay(today) : r.to]), key) : [];
+  // титул США до 2003-го — це WCW: у профілі він іде окремим титулом, тож на плитку США ті чемпіонства не беремо
+  const mine = t => BELT_DESIGNS[t] ? beltsOf(t, (titleReigns(t) || []).filter(r => (t !== 'United States Championship' || r.d >= '2003-07-27') && r.who && r.who.some(w => w.id === key)).map(r => [r.d, r.now ? isoDay(today) : r.to]), key) : [];
   const big = ([t, n]) => { const B = mine(t); return `<a class="tb" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом"><span class="tb-img"${B[0] && B[0][1].size ? ` title="${esc([...B[0][1]].join(', '))}"` : ''}>${beltPic(t, B[0] && B[0][0])}<i>🏆</i></span>${B.length > 1 ? `<span class="tb-old">${B.slice(1).map(x => `<img src="${esc(x[0])}" alt="" title="${esc([...x[1]].join(', ') || 'сучасний пояс')}" loading="lazy">`).join('')}</span>` : ''}<b>${esc(t).replace(/\d{4}–\d{4}/, '<span class="nw">$&</span>')} <span class="tb-n">×${n}</span></b></a>`; };
   const chip = ([t, n]) => `<a class="belt" href="#t-${encodeURIComponent(t)}" title="Рейтинг за цим титулом">🏆 ${esc(t)}<b>×${n}</b></a>`;
   // родина — рядок: пояси з фото великими, по три в ряд і по центру (телефон — по два), титули без фото — плашками під ними, над поясами сума родини
