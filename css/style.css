@@ -1771,7 +1771,10 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   .wpanel:not(.pt) .wp-nav button { opacity: .28; }
 }
 /* новий кадр — окремий шар поверх старого: тло те саме, тож яскравість не провалюється; рухаються лише opacity й transform */
-.wp:has(.wp-nav) .wp-photo > * { will-change: opacity; } .wp:has(.wp-nav) .wp-photo img { will-change: auto; }   /* кадр — один шар від початку й до кінця (slidePrep в app.js) */
+@media (min-width: 601px) { .wp:has(.wp-nav) .wp-photo > * { will-change: opacity; } } .wp:has(.wp-nav) .wp-photo img { will-change: auto; }   /* кадр — один шар від початку й до кінця (slidePrep в app.js) */
+/* телефон: два непрозорі полотна з готовими картинками, міняється лише opacity верхнього (stageMake в app.js); звичайне фото під ними сховано */
+.wp-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .wp-cv.up { opacity: .001; will-change: opacity; }
+.wp-photo .photo-bg.cv > :not(.wp-cv) { display: none; } .wp-photo.calm img { animation: none; }
 .wp-photo .wp-dis { position: absolute !important; inset: 0; opacity: .001; } .wp-photo .wp-dis.on { opacity: 1; transition: opacity 2.6s cubic-bezier(.45,0,.55,1); } .wp-photo .wp-dis.on.fast { transition: opacity .45s ease; }
 .wp-photo .wp-dis img { animation: none; } .wp-photo .wp-dis .wp-yr { animation-duration: 4.6s; } .wp-photo .wp-dis.fast .wp-yr { animation-duration: 2.8s; } .wp-photo .wp-dis:not(.on) .wp-yr { animation: none; }
 .wp-flash { position: absolute; inset: 0; pointer-events: none; opacity: .001; background: linear-gradient(105deg, rgba(255,246,232,.05), rgba(255,248,238,.24) 50%, rgba(255,246,232,.05)); } .wp-flash.on { animation: wpFlash 2.6s ease-in-out both; }

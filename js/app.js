@@ -2320,9 +2320,102 @@ document.addEventListener('click', e => {
   const ready = box._next && box._next.src === b.dataset.wphoto ? box._next : slidePrep(box, b);   // кадр слайд-шоу вже намальовано, кадр після свайпу — ще ні
   ready.done.then(() => { if (b.getAttribute('aria-pressed') === 'true' && box._next === ready) slideGo(box, auto); });   // встигли натиснути інший рік — цей кадр уже не потрібен
 });
-/* Кадр фото — окремий шар поверх попереднього. Спершу стоїть майже прозорим (.001, а не 0 — інакше браузер його не малює), поки фон, світіння й фото розкодуються і намалюються, і лише тоді проступає.
+/* Телефон: сцена фото — два canvas, що стоять від першої зміни фото й до закриття профілю (31.12.2026).
+   Раніше кожне фото було окремим великим шаром (фон, світіння, віддзеркалення), шари додавались і видалялись, і Telegram на Android викидав їх із пам'яті: зникав фон, проскакував зайвий кадр.
+   Тепер обидва полотна непрозорі й містять готову картинку цілком — фон, світіння, рік, рестлер. Рухається одне-єдине: opacity верхнього (.wp-cv.up); це робить відеопроцесор, без js щокадру.
+   Домовленість, на якій усе тримається: малюємо лише туди, де зараз не видно, — у верхнє, коли воно прозоре, у нижнє, коли його закрито верхнім. Тож запізнілий кадр нічого не покаже.
+   Розміри й місце фото беруться з css (stageSpot), макет міняти тільки там. Щось пішло не так (фото не відкрилось, екран повернули, пам'ять canvas забрали) — stagePlain повертає звичайне фото */
+const STAGE_MS = 1500, STAGE_FAST = 340, STAGE_YEAR = 900, stageOn = box => PHONE.matches && !box.closest('.pt');
+const canvasOf = (w, h) => { const c = document.createElement('canvas'), x = (c.width = Math.max(1, Math.round(w)), c.height = Math.max(1, Math.round(h)), c.getContext('2d')); x.imageSmoothingQuality = 'high'; return [c, x]; };
+const stageImg = async src => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = src; await i.decode(); return i; };
+const frames = n => new Promise(r => { const f = () => n-- > 0 ? requestAnimationFrame(f) : r(); f(); }), pause = ms => new Promise(r => setTimeout(r, ms));
+const photoHTML = (box, src) => { const p = PEOPLE[box.dataset.low]; return avatarHTML(p, nameLabel(p.raw), src, true); };
+function stageStop(box) { const s = box._st; if (s) { s.ro.disconnect(); clearTimeout(s.yt); box._st = null; } }
+function stagePlain(box, src) { stageStop(box); box._next = null; box.classList.add('calm'); box.innerHTML = photoHTML(box, src).replaceAll(' loading="lazy"', ' decoding="sync"'); }
+/* Де css ставить це фото: невидима копія розмітки, лише щоб зняти розміри, — на екран не потрапляє */
+function stageSpot(host, html, im) {
+  const t = document.createElement('div'); t.innerHTML = html; const el = t.firstElementChild; el.style.cssText += ';position:absolute;inset:0;visibility:hidden';
+  const m = [...el.querySelectorAll('img')].pop(); el.querySelectorAll('img').forEach(x => { x.removeAttribute('onerror'); x.style.animation = 'none'; }); host.parentNode.append(el);
+  const a = el.getBoundingClientRect(), r = m.getBoundingClientRect(), c = getComputedStyle(el), d = devicePixelRatio || 1, px = n => Math.round(n * d) / d;
+  const x = px(r.left - a.left), y = px(r.top - a.top), h = m.matches('.own') ? r.width * im.naturalHeight / im.naturalWidth : r.height;   // браузер ставить фото по цілих пікселях — так само й тут, щоб підміна була непомітна
+  const v = { x, y, w: px(r.left - a.left + r.width) - x, h: px(r.top - a.top + h) - y, fit: m.matches('.fit'), glow: (/ g-(\w+)/.exec(el.className) || [])[1] || '', gw: parseFloat(c.getPropertyValue('--gw')) || 0, gc: c.getPropertyValue('--gc').trim(),
+    bg: (/url\(([^)]+)\)/.exec(el.getAttribute('style')) || [])[1], bs: c.backgroundSize.split(', ')[1] || '', bp: c.backgroundPosition.split(', ')[1] || '', css: ['image', 'size', 'position', 'repeat', 'color'].map(n => `background-${n}:${c.getPropertyValue('background-' + n)}`).join(';') };
+  el.remove(); return v;
+}
+/* Фон картинкою: файл posters/brands — як його ставить css; намальований градієнтами (AEW, інші компанії) — тим самим css через svg */
+async function stageBack(s, v) {
+  const { W, H, k } = s, [c, x] = canvasOf(W * k, H * k); x.scale(k, k);
+  if (!v.bg) { x.drawImage(await stageImg('data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject width="100%" height="100%"><div xmlns="http://www.w3.org/1999/xhtml" style="height:${H}px;${esc(v.css)}"></div></foreignObject></svg>`)), 0, 0, W, H); return c; }
+  const im = await stageImg(v.bg), num = (t, all) => /%/.test(t) ? parseFloat(t) / 100 * all : (parseFloat(t) || 0), iw = im.naturalWidth, ih = im.naturalHeight;
+  const h = v.bs === 'cover' ? ih * Math.max(W / iw, H / ih) : num(v.bs.split(' ')[1], H), w = h * iw / ih, [px, py] = v.bp.split(' '); x.drawImage(im, num(px, W - w), num(py, H - h), w, h);
+  const g = x.createLinearGradient(0, H, 0, H * .55); g.addColorStop(0, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);   // SHADE
+  return c;
+}
+/* Готовий кадр: back — фон зі світінням, cut — рестлер. Рахується, поки на екрані нічого не рухається */
+async function stageFrame(s, src) {
+  const im = await stageImg(src), v = stageSpot(s.host, photoHTML(s.box, src), im), { W, H, k } = s, [cut, x] = canvasOf(W * k, H * k);
+  const nw = im.naturalWidth, nh = im.naturalHeight, z = Math.max(v.w / nw, v.h / nh), sw = v.w / z, sh = v.h / z, put = () => x.drawImage(im, (nw - sw) / 2, 0, sw, sh, v.x, v.y, v.w, v.h);   // object-fit: cover, top center
+  x.scale(k, k); put();
+  if (v.fit && v.y + v.h < H) { x.translate(0, 2 * (v.y + v.h) - 1); x.scale(1, -1); x.beginPath(); x.rect(0, v.y, W, v.h - 1); x.clip(); put(); }   // як -webkit-box-reflect: тіло продовжується до низу кадру
+  const bg = s.bg = s.bg || await stageBack(s, v); if (!v.glow) return { src, cut, back: bg };
+  await frames(1); const q = k / 4, [lit, l] = canvasOf(W * q, H * q), far = lit.width * 2;   // саме лише розмиття, тому вчетверо менша картинка: швидко, а на око те саме
+  if (v.glow !== 'retro') l.fillRect(0, 0, lit.width, lit.height);
+  l.shadowBlur = v.gw * q * 2; l.shadowOffsetX = far; l.shadowColor = v.glow === 'retro' ? '#ff66dd' : v.gc; l.drawImage(cut, -far, 0, lit.width, lit.height); l.shadowColor = 'transparent';   // drop-shadow міряє розмиття в сигмах, canvas — удвічі більшим числом
+  if (v.glow !== 'retro') { const f = l.createLinearGradient(0, lit.height, 0, lit.height * .7); f.addColorStop(0, '#000'); f.addColorStop(.45, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); l.fillStyle = f; l.fillRect(0, 0, lit.width, lit.height); }
+  const [back, y] = canvasOf(W * k, H * k); y.drawImage(bg, 0, 0); y.globalCompositeOperation = { hof: 'color-dodge', legend: 'lighter' }[v.glow] || 'source-over'; y.drawImage(lit, 0, 0, back.width, back.height);
+  return { src, cut, back };
+}
+/* Кадр на полотно: фон, рік позаду рестлера по боках від голови, рестлер */
+function stagePut(s, cv, f, year) {
+  const x = cv.getContext('2d'), { W, H, k } = s; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage(f.back, 0, 0);
+  if (year) {
+    const z = W * .26; x.scale(k, k); x.globalAlpha = .82; x.fillStyle = '#fff'; x.font = `900 ${z}px ${getComputedStyle(s.host).fontFamily}`; if ('letterSpacing' in x) x.letterSpacing = `${-.04 * z}px`;
+    const m = x.measureText('0'), a = m.fontBoundingBoxAscent || z * .9, b = m.fontBoundingBoxDescent || z * .2, y = H * .14 + (z - a - b) / 2 + a;
+    x.textAlign = 'left'; x.fillText(year.slice(0, 2), W * .03, y); x.textAlign = 'right'; x.fillText(year.slice(2), W * .97, y); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; }
+  x.drawImage(f.cut, 0, 0);
+}
+async function stageMake(box, src) {
+  const host = box.querySelector('.photo-bg'), r = host.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), s = { box, host, k, W: r.width, H: r.height, yt: 0, busy: null };   // фото — 900×1200, щільніше за 2 немає сенсу
+  const f = await stageFrame(s, src); if (!box.isConnected || !host.isConnected) throw 0;
+  [s.lo, s.up] = [0, 1].map(i => { const c = document.createElement('canvas'); c.width = Math.round(s.W * k); c.height = Math.round(s.H * k); c.getContext('2d', { alpha: false }); c.className = i ? 'wp-cv up' : 'wp-cv'; c.setAttribute('aria-hidden', 'true'); stagePut(s, c, f); return c; });
+  s.src = src; host.append(s.lo, s.up); await frames(3); host.classList.add('cv');   // полотно з тим самим фото вже на екрані — лише тепер ховаємо звичайне
+  const plain = () => { if (box._st === s) stagePlain(box, s.src); };
+  s.ro = new ResizeObserver(() => { const q = host.getBoundingClientRect(); if (!stageOn(box) || Math.abs(q.width - s.W) > 2 || Math.abs(q.height - s.H) > 2) plain(); }); s.ro.observe(host);
+  for (const c of [s.lo, s.up]) c.addEventListener('contextlost', plain);
+  return box._st = s;
+}
+const stageFade = (s, on, ms) => { const go = ms => { s.up.style.transition = ms ? `opacity ${ms}ms cubic-bezier(.4,0,.6,1)` : 'none'; s.up.style.opacity = on ? 1 : .001; }; go(ms); if (!ms) return Promise.resolve();
+  return s.fade = new Promise(r => { const end = () => { s.fade = s.hurry = null; r(); }, t = setTimeout(end, ms + 50); s.hurry = () => { s.hurry = null; clearTimeout(t); s.up.style.opacity = getComputedStyle(s.up).opacity; s.up.offsetWidth; go(160); setTimeout(end, 210); }; }); };   // hurry — гортнули посеред переходу: він швидко доходить кінця
+async function stageRun(s, f, year, auto) {
+  const calm = CALM.matches, ms = calm ? 0 : auto ? STAGE_MS : STAGE_FAST, live = () => s.box._st === s && s.box.isConnected; if (calm) year = '';
+  clearTimeout(s.yt); await s.busy; if (!live()) return;
+  if (s.top) { stageFade(s, true, 0); await frames(2); stagePut(s, s.lo, s.top, s.year); await frames(2); stageFade(s, false, 0); s.top = null; await frames(2); }   // рік ще видно: нижнє стає таким самим, верхнє звільняється
+  if (!live()) return;
+  stagePut(s, s.up, f, year); await frames(2); s.src = f.src; s.top = f; s.year = s.up.dataset.year = year; s.up.dataset.src = f.src;
+  await stageFade(s, true, ms); if (!live()) return;
+  stagePut(s, s.lo, f); await frames(3);   // під верхнім — те саме фото вже без року
+  const clear = () => { if (live()) s.busy = stageFade(s, false, year ? STAGE_YEAR : 0).then(() => { s.top = null; }); };
+  if (year) s.yt = setTimeout(clear, auto ? 2300 : 1700); else clear();
+}
+const stageReady = box => box._st ? Promise.resolve() : box._mk = box._mk || stageMake(box, [...box.querySelectorAll('.photo-bg img')].pop().getAttribute('src')).finally(() => { box._mk = null; });
+/* Одразу після появи профілю: сцена готова до першого свайпу */
+function stageWarm(wp) { const box = wp && wp.querySelector('.wp-photo'); if (box && wp.querySelector('.wp-nav') && stageOn(box)) setTimeout(() => { if (box.isConnected && stageOn(box) && box.querySelector('.photo-bg img')) stageReady(box).catch(() => {}); }, 1700); }
+function stagePrep(box, b) {
+  const src = b.dataset.wphoto, n = { src, els: [], year: /^\d{4}$/.test(b.textContent) ? b.textContent : '' };
+  n.done = (async () => {
+    await stageReady(box); const s = box._st; if (s.hurry) s.hurry(); while (s.fade) await s.fade;   // поки щось рухається, нічого не рахуємо
+    if (box._next === n) n.f = await stageFrame(s, src);
+  })().catch(() => {});   // без n.f — stageGo покаже фото звичайним способом
+  return box._next = n;
+}
+function stageGo(box, auto) {
+  const n = box._next, s = box._st; box._next = null; if (!n.f || !s) return stagePlain(box, n.src);
+  s.want = n; s.run = (s.run || Promise.resolve()).then(() => s.want === n && box._st === s ? stageRun(s, n.f, n.year, auto) : 0).catch(() => { if (box._st === s) stagePlain(box, n.src); });   // гортають швидко — переходи йдуть один за одним, проміжні пропускаються
+}
+/* ПК: кадр фото — окремий шар поверх попереднього. Спершу стоїть майже прозорим (.001, а не 0 — інакше браузер його не малює), поки фон, світіння й фото розкодуються і намалюються, і лише тоді проступає.
    Шар лишається шаром і після переходу (will-change), нічого не перемальовується: інакше в Telegram на Android фон зникав і фото домальовувалось квадратами (відео власника, 29.12.2026) */
 function slidePrep(box, b) {
+  if (stageOn(box)) return stagePrep(box, b); stageStop(box);
   if (box._next) box._next.els.forEach(x => x.remove());
   const p = PEOPLE[box.dataset.low], src = b.dataset.wphoto, year = /^\d{4}$/.test(b.textContent) ? b.textContent : '', t = document.createElement('div');
   t.innerHTML = avatarHTML(p, nameLabel(p.raw), src, true).replaceAll(' loading="lazy"', ' decoding="sync"') + '<i class="wp-flash" aria-hidden="true"></i>';
@@ -2331,10 +2424,10 @@ function slidePrep(box, b) {
   nw.classList.add('wp-dis');
   if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
   box.append(nw, fl);
-  const frames = n => new Promise(r => { const f = () => n-- > 0 ? requestAnimationFrame(f) : r(); f(); });
   return box._next = { src, els: [nw, fl], done: Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]).then(() => frames(4)) };
 }
 function slideGo(box, auto) {
+  if (!box._next.els.length) return stageGo(box, auto);
   let [nw, fl] = box._next.els; if (!nw.isConnected) { nw = fl.previousElementSibling; nw.classList.add('wp-dis'); }   // фото не відкрилось — на його місці вже ініціали (onerror)
   const old = [...box.children].filter(x => x !== nw && x !== fl); box._next = null;
   nw.classList.toggle('fast', !auto); nw.classList.add('on'); if (auto) fl.classList.add('on'); else fl.remove();
@@ -3581,7 +3674,7 @@ function openWrestler(p) {
       </div>
       <div class="body">${info}${appsHTML}</div>
     </div>`;
-  showOverlay(); photoShow(detail.querySelector('.wp'));
+  showOverlay(); photoShow(detail.querySelector('.wp')); stageWarm(detail.querySelector('.wp'));
   if (w) { fillStats(WKEY[p.low]); fillRivals(WKEY[p.low]); fillDefenses(); }
 }
 
