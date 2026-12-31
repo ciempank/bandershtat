@@ -3317,8 +3317,8 @@ function sharePage(h, x, img) {              // img — картинка, яка
 <script>location.href=${JSON.stringify(app)}</script></body></html>
 `;
 }
-async function shareLink(h) {
-  const url = shareURL(h); if (!shareInfo(h) || !/^https?:$/.test(location.protocol)) return url;
+async function shareLink(h) {              // на телефоні — завжди t.me, без адреси github.io (прохання власника, 31.12.2026); обкладинки в повідомленні тоді нема
+  const url = shareURL(h); if (PHONE.matches || !MOUSE.matches || !shareInfo(h) || !/^https?:$/.test(location.protocol)) return url;
   const p = 's/' + shareCode(h) + '.html';
   try { const c = new AbortController(), t = setTimeout(() => c.abort(), 1500), r = await fetch(p, { method: 'HEAD', signal: c.signal }); clearTimeout(t); return r.ok ? SITE.url + p : url; } catch (e) { return url; }
 }
