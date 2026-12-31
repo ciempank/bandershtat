@@ -3767,7 +3767,7 @@ function titleReigns(t) {
 }
 /* Захисти за кожне чемпіонство (29.12.2026): js/defenses-data.js — титул → день перемоги → число, генерує tools/titles/defenses.py (notes).
    Вантажиться лише на сторінці титулу й у профілі, число дописується біля днів (.th-df). Не знаємо — не пишемо нічого, а не «0». */
-const DEFENSES_V = 'a53d2c4f';
+const DEFENSES_V = '1c81816f';
 let defWait = null;
 const loadDefenses = () => window.TITLE_DEFENSES ? Promise.resolve() : defWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/defenses-data.js?v=' + DEFENSES_V; s.onload = ok; s.onerror = no; document.head.append(s);
