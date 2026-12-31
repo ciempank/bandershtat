@@ -5627,7 +5627,7 @@ const MAIN_TITLES = {
         'AAA World Mixed Tag Team Championship', 'AAA World Cruiserweight Championship', 'AAA Fusion Championship'],
   UFC: ['UFC Heavyweight Championship', "UFC Women's Bantamweight Championship", 'UFC Superfight Championship'],
 };
-const K_SECTIONS = [['champs', '🏆 Чемпіони'], ['matches', '⚔ Матчі'], ['shows', '📺 Шоу'], ['stats', '📊 Перемоги'], ['titles', '🏆 Титули'], ['young', '👶 Наймолодші чемпіони'], ['types', '⚔ Типи матчів'], ['ages', '🎂 Вік'], ['awards', '🎖 Нагороди']];
+const K_SECTIONS = [['champs', '🏆 Чемпіони'], ['matches', '⚔ Матчі'], ['shows', '📺 Шоу'], ['stats', '📊 Перемоги'], ['titles', '🏆 Титули'], ['young', '👶 Наймолодші чемпіони'], ['long', '⏱ Найдовші матчі'], ['types', '⚔ Типи матчів'], ['ages', '🎂 Вік'], ['awards', '🎖 Нагороди']];
 let kChOrg = 'WWE', kSec = 'matches', kYear = 'Усі роки', kComp = 'WWE', kShow = 'PLE', kLimit = 30, kq = '', kAw = 'Лідери', kAgeOld = true, kAgeCat = 'Усі', kAgeHl = '', kYOrg = 'WWE', kYT = 'wwe', kYHl = '';
 const MONTHS_UA = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
 // матч → випуск у каталозі (якщо є)
@@ -5720,6 +5720,36 @@ function youngProfileHTML(k) {
       <span>Є ще ${ydTxt(c.y, c.d)}</span></div><i>›</i></a>`).join('')}</div>`;
   return h;
 }
+/* ---------- Найдовші матчі (дані — js/long-data.js, збирає bandershtat-notes/tools/longest/build.js) ---------- */
+const LG = typeof LONGEST === 'undefined' ? [] : LONGEST;
+let kLOrg = 'Усі', LG_EP = null;
+const lgTime = s => (s >= 3600 ? Math.floor(s / 3600) + ':' + String(Math.floor(s % 3600 / 60)).padStart(2, '0') : Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0');
+const lgSides = r => r[6].map(S => S.map(p => Array.isArray(p) ? p : p[0] === '#' ? [WRESTLERS[p.slice(1)]?.name || splitTag(p.slice(1)), p.slice(1)] : [p, '']));
+/* випуск каталогу, де є цей матч: той самий день (або наступний) і більшість учасників у карді */
+function lgEpisode(r) {
+  if (!LG_EP) LG_EP = new Map(LG.map(r => {
+    const D = dayN(r[1]), ids = new Set(lgSides(r).flat().map(p => p[1]).filter(Boolean));
+    return [r, VIDEOS.find(v => v.date && [0, 1].includes(dayN(v.date) - D) && !RECAPS.has(v.title) && (v.segments || []).some(s => {
+      if (!IS_MATCH.test(s) || NOT_MATCH.test(s)) return false;
+      const got = new Set(typeSides(s, v).flat().map(typeWho)); let n = 0; for (const x of got) if (ids.has(x)) n++;
+      return got.size > 1 && n >= 2 && n >= got.size * .6 && got.size >= Math.min(ids.size, 8) * .5; })) || null]; }));
+  return LG_EP.get(r);
+}
+/* випуску в каталозі нема — замість обкладинки фото двох учасників (з різних сторін, за абеткою, щоб не видавати переможця) */
+function lgPic(r, S) {
+  const pic = ([, k]) => k && PEOPLE[aliasLow(k.toLowerCase())], two = S.map(s => s.find(pic) || s[0]).sort((a, b) => !pic(a) - !pic(b)).slice(0, 2).sort((a, b) => a[0].localeCompare(b[0]));   // без профілю — ініціали
+  return `<span class="ap-p lg-av" aria-hidden="true">${two.map(([n, k]) => `<i>${pic([n, k]) ? avatarHTML(pic([n, k]), n, photoAt(k, r[1])) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(n))}</div>`}</i>`).join('')}</span>`;
+}
+function longestHTML(q) {
+  const hay = r => normQ(lgSides(r).flat().map(([n, k]) => n + ' ' + (k ? personHay(aliasLow(k.toLowerCase())) : lat2cyr(n))).join(' ') + ' ' + r[2] + ' ' + r[3] + ' ' + r[4] + ' ' + r[5] + ' ' + r[1].slice(0, 4));
+  const list = LG.filter(r => (kLOrg === 'Усі' || r[2] === kLOrg) && (!q || qMatch(hay(r), q)));
+  return `<section class="sec k-long"><div class="sec-h"><h2>Найдовші матчі <small>топ-${LG.length}</small></h2></div>
+      <div class="k-note">Телешоу й PLE: WWE, NXT, WCW, ECW, AEW і TNA. Без Royal Rumble, батл-роялів, Iron Man і матчів не для телебачення. Час у різних джерелах може різнитися на кілька секунд.</div>
+      <ul class="k-list">${list.map(r => { const p = LG.findIndex(x => x[0] === r[0]) + 1, ep = lgEpisode(r), S = lgSides(r), ty = r[4][0] === '#' && MATCH_TYPES.find(t => t.id === r[4].slice(1));
+        return `<li class="k-ep ${p <= 3 ? 'top' + p : ''}${r[5] ? ' ttl' : ''}"><span class="k-pos">${medalOf(p)}</span>${ep ? epPic(ep) : lgPic(r, S)}
+          <div><div class="k-nm">${r[5] ? titleMark(r[5], r[1]) : ''}${typeNames(S)}</div><div class="k-sub">${ep ? `<a href="#v-${esc(ep._id)}">${esc(r[3])}</a>` : esc(r[3])} · ${fmtDate(r[1])}${ty ? ` · <a href="#m-${ty.id}">${esc(ty.name)}</a>` : r[4] ? ' · ' + esc(r[4]) : ''}</div></div>
+          <span class="k-cnt">${lgTime(r[0])}</span></li>`; }).join('') || '<li class="k-empty">Нічого не знайдено</li>'}</ul></section>`;
+}
 function renderRatings() {
   gcHit('/ratings/' + kSec, 'Рейтинги: ' + ((K_SECTIONS.find(x => x[0] === kSec) || [])[1] || kSec).replace(/^[^А-яA-z]+/, ''));
   const q = kq.trim().toLowerCase();
@@ -5788,6 +5818,9 @@ function renderRatings() {
         return `<li class="${i < 3 ? 'top' + (i + 1) : ''}${hl ? ' k-hl' : ''}" ${hl ? 'id="kYoungHl"' : ''}><span class="k-pos">${medalOf(i + 1)}</span>
           <div class="k-who"><div class="k-av">${p ? avatarHTML(p, r[0], photoAt(k, r[3])) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(r[0]))}</div>`}</div><div><div class="k-nm">${nm}</div><div class="k-sub">чемпіон${t.fem ? 'ка' : ''} з ${fmtDate(r[3])} · нар. ${fmtDate(r[2])}</div></div></div>
           <span class="k-cnt">${ydShort(r[4], r[5])}</span></li>`; }).join('') || '<li class="k-empty">Нікого не знайдено</li>'}</ul></section>`;
+  } else if (kSec === 'long') {
+    sub = ['Усі', 'WWE', 'NXT', 'AEW', 'TNA', 'WCW', 'ECW'].map(o => `<button class="chip ${o === kLOrg ? 'active' : ''}" data-klorg="${o}">${o}</button>`);
+    html = longestHTML(q);
   } else if (kSec === 'types') {
     if (!window.TYPE_DB) loadTypes().then(() => { if (tab === 'ratings' && kSec === 'types') renderRatings(); }).catch(() => {});
     const list = typesAll().filter(t => !q || qMatch(normQ(t.name + ' ' + t.about + ' ' + lat2cyr(t.name)), q)).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name));
@@ -5864,7 +5897,7 @@ function renderRatings() {
   }
   yrs ? yearsRow($('kFilters2'), ...yrs) : chipsRow($('kFilters2'), sub);
   $('kFilters2').hidden = !yrs && !sub.length;
-  $('ratingsBody').className = ['matches', 'stats', 'shows', 'ages', 'young'].includes(kSec) || kSec === 'awards' && kAw === 'Лідери' ? 'k-lists' : 'k-cards';   // розміри на ПК — у style.css
+  $('ratingsBody').className = ['matches', 'stats', 'shows', 'ages', 'young', 'long'].includes(kSec) || kSec === 'awards' && kAw === 'Лідери' ? 'k-lists' : 'k-cards';   // розміри на ПК — у style.css
   $('ratingsBody').innerHTML = html;
 }
 $('headRatings').addEventListener('click', e => {
@@ -5879,6 +5912,7 @@ $('headRatings').addEventListener('click', e => {
   if (b.dataset.kaw) kAw = b.dataset.kaw;
   if (b.dataset.kage) { kAgeOld = b.dataset.kage === 'old'; kLimit = 30; kAgeHl = ''; }
   if (b.dataset.kagecat) { kAgeCat = b.dataset.kagecat; kLimit = 30; kAgeHl = ''; }
+  if (b.dataset.klorg) kLOrg = b.dataset.klorg;
   if (b.dataset.kyorg) { kYOrg = b.dataset.kyorg; kYHl = ''; }
   renderRatings();
 });
