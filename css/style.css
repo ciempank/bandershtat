@@ -1872,3 +1872,12 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .apps li.ap.ttl:hover { border-color: #e9c46a; } .bm-i.ttl { border-color: rgba(233,196,106,.55); }
 .apps .line.ttl { margin-top: 4px; padding-left: 10px !important; box-shadow: inset 3px 0 0 #e9c46a; }
 .k-nm a.tlink { text-decoration: none; }
+/* Вікно «Відео — для підписників» (subAsk в app.js): на телефоні — знизу, на ПК — по центру */
+.sub-dlg { visibility: visible !important; box-sizing: border-box; width: min(420px, 100vw); max-width: 100vw; margin: auto; padding: 26px 22px 20px; border: 1px solid var(--line); border-radius: 18px; background: #16181f; color: #fff; text-align: center; }
+.sub-dlg[open] { display: grid; gap: 10px; } .sub-dlg::backdrop { background: rgba(0,0,0,.72); }
+.sub-dlg h2 { margin: 0 32px; font-size: 21px; line-height: 1.2; } .sub-dlg p { margin: 0 0 6px; color: #d3d6de; font-size: 15px; line-height: 1.45; } .sub-dlg small { color: #a4a7b2; font-size: 12.5px; line-height: 1.4; }
+.sub-dlg .watch, .sub-have, .sub-free { box-sizing: border-box; width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: center; text-align: center; border-radius: 12px; font: inherit; font-size: 15.5px; font-weight: 700; text-decoration: none; cursor: pointer; }
+.sub-have { border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.07); color: #fff; } .sub-free { min-height: 40px; color: #7fe0ab; font-size: 14.5px; }
+.sub-x { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: #c9ccd4; font-size: 26px; line-height: 1; cursor: pointer; }
+.sub-dlg :is(a, button):focus-visible { outline: 2px solid #ffd966; outline-offset: 2px; }
+@media (max-width: 600px) { .sub-dlg { width: 100vw; margin: auto 0 0; border-width: 1px 0 0; border-radius: 20px 20px 0 0; padding-bottom: calc(20px + var(--sb)); } }

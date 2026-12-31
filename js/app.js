@@ -832,7 +832,7 @@ function gcHit(path, title) { if (path === gcLast) return; gcLast = path; gcCoun
 function gcEvent(path, title) { gcCount({ path, title, event: true }); }
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a, .p-embed'); if (!a) return;
-  if (a.id === 'chanBtn' || a.matches('.sub-hint')) return gcEvent('subscribe', 'Підписка');
+  if (a.id === 'chanBtn' || a.matches('.sub-hint, .sub-go')) return gcEvent('subscribe', 'Підписка');
   if (a.id === 'donBtn') return gcEvent('donate', 'Задонатити');
   if (current && a.closest('#detail') && a.matches('.w-free, .w-paid, .watch, .p-play, .p-embed, .q480')) {
     const free = a.matches('.w-free, .free480') || current.category === FREE_CAT;
@@ -843,6 +843,42 @@ let gcNone = 0;
 function gcSearch() {                        // пошук, який нічого не знайшов: рахуємо, коли людина перестала друкувати
   clearTimeout(gcNone); gcNone = setTimeout(() => { const q = search.value.trim().toLowerCase().slice(0, 40); if (q.length > 2 && !sgFind(q).length && !lineFind(q).n && !VIDEOS.some(v => qMatch(videoHay(v), q))) gcEvent('search-none-' + q, 'Не знайдено: ' + q); }, 2500);
 }
+
+/* ---------- Випуск із закритого каналу, а підписки нема (31.12.2026) ----------
+   Без підписки Telegram посилання t.me/c/… просто не відкриває й нічого не пояснює, а сайт не може дізнатися, чи вона є (потрібен сервер із ботом).
+   Тому перед першим переглядом із кожного закритого каналу — пояснення й вибір. «Маю підписку» запам'ятовується на пристрої (subOk), далі все відкривається одразу. */
+const SUB_LS = 'subOk', AEW_CH = '3010870480'; let subDlg = null;
+const subOk = () => { try { return JSON.parse(localStorage.getItem(SUB_LS)) || []; } catch (e) { return []; } };
+const privChan = h => (/^https:\/\/t\.me\/c\/(\d+)\//.exec(h || '') || [])[1];
+function subClose() { if (!subDlg) return false; const d = subDlg; subDlg = null; d.close(); d.remove(); return true; }
+function subAsk(a, ch) {
+  const v = a.closest('#detail') && current, free = v && (v.freeLink || v.free480), d = document.createElement('dialog'); subClose(); d.className = 'sub-dlg'; d.setAttribute('aria-labelledby', 'subT');
+  d.innerHTML = `<button type="button" class="sub-x" data-sub="x" aria-label="Закрити">×</button><h2 id="subT">Відео — для підписників</h2>
+    <p>Воно лежить у закритому Telegram-каналі${ch === AEW_CH ? ' з AEW' : ''}. Без підписки Telegram його не відкриє.</p>
+    <a class="watch sub-go" href="${esc(SITE.channel)}" target="_blank" rel="noopener">Оформити підписку</a>
+    <button type="button" class="sub-have" data-sub="have">Маю підписку — дивитися</button>
+    ${free ? `<a class="sub-free" href="${esc(free)}" target="_blank" rel="noopener">${v.freeLink ? 'Дивитися цей випуск безкоштовно' : 'Дивитися безкоштовно у 480p'}</a>` : `<a class="sub-free" href="${esc(videosHash({ show: FREE_CAT }))}">Подивитися безкоштовні випуски</a>`}
+    <small>Щойно оформиш — повертайся сюди й тисни «Маю підписку».</small>`;
+  d.addEventListener('click', e => {
+    const x = e.target.closest('a, button'); if (!x) { if (e.target === d) subClose(); return; }
+    if (x.dataset.sub === 'x') return subClose();
+    if (x.dataset.sub === 'have') { try { localStorage.setItem(SUB_LS, JSON.stringify([...new Set([...subOk(), ch])])); } catch (e) {}
+      subOnce = a; subClose(); if (a.isConnected) a.click(); else if (inTelegram) tg.openTelegramLink(a.href); else window.open(a.href, '_blank', 'noopener'); return; }
+    if (x.matches('.sub-go')) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(x.href); } return; }   // вікно лишається: повернувся з бота — є куди натиснути
+    if (/^https:/.test(x.getAttribute('href')) && inTelegram) { e.preventDefault(); tg.openTelegramLink(x.href); }
+    subClose();
+  });
+  d.addEventListener('close', () => { if (subDlg === d) subClose(); });
+  document.body.append(d); subDlg = d; d.showModal(); gcEvent('sub-ask', 'Вікно «для підписників»');
+}
+let subOnce = null;                          // пам'ять заборонена — все одно відкрити той випуск, на який натиснули
+window.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'), ch = a && !a.closest('.sub-dlg') && privChan(a.href); if (!ch || !SITE.channel) return;
+  if (subOnce === a) { subOnce = null; return; }
+  if (isAdmin() || subOk().includes(ch)) return;
+  e.preventDefault(); e.stopImmediatePropagation(); subAsk(a, ch);
+}, true);
+window.addEventListener('hashchange', subClose);
 
 /* ---------- Вкладки ---------- */
 let tab = 'home', tabGo = false, tabDrawn = false;             // tabGo — вкладку міняють натиском (а не «Назад» чи пошуком): на ПК — із «Засвіткою»
@@ -5841,6 +5877,7 @@ function closeOverlay() {
 let idx = history.state && history.state.i || 0, replacing = false;      // після перезавантаження номер лишається
 try { history.replaceState({ i: idx }, ''); } catch (e) {}
 function goBack() {
+  if (subClose()) return;
   const open = detail.classList.contains('open');
   if (idx > 0) history.back();
   else location.hash = open ? (TAB_HASH[tab] || '') : '';
@@ -6014,7 +6051,7 @@ detail.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (!detail.classList.contains('open')) return;
+  if (subDlg || !detail.classList.contains('open')) return;   // Esc у вікні «для підписників» закриває лише його
   if (e.key === 'Escape') closeAll();
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     if (current) goNeighbour(e.key === 'ArrowLeft' ? 'prev' : 'next');
