@@ -226,7 +226,7 @@ const PHOTO_YEARS = {
   AJStyles: [2016, '2016b', 2017, 2022, 2023, 2024],
   Akio: [2005],
   Albert: [2000, 2012],
-  AlbertoDelRio: [2010, 2013],
+  AlbertoDelRio: [0, 2013],
   AleisterBlack: [2017, 2020],
   AlexRiley: [2011],
   AlexaBliss: [2014, 2015, 2016, 2017, 2018, '2018b', 2019, 2020, 2021],
@@ -352,7 +352,7 @@ const PHOTO_YEARS = {
   XavierWoods: [2012, 2013, 2015, 2025],
 };
 /* Рік головного фото, коли він відомий: на кнопці замість «Головне» — рік, і фото за датою титулу рахується від нього */
-const PHOTO_MAIN_YEAR = { Batista: 2010, BigE: 2016, BookerT: 2005, BraunStrowman: 2016, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, ChrisBenoit: 2007, DamianPriest: 2025, DrewMcIntyre: 2022, EddieGuerrero: 2005, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2008 };
+const PHOTO_MAIN_YEAR = { AlbertoDelRio: 2010, Batista: 2010, BigE: 2016, BookerT: 2005, BraunStrowman: 2016, BrayWyatt: 2015, BretHart: 1997, BrockLesnar: 2023, CMPunk: 2024, CharlotteFlair: 2022, ChrisBenoit: 2007, DamianPriest: 2025, DrewMcIntyre: 2022, EddieGuerrero: 2005, JeffHardy: 2009, JohnCena: 2014, Kane: 2005, Lita: 2023, ReyMysterio: 2009, ShawnMichaels: 2008, TheMiz: 2026, TheRock: 2024, TripleH: 2017, Undertaker: 2008 };
 /* Перше фото в профілі, коли головне (для списку «Рестлери») — з wwe.com чи сайту AEW (рішення власника, 31.12.2026): ключ → рік з PHOTO_YEARS. Щойно головним стане своє фото — не діє */
 const PROFILE_PHOTO = { AJLee: 2013, AleisterBlack: 2020, AlexaBliss: 2021, Asuka: 2023, AustinTheory: 2022, BaronCorbin: 2017, Bayley: 2022, BigCass: 2015, BrianKendrick: 2016, BrockLesnar: 2014, Carmella: 2019, CarmeloHayes: 2023, ChrisJericho: 2013, ChristianCage: 2011, ClaudioCastagnoli: 2017, CodyRhodes: 2013, DamienSandow: 2013, DanielBryan: 2014, DominikMysterio: 2025, DustyRhodes: 2007, Edge: 2011, EveTorres: 0, Gunther: 2019, HulkHogan: 2004, IYOSKY: 2026, JadeCargill: 2026, JeyUso: 2025, JoeyMercury: 2005, JonMoxley: 2014, KarrionKross: 2022, KevinNash: 2011, KevinOwens: 2026, KofiKingston: 2012, KurtAngle: 2005, LAKnight: 2023, LivMorgan: 2024, LolaVice: 2025, LukeHarper: 2014, MattCardona: 2026, MercedesMone: 2020, MickFoley: 2000, Naomi: 2025, NikkiBella: 2025, Paige: 2015, RandyOrton: 2021, RheaRipley: 2023, RoddyPiper: 1985, RomanReigns: 2018, Rosey: 2001, Rusev: 2014, Ryback: 2014, SamiZayn: 2015, ScottHall: 2002, SethRollins: 2022, SheltonBenjamin: 2004, ShinsukeNakamura: 2018, SoloSikoa: 2026, StacyKeibler: 2001, StephanieMcMahon: 2014, SteveAustin: 1997, Sting: 2014, Tajiri: 2005, TheHurricane: 2006, TommasoCiampa: 2018, TrishStratus: 2004, Vader: 1997, VinceMcMahon: 1999, WadeBarrett: 2015, XavierWoods: 2025 };
 /* Точніша дата фото, коли відомий місяць: ключ → { рік з PHOTO_YEARS: дата }; без неї — середина року */
