@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798583188978,
+ "updatedAt": 1798824532512,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -5432,11 +5432,18 @@ window.CAT_DATA = {
    "age": "14+",
    "pick": true,
    "segments": [
-    "1️⃣ #BeckyLynch, #BiancaBelair, #CharlotteFlair & #Shotzi vs #Asuka, #Bayley, #IYOSKY & #KairiSane",
-    "2️⃣ #Gunther vs #TheMiz",
+    "#SantosEscobar інтерв'ю",
+    "1️⃣ Women's WarGames Match: #BeckyLynch, #BiancaBelair, #CharlotteFlair & #Shotzi vs #Asuka, #Bayley, #IYOSKY & #KairiSane (w/#DakotaKai)",
+    "#PrettyDeadly, #PiperNiven, #ChelseaGreen, #AkiraTozawa, #MaxxineDupri та #Otis бекстейдж, повертається #RTruth",
+    "#SamiZayn та #JeyUso бекстейдж: про #RandyOrton",
+    "2️⃣ WWE Intercontinental Championship Match: #Gunther (c) vs #TheMiz",
+    "#TheJudgmentDay бекстейдж",
     "3️⃣ #SantosEscobar vs #DragonLee",
-    "4️⃣ #RheaRipley vs #ZoeyStark",
-    "5️⃣ #DrewMcIntyre & #DamianPriest, #DominikMysterio, #FinnBalor & #JDMcDonagh vs #CodyRhodes, #JeyUso, #RandyOrton, #SamiZayn & #SethRollins"
+    "#TheNewDay, #DamianPriest та #DrewMcIntyre на парковці",
+    "4️⃣ Women's World Championship Match: #RheaRipley (c) vs #ZoeyStark",
+    "#SethRollins, #JeyUso, #SamiZayn та #CodyRhodes бекстейдж",
+    "5️⃣ Men's WarGames Match: #DrewMcIntyre & #DamianPriest, #DominikMysterio, #FinnBalor & #JDMcDonagh vs #CodyRhodes, #JeyUso, #RandyOrton, #SamiZayn & #SethRollins",
+    "||#CMPunk повернувся||"
    ],
    "extraLinks": [
     {
