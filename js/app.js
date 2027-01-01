@@ -3230,7 +3230,7 @@ function pathNextHTML(v) {
 function pathsHomeHTML() {
   const row = (href, pic, t, n, all, go) => `<div class="pt-c"><a class="avatar" href="${esc(href)}">${pic}</a><a class="pt-cb" href="${esc(href)}"><b>${esc(t)}</b><small>${n} із ${all}</small>${pathBar(n, all)}</a><a class="th-w" href="${esc(go)}">▶ Продовжити</a></div>`;
   const l = [...Object.entries(saved.paths || {}), ...Object.entries(saved.stories || {}).map(([k, st]) => [k, { ...st, st: 1 }])].sort((a, b) => b[1].at - a[1].at).map(([k, st]) => {
-    if (st.st) { if (!storyShown(k)) return ''; const L = storyList(k), nx = storyNext(k); return nx ? row(storyHash(k), posterHTML(storyPic(k)), STORIES[k].t, L.filter(isWatched).length, L.length, storyVHash(k, nx)) : ''; }
+    if (st.st) { if (!storyShown(k)) return ''; const L = storyList(k), nx = storyNext(k); return nx ? row(storyHash(k), storyPicHTML(k), STORIES[k].t, L.filter(isWatched).length, L.length, storyVHash(k, nx)) : ''; }
     const p = PEOPLE[aliasLow(k)]; if (!p) return '';
     const L = pathList(p, st.f), nx = pathNext(p, L), n = L.filter(isWatched).length; if (!nx) return '';
     return row(pathHash(p, st.f), avatarHTML(p, nameLabel(p.raw)), nameLabel(p.raw), n, L.length, pathVHash(p, st.f, nx)); }).filter(Boolean).slice(0, 3);
@@ -3247,11 +3247,31 @@ function whosePathsHTML() {
 /* ---------- Сюжети (В6) ----------
    #st-<id> — сторінка сюжету, #sv-<id>-<id випуску> — випуск у режимі сюжету (та сама смужка й «Переглянуто. Далі», що в шляху рестлера).
    Дані: js/stories-data.js, поверх — правки з адмінки (CAT.stories). saved.stories: id → { v — де зупинились, at }. id — без дефісів */
-const STORIES = { ...(window.STORY_DATA || {}), ...(CAT.stories || {}) }, ST_MIN = 3, stCache = {};
+const ST_BASE = window.STORY_DATA || {}, STORIES = { ...ST_BASE }, ST_MIN = 3, stCache = {};
+for (const id in CAT.stories || {}) STORIES[id] = { ...(ST_BASE[id] || {}), ...CAT.stories[id] };   // в адмінці зберігаються лише змінені поля: решта й далі оновлюється з коду
 const storyHash = id => '#st-' + id, storyVHash = (id, v) => `#sv-${id}-${v._id}`;
 const storyList = id => stCache[id] ||= ((STORIES[id] || {}).eps || []).map(e => VIDEOS.find(v => v._id === e)).filter(Boolean);
 const storyShown = id => { const s = STORIES[id]; return !!s && (!!s.ok || isAdmin()) && storyList(id).length >= ST_MIN; };
-const storyPic = id => { const L = storyList(id); return L.find(v => v._id === STORIES[id].pic) || L[0]; };
+const storyPic = id => { const L = storyList(id); return L.find(v => v._id === STORIES[id].pic) || L[0]; };   // без вибору — перший випуск сюжету
+/* Картинка сюжету: своя (img — posters/stories/…, вантажиться в редакторі сюжету), а нема чи не відкрилась — обкладинка випуску.
+   Адмін бачить щойно завантажену одразу з GitHub: сайт оновлюється за хвилину-дві */
+function storyPicHTML(id) {
+  const s = STORIES[id], v = storyPic(id); if (!s.img) return posterHTML(v);
+  const A = isAdmin() && adminCfg(), rest = [A && `https://raw.githubusercontent.com/${A.repo}/${A.branch}/${s.img}`, ...(shareInfo('#v-' + v._id) || { imgs: [] }).imgs].filter(Boolean);
+  return `<img src="${esc(s.img)}" alt="" loading="lazy" data-alt="${esc(rest.join('|'))}" data-fb="${esc(`<div class="ph" style="background:${grad(s.t)}">${esc(s.t)}</div>`)}" onload="posterFit(this)" onerror="posterNext(this)">`;
+}
+// своя картинка з телефона чи ПК → 16:9 (зайве обрізається по краях), до 1280×720, WebP (де браузер не вміє — JPEG)
+async function storyImage(file) {
+  const u = URL.createObjectURL(file), i = new Image(); i.src = u; try { await i.decode(); } catch (e) { throw new Error('Не вдалося відкрити цю картинку. Спробуй JPG, PNG або WebP.'); }
+  const W = i.naturalWidth, H = i.naturalHeight, w = Math.min(W, H * 16 / 9), h = w * 9 / 16, c = document.createElement('canvas'); c.width = Math.round(Math.min(1280, w)); c.height = Math.round(c.width * 9 / 16);
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, (W - w) / 2, (H - h) / 2, w, h, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+  let url = c.toDataURL('image/webp', .88), webp = url.startsWith('data:image/webp'); if (!webp) url = c.toDataURL('image/jpeg', .9);
+  return { url, ext: webp ? 'webp' : 'jpg', small: w < 640 };
+}
+async function putImage(path, url, message) {
+  const A = adminCfg(), r = await fetch(`https://api.github.com/repos/${A.repo}/contents/${path}`, { method: 'PUT', headers: { ...ghHead(A), 'Content-Type': 'application/json' }, body: JSON.stringify({ message, content: url.split(',')[1], branch: A.branch }) });
+  if (!r.ok) throw new Error(r.status === 401 ? 'Ключ недійсний або прострочений.' : `Картинку не збережено: GitHub відповів ${r.status}.`);
+}
 const storyNext = id => nextIn(storyList(id), (saved.stories || {})[id]);
 const storyDraft = id => STORIES[id].ok ? '' : ' <span class="tag draftt" title="Бачать лише адміни">ЧЕРНЕТКА</span>';
 // заради чого випуск у сюжеті: рядок карду (матч або промо, бекстейдж). Спершу — з головним героєм (перший у who), далі — де героїв більше; матч важливіший за сегмент
@@ -3267,41 +3287,53 @@ function openStory(id) {
   current = null; curPath = null; const s = STORIES[id], L = storyList(id), n = L.filter(isWatched).length, nx = storyNext(id), st = (saved.stories || {})[id], at = nx ? L.indexOf(nx) : L.length;
   gcHit('/story/' + id, 'Сюжет: ' + s.t);
   const play = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
-  detail.innerHTML = `<div class="panel sy"><button class="close" aria-label="Закрити">×</button><div class="sy-top"><div class="sy-pic">${posterHTML(storyPic(id))}</div>
+  detail.innerHTML = `<div class="panel sy"><button class="close" aria-label="Закрити">×</button><div class="sy-top"><div class="sy-pic">${storyPicHTML(id)}</div>
       <div class="sy-h"><div class="t-sub">Сюжет · ${L.length} ${pEp(L.length)}${storyDraft(id)}</div><h1 class="t-name">${esc(s.t)}</h1><p>${esc(s.i || '')}</p></div></div>
     <div class="body"><div class="pt-n"><span>Переглянуто <b>${n}</b> із ${L.length}</span><span>${Math.round(n / L.length * 100)} %</span></div>${pathBar(n, L.length)}
       <div class="sy-go">${nx ? `<a class="pt-go" href="${esc(storyVHash(id, nx))}"><span class="pt-gp">${posterHTML(nx)}</span><span class="pt-gt"><small>${n || st ? 'Далі за сюжетом' : 'Почни з цього'} · ${at + 1} із ${L.length}</small><b>${esc(nx.title)}</b><small>${vDate(nx)}</small></span><span class="pt-gb">${play}${n || st ? 'Продовжити' : 'Почати'}</span></a>` : '<div class="muted-note">✓ Сюжет переглянуто повністю.</div>'}</div>
       <ul class="apps sy-l">${L.map((v, i) => { const w = isWatched(v), h = esc(storyVHash(id, v)), m = w || i <= at ? storyMatch(v, s.who || []) : '';   // матчі попереду не показуємо: вони видають, куди йде сюжет
         return `<li class="ap pt-i${w ? ' seen' : ''}${v === nx ? ' cur' : ''}"><a class="ap-p" href="${h}" tabindex="-1" aria-hidden="true">${posterHTML(v)}${w ? '<span class="pt-ok">✓</span>' : ''}</a><div class="ap-b"><a class="ep" href="${h}"><span>${v === nx ? '<i class="pt-now">Далі</i>' : ''}${i + 1}. ${titleHTML(v)}</span><small>${vDate(v)}${isFree(v) ? ' · <b class="sy-f">FREE</b>' : ''}</small></a>${m ? `<div class="line"><span class="txt">${esc(m)}</span></div>` : ''}</div></li>`; }).join('')}</ul>
-      <div class="actions">${shareBtnHTML(storyHash(id), 'Сюжет: ' + s.t, 'alt')}${st ? `<button type="button" class="alt" data-stdel="${esc(id)}">Прибрати з «Дивишся по порядку»</button>` : ''}${isAdmin() ? `<a class="alt adm-edit" href="#edit-st-${esc(id)}">✏️ Редагувати сюжет</a>` : ''}</div></div></div>`;
+      <div class="actions">${shareBtnHTML(storyHash(id), 'Сюжет: ' + s.t, 'alt')}${st ? `<button type="button" class="alt" data-stdel="${esc(id)}">Прибрати з «Дивишся по порядку»</button>` : ''}${isAdmin() ? `<a class="alt adm-edit" href="#edit-st-${esc(id)}">✏️ Редагувати сюжет і картинку</a>` : ''}</div></div></div>`;
   showOverlay();
 }
 function storiesHomeHTML() {
   const l = Object.keys(STORIES).filter(storyShown).map(id => { const L = storyList(id), n = L.filter(isWatched).length;
-    return `<a class="sy-w" href="${esc(storyHash(id))}"><div class="sy-pic">${posterHTML(storyPic(id))}</div><b>${esc(STORIES[id].t)}</b><small>${n ? `переглянуто ${n} із ${L.length}` : `${L.length} ${pEp(L.length)}`}${storyDraft(id)}</small>${n ? pathBar(n, L.length) : ''}</a>`; });
+    return `<a class="sy-w" href="${esc(storyHash(id))}"><div class="sy-pic">${storyPicHTML(id)}</div><b>${esc(STORIES[id].t)}</b><small>${n ? `переглянуто ${n} із ${L.length}` : `${L.length} ${pEp(L.length)}`}${storyDraft(id)}</small>${n ? pathBar(n, L.length) : ''}</a>`; });
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Сюжети <small>історії від початку до кінця</small></h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list sy-ws">${l.join('')}</div></div></section>` : '';
 }
 function openStoryEditor(id) {
   current = null; const isNew = id === 'new'; if (isNew) id = 's' + Date.now().toString(36); const s = STORIES[id] || {}; if (!isNew && !STORIES[id]) { location.hash = '#admin'; return; }
-  let E = [...(s.eps || [])], pic = s.pic || ''; const vid = e => VIDEOS.find(v => v._id === e), lab = v => `${vDate(v)} · ${v.title}`, all = [...VIDEOS].sort((a, b) => byDate(b, a));
+  let E = [...(s.eps || [])], pic = s.pic || '', img = s.img || '', own = null;   // own — нова картинка, ще не збережена
+  const vid = e => VIDEOS.find(v => v._id === e), lab = v => `${vDate(v)} · ${v.title}`, all = [...VIDEOS].sort((a, b) => byDate(b, a));
   detail.innerHTML = `<div class="panel"><div class="t-head"><div class="t-icon">📕</div><div class="t-name">${isNew ? 'Новий сюжет' : 'Сюжет: ' + esc(s.t)}</div><div class="t-sub">Глядачі бачать лише затверджений, від ${ST_MIN} випусків</div><button class="close" aria-label="Закрити">×</button></div>
     <div class="body imp"><label class="imp-chk"><input type="checkbox" id="esOk" ${s.ok ? 'checked' : ''}> Затверджено — показувати всім</label>
       <label>Назва<input id="esT" value="${esc(s.t || '')}"></label><label>Вступ — одне-два речення, без результатів<textarea id="esI" rows="3">${esc(s.i || '')}</textarea></label>
-      <label>Про кого — імена через кому<input id="esW" value="${esc((s.who || []).map(k => (WRESTLERS[k] || {}).name || k).join(', '))}"></label><label>Обкладинка — з випуску<select id="esP"></select></label><div id="esList"></div>
+      <label>Про кого — імена через кому<input id="esW" value="${esc((s.who || []).map(k => (WRESTLERS[k] || {}).name || k).join(', '))}"></label><div class="d-h">Картинка сюжету</div><div class="sy-pic sy-ed" id="esPic"></div>
+      <div class="adm-btns"><button type="button" class="watch" id="esUp"></button><button type="button" class="alt" id="esNoImg">Прибрати свою картинку</button></div><input type="file" id="esFile" accept="image/*" hidden>
+      <div class="d-hint">Найкраще 1280×720. Інша форма — зайве обріжеться по краях. Без своєї картинки стоїть обкладинка першого випуску.</div>
+      <label>Якщо своєї картинки нема — обкладинка випуску<select id="esP"></select></label><div id="esList"></div>
       <label>Знайти випуск, щоб додати<input id="esQ" placeholder="SmackDown 10.02.2023"></label><div id="esRes"></div>
       <div class="adm-btns"><button class="watch" id="esSave">💾 Зберегти</button></div><div id="esMsg" hidden></div></div></div>`;
   showOverlay();
-  const draw = () => { if (!E.includes(pic)) pic = E[0] || '';
+  const face = () => { const v = vid(pic) || vid(E[0]), has = own || img; $('esPic').innerHTML = own ? `<img src="${own.url}" alt="">` : img ? storyPicHTML(id) : v ? posterHTML(v) : ''; $('esUp').textContent = has ? '🖼 Замінити картинку' : '🖼 Поставити свою картинку'; $('esNoImg').hidden = !has; };
+  const draw = () => { if (!E.includes(pic)) pic = '';
     $('esList').innerHTML = E.map((e, i) => `<div class="adm-row"><span>${i + 1}. ${esc(vid(e) ? lab(vid(e)) : e + ' — випуску нема')}</span><button type="button" class="tool" data-esu="${i}" aria-label="Вище"${i ? '' : ' disabled'}>↑</button><button type="button" class="tool" data-esd="${i}" aria-label="Нижче"${i < E.length - 1 ? '' : ' disabled'}>↓</button><button type="button" class="adm-x" data-esx="${i}" title="Прибрати">✕</button></div>`).join('') || '<div class="d-hint">Випусків ще нема</div>';
-    $('esP').innerHTML = E.filter(vid).map(e => `<option value="${esc(e)}"${e === pic ? ' selected' : ''}>${esc(lab(vid(e)))}</option>`).join(''); };
+    $('esP').innerHTML = `<option value="">Перший випуск сюжету</option>` + E.filter(vid).map(e => `<option value="${esc(e)}"${e === pic ? ' selected' : ''}>${esc(lab(vid(e)))}</option>`).join(''); face(); };
   const find = () => { const q = $('esQ').value.trim(); $('esRes').innerHTML = q.length < 2 ? '' : all.filter(v => !E.includes(v._id) && qMatch(videoHay(v) + ' ' + vDate(v), q)).slice(0, 8).map(v => `<div class="adm-row"><span>${esc(lab(v))}</span><button type="button" class="tool" data-esa="${esc(v._id)}">➕ Додати</button></div>`).join('') || '<div class="d-hint">Нічого не знайшлося</div>'; };
-  $('esQ').oninput = find; $('esP').onchange = e => { pic = e.target.value; };
+  $('esQ').oninput = find; $('esP').onchange = e => { pic = e.target.value; face(); }; $('esUp').onclick = () => $('esFile').click();
+  $('esFile').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { own = await storyImage(f); $('esMsg').hidden = true; if (own.small) admMsg($('esMsg'), 'wait', 'Картинка дрібна: на великому екрані буде розмита.'); face(); } catch (x) { admMsg($('esMsg'), 'err', esc(x.message)); } e.target.value = ''; };
+  $('esNoImg').onclick = () => { own = null; img = ''; face(); };
   detail.querySelector('.body').onclick = e => { const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
     if (D.esx) { E.splice(+D.esx, 1); draw(); } else if (D.esu || D.esd) { const i = +(D.esu || D.esd), j = D.esu ? i - 1 : i + 1; [E[i], E[j]] = [E[j], E[i]]; draw(); }
     else if (D.esa) { const v = vid(D.esa); let i = E.findIndex(x => vid(x) && byDate(vid(x), v) > 0); if (i < 0) i = E.length; E.splice(i, 0, v._id); draw(); find(); } };
   $('esSave').onclick = () => { const t = $('esT').value.trim(), names = $('esW').value.split(',').map(x => x.trim()).filter(Boolean), key = n => Object.keys(WRESTLERS).find(k => WRESTLERS[k].name.toLowerCase() === n.toLowerCase()) || WKEY[aliasLow(n.replace(/[^\p{L}\p{N}]/gu, ''))], bad = names.filter(n => !key(n));
     if (!t || E.length < ST_MIN || bad.length) return admMsg($('esMsg'), 'err', !t ? 'Впиши назву.' : bad.length ? 'Нема профілю: ' + esc(bad.join(', ')) : `Треба щонайменше ${ST_MIN} випуски.`);
-    const o = { ok: $('esOk').checked ? 1 : 0, t, i: $('esI').value.trim(), who: names.map(key), pic, eps: E }; runSave($('esSave'), $('esMsg'), d => { (d.stories ||= {})[id] = o; }, `Каталог: сюжет — ${t}`, storyHash(id)); };
+    if (own) img = `posters/stories/${id}-${Date.now().toString(36)}.${own.ext}`;
+    const o = { ok: $('esOk').checked ? 1 : 0, t, i: $('esI').value.trim(), who: names.map(key), pic, img, eps: E }, base = ST_BASE[id], up = own;
+    for (const k of ['pic', 'img']) if (!o[k] && !(base && base[k])) delete o[k];
+    if (base) for (const k in o) if (JSON.stringify(o[k]) === JSON.stringify(base[k])) delete o[k];   // лише змінене: випуски, додані згодом у коді, не загубляться
+    runSave($('esSave'), $('esMsg'), d => { d.stories ||= {}; if (Object.keys(o).length) d.stories[id] = o; else delete d.stories[id]; }, `Каталог: сюжет — ${t}`, storyHash(id),
+      () => { STORIES[id] = { ...(base || {}), ...o }; delete stCache[id]; return savePage(id, { title: t }, storyHash(id)); }, up && (() => putImage(img, up.url, `Картинка сюжету: ${t}`))); };
   draw();
 }
 /* ---------- Списки «Найкращі матчі» (Ї9) ----------
@@ -3445,7 +3477,7 @@ const shareBtnHTML = (h, text, cls = 'mark share') => `<button class="${cls}" da
 const shareCode = h => h.slice(1).replace(/[^A-Za-z0-9_-]/g, '_');
 function shareInfo(h, v) {                   // → { title, desc, imgs, wide } або null
   const m = h.match(/^#(v|w|best|p|st)-(.+)$/); if (!m) return null; const [, t, id] = m;
-  if (t === 'st') { const s = STORIES[id], n = s && s.ok ? storyList(id).length : 0, c = n >= ST_MIN && shareInfo('#v-' + storyPic(id)._id); return c ? { title: 'Сюжет: ' + s.t, desc: `${n} ${pEp(n)} по порядку. ${s.i || ''}`.trim(), imgs: c.imgs, wide: true } : null; }
+  if (t === 'st') { const s = STORIES[id], n = s && s.ok ? storyList(id).length : 0, c = n >= ST_MIN && shareInfo('#v-' + storyPic(id)._id); return c ? { title: 'Сюжет: ' + s.t, desc: `${n} ${pEp(n)} по порядку. ${s.i || ''}`.trim(), imgs: [s.img, ...c.imgs].filter(Boolean), wide: true } : null; }
   if (t === 'v') { v = v || VIDEOS.find(x => x._id === id); if (!v || v.draft) return null;
     const auto = !v.poster || v.poster.startsWith(POSTER_AUTO_DIR);
     return { title: v.title, desc: [v.category, vDate(v), hostsOf(v).length && 'Озвучення: ' + hostsOf(v).join(', ')].filter(Boolean).join(' · '), imgs: [...(auto ? datePosters(v) : []), v.poster].filter(Boolean), wide: true }; }
@@ -3470,9 +3502,9 @@ async function shareLink(h) {              // на телефоні — завж
   const p = 's/' + shareCode(h) + '.html';
   try { const c = new AbortController(), t = setTimeout(() => c.abort(), 1500), r = await fetch(p, { method: 'HEAD', signal: c.signal }); clearTimeout(t); return r.ok ? SITE.url + p : url; } catch (e) { return url; }
 }
-async function savePage(id, o) {             // адмінка: прев'ю щойно збереженого випуску; не вийшло — не біда, зробить share_pages.py
-  const A = adminCfg(), h = '#v-' + id, x = shareInfo(h, { ...o, _id: id }); if (!x) return;
-  let img = ''; for (const u of x.imgs) { if (/^https?:/.test(u)) { img = u; break; } try { if ((await fetch(u, { method: 'HEAD' })).ok) { img = u; break; } } catch (e) {} }
+async function savePage(id, o, h = '#v-' + id) {             // адмінка: прев'ю щойно збереженого випуску чи сюжету; не вийшло — не біда, зробить share_pages.py
+  const A = adminCfg(), x = shareInfo(h, { ...o, _id: id }); if (!x) return;
+  let img = ''; for (const u of x.imgs) { if (/^https?:|^posters\/stories\//.test(u)) { img = u; break; } try { if ((await fetch(u, { method: 'HEAD' })).ok) { img = u; break; } } catch (e) {} }
   const url = `https://api.github.com/repos/${A.repo}/contents/s/${shareCode(h)}.html`, r = await fetch(`${url}?ref=${encodeURIComponent(A.branch)}&t=${Date.now()}`, { headers: ghHead(A), cache: 'no-store' });
   const j = r.ok ? await r.json() : {}, page = sharePage(h, x, img); if (j.content && b64dec(j.content) === page) return;
   await fetch(url, { method: 'PUT', headers: { ...ghHead(A), 'Content-Type': 'application/json' }, body: JSON.stringify({ message: `Прев'ю посилання: ${o.title}`, content: b64enc(page), branch: A.branch, ...(j.sha ? { sha: j.sha } : {}) }) });
@@ -5023,11 +5055,11 @@ async function saveCat(mutate, message) {
   return data;
 }
 function admMsg(el, kind, html) { el.className = 'adm-msg ' + kind; el.innerHTML = html; el.hidden = false; }
-async function runSave(btn, msgEl, mutate, message, goHash, after) {
+async function runSave(btn, msgEl, mutate, message, goHash, after, before) {
   btn.disabled = true; const t = btn.textContent; btn.textContent = '⏳ Зберігаю…';
   admMsg(msgEl, 'wait', 'Записую зміни в GitHub…');
   try {
-    await saveCat(mutate, message); if (after) try { await after(); } catch (e) {}
+    if (before) await before(); await saveCat(mutate, message); if (after) try { await after(); } catch (e) {}
     admMsg(msgEl, 'ok', '✅ Збережено! У тебе вже видно, у глядачів оновиться за кілька хвилин (до 10).');
     setTimeout(() => { if (goHash) location.hash = goHash; location.reload(); }, 900);
   } catch (e) { admMsg(msgEl, 'err', '❌ ' + esc(e.message || String(e))); btn.disabled = false; btn.textContent = t; }
