@@ -1197,7 +1197,7 @@ const VIEWER_RATINGS = {
       9:  [6.00, 8.01, 6.70, 7.00],
       10: [6.31, 6.38, 6.10, 6.00],
       11: [7.90, 6.45, 7.00, 6.38, 4.85],
-      12: [6.50, 6.50],
+      12: [6.50, 6.50, 4.90, 6.09],
     },
   },
   SmackDown: {
@@ -1241,7 +1241,7 @@ const VIEWER_RATINGS = {
       9:  [6.70, 6.82, 5.43, 6.55],
       10: [6.82, 6.90, 5.00, 5.53, 6.90],
       11: [6.50, 5.60, 6.00, 6.33],
-      12: [5.00, 6.17, 7.11],
+      12: [5.00, 6.17, 7.11, 6.22],
     },
   },
 };
@@ -3258,8 +3258,8 @@ const storyDraft = id => STORIES[id].ok ? '' : ' <span class="tag draftt" title=
 function storyMatch(v, who) {
   let best = '', top = 0; if (cardHidden(v)) return '';
   for (const s of v.segments || []) {
-    const m = IS_MATCH.test(s) && !NOT_MATCH.test(s), K = m ? segKeys(s, v) : [...s.matchAll(TAG_RE)].map(x => WKEY[aliasLow(tagFor(x[1], v))]), n = who.filter(k => K.includes(k)).length; if (!n || K.length > 12 || m && n < 2) continue;
-    const r = (K.includes(who[0]) ? 100 : 0) + (m ? 50 : 0) + n; if (r >= top + (m ? 0 : 1)) { top = r; best = m ? segShort(s) : plainText(s.replace(TIME_RE, ''), v); }
+    const m = IS_MATCH.test(s) && !NOT_MATCH.test(s), K = m ? segKeys(s, v) : [...s.matchAll(TAG_RE)].map(x => WKEY[aliasLow(tagFor(x[1], v))]), n = who.filter(k => K.includes(k)).length; if (!n || K.length > 12 || m && n < 2 && !K.includes(who[0])) continue;
+    const r = m && n < 2 ? 1 : (K.includes(who[0]) ? 100 : 0) + (m ? 50 : 0) + n; if (r >= top + (m ? 0 : 1)) { top = r; best = m ? segShort(s) : plainText(s.replace(TIME_RE, ''), v); }
   }
   return best;
 }
