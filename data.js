@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798830709250,
+ "updatedAt": 1798830774676,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -707,6 +707,10 @@ window.CAT_DATA = {
   },
   "KensukeSasaki": {
    "brand": "Кар'єру завершено",
+   "brandOk": 1
+  },
+  "LanceStorm": {
+   "brand": "TNA, Кар'єру завершено",
    "brandOk": 1
   }
  },
