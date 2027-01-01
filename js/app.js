@@ -3720,11 +3720,11 @@ function openWrestler(p) {
 const TITLE_FAM_OF = {}, TITLE_ORDER = {};
 TITLE_FAMILIES.forEach(f => f.titles.forEach((t, i) => { TITLE_FAM_OF[t] = f.id; TITLE_ORDER[t] = i; }));
 const famOf = t => TITLE_FAM_OF[t] || 'other';
-/* Порядок груп і розмір поясів у профілі (рішення власника, 01.01.2027): WWE → AEW → IWGP → TNA → ROH → NXT → інші компанії → UFC; усередині WWE й AEW — світові, другорядні, командні. Пояси до кінця списку трохи меншають */
-const FAM_ORDER = ['world', 'wworld', 'mid', 'wmid', 'tag', 'wtag', 'aworld', 'awworld', 'amid', 'awmid', 'atag', 'awtag', 'iwgp', 'wiwgp', 'tna', 'wtna', 'roh', 'wroh', 'nxt', 'wnxt', 'oworld', 'owworld', 'other', 'otag', 'owtag', 'ufc'];
-const FAM_SIZE = { world: 1, wworld: 1, mid: .95, wmid: .95, tag: .9, wtag: .9, aworld: .9, awworld: .9, amid: .87, awmid: .87, atag: .84, awtag: .84, iwgp: .84, wiwgp: .84, tna: .81, wtna: .81, roh: .81, wroh: .81 }, FAM_REST = .78;
+/* Порядок груп і розмір поясів у профілі (рішення власника, 01.01.2027): WWE → WCW → AEW → IWGP → TNA → ROH → NXT → інші компанії → UFC; усередині WWE, WCW й AEW — світові, другорядні, командні. Пояси до кінця списку трохи меншають */
+const FAM_ORDER = ['world', 'wworld', 'mid', 'wmid', 'tag', 'wtag', 'cworld', 'cmid', 'ctag', 'aworld', 'awworld', 'amid', 'awmid', 'atag', 'awtag', 'iwgp', 'wiwgp', 'tna', 'wtna', 'roh', 'wroh', 'nxt', 'wnxt', 'oworld', 'owworld', 'other', 'otag', 'owtag', 'ufc'];
+const FAM_SIZE = { world: 1, wworld: 1, mid: .95, wmid: .95, tag: .9, wtag: .9, cworld: .9, cmid: .87, ctag: .84, aworld: .9, awworld: .9, amid: .87, awmid: .87, atag: .84, awtag: .84, iwgp: .84, wiwgp: .84, tna: .81, wtna: .81, roh: .81, wroh: .81 }, FAM_REST = .78;
 const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
-/* Титули WCW, виграні вже після купівлі компанії (23.03.2001 — до об'єднання з титулами WWF), WWE рахує як свої: ці чемпіонства — у групах WWE, решта (часів WCW) — в інших компаніях.
+/* Титули WCW, виграні вже після купівлі компанії (23.03.2001 — до об'єднання з титулами WWF), WWE рахує як свої: ці чемпіонства — у групах WWE, решта (часів WCW) — у групах WCW.
    title → [родина WWE, { рестлер: скільки }]. У даних титул один, сума не міняється.
    Світовий — wwe.com/titlehistory/wcw-world-championship: Booker T 26.03 і 30.07, Kurt Angle 24.07, The Rock 19.08 і 05.11, Chris Jericho 21.10 і 09.12
    Командний: Undertaker & Kane 07.08, Booker T & Test 25.09, Hardy Boyz 08.10, Dudley Boyz 23.10
@@ -4106,7 +4106,7 @@ const otHay = (n, m, fam) => ' ' + advWords([n, lat2cyr(n), fam, CHAMP_UA[n], ..
 function otherTitlesHTML(t) {
   const AW = 'award', own = ALL_TITLES[t] && ALL_TITLES[t].award ? AW : famOf(t), G = {};
   for (const [n, m] of Object.entries(ALL_TITLES)) if (n !== t) (G[m.award ? AW : famOf(n)] ||= []).push([n, m]);
-  const name = id => id === AW ? 'Досягнення' : TITLE_FAMILIES.find(f => f.id === id).name, co = id => name(id).replace(/^.* в (WWE|AEW)$/, '$1').replace(/^Жіночі /, ''), rank = id => id === own ? -100 : id === AW ? 100 : famRank(id) - (own !== AW && co(id) === co(own) ? 50 : 0);   // спершу ця група, далі решта груп тієї самої компанії
+  const name = id => id === AW ? 'Досягнення' : TITLE_FAMILIES.find(f => f.id === id).name, co = id => name(id).replace(/^.* в (WWE|WCW|AEW)$/, '$1').replace(/^Жіночі /, ''), rank = id => id === own ? -100 : id === AW ? 100 : famRank(id) - (own !== AW && co(id) === co(own) ? 50 : 0);   // спершу ця група, далі решта груп тієї самої компанії
   const ids = Object.keys(G).sort((a, b) => rank(a) - rank(b)); if (!ids.length) return '';
   const chip = (n, m, id) => `<a class="belt ${m.award ? 'aw' : ''} ${TITLE_IMAGES[n] ? 'has-img' : ''}" href="#t-${encodeURIComponent(n)}" data-q="${esc(otHay(n, m, name(id)))}">${TITLE_IMAGES[n] ? beltImg(n, 'bimg') : (m.award ? '⭐ ' : '🏆 ')}${esc(n)}<b>${m.holders}</b></a>`;
   return `<div class="d-h">Інші титули й досягнення</div>
