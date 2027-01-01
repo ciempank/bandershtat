@@ -3720,9 +3720,9 @@ function openWrestler(p) {
 const TITLE_FAM_OF = {}, TITLE_ORDER = {};
 TITLE_FAMILIES.forEach(f => f.titles.forEach((t, i) => { TITLE_FAM_OF[t] = f.id; TITLE_ORDER[t] = i; }));
 const famOf = t => TITLE_FAM_OF[t] || 'other';
-/* Порядок груп і розмір поясів у профілі (просив власник 23.12.2026): світові WWE → світові інших → другорядні WWE → другорядні інших → NXT → командні WWE → командні інших; пояси до кінця списку трохи меншають */
-const FAM_ORDER = ['world', 'wworld', 'oworld', 'owworld', 'mid', 'wmid', 'other', 'nxt', 'wnxt', 'tag', 'wtag', 'otag', 'owtag', 'ufc'];
-const FAM_SIZE = { world: 1, wworld: 1, oworld: .93, owworld: .93, mid: .9, wmid: .9, other: .87, nxt: .84, wnxt: .84, tag: .81, wtag: .81 }, FAM_REST = .78;
+/* Порядок груп і розмір поясів у профілі (рішення власника, 01.01.2027): WWE → AEW → IWGP → TNA → ROH → NXT → інші компанії → UFC; усередині WWE й AEW — світові, другорядні, командні. Пояси до кінця списку трохи меншають */
+const FAM_ORDER = ['world', 'wworld', 'mid', 'wmid', 'tag', 'wtag', 'aworld', 'awworld', 'amid', 'awmid', 'atag', 'awtag', 'iwgp', 'wiwgp', 'tna', 'wtna', 'roh', 'wroh', 'nxt', 'wnxt', 'oworld', 'owworld', 'other', 'otag', 'owtag', 'ufc'];
+const FAM_SIZE = { world: 1, wworld: 1, mid: .95, wmid: .95, tag: .9, wtag: .9, aworld: .9, awworld: .9, amid: .87, awmid: .87, atag: .84, awtag: .84, iwgp: .84, wiwgp: .84, tna: .81, wtna: .81, roh: .81, wroh: .81 }, FAM_REST = .78;
 const famRank = id => { const i = FAM_ORDER.indexOf(id); return i < 0 ? 99 : i; };
 /* Титули WCW, виграні вже після купівлі компанії (23.03.2001 — до об'єднання з титулами WWF), WWE рахує як свої: ці чемпіонства — у групах WWE, решта (часів WCW) — в інших компаніях.
    title → [родина WWE, { рестлер: скільки }]. У даних титул один, сума не міняється.
@@ -4106,7 +4106,7 @@ const otHay = (n, m, fam) => ' ' + advWords([n, lat2cyr(n), fam, CHAMP_UA[n], ..
 function otherTitlesHTML(t) {
   const AW = 'award', own = ALL_TITLES[t] && ALL_TITLES[t].award ? AW : famOf(t), G = {};
   for (const [n, m] of Object.entries(ALL_TITLES)) if (n !== t) (G[m.award ? AW : famOf(n)] ||= []).push([n, m]);
-  const name = id => id === AW ? 'Досягнення' : TITLE_FAMILIES.find(f => f.id === id).name, rank = id => id === own ? -1 : id === AW ? 100 : famRank(id);
+  const name = id => id === AW ? 'Досягнення' : TITLE_FAMILIES.find(f => f.id === id).name, co = id => name(id).replace(/^.* в (WWE|AEW)$/, '$1').replace(/^Жіночі /, ''), rank = id => id === own ? -100 : id === AW ? 100 : famRank(id) - (own !== AW && co(id) === co(own) ? 50 : 0);   // спершу ця група, далі решта груп тієї самої компанії
   const ids = Object.keys(G).sort((a, b) => rank(a) - rank(b)); if (!ids.length) return '';
   const chip = (n, m, id) => `<a class="belt ${m.award ? 'aw' : ''} ${TITLE_IMAGES[n] ? 'has-img' : ''}" href="#t-${encodeURIComponent(n)}" data-q="${esc(otHay(n, m, name(id)))}">${TITLE_IMAGES[n] ? beltImg(n, 'bimg') : (m.award ? '⭐ ' : '🏆 ')}${esc(n)}<b>${m.holders}</b></a>`;
   return `<div class="d-h">Інші титули й досягнення</div>
