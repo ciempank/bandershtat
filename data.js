@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798830887576,
+ "updatedAt": 1798830899610,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -732,6 +732,10 @@ window.CAT_DATA = {
   },
   "BigE": {
    "brand": "Зірка, Не виступає",
+   "brandOk": 1
+  },
+  "BillyKidman": {
+   "brand": "Зірка, Кар'єру завершено",
    "brandOk": 1
   }
  },
