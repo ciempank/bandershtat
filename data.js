@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798824532512,
+ "updatedAt": 1798824572888,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6168,6 +6168,34 @@ window.CAT_DATA = {
     "01:17:10 — Бійка за лаштунками"
    ],
    "place": "benchmark"
+  },
+  "p17": {
+   "title": "Clash at the Castle 2024",
+   "category": "PLE",
+   "date": "2024-06-15",
+   "poster": "posters/t/17.webp",
+   "link": "https://t.me/c/2154937311/17",
+   "subtitle": "Забив на Січі",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "1080p",
+   "age": "14+",
+   "segments": [
+    "1️⃣ Undisputed WWE Championship I Quit Match: #AJStyles проти #CodyRhodes (c)",
+    "#SoloSikoa, #TamaTonga та #TongaLoa проти #CodyRhodes, виходять #KevinOwens та #RandyOrton",
+    "2️⃣ WWE Women's Tag Team Championship Match: #AlbaFyre & #IslaDawn проти #BiancaBelair & #JadeCargill (c) проти #ShaynaBaszler & #ZoeyStark",
+    "3️⃣ WWE Intercontinental Championship Match: #ChadGable (w/#Otis & #MaxxineDupri) проти #SamiZayn (c)",
+    "#AlbaFyre та #IslaDawn інтерв'ю",
+    "4️⃣ WWE Women's Championship Match: #Bayley (c) проти #PiperNiven (w/#ChelseaGreen)",
+    "Оркестр волинок виводить #DrewMcIntyre",
+    "5️⃣ World Heavyweight Championship Match: #DamianPriest (c) проти #DrewMcIntyre",
+    "||#CMPunk втрутився у якості рефері||"
+   ],
+   "extraLinks": [
+    {
+     "label": "▶ 480p",
+     "url": "https://t.me/c/2154937311/16"
+    }
+   ]
   }
  },
  "videosDeleted": [
