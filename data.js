@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798831115947,
+ "updatedAt": 1798842431649,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6388,5 +6388,11 @@ window.CAT_DATA = {
    "time": "12:00",
    "link": "https://t.me/TheWWELooks"
   }
- ]
+ ],
+ "stories": {
+  "brothers": {
+   "t": "Трунар проти Кейна: брати",
+   "img": "posters/stories/brothers-mydkc5ep.webp"
+  }
+ }
 };
