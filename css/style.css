@@ -1890,3 +1890,10 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .sub-x { position: absolute; top: 6px; right: 6px; width: 44px; height: 44px; border: 0; background: none; color: #c9ccd4; font-size: 26px; line-height: 1; cursor: pointer; }
 .sub-dlg :is(a, button):focus-visible { outline: 2px solid #ffd966; outline-offset: 2px; }
 @media (max-width: 600px) { .sub-dlg { width: 100vw; margin: auto 0 0; border-width: 1px 0 0; border-radius: 20px 20px 0 0; padding-bottom: calc(20px + var(--sb)); } }
+/* --- 01.01.2027: сюжети (#st-…) і ряд на головній --- */
+.td-list.sy-ws { gap: 14px; } .sy-w { flex: none; width: 228px; scroll-snap-align: start; color: var(--text); text-decoration: none; } .sy-pic { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0a0b0e; } .sy-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sy-w b { display: block; margin-top: 9px; font-size: 15.5px; line-height: 1.25; } .sy-w small { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; } .sy-w:hover b { color: var(--accent); }
+.sy-top { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: center; padding: 26px 64px 4px 26px; } .sy-h .t-name { margin: 4px 0 8px; text-align: left; } .sy-h .t-sub { text-align: left; margin: 0; } .sy-h p { margin: 0; color: #c4c8d2; font-size: 15.5px; line-height: 1.45; }
+.sy-go { margin: 16px 0 20px; } .sy-l .ep small .sy-f { color: #43d68a; }
+.panel.sy { position: relative; } .panel.sy > .close { z-index: 5; }
+@media (max-width: 600px) { .sy-w { width: 212px; } .sy-top { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 0 0 4px; } .sy-top .sy-pic { border-radius: 0; } .sy-h { padding: 0 16px; } }
