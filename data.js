@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798830357149,
+ "updatedAt": 1798830378597,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -206,7 +206,9 @@ window.CAT_DATA = {
    "brand": "Легенда, Зала слави, Закінчив кар'єру"
   },
   "RickySteamboat": {
-   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ricky_Steamboat_pro.png"
+   "photo": "https://www.wwe.com/f/styles/talent_champion_xl/public/rd-talent/Profile/Ricky_Steamboat_pro.png",
+   "brand": "Зала слави, Кар'єру завершено",
+   "brandOk": 1
   },
   "RobVanDam": {
    "photo": "https://images.squarespace-cdn.com/content/v1/63162d92e5302f1a8f91e419/243f19ee-a607-4557-9cb0-5443a6d2d9ad/RVD%2BPNG+CN.png?format=500w",
