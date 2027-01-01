@@ -239,7 +239,7 @@
   @media (max-width: 1100px) { .row4 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 900px) {
     .row4 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto;
-            scroll-snap-type: x mandatory; padding-bottom: 6px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; scrollbar-width: none; }
+            scroll-snap-type: x mandatory; scroll-padding-left: 14px; padding-bottom: 6px; margin: 0 -14px; padding-left: 14px; padding-right: 14px; scrollbar-width: none; }
     .row4::-webkit-scrollbar { display: none; }
     .row4 > * { scroll-snap-align: start; }
     .sec-h h2 { font-size: 18px; }
@@ -1756,7 +1756,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 
 /* Списки «Найкращі матчі» (Ї9) */
 .seg.cards > li.hit { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 26px rgba(var(--ar),.28); }
-.td-list.bm-ws { gap: 12px; } .bm-w { flex: none; width: 118px; scroll-snap-align: start; color: var(--text); text-align: center; text-decoration: none; } .bm-w .avatar { width: 118px; aspect-ratio: 1; border-radius: 16px; } .bm-w b { display: block; margin-top: 8px; font-size: 14px; line-height: 1.25; } .bm-w small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; } .bm-w:hover b { color: var(--accent); }
+.td-list.bm-ws, .td-list.pt-ws { gap: 12px; } .bm-w { flex: none; width: 118px; scroll-snap-align: start; color: var(--text); text-align: center; text-decoration: none; } .bm-w .avatar { width: 118px; aspect-ratio: 1; border-radius: 16px; } .bm-w b { display: block; margin-top: 8px; font-size: 14px; line-height: 1.25; } .bm-w small { display: block; margin-top: 2px; color: var(--muted); font-size: 12.5px; } .bm-w:hover b { color: var(--accent); }
 .bm-h { display: flex; align-items: center; gap: 16px; text-align: left; } .bm-h > div { flex: 1; min-width: 0; } .bm-h .avatar { flex: none; width: 104px; aspect-ratio: 1; border-radius: 16px; } .bm-h .t-name { margin: 2px 0 6px; overflow-wrap: anywhere; } .bm-n { margin-bottom: 6px; color: var(--muted); font-size: 14px; }
 .bm-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; } .bm-top .seg-sw { flex: 1; margin: 0; } .bm-top .tool { min-height: 46px; } .seg-sw a { flex: 1; display: grid; place-items: center; min-height: 38px; border-radius: 9px; color: var(--muted); font-size: 14px; font-weight: 700; text-align: center; text-decoration: none; } .seg-sw a[aria-current] { background: rgba(255,255,255,.12); color: var(--text); }
 .bm-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; } .bm-i { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.045); color: var(--text); text-decoration: none; } .bm-i:hover, .bm-i:focus-visible { border-color: var(--accent); }

@@ -2046,6 +2046,7 @@ function renderHome() {
     ${startHTML()}
     ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}
     ${pathsHomeHTML()}
+    ${whoseHomeHTML()}
     ${bestHomeHTML()}
     ${champsHomeHTML()}
     ${scheduleHTML()}
@@ -3195,6 +3196,14 @@ function pathsHomeHTML() {
     const L = pathList(p, st.f), nx = pathNext(p, L), n = L.filter(isWatched).length; if (!nx) return '';
     return `<div class="pt-c"><a class="avatar" href="${esc(pathHash(p, st.f))}">${avatarHTML(p, nameLabel(p.raw))}</a><a class="pt-cb" href="${esc(pathHash(p, st.f))}"><b>${esc(nameLabel(p.raw))}</b><small>${n} із ${L.length}</small>${pathBar(n, L.length)}</a><a class="th-w" href="${esc(pathVHash(p, st.f, nx))}">▶ Продовжити</a></div>`; }).filter(Boolean).slice(0, 3);
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Дивишся по порядку</h2></div><div class="pt-cs">${l.join('')}</div></section>` : '';
+}
+/* «Чий шлях дивимось?» на головній: зірки, чий шлях ще не почато. Кого вже показує «З чого почати» чи «Дивишся по порядку» — тут нема */
+const HOME_PATHS = ['RomanReigns', 'CodyRhodes', 'CMPunk', 'SethRollins', 'RheaRipley', 'JohnCena', 'RandyOrton', 'Undertaker', 'BeckyLynch', 'ShawnMichaels'];
+function whoseHomeHTML() {
+  const skip = new Set([...Object.keys(saved.paths || {}), ...(startHTML() ? START_PATHS : [])].map(aliasLow));
+  const l = HOME_PATHS.filter(k => !skip.has(aliasLow(k))).map(k => { const p = PEOPLE[aliasLow(k)], n = p ? pathList(p).length : 0, nm = p && nameLabel(p.raw);
+    return n > 1 ? `<a class="bm-w" href="${esc(pathHash(p))}"><div class="avatar">${avatarHTML(p, nm)}</div><b>${esc(nm)}</b><small>${n} ${pEp(n)}</small></a>` : ''; }).filter(Boolean);
+  return l.length ? `<section class="sec"><div class="sec-h"><h2>Чий шлях дивимось? <small>усі випуски по порядку</small></h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list pt-ws">${l.join('')}</div></div></section>` : '';
 }
 /* ---------- Списки «Найкращі матчі» (Ї9) ----------
    #best-<Ключ>[-r] — сторінка списку (r — найвищі оцінки спочатку). Дані: js/best-data.js (чернетка, робить tools/best/best.py), поверх — правки з адмінки (CAT.best).
