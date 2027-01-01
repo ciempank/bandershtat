@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798830378597,
+ "updatedAt": 1798830421349,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -392,7 +392,8 @@ window.CAT_DATA = {
    "brand": "AEW, Зірка"
   },
   "ScottSteiner": {
-   "brand": "Зала слави, Зірка"
+   "brand": "Зала слави, Суперзірка, Не виступає",
+   "brandOk": 1
   },
   "BobbyRoode": {
    "brand": "Зірка"
