@@ -597,7 +597,7 @@ const PHOTO_TOP = {
 "Maryse_Pro--d7ef6d197c970b03854bb995ac3da332": [0.7,48,20.1,0],
 "MattCardona-2011": [1.8,50,28.8,3],
 "MattCardona-2026": [1.8,50,27.1,1],
-"MattHardy-2017": [4.9,50,22.5,3],
+"MattHardy-2017": [7.1,49,25.0,3],
 "MattMorgan": [5.3,50,21.6,3],
 "MattMorgan-2005": [5.7,50,24.0,3],
 "Matt_Hardy_Pro--f658eb813c43ec3a61bcfd29f14ef54f": [2.8,51,22.8,3],

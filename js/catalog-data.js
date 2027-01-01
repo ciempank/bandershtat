@@ -508,6 +508,7 @@ const BELT_LOOKS = {
   ],
 };
 const PHOTO_SWAP = {
+  "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2019/04/Matt_Hardy_Pro--f658eb813c43ec3a61bcfd29f14ef54f.png": "posters/wrestlers/MattHardy-2017.webp",
   "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2020/01/TheBrianKendrick_Pro--9594e308cb5941f399d4c7139f4a913e.png": "posters/wrestlers/BrianKendrick-2016.webp",
   "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/04/aj_lee_Profile.png": "posters/wrestlers/AJLee-2012.webp",
   "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/09/jadecargill_PROFILE.png": "posters/wrestlers/JadeCargill-2024.webp",
