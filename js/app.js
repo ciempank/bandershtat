@@ -2015,7 +2015,7 @@ const HOME_BRANDS = [
 /* «З чого почати» — для новачка: зникає, щойно людина щось почала чи переглянула */
 const START_PATHS = ['RomanReigns', 'CodyRhodes'];
 function startHTML() {
-  if (VIDEOS.some(v => isWatched(v) || isStarted(v)) || Object.keys(saved.paths || {}).length) return '';
+  if (VIDEOS.some(v => isWatched(v) || isStarted(v)) || Object.keys(saved.paths || {}).length || Object.keys(saved.stories || {}).length) return '';
   const all = VIDEOS.filter(v => !v.draft).sort((a, b) => byDate(b, a)), by = bestYear(all), n = c => all.filter(v => inCat(v, c));
   const best = by && bestOf(all.filter(v => yearOf(v) === by))[0], ple = all.find(v => v.category === 'PLE'), free = n(FREE_CAT), picks = n(PICK_CAT);
   const it = (href, pic, head, sub, cls = '') => `<a class="sf ${cls}" href="${esc(href)}"><div class="sf-p">${pic}</div><div class="sf-t"><b>${head}</b><small>${sub}</small></div></a>`;
@@ -2046,6 +2046,7 @@ function renderHome() {
     ${startHTML()}
     ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}
     ${pathsHomeHTML()}
+    ${storiesHomeHTML()}
     ${whoseHomeHTML()}
     ${bestHomeHTML()}
     ${champsHomeHTML()}
@@ -3120,7 +3121,8 @@ const segSwHTML = v => { const n = v.segments.filter(s => IS_MATCH.test(s)).leng
    #p-<Ключ>[-m|-p][-n] — сторінка шляху (m — лише матчі, p — лише PLE / PPV; n — нові спочатку, звичайний список без номерів; сюди ж веде голе #videos?who=<Ключ>); #pv-<Ключ>-<a|m|p>-<id випуску> — випуск у режимі шляху:
    «Попередній / Наступний» і свайп ведуть до сусіднього випуску з ним. Усе в адресі, тож перезавантаження й «Назад» режим не скидають.
    saved.paths: ключ → { f, v — де зупинились, at }; переглянуте береться зі звичайних позначок. */
-let curPath = null;                          // { p, f } — поки випуск відкрито зі шляху
+let curPath = null;                          // { p, f } — поки випуск відкрито зі шляху, { st } — із сюжету
+const cpList = c => c.st ? storyList(c.st) : pathList(c.p, c.f), cpHash = c => c.st ? storyHash(c.st) : pathHash(c.p, c.f), cpVHash = (c, v) => c.st ? storyVHash(c.st, v) : pathVHash(c.p, c.f, v), cpName = c => c.st ? STORIES[c.st].t : nameLabel(c.p.raw);
 const PATH_F = { a: 'Усі появи', m: 'Лише матчі', p: 'Лише PLE' };
 const pathHash = (p, f = 'a', n) => `#p-${p.raw}${f === 'a' ? '' : '-' + f}${n ? '-n' : ''}`, pathVHash = (p, f, v) => `#pv-${p.raw}-${f}-${v._id}`;
 function pathList(p, f = 'a') {
@@ -3128,7 +3130,10 @@ function pathList(p, f = 'a') {
   return [...seen].filter(v => f !== 'p' || v.category === 'PLE' || isPPV(v)).sort((a, b) => byDate(a, b) || a.title.localeCompare(b.title));
 }
 function pathNext(p, L) {                    // з чого продовжити: де зупинились → перший непереглянутий далі → перший непереглянутий узагалі
-  const st = (saved.paths || {})[p.raw], i = st ? L.findIndex(v => v._id === st.v) : -1;
+  return nextIn(L, (saved.paths || {})[p.raw]);
+}
+function nextIn(L, st) {
+  const i = st ? L.findIndex(v => v._id === st.v) : -1;
   return L.slice(Math.max(0, i)).find(v => !isWatched(v)) || L.find(v => !isWatched(v)) || null;
 }
 const pathBar = (n, all) => `<div class="pt-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${all}" aria-valuenow="${n}"><i style="width:${all ? n / all * 100 : 0}%"></i></div>`;
@@ -3182,19 +3187,22 @@ function openPath(p, f, nw) {
   showOverlay(); if (was) detail.scrollTop = was;
 }
 /* Випуск у режимі шляху: смужка вгорі й «Переглянуто, далі» */
-function pathInfo(v) { if (!curPath) return null; const L = pathList(curPath.p, curPath.f), i = L.indexOf(v); return i < 0 ? null : { L, i, next: L[i + 1] }; }
+function pathInfo(v) { if (!curPath) return null; const L = cpList(curPath), i = L.indexOf(v); return i < 0 ? null : { L, i, next: L[i + 1] }; }
 function pathBarHTML(v) {
   const x = pathInfo(v); if (!x) return '';
-  return `<div class="pt-top"><a href="${esc(pathHash(curPath.p, curPath.f))}"><small>По порядку${curPath.f === 'a' ? '' : ' · ' + PATH_F[curPath.f].replace('Лише', 'лише')}</small><b>${esc(nameLabel(curPath.p.raw))} · ${x.i + 1} із ${x.L.length}</b></a><button type="button" class="chip" data-pathx>Вийти</button></div>`;
+  return `<div class="pt-top"><a href="${esc(cpHash(curPath))}"><small>${curPath.st ? 'Сюжет' : 'По порядку' + (curPath.f === 'a' ? '' : ' · ' + PATH_F[curPath.f].replace('Лише', 'лише'))}</small><b>${esc(cpName(curPath))} · ${x.i + 1} із ${x.L.length}</b></a><button type="button" class="chip" data-pathx>Вийти</button></div>`;
 }
 function pathNextHTML(v) {
   const x = pathInfo(v); if (!x) return '';
   return `<button type="button" class="alt pt-nx" data-pathnext>✓ ${isWatched(v) ? '' : 'Переглянуто. '}${x.next ? `Далі: ${esc(x.next.title)} →` : 'Це останній випуск'}</button>`;
 }
 function pathsHomeHTML() {
-  const l = Object.entries(saved.paths || {}).sort((a, b) => b[1].at - a[1].at).map(([k, st]) => { const p = PEOPLE[aliasLow(k)]; if (!p) return '';
+  const row = (href, pic, t, n, all, go) => `<div class="pt-c"><a class="avatar" href="${esc(href)}">${pic}</a><a class="pt-cb" href="${esc(href)}"><b>${esc(t)}</b><small>${n} із ${all}</small>${pathBar(n, all)}</a><a class="th-w" href="${esc(go)}">▶ Продовжити</a></div>`;
+  const l = [...Object.entries(saved.paths || {}), ...Object.entries(saved.stories || {}).map(([k, st]) => [k, { ...st, st: 1 }])].sort((a, b) => b[1].at - a[1].at).map(([k, st]) => {
+    if (st.st) { if (!storyShown(k)) return ''; const L = storyList(k), nx = storyNext(k); return nx ? row(storyHash(k), posterHTML(storyPic(k)), STORIES[k].t, L.filter(isWatched).length, L.length, storyVHash(k, nx)) : ''; }
+    const p = PEOPLE[aliasLow(k)]; if (!p) return '';
     const L = pathList(p, st.f), nx = pathNext(p, L), n = L.filter(isWatched).length; if (!nx) return '';
-    return `<div class="pt-c"><a class="avatar" href="${esc(pathHash(p, st.f))}">${avatarHTML(p, nameLabel(p.raw))}</a><a class="pt-cb" href="${esc(pathHash(p, st.f))}"><b>${esc(nameLabel(p.raw))}</b><small>${n} із ${L.length}</small>${pathBar(n, L.length)}</a><a class="th-w" href="${esc(pathVHash(p, st.f, nx))}">▶ Продовжити</a></div>`; }).filter(Boolean).slice(0, 3);
+    return row(pathHash(p, st.f), avatarHTML(p, nameLabel(p.raw)), nameLabel(p.raw), n, L.length, pathVHash(p, st.f, nx)); }).filter(Boolean).slice(0, 3);
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Дивишся по порядку</h2></div><div class="pt-cs">${l.join('')}</div></section>` : '';
 }
 /* «Чий шлях дивимось?» на головній: зірки, чий шлях ще не почато. Кого вже показує «З чого почати» чи «Дивишся по порядку» — тут нема */
@@ -3204,6 +3212,63 @@ function whoseHomeHTML() {
   const l = HOME_PATHS.filter(k => !skip.has(aliasLow(k))).map(k => { const p = PEOPLE[aliasLow(k)], n = p ? pathList(p).length : 0, nm = p && nameLabel(p.raw);
     return n > 1 ? `<a class="bm-w" href="${esc(pathHash(p))}"><div class="avatar">${avatarHTML(p, nm)}</div><b>${esc(nm)}</b><small>${n} ${pEp(n)}</small></a>` : ''; }).filter(Boolean);
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Чий шлях дивимось? <small>усі випуски по порядку</small></h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list pt-ws">${l.join('')}</div></div></section>` : '';
+}
+/* ---------- Сюжети (В6) ----------
+   #st-<id> — сторінка сюжету, #sv-<id>-<id випуску> — випуск у режимі сюжету (та сама смужка й «Переглянуто. Далі», що в шляху рестлера).
+   Дані: js/stories-data.js, поверх — правки з адмінки (CAT.stories). saved.stories: id → { v — де зупинились, at }. id — без дефісів */
+const STORIES = { ...(window.STORY_DATA || {}), ...(CAT.stories || {}) }, ST_MIN = 3, stCache = {};
+const storyHash = id => '#st-' + id, storyVHash = (id, v) => `#sv-${id}-${v._id}`;
+const storyList = id => stCache[id] ||= ((STORIES[id] || {}).eps || []).map(e => VIDEOS.find(v => v._id === e)).filter(Boolean);
+const storyShown = id => { const s = STORIES[id]; return !!s && (!!s.ok || isAdmin()) && storyList(id).length >= ST_MIN; };
+const storyPic = id => { const L = storyList(id); return L.find(v => v._id === STORIES[id].pic) || L[0]; };
+const storyNext = id => nextIn(storyList(id), (saved.stories || {})[id]);
+const storyDraft = id => STORIES[id].ok ? '' : ' <span class="tag draftt" title="Бачать лише адміни">ЧЕРНЕТКА</span>';
+// матч, заради якого випуск у сюжеті: у карді стоять хоч двоє з його героїв
+function storyMatch(v, who) {
+  let best = '', top = 1;
+  if (!cardHidden(v)) for (const s of v.segments || []) if (IS_MATCH.test(s) && !NOT_MATCH.test(s)) { const K = segKeys(s, v), n = who.filter(k => K.includes(k)).length; if (n > 1 && n >= top && K.length < 13) { top = n; best = segShort(s); } }
+  return best;
+}
+function openStory(id) {
+  current = null; curPath = null; const s = STORIES[id], L = storyList(id), n = L.filter(isWatched).length, nx = storyNext(id), st = (saved.stories || {})[id], at = nx ? L.indexOf(nx) : L.length;
+  gcHit('/story/' + id, 'Сюжет: ' + s.t);
+  const play = '<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  detail.innerHTML = `<div class="panel sy"><button class="close" aria-label="Закрити">×</button><div class="sy-top"><div class="sy-pic">${posterHTML(storyPic(id))}</div>
+      <div class="sy-h"><div class="t-sub">Сюжет · ${L.length} ${pEp(L.length)}${storyDraft(id)}</div><h1 class="t-name">${esc(s.t)}</h1><p>${esc(s.i || '')}</p></div></div>
+    <div class="body"><div class="pt-n"><span>Переглянуто <b>${n}</b> із ${L.length}</span><span>${Math.round(n / L.length * 100)} %</span></div>${pathBar(n, L.length)}
+      <div class="sy-go">${nx ? `<a class="pt-go" href="${esc(storyVHash(id, nx))}"><span class="pt-gp">${posterHTML(nx)}</span><span class="pt-gt"><small>${n || st ? 'Далі за сюжетом' : 'Почни з цього'} · ${at + 1} із ${L.length}</small><b>${esc(nx.title)}</b><small>${vDate(nx)}</small></span><span class="pt-gb">${play}${n || st ? 'Продовжити' : 'Почати'}</span></a>` : '<div class="muted-note">✓ Сюжет переглянуто повністю.</div>'}</div>
+      <ul class="apps sy-l">${L.map((v, i) => { const w = isWatched(v), h = esc(storyVHash(id, v)), m = w || i <= at ? storyMatch(v, s.who || []) : '';   // матчі попереду не показуємо: вони видають, куди йде сюжет
+        return `<li class="ap pt-i${w ? ' seen' : ''}${v === nx ? ' cur' : ''}"><a class="ap-p" href="${h}" tabindex="-1" aria-hidden="true">${posterHTML(v)}${w ? '<span class="pt-ok">✓</span>' : ''}</a><div class="ap-b"><a class="ep" href="${h}"><span>${v === nx ? '<i class="pt-now">Далі</i>' : ''}${i + 1}. ${titleHTML(v)}</span><small>${vDate(v)}${isFree(v) ? ' · <b class="sy-f">FREE</b>' : ''}</small></a>${m ? `<div class="line"><span class="txt">${esc(m)}</span></div>` : ''}</div></li>`; }).join('')}</ul>
+      <div class="actions">${shareBtnHTML(storyHash(id), 'Сюжет: ' + s.t, 'alt')}${st ? `<button type="button" class="alt" data-stdel="${esc(id)}">Прибрати з «Дивишся по порядку»</button>` : ''}${isAdmin() ? `<a class="alt adm-edit" href="#edit-st-${esc(id)}">✏️ Редагувати сюжет</a>` : ''}</div></div></div>`;
+  showOverlay();
+}
+function storiesHomeHTML() {
+  const l = Object.keys(STORIES).filter(storyShown).map(id => { const L = storyList(id), n = L.filter(isWatched).length;
+    return `<a class="sy-w" href="${esc(storyHash(id))}"><div class="sy-pic">${posterHTML(storyPic(id))}</div><b>${esc(STORIES[id].t)}</b><small>${n ? `переглянуто ${n} із ${L.length}` : `${L.length} ${pEp(L.length)}`}${storyDraft(id)}</small>${n ? pathBar(n, L.length) : ''}</a>`; });
+  return l.length ? `<section class="sec"><div class="sec-h"><h2>Сюжети <small>історії від початку до кінця</small></h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list sy-ws">${l.join('')}</div></div></section>` : '';
+}
+function openStoryEditor(id) {
+  current = null; const isNew = id === 'new'; if (isNew) id = 's' + Date.now().toString(36); const s = STORIES[id] || {}; if (!isNew && !STORIES[id]) { location.hash = '#admin'; return; }
+  let E = [...(s.eps || [])], pic = s.pic || ''; const vid = e => VIDEOS.find(v => v._id === e), lab = v => `${vDate(v)} · ${v.title}`, all = [...VIDEOS].sort((a, b) => byDate(b, a));
+  detail.innerHTML = `<div class="panel"><div class="t-head"><div class="t-icon">📕</div><div class="t-name">${isNew ? 'Новий сюжет' : 'Сюжет: ' + esc(s.t)}</div><div class="t-sub">Глядачі бачать лише затверджений, від ${ST_MIN} випусків</div><button class="close" aria-label="Закрити">×</button></div>
+    <div class="body imp"><label class="imp-chk"><input type="checkbox" id="esOk" ${s.ok ? 'checked' : ''}> Затверджено — показувати всім</label>
+      <label>Назва<input id="esT" value="${esc(s.t || '')}"></label><label>Вступ — одне-два речення, без результатів<textarea id="esI" rows="3">${esc(s.i || '')}</textarea></label>
+      <label>Про кого — імена через кому<input id="esW" value="${esc((s.who || []).map(k => (WRESTLERS[k] || {}).name || k).join(', '))}"></label><label>Обкладинка — з випуску<select id="esP"></select></label><div id="esList"></div>
+      <label>Знайти випуск, щоб додати<input id="esQ" placeholder="SmackDown 10.02.2023"></label><div id="esRes"></div>
+      <div class="adm-btns"><button class="watch" id="esSave">💾 Зберегти</button></div><div id="esMsg" hidden></div></div></div>`;
+  showOverlay();
+  const draw = () => { if (!E.includes(pic)) pic = E[0] || '';
+    $('esList').innerHTML = E.map((e, i) => `<div class="adm-row"><span>${i + 1}. ${esc(vid(e) ? lab(vid(e)) : e + ' — випуску нема')}</span><button type="button" class="tool" data-esu="${i}" aria-label="Вище"${i ? '' : ' disabled'}>↑</button><button type="button" class="tool" data-esd="${i}" aria-label="Нижче"${i < E.length - 1 ? '' : ' disabled'}>↓</button><button type="button" class="adm-x" data-esx="${i}" title="Прибрати">✕</button></div>`).join('') || '<div class="d-hint">Випусків ще нема</div>';
+    $('esP').innerHTML = E.filter(vid).map(e => `<option value="${esc(e)}"${e === pic ? ' selected' : ''}>${esc(lab(vid(e)))}</option>`).join(''); };
+  const find = () => { const q = $('esQ').value.trim(); $('esRes').innerHTML = q.length < 2 ? '' : all.filter(v => !E.includes(v._id) && qMatch(videoHay(v) + ' ' + vDate(v), q)).slice(0, 8).map(v => `<div class="adm-row"><span>${esc(lab(v))}</span><button type="button" class="tool" data-esa="${esc(v._id)}">➕ Додати</button></div>`).join('') || '<div class="d-hint">Нічого не знайшлося</div>'; };
+  $('esQ').oninput = find; $('esP').onchange = e => { pic = e.target.value; };
+  detail.querySelector('.body').onclick = e => { const b = e.target.closest('button'); if (!b) return; const D = b.dataset;
+    if (D.esx) { E.splice(+D.esx, 1); draw(); } else if (D.esu || D.esd) { const i = +(D.esu || D.esd), j = D.esu ? i - 1 : i + 1; [E[i], E[j]] = [E[j], E[i]]; draw(); }
+    else if (D.esa) { const v = vid(D.esa); let i = E.findIndex(x => vid(x) && byDate(vid(x), v) > 0); if (i < 0) i = E.length; E.splice(i, 0, v._id); draw(); find(); } };
+  $('esSave').onclick = () => { const t = $('esT').value.trim(), names = $('esW').value.split(',').map(x => x.trim()).filter(Boolean), key = n => Object.keys(WRESTLERS).find(k => WRESTLERS[k].name.toLowerCase() === n.toLowerCase()) || WKEY[aliasLow(n.replace(/[^\p{L}\p{N}]/gu, ''))], bad = names.filter(n => !key(n));
+    if (!t || E.length < ST_MIN || bad.length) return admMsg($('esMsg'), 'err', !t ? 'Впиши назву.' : bad.length ? 'Нема профілю: ' + esc(bad.join(', ')) : `Треба щонайменше ${ST_MIN} випуски.`);
+    const o = { ok: $('esOk').checked ? 1 : 0, t, i: $('esI').value.trim(), who: names.map(key), pic, eps: E }; runSave($('esSave'), $('esMsg'), d => { (d.stories ||= {})[id] = o; }, `Каталог: сюжет — ${t}`, storyHash(id)); };
+  draw();
 }
 /* ---------- Списки «Найкращі матчі» (Ї9) ----------
    #best-<Ключ>[-r] — сторінка списку (r — найвищі оцінки спочатку). Дані: js/best-data.js (чернетка, робить tools/best/best.py), поверх — правки з адмінки (CAT.best).
@@ -3345,7 +3410,8 @@ const shareBtnHTML = (h, text, cls = 'mark share') => `<button class="${cls}" da
    Робить їх tools/share_pages.py (notes), а для випуску, збереженого в адмінці, — savePage. Нема сторінки — звичайне посилання. */
 const shareCode = h => h.slice(1).replace(/[^A-Za-z0-9_-]/g, '_');
 function shareInfo(h, v) {                   // → { title, desc, imgs, wide } або null
-  const m = h.match(/^#(v|w|best|p)-(.+)$/); if (!m) return null; const [, t, id] = m;
+  const m = h.match(/^#(v|w|best|p|st)-(.+)$/); if (!m) return null; const [, t, id] = m;
+  if (t === 'st') { const s = STORIES[id], n = s && s.ok ? storyList(id).length : 0, c = n >= ST_MIN && shareInfo('#v-' + storyPic(id)._id); return c ? { title: 'Сюжет: ' + s.t, desc: `${n} ${pEp(n)} по порядку. ${s.i || ''}`.trim(), imgs: c.imgs, wide: true } : null; }
   if (t === 'v') { v = v || VIDEOS.find(x => x._id === id); if (!v || v.draft) return null;
     const auto = !v.poster || v.poster.startsWith(POSTER_AUTO_DIR);
     return { title: v.title, desc: [v.category, vDate(v), hostsOf(v).length && 'Озвучення: ' + hostsOf(v).join(', ')].filter(Boolean).join(' · '), imgs: [...(auto ? datePosters(v) : []), v.poster].filter(Boolean), wide: true }; }
@@ -3457,7 +3523,7 @@ function openVideo(v) {
         ${v.description ? `<div class="d-desc">${withNames(v.description, v)}</div>` : ''}
         <div id="cardBox">${cardBoxHTML(v)}</div>
         ${placeOf(v) ? countrymenHTML(placeOf(v).city) : ''}
-        ${navRow(curPath ? `По порядку: ${esc(nameLabel(curPath.p.raw))}` : 'За датою · усі шоу', { prev, next }, 'date')}
+        ${navRow(curPath ? `${curPath.st ? 'Сюжет' : 'По порядку'}: ${esc(cpName(curPath))}` : 'За датою · усі шоу', { prev, next }, 'date')}
         ${(prev || next) ? `<div class="swipe-hint">← гортай пальцем між випусками →</div>` : ''}
         ${series ? navRow(`Лише ${esc(series.name)}`, series, 'show') : ''}
       </div>
@@ -3474,7 +3540,7 @@ function goNeighbour(dir, kind) {   // dir: 'next' | 'prev'; kind 'show' — у 
   if (!nb) return false;
   enterDir = dir === 'next' ? 'r' : 'l';
   replacing = true;
-  location.replace(curPath && pathInfo(nb) ? pathVHash(curPath.p, curPath.f, nb) : '#v-' + nb._id);
+  location.replace(curPath && pathInfo(nb) ? cpVHash(curPath, nb) : '#v-' + nb._id);
   return true;
 }
 (() => {
@@ -4949,6 +5015,7 @@ function openAdmin() {
         <div class="adm-btns">
           ${extLink(`https://github.com/${A.repo}/commits/${A.branch}`, '<span class="alt" style="display:block;text-align:center">📜 Історія змін на GitHub</span>')}
         </div>
+        <div class="d-h">Сюжети</div><div class="adm-bl">${Object.keys(STORIES).map(k => `<a class="tool" href="#edit-st-${esc(k)}">${STORIES[k].ok ? '✅' : '📝'} ${esc(STORIES[k].t)} · ${storyList(k).length}</a>`).join('')}<a class="tool" href="#edit-st-new">➕ Новий сюжет</a></div>
         ${Object.keys(BEST).length ? `<div class="d-h">Списки «Найкращі матчі»</div><div class="adm-bl">${Object.keys(BEST).filter(k => WRESTLERS[k]).map(k => { const n = bestIdeas(k).length; return `<a class="tool" href="#edit-b-${esc(k)}">${BEST[k].ok ? '✅' : '📝'} ${esc(WRESTLERS[k].name)} · ${BEST[k].m.length}${n ? ` · нових ${n}` : ''}</a>`; }).join('')}</div>` : ''}
         <div class="d-hint" style="margin-top:14px">Правок у data.js: рестлерів ${Object.keys(CAT.wrestlers).length}, випусків ${Object.keys(CAT.videos).length}, видалено ${CAT.videosDeleted.length}.</div>
         <div class="adm-btns"><button class="adm-del" id="admOff">🚪 Вийти з режиму адміна на цьому пристрої</button></div>
@@ -5997,6 +6064,12 @@ function route() {
   // «Випуски» лише з одним рестлером і без інших фільтрів — та сама сторінка, нові спочатку
   if ((m = h.match(/^#videos\?who=([^&]+)$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && appsOf(p).length) { activeName = null; try { history.replaceState(history.state, '', pathHash(p, 'a', true)); } catch (e) {} return openPath(p, 'a', true); } }
   if ((m = h.match(/^#best-([^-]+)(-r)?$/))) { const p = PEOPLE[aliasLow(m[1])]; if (p && bestShown(WKEY[p.low])) return openBest(p, !!m[2]); }
+  if ((m = h.match(/^#st-([^-]+)$/)) && storyShown(m[1])) return openStory(m[1]);
+  if ((m = h.match(/^#sv-([^-]+)-(.+)$/))) { const v = VIDEOS.find(x => x._id === m[2]);
+    if (v) { curPath = storyShown(m[1]) && storyList(m[1]).includes(v) ? { st: m[1] } : null;
+      if (curPath) { (saved.stories ||= {})[m[1]] = { v: v._id, at: Date.now() }; persist(); }
+      return openVideo(v); } }
+  if ((m = h.match(/^#edit-st-(.+)$/))) return isAdmin() ? openStoryEditor(m[1]) : openAdmin();
   if ((m = h.match(/^#edit-b-(.+)$/))) return isAdmin() ? openBestEditor(m[1]) : openAdmin();
   if (h === '#import') return openImport();
   if (h === '#admin') return openAdmin();
@@ -6050,6 +6123,7 @@ detail.addEventListener('click', e => {
   if (current && e.target.closest('[data-pathx]')) { replacing = true; location.replace('#v-' + current._id); return; }
   const py = e.target.closest('[data-pty]'); if (py) { const t = document.getElementById('pty-' + py.dataset.pty); if (t) t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
   const pf = e.target.closest('[data-pathf], [data-patho]'); if (pf) { e.preventDefault(); if (!pf.classList.contains('active')) { replacing = true; location.replace(pf.getAttribute('href')); } return; }
+  const sd = e.target.closest('[data-stdel]'); if (sd) { delete saved.stories[sd.dataset.stdel]; persist(); sd.remove(); return; }
   const pd = e.target.closest('[data-pathdel]'); if (pd) { delete saved.paths[pd.dataset.pathdel]; persist(); pd.remove(); return; }
   const opt = e.target.closest('.cmp-opt');
   if (opt) {
@@ -6190,6 +6264,7 @@ function sgBuild() {
       href: '#t-' + encodeURIComponent(t), keys: [low(t), cy(t), ua], id: 't:' + t, w: 2,
       ch: m.award ? '' : ` ${normQ(low(t))} ${ua} ${champPos(t) >= 0 ? { WWE: 'wwe вве', NXT: 'nxt нгт', AEW: 'aew аев', TNA: 'tna тна' }[TITLE_ORG(t)] : ''}`, pos: champPos(t) }); }
   for (const o of ['', ...Object.keys(CHAMP_ORGS)]) L.push({ kind: 'Чемпіони', ic: 'trophy', icc: 'gold', label: 'Чинні чемпіони' + (o ? ' ' + o : ''), sub: o ? 'Хто тримає титули зараз' : 'WWE · NXT · AEW · TNA', href: '#champions' + (!o || o === 'WWE' ? '' : '-' + o.toLowerCase()), keys: [normQ('чинні чемпіони ' + o).trim()], org: o || '*', w: 3 });
+  for (const id of Object.keys(STORIES).filter(storyShown)) L.push({ kind: 'Сюжет', ic: 'book', label: STORIES[id].t, sub: `${storyList(id).length} ${pEp(storyList(id).length)} по порядку`, href: storyHash(id), keys: [low(STORIES[id].t), normQ('сюжети ' + STORIES[id].t)], w: 2.5 });
   for (const t of typesAll()) L.push({ kind: 'Тип матчу', ic: 'swords', label: t.name, sub: `${t.n} ${pMatch(t.n)}`, href: '#m-' + t.id, keys: [low(t.name), cy(t.name)], id: 'm:' + t.id, w: 1.5 });
   const shows = {};
   for (const v of VIDEOS) if (v.category === 'PLE' || /^NXT [A-Z]/.test(v.title) && !/^NXT( 2300)? —/.test(v.title)) {
