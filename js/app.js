@@ -1578,7 +1578,7 @@ function card(v) {
       </div>
       <div class="title">${titleHTML(v)}</div>
       <div class="meta">${vDate(v)}${ratingChip(v)}</div>
-      ${bestMatchHTML(v)}
+      ${bestMatchHTML(v) || mainMatchHTML(v)}
     </a>`;
 }
 /* Компактний список на телефоні (кнопка в панелі «Випусків», saved.compact): рядок = мала обкладинка, назва, дата, головний матч.
@@ -1587,8 +1587,11 @@ const compactOn = () => PHONE.matches && !!saved.compact;
 function mainMatch(v) {
   if (cardHidden(v)) return '';
   const ms = (v.segments || []).filter(s => IS_MATCH.test(s));
-  return ms.length ? segShort(ms[ms.length - 1]) : '';
+  const t = ms.length ? segShort(ms[ms.length - 1]) : '';
+  return /vs|проти/i.test(t) ? t : '';   // лише умова матчу без імен («Non Title Match») — нічого не каже
 }
+// той самий рядок на великій картці; коли видно «Найкращий матч», головний не дублюємо
+function mainMatchHTML(v) { const mm = mainMatch(v); return mm ? `<div class="it-m">${esc(mm)}</div>` : ''; }
 function rowCard(v) {
   const w = isWatched(v), mm = mainMatch(v);
   const st = [v.draft ? '<b>ЧЕРНЕТКА</b>' : isNew(v) && !w ? '<b class="n">НОВЕ</b>' : '', isPPV(v) ? '<b class="p">PPV</b>' : '', isFree(v) ? '<b class="f">FREE</b>' : '',
@@ -2038,15 +2041,15 @@ function renderHome() {
   const later = laterList();
   $('homeBody').innerHTML = `
     <section class="sec"><div class="hb-grid">${tiles}</div></section>
+    ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
+    ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}
     ${startHTML()}
     ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}
     ${pathsHomeHTML()}
     ${bestHomeHTML()}
     ${champsHomeHTML()}
     ${scheduleHTML()}
-    ${todayHTML()}
-    ${section('Продовжити дивитися', cont.slice(0, 4), '', '')}
-    ${section('🔖 Подивитися потім', later.slice(0, 4), later.length > 4 ? 'cat:' + LATER_CAT : '', later.length > 4 ? `${later.length} ${pEp(later.length)}` : '')}`;
+    ${todayHTML()}`;
   tdSize.disconnect(); document.querySelectorAll('#homeBody .td-list').forEach(l => tdSize.observe(l));
 }
 /* «Цей день в історії», «Найкращі матчі»: стрілки для миші; видно лише ту, куди ще є що гортати */
@@ -5370,7 +5373,8 @@ function videoHay(v) {
   return V_HAY.get(v._id) + (v._hidTags && hidLevel(v) ? ' ' + [...v._hidTags].map(x => normQ(nameLabel(x)) + ' ' + personHay(x)).join(' ') : '');
 }
 // пошук «панк» → CM Punk; кілька слів — усі мають знайтися
-const qMatch = (hay, q) => normQ(q).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
+const qNum = q => String(q || '').replace(/№\s*(?=\d)/g, '');   // «№ 1281», «RAW №1281» — як «1281»
+const qMatch = (hay, q) => normQ(qNum(q)).split(/\s+/).filter(Boolean).every(w => hay.includes(w));
 
 /* ---------- Зв'язок матчів з таблиці з рестлерами ---------- */
 // англійські імена з профілів — щоб карди анонсів («Orange Cassidy vs. Hangman Page») вели на профілі; короткі (до 3 літер) — лише великими (MJF)
@@ -6195,12 +6199,13 @@ function sgBuild() {
   const rc = {}; for (const k in pn.c) if (CITY[k].reg && CITY[k].reg !== CITY[k].ua) rc[CITY[k].reg] = (rc[CITY[k].reg] || 0) + pn.c[k];
   for (const k in rc) L.push({ kind: 'Регіон', ic: 'pin', label: k, sub: `${rc[k]} ${pShow(rc[k])} тут`, href: '#g-' + encodeURIComponent(k), keys: [normQ(k), normQ(k.replace(/-/g, ' '))], w: 1.1 });
   for (const v of VIDEOS) L.push({ kind: 'Випуск', ic: 'play', label: v.title + (epNo(v) ? ' · ' + epLabel(v) : ''), sub: vDate(v), href: '#v-' + v._id, ep: 1,
-    keys: [low(v.title), cy(v.title), normQ(showAliasHay(v.title || '')), ...(epNo(v) ? [String(epNo(v))] : [])], w: 0 });
+    keys: [low(v.title), cy(v.title), normQ(showAliasHay(v.title || '')), ...(epNo(v) ? [String(epNo(v)), `${low(v.title.split(' ')[0])} ${epNo(v)}`] : [])], w: 0 });
   for (const it of L) it.words = it.keys.join(' ').split(/\s+/).filter(Boolean);
   return SG = L;
 }
 const sgSkel = t => t.replace(/[аеиоуюяaeiouy\s'-]/g, '');   // «кістяк» з приголосних — для неточного написання
 function sgFind(q) {
+  q = qNum(q);
   const ql = q.toLowerCase().trim(), qn = normQ(q).trim(); if (!ql) return [];
   const L = SG || sgBuild(), out = new Map(), add = (it, sc) => { const p = out.get(it); if (!p || p < sc) out.set(it, sc); };
   for (const ref of SG_ABBR[ql.replace(/\s+/g, '')] || []) { const it = L.find(x => x.id === ref); if (it) add(it, 200); }
