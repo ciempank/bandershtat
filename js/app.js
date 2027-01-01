@@ -720,6 +720,34 @@ VIDEOS.forEach(v => {
   v._hay = [v.title, v.subtitle, v.category, v.hosts, v.description, ...(v.segments || [])]
     .map(x => plainText(x, v)).join(' ').toLowerCase() + ' ' + [...v._tags].map(nameLabel).join(' ').toLowerCase() + ' ' + (v.segments || []).join(' ').toLowerCase();
 });
+/* Стан кар'єри сам за останнім матчем (правило власника, 01.01.2027; LAST_MATCH — js/last-data.js, свіжі випуски — з кардів):
+   понад 4 місяці без матчу — «Не виступає»; понад рік — «Кар'єру завершено». Понад рік, але в чинному складі (до 5 років) або в STATE_HOLD — лишається «Не виступає».
+   Зала слави: усі, хто не бився рік, — «Кар'єру завершено». Б'ється там, де ми матчів не ведемо (STATE_ELSEWHERE, NJPW, AAA…), — самі нічого не ставимо.
+   «Кар'єру завершено» з адмінки чи коду діє завжди. brandOk — день, коли статус вибрано в адмінці: новіший матч знімає напис, а вибір без напису діє 4 місяці */
+const LAST_M = window.LAST_MATCH || { d: '', m: {} }, IDLE_D = 122, DONE_D = 365, LONG_D = 5 * 365, autoState = {};
+function careerState(k, bs, last) {
+  const own = bs.find(isState) || '', ok = (CAT.wrestlers[k] || {}).brandOk, day = typeof ok === 'string' ? ok : '', has = b => bs.includes(b);
+  const n = last ? (Date.parse(LAST_M.d) - Date.parse(last)) / 864e5 : 1e6, back = day && last > day;
+  if (STATE_NONE.has(k) || MANAGERS.has(k) || STAFF.includes(k)) return own;
+  if (own === ST_DONE && !back) return own;
+  if (day && !own && !back && (Date.parse(LAST_M.d) - Date.parse(day)) / 864e5 <= IDLE_D) return '';
+  if (n <= IDLE_D) return back ? '' : own;
+  if (!last && !has('Зала слави')) return own;
+  if (n <= DONE_D) return !own && (STATE_ELSEWHERE.has(k) || bs.some(b => OUR_NOT.test(b))) ? '' : ST_IDLE;
+  if (STATE_HOLD.has(k)) return ST_IDLE;
+  if (n <= LONG_D) {
+    if (['Raw', 'SmackDown', 'NXT', 'AEW', 'TNA'].some(has)) return ST_IDLE;
+    if (!has('Зала слави') && (STATE_ELSEWHERE.has(k) || bs.some(b => OUR_NOT.test(b)))) return own;
+  } else if (STATE_ELSEWHERE.has(k)) return own;
+  return ST_DONE;
+}
+const OUR_NOT = /^(AAA|AJPW|NJPW|ROH|MLW|CMLL|Stardom|WOW)$/;
+if (LAST_M.d) for (const k in WRESTLERS) {
+  const w = WRESTLERS[k], bs = (w.brand || '').split(', ').filter(Boolean); if (w.died || bs.includes('Помер')) continue;
+  let last = LAST_M.m[k] || ''; for (const a of PEOPLE[k.toLowerCase()].apps) if (a.match && a.v.date > LAST_M.d && a.v.category !== 'Спецвипуски') last = a.v.date > last ? a.v.date : last;
+  const st = careerState(k, bs, last); if (st !== (bs.find(isState) || '')) autoState[k] = 1;
+  if (autoState[k]) w.brand = [...bs.filter(b => !isState(b)), st].filter(Boolean).join(', ');
+}
 const byDate = (a, b) => (a.date || '').localeCompare(b.date || '');
 const PICK_CAT = '🔥 Вибір авторів';
 const LATER_CAT = 'Подивитися потім';        // особистий список глядача; кнопка є, лише коли він не порожній
@@ -3226,10 +3254,13 @@ const storyShown = id => { const s = STORIES[id]; return !!s && (!!s.ok || isAdm
 const storyPic = id => { const L = storyList(id); return L.find(v => v._id === STORIES[id].pic) || L[0]; };
 const storyNext = id => nextIn(storyList(id), (saved.stories || {})[id]);
 const storyDraft = id => STORIES[id].ok ? '' : ' <span class="tag draftt" title="Бачать лише адміни">ЧЕРНЕТКА</span>';
-// матч, заради якого випуск у сюжеті: у карді стоять хоч двоє з його героїв
+// заради чого випуск у сюжеті: рядок карду (матч або промо, бекстейдж). Спершу — з головним героєм (перший у who), далі — де героїв більше; матч важливіший за сегмент
 function storyMatch(v, who) {
-  let best = '', top = 1;
-  if (!cardHidden(v)) for (const s of v.segments || []) if (IS_MATCH.test(s) && !NOT_MATCH.test(s)) { const K = segKeys(s, v), n = who.filter(k => K.includes(k)).length; if (n > 1 && n >= top && K.length < 13) { top = n; best = segShort(s); } }
+  let best = '', top = 0; if (cardHidden(v)) return '';
+  for (const s of v.segments || []) {
+    const m = IS_MATCH.test(s) && !NOT_MATCH.test(s), K = m ? segKeys(s, v) : [...s.matchAll(TAG_RE)].map(x => WKEY[aliasLow(tagFor(x[1], v))]), n = who.filter(k => K.includes(k)).length; if (!n || K.length > 12 || m && n < 2) continue;
+    const r = (K.includes(who[0]) ? 100 : 0) + (m ? 50 : 0) + n; if (r >= top + (m ? 0 : 1)) { top = r; best = m ? segShort(s) : plainText(s.replace(TIME_RE, ''), v); }
+  }
   return best;
 }
 function openStory(id) {
@@ -5385,7 +5416,7 @@ function openWrestlerEditor(arg) {
       if (JSON.stringify(val) !== JSON.stringify(old)) patch[fk] = val;
     }
     if (JSON.stringify(tm.list) !== JSON.stringify(parseTeam(teamText(ownTeam)).list)) patch.team = tm.list.length ? tm.list : null;
-    if ('brand' in patch) patch.brandOk = 1;   // статус вибрано в адмінці — BRAND_SWAP його вже не міняє
+    if ('brand' in patch) patch.brandOk = new Date().toISOString().slice(0, 10);   // статус вибрано в адмінці — BRAND_SWAP його вже не міняє
     if (isNew) { patch.name = name; patch.photo = f.photo; }
     if (!Object.keys(patch).length) return admMsg($('ewMsg'), 'ok', 'Нічого не змінено.');
     runSave($('ewSave'), $('ewMsg'), d => { d.wrestlers[k] = { ...(d.wrestlers[k] || {}), ...patch }; delete d.wrestlers[k]._delete; },
@@ -5771,7 +5802,7 @@ const ydTxt = (y, d) => [y ? `${y} ${pYears(y)}` : '', d || !y ? `${d} ${plural(
 const ydShort = (y, d) => `${y} р. ${d} дн.`;
 // куди людина «належить»: WWE (Raw / SmackDown / NXT) чи AEW; інакше — підказок немає
 function youngOrg(k) {
-  const p = PEOPLE[k.toLowerCase()], w = WRESTLERS[k]; if (!w || w.died || /Помер/.test(w.brand || '')) return '';
+  const p = PEOPLE[k.toLowerCase()], w = WRESTLERS[k]; if (!w || w.died || /Помер/.test(w.brand || '') || (w.brand || '').includes(ST_DONE)) return '';
   const c = p ? personCats(p) : [w.brand];
   return c.some(x => ['Raw', 'SmackDown', 'NXT'].includes(x)) ? 'WWE' : c.includes('AEW') ? 'AEW' : '';
 }
