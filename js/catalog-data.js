@@ -408,7 +408,7 @@ const BELT_DESIGNS = {
     { from: '2019-01-29', to: '2019-04-07', who: 'DanielBryan', name: 'Planet’s Championship', file: '' },
   ],
   /* Решта титулів — 31.12.2026. Приблизні дні: IC 01.01.1998 (новий пояс після того, як Austin викинув старий; точного дня джерело не дає), ECW 01.05.1998.
-     NXT: на пояс NXT 2.0 (05.04.2022 – 01.10.2024) картинки нема — стоїть попередній, він майже такий самий. Жовтий ремінь IC — лише Ultimate Warrior, друге чемпіонство */
+     Жовтий ремінь IC — лише Ultimate Warrior, друге чемпіонство */
   'Universal Championship': [
     { from: '2016-08-21', name: 'Червоний ремінь (Raw)', file: 'Universal_Championship_2016_2019.webp' },
     { from: '2019-11-15', name: 'Синій ремінь (SmackDown)', file: 'Universal_Championship.webp' },
@@ -429,6 +429,7 @@ const BELT_DESIGNS = {
   'NXT Championship': [
     { from: '2012-07-26', name: 'Перший, велика X', file: 'NXT_Championship_2012_2017.webp' },
     { from: '2017-04-01', name: 'Друга X', file: 'NXT_Championship_2017_2024.webp' },
+    { from: '2022-04-05', name: 'NXT 2.0, різнобарвний', file: 'NXT_Championship_2022_2024.webp' },
     { from: '2024-10-01', name: 'Із глобусом', file: 'NXT_Championship.webp' },
   ],
   'World Tag Team Championship': [
@@ -450,7 +451,6 @@ const BELT_DESIGNS = {
     { from: '2008-07-22', name: 'Срібний (WWE)', file: 'ECW_Heavyweight_Championship_2008_2010.webp' },
   ],
   /* Друга частина — 31.12.2026. World Tag Team: рік 1986 — від власника (Вікіпедія: 1985), жовтень 2002 — приблизно.
-     NXT Women's: нова X з'явилась 01.04.2017, але на перший пояс (2013–2017) картинки нема, тож X стоїть з Asuka (2016 — рік у файлі власника).
      WCW: пояс із глобусом — з липня 1991 до об'єднання з International 23.06.1994, до і після — Big Gold */
   'World Tag Team Championship 1971–2010': [
     { from: '1986-01-01', name: 'Класичний WWF', file: 'World_Tag_Team_Championship_1986_2002.webp' },
@@ -461,13 +461,38 @@ const BELT_DESIGNS = {
     { from: '2017-04-01', name: 'Чорно-золотий зі сріблом', file: 'NXT_Tag_Team_Championship.webp' },
   ],
   'NXT Women\'s Championship': [
-    { from: '2016-04-01', name: 'Велика X', file: 'NXT_Womens_Championship_2017_2024.webp' },
+    { from: '2013-04-05', name: 'Перший, рожево-срібний', file: 'NXT_Womens_Championship_2013_2017.webp' },
+    { from: '2017-04-01', name: 'Велика X', file: 'NXT_Womens_Championship_2017_2024.webp' },
+    { from: '2022-04-02', name: 'NXT 2.0, білий ремінь', file: 'NXT_Womens_Championship_2022_2024.webp' },
     { from: '2024-10-01', name: 'Білий, із глобусом', file: 'NXT_Womens_Championship.webp' },
   ],
   'WCW World Heavyweight Championship': [
     { from: '1991-01-11', name: 'Big Gold', file: 'WCW_World_Heavyweight_Championship.webp' },
     { from: '1991-07-14', name: 'Із глобусом', file: 'WCW_World_Heavyweight_Championship_1991_1994.webp' },
     { from: '1994-06-23', name: 'Big Gold', file: 'WCW_World_Heavyweight_Championship.webp' },
+    { from: '1996-08-10', to: '1997-08-04', who: 'HulkHogan', name: 'nWo', file: 'WCW_World_Heavyweight_Championship_nWo.webp' },
+    { from: '1997-08-09', to: '1997-12-18', who: 'HulkHogan', name: 'nWo', file: 'WCW_World_Heavyweight_Championship_nWo.webp' },
+    { from: '1998-04-20', to: '1998-07-06', who: 'HulkHogan', name: 'nWo', file: 'WCW_World_Heavyweight_Championship_nWo.webp' },
+    { from: '1999-01-04', to: '1999-03-14', who: 'HulkHogan', name: 'nWo', file: 'WCW_World_Heavyweight_Championship_nWo.webp' },
+  ],
+  /* Третя частина — 01.01.2027; дати — thesmackdownhotel.com, «Names & Belt Designs» (і для NXT 2.0, першого NXT Women's та nWo вище).
+     WCW Tag: поясів NWA 1975–1991 нема — стоїть пояс 1991 року. nWo 1999 року був із червоною фарбою — картинка та сама, з чорною.
+     WCW Hardcore: пояс 2000–2001 — той, що продавали; в ефірі, за тим самим джерелом, його не було */
+  'WCW Hardcore Championship': [
+    { from: '1999-07-11', name: '«Цегляний»', file: 'WCW_Hardcore_Championship_1999_2000.webp' },
+    { from: '2000-08-14', name: 'Мідний, із дротом', file: 'WCW_Hardcore_Championship.webp' },
+  ],
+  'WCW World Tag Team Championship': [
+    { from: '1975-01-29', name: 'NWA (на фото — пояс 1991 року)', file: 'WCW_World_Tag_Team_Championship_1991_1996.webp' },
+    { from: '1991-01-11', name: 'WCW', file: 'WCW_World_Tag_Team_Championship_1991_1996.webp' },
+    { from: '1997-10-13', name: 'Із блакитним глобусом', file: 'WCW_World_Tag_Team_Championship.webp' },
+  ],
+};
+/* Титули без історії чемпіонств на сайті: дизайни лише показуємо (сторінка титулу), від нового до старого. */
+const BELT_LOOKS = {
+  'Light Heavyweight Championship': [
+    { names: ['Чорний ремінь'], file: 'Light_Heavyweight_Championship_2000_2002.webp', spans: [['2000-04-25', '2002-03-08']] },
+    { names: ['Червоний ремінь'], file: 'Light_Heavyweight_Championship.webp', spans: [['1997-11-06', '2000-04-25']] },
   ],
 };
 const PHOTO_SWAP = {

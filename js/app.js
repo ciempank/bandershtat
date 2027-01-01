@@ -3855,9 +3855,9 @@ function beltDesigns(t, all) {               // → [{file, names, spans: [[з, 
 }
 const beltYears = s => s.map(([a, b]) => { const x = a.slice(0, 4), y = b.slice(0, 4); return !b ? `з ${x}` : x === y ? x : `${x}–${y}`; }).join(', ');
 const beltName = m => m.names.length > 1 ? [...new Set(m.names.map(n => n.replace(/\s*[(,].*/, '')))].join(' / ') : m.names[0];
-function beltDesignsHTML(t, all) {
-  const L = beltDesigns(t, all); if (L.length < 2) return '';
-  return `<div class="d-h">Дизайни пояса · ${L.length}</div><div class="d-hint">Натисни на пояс — у списку вгорі лишаться тільки чемпіонства з ним</div>
+function beltDesignsHTML(t, all) {          // без історії (all нема) — BELT_LOOKS: натиск лише міняє велику картинку
+  const L = all ? beltDesigns(t, all) : BELT_LOOKS[t] || []; if (L.length < 2) return '';
+  return `<div class="d-h">Дизайни пояса · ${L.length}</div><div class="d-hint">${all ? 'Натисни на пояс — у списку вгорі лишаться тільки чемпіонства з ним' : 'Натисни на пояс, щоб побачити його великим'}</div>
     <div class="bds" role="group" aria-label="Дизайни пояса">${L.map(m => `<button type="button" class="bd" data-bd="${esc(m.file)}" aria-pressed="false"><img src="posters/titles/${esc(m.file)}" alt="" loading="lazy"><b>${esc(beltName(m))}</b><small>${beltYears(m.spans)}${m.who && WRESTLERS[m.who] ? ` · лише ${esc(WRESTLERS[m.who].name)}` : ''}</small></button>`).join('')}</div>`;
 }
 function titleHistoryHTML(t) {
@@ -4173,6 +4173,7 @@ function openTitle(t) {
         <div data-thp="r"${hist ? ' hidden' : ''}>
         ${list.length ? `<ul class="rank ${meta.award ? 'aw' : ''}">${rows}</ul>` : '<div class="muted-note">Ні в кого в каталозі немає цього титулу.</div>'}
         <div class="d-hint" style="margin-top:14px">Рахуються тільки рестлери, які є в каталозі.</div></div>
+        ${hist ? '' : beltDesignsHTML(t)}
         ${crownNearHTML(t)}
         ${otherTitlesHTML(t)}
       </div>
@@ -4186,6 +4187,7 @@ detail.addEventListener('click', e => {        // сторінка титулу:
   const on = b.getAttribute('aria-pressed') !== 'true', by = detail.querySelector('[data-thby][aria-pressed="true"]'), big = detail.querySelector('.t-belt img');
   detail.querySelectorAll('.bd').forEach(x => x.setAttribute('aria-pressed', on && x === b));
   if (big) { big.dataset.src ||= big.getAttribute('src'); big.src = on ? 'posters/titles/' + b.dataset.bd : big.dataset.src; }
+  if (!detail.querySelector('.th-l')) { if (on && big) big.scrollIntoView({ block: 'center' }); return; }   // титул без історії
   detail.querySelector('.th-l').innerHTML = thDraw(by ? by.dataset.thby : 'date', on ? b.dataset.bd : '');
   if (on) detail.querySelector('.th-l').scrollIntoView({ block: 'start' });   // дизайни — під списком, тож повертаємо до нього
 });
