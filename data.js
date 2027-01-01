@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798824572888,
+ "updatedAt": 1798824626676,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6195,6 +6195,19 @@ window.CAT_DATA = {
      "label": "▶ 480p",
      "url": "https://t.me/c/2154937311/16"
     }
+   ]
+  },
+  "p227": {
+   "title": "WrestleMania XL Kickoff",
+   "category": "PLE",
+   "date": "2024-02-09",
+   "poster": "posters/t/227.webp",
+   "link": "https://t.me/c/2154937311/227",
+   "hosts": "Андрєєв, Нікіфоров, Олеже",
+   "quality": "Full · HD · (30 · FPS)",
+   "age": "18+",
+   "segments": [
+    "#CodyRhodes #Seth Rollins #RomanReigns #TheRock сутичка"
    ]
   }
  },
