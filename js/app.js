@@ -2047,12 +2047,11 @@ function renderHome() {
     ${section('🆕 Останні випуски', newest.slice(0, 8), 'all', 'за датою шоу')}
     ${pathsHomeHTML()}
     ${storiesHomeHTML()}
-    ${whoseHomeHTML()}
     ${bestHomeHTML()}
     ${champsHomeHTML()}
     ${scheduleHTML()}
     ${todayHTML()}`;
-  tdSize.disconnect(); document.querySelectorAll('#homeBody .td-list').forEach(l => tdSize.observe(l));
+  tdWatch();
 }
 /* «Цей день в історії», «Найкращі матчі»: стрілки для миші; видно лише ту, куди ще є що гортати */
 function tdArrows(l) {
@@ -2060,9 +2059,12 @@ function tdArrows(l) {
   a.hidden = l.scrollLeft < 4; b.hidden = l.scrollLeft > max - 4;
 }
 const tdSize = new ResizeObserver(E => E.forEach(e => tdArrows(e.target)));
-$('homeBody').addEventListener('scroll', e => { if (e.target.matches('.td-list')) tdArrows(e.target); }, true);
+function tdWatch() { tdSize.disconnect(); document.querySelectorAll('main .td-list').forEach(l => tdSize.observe(l)); }
+for (const box of [$('homeBody'), grid]) {
+  box.addEventListener('scroll', e => { if (e.target.matches('.td-list')) tdArrows(e.target); }, true);
+  box.addEventListener('click', e => { const ar = e.target.closest('[data-td]'); if (ar) { const l = ar.parentElement.querySelector('.td-list'); l.scrollBy({ left: +ar.dataset.td * l.clientWidth * .8, behavior: 'smooth' }); } });
+}
 $('homeBody').addEventListener('click', e => {
-  const ar = e.target.closest('[data-td]'); if (ar) { const l = ar.parentElement.querySelector('.td-list'); l.scrollBy({ left: +ar.dataset.td * l.clientWidth * .8, behavior: 'smooth' }); return; }
   const ex = e.target.closest('a[data-ext]'); if (ex) { if (inTelegram) { e.preventDefault(); tg.openTelegramLink(ex.href); } return; }
   const b = e.target.closest('[data-brand]'); if (b) e.preventDefault();
   if (b) { activeCat = b.dataset.brand; activeYear = ALL_YEARS; activeName = null; activeHost = null; showAll = false; vq = ''; goTab(videosHash()); if (!(window.lkTab && window.lkTab.ok())) window.scrollTo(0, 0); return; }
@@ -2132,6 +2134,7 @@ function drawList() {
       const items = newest.filter(v => inCat(v, c));
       const sn = items.filter(isWatched).length;
       html += reelSection(esc(c), items, 'cat:' + c, `${items.length} ${pEp(items.length)}${sn ? ` · <span class="prog">переглянуто ${sn} з ${items.length}</span>` : ''}`);
+      if (c === 'AEW') html += whosePathsHTML();
     }
   } else if (sortMode() === 'best' || sortMode() === 'worst') {
     const worst = sortMode() === 'worst', pick = worst ? worstOf : bestOf;
@@ -2154,7 +2157,7 @@ function drawList() {
   const lb = home ? '' : lineBlocks(q);
   grid.innerHTML = lb + (lb && list.length ? `<div class="section-h lq-e">Випуски <small>${list.length}</small></div>` : '') + html;
   if (!home && list.length) grid.querySelector('.section-h')?.insertAdjacentHTML('beforeend', shareBtnHTML(videosHash(), 'Випуски: ' + ([activeCat !== 'Усі' && activeCat, activeYear !== ALL_YEARS && activeYear, activeName && nameLabel(PEOPLE[activeName].raw), q && vq.trim()].filter(Boolean).join(' · ') || 'усі'), 'tool l-sh'));
-  initReels(grid); initPicks(grid);
+  initReels(grid); initPicks(grid); tdWatch();
   empty.style.display = list.length || lb ? 'none' : 'block';
 }
 grid.addEventListener('click', e => {
@@ -3205,11 +3208,11 @@ function pathsHomeHTML() {
     return row(pathHash(p, st.f), avatarHTML(p, nameLabel(p.raw)), nameLabel(p.raw), n, L.length, pathVHash(p, st.f, nx)); }).filter(Boolean).slice(0, 3);
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Дивишся по порядку</h2></div><div class="pt-cs">${l.join('')}</div></section>` : '';
 }
-/* «Чий шлях дивимось?» на головній: зірки, чий шлях ще не почато. Кого вже показує «З чого почати» чи «Дивишся по порядку» — тут нема */
-const HOME_PATHS = ['RomanReigns', 'CodyRhodes', 'CMPunk', 'SethRollins', 'RheaRipley', 'JohnCena', 'RandyOrton', 'Undertaker', 'BeckyLynch', 'ShawnMichaels'];
-function whoseHomeHTML() {
-  const skip = new Set([...Object.keys(saved.paths || {}), ...(startHTML() ? START_PATHS : [])].map(aliasLow));
-  const l = HOME_PATHS.filter(k => !skip.has(aliasLow(k))).map(k => { const p = PEOPLE[aliasLow(k)], n = p ? pathList(p).length : 0, nm = p && nameLabel(p.raw);
+/* «Чий шлях дивимось?» у «Випусках» (на прохання власника, 01.01.2027; раніше — на головній): зірки, чий шлях ще не почато; початі — на головній, «Дивишся по порядку» */
+const WHOSE_PATHS = ['RomanReigns', 'CodyRhodes', 'CMPunk', 'SethRollins', 'RheaRipley', 'JohnCena', 'RandyOrton', 'Undertaker', 'BeckyLynch', 'ShawnMichaels'];
+function whosePathsHTML() {
+  const skip = new Set(Object.keys(saved.paths || {}).map(aliasLow));
+  const l = WHOSE_PATHS.filter(k => !skip.has(aliasLow(k))).map(k => { const p = PEOPLE[aliasLow(k)], n = p ? pathList(p).length : 0, nm = p && nameLabel(p.raw);
     return n > 1 ? `<a class="bm-w" href="${esc(pathHash(p))}"><div class="avatar">${avatarHTML(p, nm)}</div><b>${esc(nm)}</b><small>${n} ${pEp(n)}</small></a>` : ''; }).filter(Boolean);
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Чий шлях дивимось? <small>усі випуски по порядку</small></h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list pt-ws">${l.join('')}</div></div></section>` : '';
 }
