@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798831084824,
+ "updatedAt": 1798831115947,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -762,6 +762,10 @@ window.CAT_DATA = {
   },
   "AdamCole": {
    "brand": "AEW, Не виступає",
+   "brandOk": 1
+  },
+  "DrewMcIntyre": {
+   "brand": "SmackDown, Суперзірка, Не виступає",
    "brandOk": 1
   }
  },
