@@ -499,6 +499,27 @@ const BELT_DESIGNS = {
     { from: '1991-01-11', name: 'WCW', file: 'WCW_World_Tag_Team_Championship_1991_1996.webp' },
     { from: '1997-10-13', name: 'Із блакитним глобусом', file: 'WCW_World_Tag_Team_Championship.webp' },
   ],
+  /* TNA — 01.01.2027, дати — те саме джерело. Jeff Hardy: чорний пояс 2012–2013 — картинки нема. X-Division 2013–2017: до 16.06.2015 синій, далі зелений — картинка синя;
+     помаранчевий ремінь — лише Moose */
+  'TNA World Championship': [
+    { from: '2007-05-13', name: 'Перший, з орлом', file: 'TNA_World_Championship_2007_2011.webp' },
+    { from: '2011-03-14', name: 'TNA Heavyweight', file: 'TNA_World_Championship_2011_2017.webp' },
+    { from: '2017-08-17', name: 'Global Force', file: 'TNA_World_Championship_2017_2018.webp' },
+    { from: '2018-04-22', name: 'Impact, синій', file: 'TNA_World_Championship_2018_2019.webp' },
+    { from: '2020-01-01', name: 'Impact, червоний', file: 'TNA_World_Championship_2020_2024.webp' },
+    { from: '2024-01-13', name: 'Новий TNA', file: 'TNA_World_Championship.webp' },
+    { from: '2010-11-08', to: '2011-01-09', who: 'JeffHardy', name: 'Immortal', file: 'TNA_World_Championship_Jeff_Hardy.webp' },
+    { from: '2011-02-13', to: '2011-02-24', who: 'JeffHardy', name: 'Immortal', file: 'TNA_World_Championship_Jeff_Hardy.webp' },
+  ],
+  'TNA X-Division Championship': [
+    { from: '2002-06-19', name: 'Перший, червона X', file: 'TNA_X_Division_Championship_2002_2007.webp' },
+    { from: '2007-05-16', name: 'Срібний', file: 'TNA_X_Division_Championship_2007_2013.webp' },
+    { from: '2013-07-19', name: 'У формі X', file: 'TNA_X_Division_Championship_2013_2017.webp' },
+    { from: '2017-08-17', name: 'Impact, синій', file: 'TNA_X_Division_Championship_2017_2019.webp' },
+    { from: '2020-01-01', name: 'Impact, червоний', file: 'TNA_X_Division_Championship_2020_2024.webp' },
+    { from: '2024-01-13', name: 'Новий TNA', file: 'TNA_X_Division_Championship.webp' },
+    { from: '2025-01-19', to: '2025-07-20', who: 'Moose', name: 'Помаранчевий ремінь (Moose)', file: 'TNA_X_Division_Championship_Moose.webp' },
+  ],
 };
 /* Титули без історії чемпіонств на сайті: дизайни лише показуємо (сторінка титулу), від нового до старого. */
 const BELT_LOOKS = {

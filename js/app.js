@@ -3922,8 +3922,8 @@ const agesKnown = rs => { const w = rs.flatMap(r => r.who); return w.filter(x =>
 function beltsIn(t, r) {                     // картинки, з якими було чемпіонство r; іменний пояс — замість звичайного
   const L = (BELT_DESIGNS[t] || []).filter(x => x.file), own = L.find(x => x.who && r.who.some(w => w.id === x.who) && x.from <= r.d && r.d < x.to);
   if (own) return [own.file];
-  const G = (BELT_DESIGNS[t] || []).filter(x => !x.who);
-  return G.filter((x, i) => x.file && (x.from <= r.d || x.from < r.to) && (!G[i + 1] || G[i + 1].from > r.d)).map(x => x.file);
+  const G = (BELT_DESIGNS[t] || []).filter(x => !x.who), mid = L.filter(x => x.who && r.who.some(w => w.id === x.who) && x.from > r.d && x.from < r.to);   // іменний, що з'явився посеред чемпіонства, — разом зі звичайним
+  return [...G.filter((x, i) => x.file && (x.from <= r.d || x.from < r.to) && (!G[i + 1] || G[i + 1].from > r.d)), ...mid].map(x => x.file);
 }
 function beltDesigns(t, all) {               // → [{file, names, spans: [[з, до | '']], who}], від нинішнього до першого
   const G = (BELT_DESIGNS[t] || []).filter(x => !x.who), M = new Map(), end = all[all.length - 1].gap && all[all.length - 1].gap !== 'vac' ? all[all.length - 1].d : '', first = all[0].d;
