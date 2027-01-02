@@ -2605,11 +2605,11 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
 function avatarHTML(p, name, src, big, page = big === true) {
   const w = WRESTLERS[WKEY[p.low]];
   const bg = brandBg(p, page);
-  const ini = `<div class="initials" style="background:${plainLook(p) ? photoBg(p, page).replace(SHADE, /bg-retro/.test(photoBg(p, page)) ? 'linear-gradient(rgba(4,8,34,.66),rgba(4,8,34,.66))' : SHADE).replace('/bg-retro', '/s/bg-retro') : bg}">${esc(initials(name))}</div>`;
+  const ini = `<div class="initials" style="background:${plainLook(p) ? photoBg(p, page).replace(SHADE, /bg-retro/.test(photoBg(p, page)) ? 'linear-gradient(rgba(4,8,34,.66),rgba(4,8,34,.66))' : SHADE).replace(/\/(bg-(?:retro|green)\.)/, '/s/$1') : bg}">${esc(initials(name))}</div>`;
   const full = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low], photo = full && big !== true ? thumb(full) : full;
   const z = photo && topZoom(photo);
   if (!photo) return ini;
-  const bg2 = page ? photoBg(p, true) : photoBg(p).replace(/brands\/(bg-(?:super|star|retro)\.)/, 'brands/s/$1'), card = big === 'card', own = /^posters\/wrestlers\//.test(photo) ? ' own' : '', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|green|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
+  const bg2 = page ? photoBg(p, true) : photoBg(p).replace(/brands\/(bg-(?:super|star|retro|green)\.)/, 'brands/s/$1'), card = big === 'card', own = /^posters\/wrestlers\//.test(photo) ? ' own' : '', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|green|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
   const im = `<img src="${esc(photo)}" alt="${esc(name)}" ${fv && !card ? '' : 'loading="lazy"'} referrerpolicy="no-referrer" onerror="const b=this.closest('.photo-bg');b.outerHTML=b.dataset.fb"${st ? ` style="${st}"` : ''}${fv ? ` class="fit${own}"` : ''}>`;
   // світіння за рестлером (css .wp-glow): ретро — салатове (#9affa1), зелений фон — без світіння; Зала слави — блакитне («жорстке змішення» в макеті), легенди — жовте («лінійне світло»): вони розпалюють сам фон, тому окремим шаром під фото. Фільтр рахується один раз, а не щокадру
   return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${lit && !SOFT[glow] ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit${own}" style="${st}"></span>${im}` : lit ? `<span class="wp-glow">${im}</span>` : im}</div>`;
