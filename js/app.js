@@ -2334,10 +2334,10 @@ function brandBg(p, page) {
 /* Картинки-фони під фото (від власника, 29.12.2026): posters/brands/bg-*.webp, 720×960; super, star, retro, green (02.01.2027) — 1440×1920, для карток і списків — копії 720×960 у posters/brands/s. Котрий — lookTag вище; без бренду й ступеня — retro або green (oldSchool нижче).
    AEW, інші компанії та ініціали (без фото) — намальований фон brandBg. Кут 175° — щоб не чіплялись правила [style*="(160deg…"] у css */
 const BG_IMG = { 'Легенда': 'legend', 'Суперзірка': 'super', 'Зірка': 'star', 'Raw': 'raw', 'SmackDown': 'smackdown', 'NXT': 'nxt', 'Зала слави': 'hof' };
-/* Без категорії (ні бренду WWE чи AEW, ні ступеня, ні «Зали слави»; TNA, AAA, NJPW тощо — теж; рішення власника, 02.01.2027): хто виступав у 80-х чи раніше — retro, решта — green.
-   Саме видно за дебютом у WWE до 1990 або народженням до 1960; решта — за роком дебюту (Вікіпедія), списком */
-const OLD_SCHOOL = new Set(`8Ball BerthaFaye JimCornette JesusCastillo PirataMorgan Skull Sniper TracySmothers VelvetMcIntyre AhmedJohnson JerryLynn SteveBlackman BrianKnobbs JerrySags RockinRobin ElPantera HenryOGodwinn LeilaniKai Samu 2ColdScorpio MikeAwesome TheSinisterMinister BillDeMott Chainz KensukeSasaki MiguelPerez TomBrandi ChrisBenoit GaryWolfe Mideon PimpinelaEscarlata AxlRotten Psicosis BallsMahoney BrianChristopher ChrisCandido SuperCrazy MascaritaSagrada AbismoNegro Atlantis AjaKong Luther Crush Pierre SavioVega`.toLowerCase().split(' ')), NOT_OLD = new Set(['lindamcmahon', 'stevemcmichael', 'yamaguchisan', 'dansevern']);
-const oldSchool = (p, w) => !NOT_OLD.has(p.low) && (OLD_SCHOOL.has(p.low) || !!w && (!!w.debut && w.debut < '1990' || !!w.born && w.born < '1960'));
+/* Без категорії (ні бренду WWE чи AEW, ні ступеня, ні «Зали слави»; TNA, AAA, NJPW тощо — теж; рішення власника, 02.01.2027): хто більшу частину кар'єри провів у 80-х чи раніше — retro, решта — green.
+   Саме видно за дебютом у WWE до 1980 або народженням до 1960; решта — списком, винятки — NOT_OLD */
+const OLD_SCHOOL = new Set(`JacquesRougeau LeilaniKai OneManGang RockinRobin VelvetMcIntyre`.toLowerCase().split(' ')), NOT_OLD = new Set(['lindamcmahon', 'stevemcmichael', 'yamaguchisan', 'dansevern', 'billalfonso', 'tomprichard']);
+const oldSchool = (p, w) => !NOT_OLD.has(p.low) && (OLD_SCHOOL.has(p.low) || !!w && (!!w.debut && w.debut < '1980' || !!w.born && w.born < '1960'));
 function photoBg(p, page) {
   const w = WRESTLERS[WKEY[p.low]] || TEAM_INFO[p.low] || {};
   const bs = (w.brand || '').split(', ').filter(b => b && !isState(b) && b !== 'Помер' && b !== 'Вільний агент');
@@ -2598,9 +2598,9 @@ function fitVars(src, card) {
   return `${box};--dy:${(low * .45 - up * .75).toFixed(3)};--mt:${t < 1.2 ? 0 : 999}px;--cx:${c / 100};--ey:${e / 100};--hd:${((e - t) / 100).toFixed(3)};--fz:${zoom.toFixed(3)};--mn:${R ? 0 : -9};--mx:${L ? 0 : 9}`;
 }
 /* retro: світіння — звичайна тінь кольору --gc; hof, legend — розпалюють фон.
-   green: позаду нічого, лише на самому рестлері — темна внутрішня тінь по контуру, щоб він не здавався наклеєним; світіння на ньому власник пробував і прибрав (02.01.2027). GREEN_IN: [розмиття, зсув униз, колір, сила до 1];
+   green: позаду нічого, лише на самому рестлері — тоненька темна кромка по контуру, щоб не видно було дефектів обрізки (широку тінь власник прибрав, 02.01.2027); світіння на ньому власник пробував і прибрав (02.01.2027). GREEN_IN: [розмиття, зсув униз, колір, сила до 1];
    картинка (ПК і перша мить на телефоні) — svg-фільтр #gIn, сцена на телефоні — greenIn на полотні: ті самі числа */
-const SOFT = { retro: 1, green: 1 }, GREEN_IN = [[30, 8, '#030d08', 1], [10, 3, '#030d08', .85]];
+const SOFT = { retro: 1, green: 1 }, GREEN_IN = [[2.5, 0, '#030d08', .95]];
 document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gIn" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="o"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>${GREEN_IN.map(([b, y, c, a], i) => `<feGaussianBlur in="o" stdDeviation="${b}"/><feOffset dy="${y}"/><feComponentTransfer result="b${i}"><feFuncA type="linear" slope="${a}"/></feComponentTransfer><feFlood flood-color="${c}"/><feComposite in2="b${i}" operator="in"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="${i ? 'r' + (i - 1) : 'SourceGraphic'}" result="r${i}"/>`).join('')}</filter></svg>`);
 function avatarHTML(p, name, src, big, page = big === true) {
   const w = WRESTLERS[WKEY[p.low]];
