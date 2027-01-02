@@ -291,7 +291,7 @@ const PHOTO_YEARS = {
   JoeyMercury: [2005],
   JohnBradshawLayfield: [2004],
   JohnCena: [2003, 2004, 2006, 2008, 2011, 2013, 2014, '2014b', 2017, 2025],
-  JohnMorrison: [2009],
+  JohnMorrison: [2006, 2007, '2007b', '2007c', 2009],
   JonMoxley: [2012, 2014],
   Kane: [1998],
   KarrionKross: [2019, 2022],
@@ -318,6 +318,7 @@ const PHOTO_YEARS = {
   OrlandoJordan: [2005],
   Paige: [2014, 2015],
   PaulLondon: [2005],
+  Penta: [2015, 2021, 2026, '2026b', '2026c', '2026d'],
   RandyOrton: [2005, '2005b', 2006, 2012, 2014, 2017, 2021],
   ReneDupree: [2005],
   ReyMysterio: [1995, 2003, 2006],
@@ -367,16 +368,18 @@ const PHOTO_MAIN_YEAR = { AlbertoDelRio: 2010, RoddyPiper: 1985, Batista: 2010, 
 /* Перше фото в профілі, коли головне (для списку «Рестлери») — з wwe.com чи сайту AEW (рішення власника, 31.12.2026): ключ → рік з PHOTO_YEARS. Щойно головним стане своє фото — не діє. Якщо головного фото не вписано зовсім — цей рік стає головним скрізь (замість найновішого) */
 const PROFILE_PHOTO = { Albert: 2000, Chyna: 1998, AleisterBlack: 2020, AlexaBliss: 2021, Asuka: 2023, AustinTheory: 2022, BaronCorbin: 2017, Bayley: 2022, BigCass: 2015, BrockLesnar: 2014, Carmella: 2019, CarmeloHayes: 2023, ChrisJericho: 2013, ChristianCage: 2011, ClaudioCastagnoli: 2017, CodyRhodes: 2013, DamienSandow: 2013, DanielBryan: 2014, DominikMysterio: 2025, DustyRhodes: 2007, Edge: 2011, EveTorres: 0, Gunther: 2019, HulkHogan: 2004, IYOSKY: 2026, JeyUso: 2025, JoeyMercury: 2005, JonMoxley: 2014, KarrionKross: 2022, KevinNash: 2011, KevinOwens: 2026, KofiKingston: 2012, KurtAngle: 2005, LAKnight: 2023, LivMorgan: 2024, MattCardona: 2026, MercedesMone: 2020, MickFoley: 2000, Naomi: 2025, Paige: 2015, RandyOrton: 2021, RheaRipley: 2023, RomanReigns: 2018, Rosey: 2001, Rusev: 2014, Ryback: 2014, SamiZayn: 2015, ScottHall: 2002, SethRollins: 2022, SheltonBenjamin: 2004, ShinsukeNakamura: 2018, SoloSikoa: 2026, StacyKeibler: 2001, StephanieMcMahon: 2014, SteveAustin: 1997, Sting: 2014, Tajiri: 2005, TheHurricane: 2006, TommasoCiampa: 2018, TrishStratus: 2004, Vader: 1997, WadeBarrett: 2015, XavierWoods: 2025 };
 /* Точніша дата фото, коли відомий місяць: ключ → { рік з PHOTO_YEARS: дата }; без неї — середина року */
-const PHOTO_DAY = { ShawnMichaels: { '1992b': '1992-11-15' }, AJStyles: { 2016: '2016-04-15', '2016b': '2016-10-15' }, CMPunk: { '2012b': '2012-10-15', 2013: '2013-08-15', '2013b': '2013-03-15' }, CodyRhodes: { '2012b': '2012-12-15' }, DanielBryan: { '2012b': '2012-07-15' }, JohnCena: { 2011: '2011-10-15', '2014b': '2014-07-15' } };
+const PHOTO_DAY = { JohnMorrison: { 2007: '2007-10-15', '2007b': '2007-08-01', '2007c': '2007-06-24' }, Penta: { '2026b': '2026-03-02', '2026c': '2026-10-10', '2026d': '2026-11-07' }, ShawnMichaels: { '1992b': '1992-11-15' }, AJStyles: { 2016: '2016-04-15', '2016b': '2016-10-15' }, CMPunk: { '2012b': '2012-10-15', 2013: '2013-08-15', '2013b': '2013-03-15' }, CodyRhodes: { '2012b': '2012-12-15' }, DanielBryan: { '2012b': '2012-07-15' }, JohnCena: { 2011: '2011-10-15', '2014b': '2014-07-15' } };
 /* Фото саме з цим титулом: на сторінці титулу, у списку чемпіонів, замість головного (рік — з PHOTO_YEARS) */
 const TITLE_PHOTO = {
+  'World Tag Team Championship': { Penta: '2026d' },
+  'ECW Heavyweight Championship': { JohnMorrison: '2007c' },
   'UFC Heavyweight Championship': { BrockLesnar: 2009 },
   'WWE Championship': { BretHart: 1994, BrockLesnar: 2002, CMPunk: '2012b', DanielBryan: 2014, EddieGuerrero: '2004b', JohnBradshawLayfield: 2004, JohnCena: 2025, SethRollins: '2015b', SteveAustin: '1998b', TheMiz: 2010, TheRock: '2013b' },
   'World Heavyweight Championship': { CMPunk: '2025b' },
   'World Heavyweight Championship 2002–2013': { AlbertoDelRio: 2013, Batista: 2005, ReyMysterio: 2006 },
   "WWE Women's Championship": { AlexaBliss: 2017, ChelseaGreen: 2026 },
   "Women's World Championship": { RheaRipley: 2023, StephanieVaquer: 2026 },
-  'Intercontinental Championship': { DolphZiggler: 2014, DominikMysterio: 2025, ShawnMichaels: 1994, SheltonBenjamin: 2004 },
+  'Intercontinental Championship': { DolphZiggler: 2014, DominikMysterio: 2025, JohnMorrison: 2006, Penta: '2026b', ShawnMichaels: 1994, SheltonBenjamin: 2004 },
   'WWE Tag Team Championship': { SoloSikoa: 2026 },
   'Universal Championship': { BrayWyatt: 2020 },
   'NXT Championship': { CarmeloHayes: 2023, KevinOwens: '2015b', SamiZayn: 2015 },
@@ -539,6 +542,7 @@ const BELT_LOOKS = {
   ],
 };
 const PHOTO_SWAP = {
+  "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/12/Penta_11232026br_775_Profile.png": "posters/wrestlers/Penta-2026.webp",
   "https://www.wwe.com/f/styles/talent_champion_xl/public/all/2019/04/Matt_Hardy_Pro--f658eb813c43ec3a61bcfd29f14ef54f.png": "posters/wrestlers/MattHardy-2017.webp",
   "https://www.wwe.com/f/styles/talent_champion_lg/public/all/2020/01/TheBrianKendrick_Pro--9594e308cb5941f399d4c7139f4a913e.png": "posters/wrestlers/BrianKendrick-2016.webp",
   "https://www.wwe.com/f/styles/talent_champion_lg/public/2026/04/aj_lee_Profile.png": "posters/wrestlers/AJLee-2012.webp",
@@ -2802,7 +2806,7 @@ const WRESTLERS = {
   },
   ChrisCandido: {
     name: "Chris Candido",
-    photo: "",
+    photo: "posters/wrestlers/ChrisCandido.webp",
     born: "1972-03-21",
     height: 173,
     weight: 102,
@@ -2930,7 +2934,7 @@ const WRESTLERS = {
   },
   ChuckPalumbo: {
     name: "Chuck Palumbo",
-    photo: "",
+    photo: "posters/wrestlers/ChuckPalumbo.webp",
     born: "1971-06-15",
     height: 201,
     weight: 127,
@@ -3564,7 +3568,7 @@ const WRESTLERS = {
   },
   DavidFlair: {
     name: "David Flair",
-    photo: "",
+    photo: "posters/wrestlers/DavidFlair.webp",
     born: "1979-03-06",
     height: 185,
     weight: 93,
@@ -6259,7 +6263,7 @@ const WRESTLERS = {
   },
   KensukeSasaki: {
     name: "Kensuke Sasaki",
-    photo: "",
+    photo: "posters/wrestlers/KensukeSasaki.webp",
     born: "1966-08-04",
     height: 180,
     weight: 115,
@@ -6506,7 +6510,7 @@ const WRESTLERS = {
   },
   Konnan: {
     name: "Konnan",
-    photo: "",
+    photo: "posters/wrestlers/Konnan.webp",
     born: "1965-01-06",
     height: 178,
     weight: 108,
@@ -7276,7 +7280,7 @@ const WRESTLERS = {
   },
   MasatoTanaka: {
     name: "Masato Tanaka",
-    photo: "",
+    photo: "posters/wrestlers/MasatoTanaka.webp",
     born: "1973-02-28",
     height: 181,
     weight: 95,
@@ -8473,7 +8477,7 @@ const WRESTLERS = {
   },
   PaulJones: {
     name: "Paul Jones",
-    photo: "",
+    photo: "posters/wrestlers/PaulJones.webp",
     born: "1942-06-28",
     height: 183,
     weight: 109,
@@ -8774,7 +8778,7 @@ const WRESTLERS = {
   },
   Rico: {
     name: "Rico",
-    photo: "",
+    photo: "posters/wrestlers/Rico.webp",
     born: "1961-10-01",
     height: 183,
     weight: 104,
@@ -9625,7 +9629,7 @@ const WRESTLERS = {
   },
   Scrypts: {
     name: "Scrypts",
-    photo: "",
+    photo: "posters/wrestlers/Scrypts.webp",
     born: "1993-03-13",
     height: 170,
     from: "Memphis, Tennessee, USA",
@@ -10212,7 +10216,7 @@ const WRESTLERS = {
   },
   SteveCorino: {
     name: "Steve Corino",
-    photo: "",
+    photo: "posters/wrestlers/SteveCorino.webp",
     born: "1973-05-29",
     height: 190,
     weight: 110,
@@ -10628,7 +10632,7 @@ const WRESTLERS = {
   },
   TerryGordy: {
     name: "Terry Gordy",
-    photo: "",
+    photo: "posters/wrestlers/TerryGordy.webp",
     born: "1961-04-23",
     height: 195,
     weight: 135,
@@ -11292,7 +11296,7 @@ const WRESTLERS = {
   },
   TullyBlanchard: {
     name: "Tully Blanchard",
-    photo: "",
+    photo: "posters/wrestlers/TullyBlanchard.webp",
     born: "1954-01-22",
     height: 180,
     weight: 109,
