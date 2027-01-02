@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798859235510,
+ "updatedAt": 1798859283578,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -776,7 +776,7 @@ window.CAT_DATA = {
    "brandOk": "2027-01-02"
   },
   "CoreyGraves": {
-   "brand": "Персонал, Кар'єру завершено",
+   "brand": "SmackDown, Кар'єру завершено",
    "brandOk": "2027-01-02"
   }
  },
