@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798873941387,
+ "updatedAt": 1798874213163,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6324,6 +6324,44 @@ window.CAT_DATA = {
    "age": "18+",
    "segments": [
     "#CodyRhodes #SethRollins #RomanReigns #TheRock сутичка"
+   ]
+  },
+  "2027-01-01-sd1428": {
+   "title": "SMACKDOWN — 01.01.2027",
+   "category": "SmackDown",
+   "date": "2027-01-01",
+   "poster": "",
+   "link": "",
+   "draft": true,
+   "place": "benchmark",
+   "segments": [
+    "#SamiZayn, #JohnnyGargano та #CandiceLeRae виходять на арену, їх зупиняє #NickAldis",
+    "1️⃣ United States Championship Match: #DamianPriest (c) vs #ReyFenix",
+    "#TrickWilliams та #DamianPriest після матчу",
+    "#RickySaints за лаштунками — інтерв'ю з #ByronSaxton",
+    "2️⃣ Singles Match: #RickySaints vs #AkiraTozawa",
+    "#Otis та #RickySaints після матчу",
+    "#ShilohHill за лаштунками — інтерв'ю з #ByronSaxton перед дебютом на SmackDown",
+    "#BaronCorbin за лаштунками — інтерв'ю з #JackieRedmond про #CodyRhodes",
+    "3️⃣ Singles Match: #ShilohHill vs #KitWilson (w/#TheMiz)",
+    "||#TheMiz та #KitWilson нападають на #ShilohHill після матчу||",
+    "#NathanFrazer, #Axiom та #Gunther за лаштунками — суперечка перед матчем",
+    "#ShilohHill, #NickAldis та #KevinOwens за лаштунками — розмова про командний матч",
+    "4️⃣ Singles Match: #Gunther vs #Axiom",
+    "#CodyRhodes за лаштунками — інтерв'ю з #ByronSaxton про #BaronCorbin",
+    "#Danhausen і #Giulia за лаштунками — розмова з #SamiZayn, #JohnnyGargano та #CandiceLeRae",
+    "#FatalInfluence (#JacyJayne, #FallonHenley, #LaineyReid) за лаштунками — інтерв'ю з #JackieRedmond",
+    "#CharlotteFlair і #TatumPaxley за лаштунками — інтерв'ю з #JackieRedmond",
+    "5️⃣ Women's United States Championship Match: #JacyJayne (c) (w/#FallonHenley & #LaineyReid) vs #CharlotteFlair (w/#TatumPaxley)",
+    "#NiaJax і #LashLegend за лаштунками — суперечка",
+    "#TheStreetProfits, #TheWarRaiders та #Bakusai — промо перед матчем",
+    "#BlakeMonroe та #TiffanyStratton за лаштунками",
+    "6️⃣ WWE Tag Team Championship #1 Contender's Triple Threat Tag Team Match: #TheStreetProfits (#MontezFord & #AngeloDawkins) vs #TheWarRaiders (#Erik & #Ivar) vs #Bakusai (#Kyoki & #ShinsukeNakamura)",
+    "#TallaTonga, #TamaTonga та #Haku на рампі після матчу",
+    "#SamiZayn, #JohnnyGargano та #CandiceLeRae за лаштунками — сутичка з #CodyRhodes",
+    "#CharlotteFlair і #TatumPaxley за лаштунками — інтерв'ю з #JackieRedmond",
+    "7️⃣ Singles Match: #CodyRhodes vs #BaronCorbin",
+    "||#BaronCorbin нападає на #CodyRhodes після матчу, втручаються #NathanFrazer та #NickAldis||"
    ]
   }
  },
