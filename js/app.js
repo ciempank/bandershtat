@@ -2363,8 +2363,14 @@ const profilePhoto = k => { const m = (WRESTLERS[k] || {}).photo || '', y = PROF
 const thumb = src => src.replace(/^posters\/wrestlers\/(?!s\/)/, 'posters/wrestlers/s/');
 const photoYearsHTML = k => { const L = photosOf(k); if (L.length < 2) return '';
   const cur = profilePhoto(k);
-  return `<div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || (x.src === WRESTLERS[k].photo ? 'Головне' : 'Без року')}</button>`).join('')}</div>
+  return `<b class="wp-year" aria-hidden="true">${(L.find(x => x.src === cur) || {}).y || ''}</b><div class="wp-yrs" role="group" aria-label="Фото за роками">${L.map(x => `<button type="button" data-wphoto="${esc(x.src)}" aria-pressed="${x.src === cur}">${x.y || (x.src === WRESTLERS[k].photo ? 'Головне' : 'Без року')}</button>`).join('')}</div>
     <div class="wp-nav">${[[-1, 'Попереднє фото', 'M15 5l-7 7 7 7'], [1, 'Наступне фото', 'M9 5l7 7-7 7']].map(([d, t, path]) => `<button type="button" data-wstep="${d}" aria-label="${t}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg></button>`).join('')}</div>`; };
+/* Рік фото (02.01.2027): маленький, у верхньому кутку, поверх усього й весь час, поки видно фото (.wp-year). Раніше великі цифри спливали позаду рестлера, і він їх закривав. Рік невідомий — порожньо */
+const photoYear = b => /^\d{4}$/.test(b.textContent) ? b.textContent : '';
+function yearShow(wp, wait = 0) {
+  const el = wp.querySelector('.wp-year'), now = () => photoYear(wp.querySelector('[data-wphoto][aria-pressed="true"]')); if (!el || el.textContent === now()) return;
+  clearTimeout(el._t); el._t = setTimeout(() => { el.classList.add('off'); el._t = setTimeout(() => { el.textContent = now(); el.classList.remove('off'); }, 220); }, wait);
+}
 /* Гортання фото (26.12.2026): стрілки по краях, на телефоні ще й свайп; по колу. Стан — кнопки з роками (.wp-yrs), самі вони не показуються */
 function stepPhoto(wp, d) {
   const L = [...wp.querySelectorAll('[data-wphoto]')]; if (L.length < 2) return;
@@ -2390,19 +2396,19 @@ document.addEventListener('click', e => {
   const box = b.closest('.wp').querySelector('.wp-photo'), auto = wAuto;
   b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
   const ready = box._next && box._next.src === b.dataset.wphoto ? box._next : slidePrep(box, b);   // кадр слайд-шоу вже намальовано, кадр після свайпу — ще ні
-  ready.done.then(() => { if (b.getAttribute('aria-pressed') === 'true' && box._next === ready) slideGo(box, auto); });   // встигли натиснути інший рік — цей кадр уже не потрібен
+  ready.done.then(() => { if (b.getAttribute('aria-pressed') === 'true' && box._next === ready) { slideGo(box, auto); yearShow(b.closest('.wp'), auto && papOn() ? PAP_AT - 220 : 0); } });   // встигли натиснути інший рік — цей кадр уже не потрібен
 });
 /* Телефон: сцена фото — два canvas, що стоять від першої зміни фото й до закриття профілю (31.12.2026).
    Раніше кожне фото було окремим великим шаром (фон, світіння, віддзеркалення), шари додавались і видалялись, і Telegram на Android викидав їх із пам'яті: зникав фон, проскакував зайвий кадр.
-   Тепер обидва полотна непрозорі й містять готову картинку цілком — фон, світіння, рік, рестлер. Рухається одне-єдине: opacity верхнього (.wp-cv.up); це робить відеопроцесор, без js щокадру.
+   Тепер обидва полотна непрозорі й містять готову картинку цілком — фон, світіння, рестлер. Рухається одне-єдине: opacity верхнього (.wp-cv.up); це робить відеопроцесор, без js щокадру.
    Домовленість, на якій усе тримається: малюємо лише туди, де зараз не видно, — у верхнє, коли воно прозоре, у нижнє, коли його закрито верхнім. Тож запізнілий кадр нічого не покаже.
    Розміри й місце фото беруться з css (stageSpot), макет міняти тільки там. Щось пішло не так (фото не відкрилось, екран повернули, пам'ять canvas забрали) — stagePlain повертає звичайне фото */
-const STAGE_MS = 1500, STAGE_FAST = 340, STAGE_YEAR = 900, stageOn = box => PHONE.matches && !box.closest('.pt');
+const STAGE_MS = 1500, STAGE_FAST = 340, stageOn = box => PHONE.matches && !box.closest('.pt');
 const canvasOf = (w, h) => { const c = document.createElement('canvas'), x = (c.width = Math.max(1, Math.round(w)), c.height = Math.max(1, Math.round(h)), c.getContext('2d')); x.imageSmoothingQuality = 'high'; return [c, x]; };
 const stageImg = async src => { const i = new Image(); i.referrerPolicy = 'no-referrer'; i.src = src; await i.decode(); return i; };
 const frames = n => new Promise(r => { const f = () => n-- > 0 ? requestAnimationFrame(f) : r(); f(); }), pause = ms => new Promise(r => setTimeout(r, ms));
 const photoHTML = (box, src) => { const p = PEOPLE[box.dataset.low]; return avatarHTML(p, nameLabel(p.raw), src, true); };
-function stageStop(box) { const s = box._st; if (s) { s.ro.disconnect(); clearTimeout(s.yt); box._st = null; } }
+function stageStop(box) { const s = box._st; if (s) { s.ro.disconnect(); box._st = null; } }
 function stagePlain(box, src) { stageStop(box); box._next = null; box.classList.add('calm'); box.innerHTML = photoHTML(box, src).replaceAll(' loading="lazy"', ' decoding="sync"'); }
 /* Де css ставить це фото: невидима копія розмітки, лише щоб зняти розміри, — на екран не потрапляє */
 function stageSpot(host, html, im) {
@@ -2437,43 +2443,58 @@ async function stageFrame(s, src) {
   const [back, y] = canvasOf(W * k, H * k); y.drawImage(bg, 0, 0); y.globalCompositeOperation = { hof: 'color-dodge', legend: 'lighter' }[v.glow] || 'source-over'; y.drawImage(lit, 0, 0, back.width, back.height);
   return { src, cut, back };
 }
-/* Кадр на полотно: фон, рік позаду рестлера по боках від голови, рестлер */
-function stagePut(s, cv, f, year) {
-  const x = cv.getContext('2d'), { W, H, k } = s; x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.drawImage(f.back, 0, 0);
-  if (year) {
-    const z = W * .26; x.scale(k, k); x.globalAlpha = .82; x.fillStyle = '#fff'; x.font = `900 ${z}px ${getComputedStyle(s.host).fontFamily}`; if ('letterSpacing' in x) x.letterSpacing = `${-.04 * z}px`;
-    const m = x.measureText('0'), a = m.fontBoundingBoxAscent || z * .9, b = m.fontBoundingBoxDescent || z * .2, y = H * .14 + (z - a - b) / 2 + a;
-    x.textAlign = 'left'; x.fillText(year.slice(0, 2), W * .03, y); x.textAlign = 'right'; x.fillText(year.slice(2), W * .97, y); x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; }
-  x.drawImage(f.cut, 0, 0);
-}
+/* Кадр на полотно: фон, рестлер */
+function stagePut(cv, f) { const x = cv.getContext('2d'); x.drawImage(f.back, 0, 0); x.drawImage(f.cut, 0, 0); }
 async function stageMake(box, src) {
-  const host = box.querySelector('.photo-bg'), r = host.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), s = { box, host, k, W: r.width, H: r.height, yt: 0, busy: null };   // фото — 900×1200, щільніше за 2 немає сенсу
+  const host = box.querySelector('.photo-bg'), r = host.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 2), s = { box, host, k, W: r.width, H: r.height };   // фото — 900×1200, щільніше за 2 немає сенсу
   const f = await stageFrame(s, src); if (!box.isConnected || !host.isConnected) throw 0;
-  [s.lo, s.up] = [0, 1].map(i => { const c = document.createElement('canvas'); c.width = Math.round(s.W * k); c.height = Math.round(s.H * k); c.getContext('2d', { alpha: false }); c.className = i ? 'wp-cv up' : 'wp-cv'; c.setAttribute('aria-hidden', 'true'); stagePut(s, c, f); return c; });
-  s.src = src; host.append(s.lo, s.up); await frames(3); host.classList.add('cv');   // полотно з тим самим фото вже на екрані — лише тепер ховаємо звичайне
+  [s.lo, s.up] = [0, 1].map(i => { const c = document.createElement('canvas'); c.width = Math.round(s.W * k); c.height = Math.round(s.H * k); c.getContext('2d', { alpha: false }); c.className = i ? 'wp-cv up' : 'wp-cv'; c.setAttribute('aria-hidden', 'true'); stagePut(c, f); return c; });
+  s.fl = canvasOf(s.W, s.H)[0]; s.fl.className = 'wp-fl'; s.burst = document.createElement('i'); s.burst.className = 'wp-fl wp-burst'; s.cut = f.cut;
+  s.src = src; host.append(s.lo, s.up, s.fl, s.burst); await frames(3); host.classList.add('cv');   // полотно з тим самим фото вже на екрані — лише тепер ховаємо звичайне
   const plain = () => { if (box._st === s) stagePlain(box, s.src); };
   s.ro = new ResizeObserver(() => { const q = host.getBoundingClientRect(); if (!stageOn(box) || Math.abs(q.width - s.W) > 2 || Math.abs(q.height - s.H) > 2) plain(); }); s.ro.observe(host);
   for (const c of [s.lo, s.up]) c.addEventListener('contextlost', plain);
   return box._st = s;
 }
+/* «Папараці» (02.01.2027, вибір власника): коли фото міняються самі, позаду рестлера тричі клацають спалахи, четвертий засвічує весь кадр — під ним фото й підміняється.
+   Стрілки й свайп — швидкі, без спалахів. З вимкненими ефектами — м'який перехід, як раніше. Частіше за 3 спалахи на секунду не робити: небезпечно для людей з епілепсією */
+const PAP = [[.12, .2], [.88, .13], [.1, .36]], PAP_GAP = 380, PAP_AT = 1210, PAP_OUT = 750, papOn = () => document.documentElement.dataset.look === 'leak' && !CALM.matches;
+const PAP_GLOW = [[0, 1], [.16, 1], [.3, .92], [.55, .5], [1, 0]];   // світло спалаху: від центру до краю
+const papPop = (el, peak, delay) => el.animate([{ opacity: .001 }, { opacity: peak, offset: .16 }, { opacity: .001 }], { duration: 330, delay, easing: 'ease-out' });
+/* Засвітка всього кадру: слабко разом із кожним спалахом, наприкінці — повністю */
+function papBurst(el) { return [...PAP.map((_, i) => papPop(el, .13, i * PAP_GAP)), el.animate([{ opacity: .001 }, { opacity: 1, offset: .1 }, { opacity: .55, offset: .28 }, { opacity: .001 }], { duration: 80 + PAP_OUT, delay: PAP_AT - 80, easing: 'ease-out' })]; }
+/* Телефон: спалахи — одне прозоре полотно (.wp-fl), з якого вирізано рестлера; стоїть завжди, перемальовується, лише поки його не видно */
+function papDraw(s, cut, [px, py]) {
+  const x = s.fl.getContext('2d'), w = s.fl.width, h = s.fl.height, r = w * .62; x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, w, h);
+  const g = x.createRadialGradient(px * w, py * h, 0, px * w, py * h, r); PAP_GLOW.forEach(([t, a]) => g.addColorStop(t, `rgba(236,244,255,${a})`)); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.globalCompositeOperation = 'destination-out'; x.drawImage(cut, 0, 0, w, h);
+}
+function papStage(s) {   // минає, коли кадр повністю засвічено; гортнули посеред спалахів (hurry) — одразу
+  return s.fade = new Promise(r => {
+    let end = 0; const A = papBurst(s.burst), T = PAP.map((p, i) => setTimeout(() => { papDraw(s, s.cut, p); A.push(papPop(s.fl, 1, 0)); }, i * PAP_GAP));
+    const fin = () => { if (end) return; end = 1; s.fade = s.hurry = null; r(); }, t = setTimeout(fin, PAP_AT);
+    s.hurry = () => { clearTimeout(t); T.forEach(clearTimeout); A.forEach(a => a.cancel()); fin(); };
+  });
+}
+/* ПК: спалахи — в кадрі, що йде, між фоном і рестлером; на сенсорному екрані — поверх, бо в шарі фото там нічого міняти не можна (див. slidePrep) */
+function papPC(box, old, fl) {
+  const host = old && old.matches('.photo-bg') ? old : null, last = host && MOUSE.matches ? [...host.children].filter(x => x.matches('img')).pop() : null; papBurst(fl);
+  PAP.forEach(([x, y], i) => { const e = document.createElement('i'); e.className = 'wp-bulb'; e.style.left = x * 100 + '%'; e.style.top = y * 100 + '%'; last ? host.insertBefore(e, last) : box.insertBefore(e, fl); papPop(e, 1, i * PAP_GAP).onfinish = () => e.remove(); });
+}
 const stageFade = (s, on, ms) => { const go = ms => { s.up.style.transition = ms ? `opacity ${ms}ms cubic-bezier(.4,0,.6,1)` : 'none'; s.up.style.opacity = on ? 1 : .001; }; go(ms); if (!ms) return Promise.resolve();
   return s.fade = new Promise(r => { const end = () => { s.fade = s.hurry = null; r(); }, t = setTimeout(end, ms + 50); s.hurry = () => { s.hurry = null; clearTimeout(t); s.up.style.opacity = getComputedStyle(s.up).opacity; s.up.offsetWidth; go(160); setTimeout(end, 210); }; }); };   // hurry — гортнули посеред переходу: він швидко доходить кінця
-async function stageRun(s, f, year, auto) {
-  const calm = CALM.matches, ms = calm ? 0 : auto ? STAGE_MS : STAGE_FAST, live = () => s.box._st === s && s.box.isConnected; if (calm) year = '';
-  clearTimeout(s.yt); await s.busy; if (!live()) return;
-  if (s.top) { stageFade(s, true, 0); await frames(2); stagePut(s, s.lo, s.top, s.year); await frames(2); stageFade(s, false, 0); s.top = null; await frames(2); }   // рік ще видно: нижнє стає таким самим, верхнє звільняється
-  if (!live()) return;
-  stagePut(s, s.up, f, year); await frames(2); s.src = f.src; s.top = f; s.year = s.up.dataset.year = year; s.up.dataset.src = f.src;
-  await stageFade(s, true, ms); if (!live()) return;
-  stagePut(s, s.lo, f); await frames(3);   // під верхнім — те саме фото вже без року
-  const clear = () => { if (live()) s.busy = stageFade(s, false, year ? STAGE_YEAR : 0).then(() => { s.top = null; }); };
-  if (year) s.yt = setTimeout(clear, auto ? 2300 : 1700); else clear();
+async function stageRun(s, f, auto) {
+  const calm = CALM.matches, ms = calm ? 0 : auto ? STAGE_MS : STAGE_FAST, live = () => s.box._st === s && s.box.isConnected; if (!live()) return;
+  stagePut(s.up, f); await frames(2); s.src = f.src; s.up.dataset.src = f.src;
+  if (auto && papOn()) { await papStage(s); if (!live()) return; await stageFade(s, true, 0); await frames(2); } else await stageFade(s, true, ms);
+  if (!live()) return; s.cut = f.cut;
+  stagePut(s.lo, f); await frames(3); stageFade(s, false, 0); await frames(2);   // під верхнім — те саме фото; верхнє звільняється для наступного
 }
 const stageReady = box => box._st ? Promise.resolve() : box._mk = box._mk || stageMake(box, [...box.querySelectorAll('.photo-bg img')].pop().getAttribute('src')).finally(() => { box._mk = null; });
 /* Одразу після появи профілю: сцена готова до першого свайпу */
 function stageWarm(wp) { const box = wp && wp.querySelector('.wp-photo'); if (box && wp.querySelector('.wp-nav') && stageOn(box)) setTimeout(() => { if (box.isConnected && stageOn(box) && box.querySelector('.photo-bg img')) stageReady(box).catch(() => {}); }, 1700); }
 function stagePrep(box, b) {
-  const src = b.dataset.wphoto, n = { src, els: [], year: /^\d{4}$/.test(b.textContent) ? b.textContent : '' };
+  const src = b.dataset.wphoto, n = { src, els: [] };
   n.done = (async () => {
     await stageReady(box); const s = box._st; if (s.hurry) s.hurry(); while (s.fade) await s.fade;   // поки щось рухається, нічого не рахуємо
     if (box._next === n) n.f = await stageFrame(s, src);
@@ -2482,19 +2503,18 @@ function stagePrep(box, b) {
 }
 function stageGo(box, auto) {
   const n = box._next, s = box._st; box._next = null; if (!n.f || !s) return stagePlain(box, n.src);
-  s.want = n; s.run = (s.run || Promise.resolve()).then(() => s.want === n && box._st === s ? stageRun(s, n.f, n.year, auto) : 0).catch(() => { if (box._st === s) stagePlain(box, n.src); });   // гортають швидко — переходи йдуть один за одним, проміжні пропускаються
+  s.want = n; s.run = (s.run || Promise.resolve()).then(() => s.want === n && box._st === s ? stageRun(s, n.f, auto) : 0).catch(() => { if (box._st === s) stagePlain(box, n.src); });   // гортають швидко — переходи йдуть один за одним, проміжні пропускаються
 }
 /* ПК: кадр фото — окремий шар поверх попереднього. Спершу стоїть майже прозорим (.001, а не 0 — інакше браузер його не малює), поки фон, світіння й фото розкодуються і намалюються, і лише тоді проступає.
    Шар лишається шаром і після переходу (will-change), нічого не перемальовується: інакше в Telegram на Android фон зникав і фото домальовувалось квадратами (відео власника, 29.12.2026) */
 function slidePrep(box, b) {
   if (stageOn(box)) return stagePrep(box, b); stageStop(box);
   if (box._next) box._next.els.forEach(x => x.remove());
-  const p = PEOPLE[box.dataset.low], src = b.dataset.wphoto, year = /^\d{4}$/.test(b.textContent) ? b.textContent : '', t = document.createElement('div');
+  const p = PEOPLE[box.dataset.low], src = b.dataset.wphoto, t = document.createElement('div');
   t.innerHTML = avatarHTML(p, nameLabel(p.raw), src, true).replaceAll(' loading="lazy"', ' decoding="sync"') + '<i class="wp-flash" aria-hidden="true"></i>';
   const [nw, fl] = t.children, bg = /url\(["']?([^"')]+)/.exec(nw.style.backgroundImage || ''), imgs = [...nw.querySelectorAll('img')];
   if (bg) { const i = new Image(); i.src = bg[1]; imgs.push(i); }
   nw.classList.add('wp-dis');
-  if (year && nw.matches('.photo-bg')) nw.insertAdjacentHTML('afterbegin', `<b class="wp-yr" aria-hidden="true"><i>${year.slice(0, 2)}</i><i>${year.slice(2)}</i></b>`);   // рік — позаду рестлера, по боках від голови
   box.append(nw, fl);
   return box._next = { src, els: [nw, fl], done: Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 4000))]).then(() => frames(4)) };
 }
@@ -2502,6 +2522,8 @@ function slideGo(box, auto) {
   if (!box._next.els.length) return stageGo(box, auto);
   let [nw, fl] = box._next.els; if (!nw.isConnected) { nw = fl.previousElementSibling; nw.classList.add('wp-dis'); }   // фото не відкрилось — на його місці вже ініціали (onerror)
   const old = [...box.children].filter(x => x !== nw && x !== fl); box._next = null;
+  if (auto && papOn()) {   // «Папараці»: нове фото стає на місце під засвіткою
+    nw.classList.add('cutin'); papPC(box, old[old.length - 1], fl); setTimeout(() => nw.classList.add('on'), PAP_AT); setTimeout(() => { old.forEach(x => x.remove()); fl.remove(); }, PAP_AT + PAP_OUT + 150); return; }
   nw.classList.toggle('fast', !auto); nw.classList.add('on'); if (auto) fl.classList.add('on'); else fl.remove();
   setTimeout(() => { old.forEach(x => x.remove()); fl.remove(); }, auto ? 2900 : 700);
 }

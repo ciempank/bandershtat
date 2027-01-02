@@ -1698,10 +1698,9 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .wp-nav button { display: grid; place-items: center; width: 40px; height: 72px; padding: 0; border: 0; background: none; opacity: .5; cursor: pointer; pointer-events: auto; transition: opacity .15s; } .wp-nav button:hover { opacity: 1; } .wp-nav button:active { opacity: 1; }
 .wp-nav button:focus-visible { opacity: 1; outline: 2px solid #ffd966; outline-offset: -4px; border-radius: 10px; } .wp-nav svg { width: 24px; height: 24px; filter: drop-shadow(0 1px 3px rgba(0,0,0,.8)); }
 .wp-photo .photo-bg { position: relative; container-type: inline-size; } .wp-photo .photo-bg img { position: relative; }
-.wp-yr { position: absolute; inset: 14% 3% auto; display: flex; justify-content: space-between; color: #fff; font-size: 26cqw; font-weight: 900; line-height: 1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; pointer-events: none; opacity: 0; will-change: transform, opacity; animation: wpYear 2.8s ease both; } .wp-yr i { font-style: normal; }
-@keyframes wpYear { 0% { opacity: 0; transform: translateY(26%); } 16%, 74% { opacity: .82; transform: none; } 100% { opacity: 0; transform: translateY(-10%); } }
+/* рік фото — маленький, у верхньому лівому кутку, над рестлером: його ніхто не закриває (yearShow в app.js) */
+.wp-year { grid-area: ph; align-self: start; justify-self: start; z-index: 2; margin: 12px 0 0 15px; color: #fff; font-size: 17px; font-weight: 800; line-height: 1.3; letter-spacing: .06em; font-variant-numeric: tabular-nums; text-shadow: 0 0 2px rgba(0,0,0,.5), 0 1px 6px rgba(0,0,0,.6); opacity: .6; pointer-events: none; transition: opacity .2s; } .wp-year.off { opacity: 0; }
 @media (max-width: 600px) { .wp-nav { grid-area: 1 / 1 / 4 / 2; aspect-ratio: auto; height: min(132vw, 78vh); height: min(132vw, 78svh); align-items: flex-start; padding-top: min(52vw, 31vh); } .wp-photo img { will-change: transform, opacity; } .wp:has(.wp-nav) { touch-action: pan-y; } }
-@media (prefers-reduced-motion: reduce) { .wp-yr { animation-name: wpYearCalm; } @keyframes wpYearCalm { 0%, 100% { opacity: 0; } 10%, 85% { opacity: .82; } } }
 
 /* --- 27.12.2026: пошук матчів і сегментів — блоки над випусками --- */
 .sec.lq { margin-bottom: 26px; } .sec.lq .sec-h small { font-size: 13px; font-weight: 600; color: var(--muted); } .sec.lq a.sec-more { text-decoration: none; }
@@ -1783,9 +1782,12 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 @media (min-width: 601px) { .wp:has(.wp-nav) .wp-photo > * { will-change: opacity; } } .wp:has(.wp-nav) .wp-photo img { will-change: auto; }   /* кадр — один шар від початку й до кінця (slidePrep в app.js) */
 /* телефон: два непрозорі полотна з готовими картинками, міняється лише opacity верхнього (stageMake в app.js); звичайне фото під ними сховано */
 .wp-cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .wp-cv.up { opacity: .001; will-change: opacity; }
-.wp-photo .photo-bg.cv > :not(.wp-cv) { display: none; } .wp-photo.calm img { animation: none; }
+.wp-photo .photo-bg.cv > :not(.wp-cv, .wp-fl) { display: none; } .wp-photo.calm img { animation: none; }
 .wp-photo .wp-dis { position: absolute !important; inset: 0; opacity: .001; } .wp-photo .wp-dis.on { opacity: 1; transition: opacity 2.6s cubic-bezier(.45,0,.55,1); } .wp-photo .wp-dis.on.fast { transition: opacity .45s ease; }
-.wp-photo .wp-dis img { animation: none; } .wp-photo .wp-dis .wp-yr { animation-duration: 4.6s; } .wp-photo .wp-dis.fast .wp-yr { animation-duration: 2.8s; } .wp-photo .wp-dis:not(.on) .wp-yr { animation: none; }
+.wp-photo .wp-dis.on.cutin { transition: none; } .wp-photo .wp-dis img { animation: none; }
+/* «Папараці»: спалахи й засвітка кадру (papStage, papPC в app.js); рухається лише opacity */
+.wp-fl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: .001; will-change: opacity; } .wp-burst { background: radial-gradient(circle at 50% 30%, #fff, #eef5ff 60%, #d5e5ff); } .wp-dis.cutin ~ .wp-flash { background: radial-gradient(circle at 50% 30%, #fff, #eef5ff 60%, #d5e5ff); }
+.wp-bulb { position: absolute; width: 124%; aspect-ratio: 1; margin: -62% 0 0 -62%; pointer-events: none; opacity: .001; background: radial-gradient(circle closest-side, rgba(236,244,255,1) 16%, rgba(236,244,255,.92) 30%, rgba(236,244,255,.5) 55%, rgba(236,244,255,0)); }
 .wp-flash { position: absolute; inset: 0; pointer-events: none; opacity: .001; background: linear-gradient(105deg, rgba(255,246,232,.05), rgba(255,248,238,.24) 50%, rgba(255,246,232,.05)); } .wp-flash.on { animation: wpFlash 2.6s ease-in-out both; }
 @media (min-width: 601px) { .wpanel:not(.pt) .wp-photo .wp-dis.on:not(.fast) img:not(.fit) { animation: wpDriftPc 8s cubic-bezier(.25,.5,.4,1) both; } }   /* на ПК фото росте від низу (--z) — зсув тримає маківку в кадрі */
 @media (prefers-reduced-motion: reduce) { .wp-photo .wp-dis.on { transition: none !important; } }
@@ -1841,6 +1843,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   .wpanel:not(.pt) .wp { position: relative; --pm: linear-gradient(to top, rgba(0,0,0,0.00) 0.0%, rgba(0,0,0,0.04) 1.6%, rgba(0,0,0,0.16) 3.2%, rgba(0,0,0,0.32) 4.9%, rgba(0,0,0,0.50) 6.5%, rgba(0,0,0,0.68) 8.1%, rgba(0,0,0,0.84) 9.8%, rgba(0,0,0,0.96) 11.4%, rgba(0,0,0,1.00) 13.0%); }   /* --pm — як фото розчиняється знизу */
   .wpanel:not(.pt) :is(.wp-photo, .wp-photo:has(.initials), .wp-nav) { height: var(--wh); }
   .wpanel:not(.pt) .wp-nav { padding-top: calc(var(--wh) * .46); }
+  .wpanel:not(.pt) .wp-year { grid-area: 1 / 1 / 2 / 2; margin: 2px 0 0 48px; line-height: 44px; }   /* в одному рядку з іконками */
   .wpanel:not(.pt) .wp-photo .initials { padding-bottom: 40vw; }
   [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent, #000 34px); mask-image: linear-gradient(to top, transparent, #000 34px); }
   .wpanel:not(.pt) .wp-photo::after, [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, rgba(var(--sc),1.00) 0%, rgba(var(--sc),0.99) 4%, rgba(var(--sc),0.96) 6%, rgba(var(--sc),0.92) 8%, rgba(var(--sc),0.85) 10%, rgba(var(--sc),0.76) 12%, rgba(var(--sc),0.64) 14%, rgba(var(--sc),0.51) 16%, rgba(var(--sc),0.38) 18%, rgba(var(--sc),0.25) 20%, rgba(var(--sc),0.15) 22%, rgba(var(--sc),0.08) 24%, rgba(var(--sc),0.04) 26%, rgba(var(--sc),0.01) 28%, rgba(var(--sc),0.00) 31%); }   /* тінь: відстань, розмір і прозорість — точно за макетом власника (30.12.2026), більше не затемнювати; колір — темний відтінок фону профілю (--sc нижче) */
