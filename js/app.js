@@ -2307,7 +2307,7 @@ const BRAND_STYLE = {
   'Зала слави': { c: ['#8a3be2', '#2c0f5a'], tex: 'radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.6px) 0 0 / 12px 12px, radial-gradient(circle at 50% 0%, rgba(255,255,255,.3), transparent 60%)' },
 };
 const BRAND_COLORS = Object.fromEntries(Object.entries(BRAND_STYLE).map(([k, v]) => [k, v.c]));
-const OTHER_COLORS = ['#6b7080', '#262932'];
+const OTHER_COLORS = ['#24614a', '#0b1d17'];   // без категорії й інші компанії — зелені (прохання власника, 02.01.2027: сірого фону не лишати)
 const OTHER_TEX = 'repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 9px), radial-gradient(circle at 50% 0%, rgba(255,255,255,.18), transparent 60%)';
 const SHADE = 'linear-gradient(to top, rgba(0,0,0,.35), transparent 45%)';
 /* Ступінь: «Легенда» — золотий профіль, «Суперзірка» — червоний, «Зірка» — блакитний (02.01.2027, під фони власника); клас для сторінок */
@@ -2334,19 +2334,19 @@ function brandBg(p, page) {
 /* Картинки-фони під фото (від власника, 29.12.2026): posters/brands/bg-*.webp, 720×960; super, star, retro, green (02.01.2027) — 1440×1920, для карток і списків — копії 720×960 у posters/brands/s. Котрий — lookTag вище; без бренду й ступеня — retro або green (oldSchool нижче).
    AEW, інші компанії та ініціали (без фото) — намальований фон brandBg. Кут 175° — щоб не чіплялись правила [style*="(160deg…"] у css */
 const BG_IMG = { 'Легенда': 'legend', 'Суперзірка': 'super', 'Зірка': 'star', 'Raw': 'raw', 'SmackDown': 'smackdown', 'NXT': 'nxt', 'Зала слави': 'hof' };
-/* Без категорії (ні бренду, ні ступеня, ні «Зали слави»; рішення власника, 02.01.2027): хто виступав до 1995 року — retro, решта — green.
+/* Без категорії (ні бренду WWE чи AEW, ні ступеня, ні «Зали слави»; TNA, AAA, NJPW тощо — теж; рішення власника, 02.01.2027): хто виступав до 1995 року — retro, решта — green.
    Саме видно за дебютом у WWE до 1995 або народженням до 1960; решта — за роком дебюту (Вікіпедія), списком */
 const OLD_SCHOOL = new Set(`8Ball BerthaFaye JimCornette JesusCastillo PirataMorgan Skull Sniper TracySmothers VelvetMcIntyre AhmedJohnson JerryLynn SteveBlackman BrianKnobbs JerrySags RockinRobin ElPantera HenryOGodwinn LeilaniKai Samu 2ColdScorpio MikeAwesome TheSinisterMinister BillDeMott Chainz KensukeSasaki MensTeioh MiguelPerez TomBrandi ChrisBenoit GaryWolfe JTSmith Mo Funaki Mideon SimonDiamond JimmyCicero Kurrgan PimpinelaEscarlata Thrasher Mosh Headbangers AxlRotten Psicosis TigerAliSingh BallsMahoney BrianChristopher ChrisCandido Nunzio SimonDean BlueMeanie JoseEstrada JustinCredible MasatoTanaka MikeyWhipwreck SteveCorino SuperCrazy TakaMichinoku JuventudGuerrera MaxMini MascaritaSagrada BigGuido EssaRios ChrisKanyon AbismoNegro Atlantis AjaKong Luther`.toLowerCase().split(' ')), NOT_OLD = new Set(['lindamcmahon', 'stevemcmichael', 'yamaguchisan']);
 const oldSchool = (p, w) => !NOT_OLD.has(p.low) && (OLD_SCHOOL.has(p.low) || !!w && (!!w.debut && w.debut < '1995' || !!w.born && w.born < '1960'));
 function photoBg(p, page) {
   const w = WRESTLERS[WKEY[p.low]] || TEAM_INFO[p.low] || {};
   const bs = (w.brand || '').split(', ').filter(b => b && !isState(b) && b !== 'Помер' && b !== 'Вільний агент');
-  const b = lookTag(bs, page), img = b ? BG_IMG[b] : oldSchool(p, w) ? 'retro' : 'green'; if (!img) return brandBg(p, page);
-  const c = b ? BRAND_STYLE[b].c : OTHER_COLORS;
+  const b = lookTag(bs, page), img = BRAND_STYLE[b] ? BG_IMG[b] : oldSchool(p, w) ? 'retro' : 'green'; if (!img) return brandBg(p, page);
+  const c = (BRAND_STYLE[b] || { c: OTHER_COLORS }).c;
   return `${SHADE}, url(posters/brands/bg-${img}.webp) var(--bp, 50% 0 / cover) no-repeat, linear-gradient(175deg,${c[0]},${c[1]})`;
 }
-/* Без категорії, але з фото: 'retro' чи 'green' — за ним leak.js фарбує і сторінку профілю */
-const plainLook = p => ((WRESTLERS[WKEY[p.low]] || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low]) && (/bg-(retro|green)\./.exec(photoBg(p)) || [])[1] || '';
+/* Без категорії: 'retro' чи 'green' — за ним leak.js фарбує і сторінку профілю */
+const plainLook = p => (/bg-(retro|green)\./.exec(photoBg(p, true)) || [])[1] || '';
 /* Українські слова для титулів (пошук, фільтри, сторінка титулу) — тут, бо потрібні вже під час відкриття за прямим посиланням */
 const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/\bUFC\b/, 'юфс юфсі'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
   [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/elimination chamber/i, 'камера знищення клітка ліквідація'], [/king of the ring/i, 'король рингу'], [/triple crown/i, 'потрійна корона'], [/grand slam/i, 'гранд слем великий шолом'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
@@ -2605,7 +2605,7 @@ document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="
 function avatarHTML(p, name, src, big, page = big === true) {
   const w = WRESTLERS[WKEY[p.low]];
   const bg = brandBg(p, page);
-  const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
+  const ini = `<div class="initials" style="background:${plainLook(p) ? photoBg(p, page).replace(SHADE, /bg-retro/.test(photoBg(p, page)) ? 'linear-gradient(rgba(4,8,34,.66),rgba(4,8,34,.66))' : SHADE).replace('/bg-retro', '/s/bg-retro') : bg}">${esc(initials(name))}</div>`;
   const full = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low], photo = full && big !== true ? thumb(full) : full;
   const z = photo && topZoom(photo);
   if (!photo) return ini;
@@ -3295,7 +3295,7 @@ const WHOSE_PATHS = ['RomanReigns', 'CodyRhodes', 'CMPunk', 'SethRollins', 'Rhea
 function whosePathsHTML() {
   const skip = new Set(Object.keys(saved.paths || {}).map(aliasLow));
   const l = WHOSE_PATHS.filter(k => !skip.has(aliasLow(k))).map(k => { const p = PEOPLE[aliasLow(k)], n = p ? pathList(p).length : 0, nm = p && nameLabel(p.raw);
-    return n > 1 ? `<a class="bm-w" href="${esc(pathHash(p))}"><div class="avatar">${avatarHTML(p, nm)}</div><b>${esc(nm)}</b><small>${n} ${pEp(n)}</small></a>` : ''; }).filter(Boolean);
+    return n > 1 ? `<a class="bm-w${tierCls(p)}" href="${esc(pathHash(p))}"><div class="avatar">${avatarHTML(p, nm)}</div><b>${esc(nm)}</b><small>${n} ${pEp(n)}</small></a>` : ''; }).filter(Boolean);
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Чий шлях дивимось? <small>усі випуски по порядку</small></h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list pt-ws">${l.join('')}</div></div></section>` : '';
 }
 /* ---------- Сюжети (В6) ----------
@@ -3447,7 +3447,7 @@ function doJump(v) {
 detail.addEventListener('click', e => { const a = e.target.closest('a[data-jump]'); if (!a) return; bestPos[location.hash] = detail.scrollTop; const s = a.dataset.jump, k = s.lastIndexOf('~'); jump = [s.slice(0, k), s.slice(k + 1)]; });
 function bestHomeHTML() {
   const l = Object.keys(BEST).filter(bestShown).map(k => { const R = bestRows(k), n = bestDone(R), nm = WRESTLERS[k].name;
-    return `<a class="bm-w" href="${esc(bestHash(k))}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] }, nm)}</div><b>${esc(nm)}</b><small>${R.length} ${pMatch(R.length)}${n ? ` · ${n} ✓` : ''}</small>${bestDraft(k)}</a>`; });
+    return `<a class="bm-w${tierCls(PEOPLE[k.toLowerCase()] || { low: k.toLowerCase() })}" href="${esc(bestHash(k))}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()] || { low: k.toLowerCase(), raw: k, apps: [] }, nm)}</div><b>${esc(nm)}</b><small>${R.length} ${pMatch(R.length)}${n ? ` · ${n} ✓` : ''}</small>${bestDraft(k)}</a>`; });
   return l.length ? `<section class="sec"><div class="sec-h"><h2>Найкращі матчі</h2></div><div class="td-wrap"><button class="td-ar l" data-td="-1" aria-label="Гортати назад" hidden>‹</button><button class="td-ar r" data-td="1" aria-label="Гортати далі" hidden>›</button><div class="td-list bm-ws">${l.join('')}</div></div></section>` : '';
 }
 // матчі, які глядачі оцінили на 3.8 і вище, а в списку їх нема, — власникові як пропозиція
@@ -3730,7 +3730,7 @@ function relationsHTML(key) {
   const l = relationsOf(key); if (!l.length) return '';
   return `<div class="d-h">Родина та зв'язки</div>
     <div class="rels">${l.map(x => { const p = x.k && PEOPLE[x.k.toLowerCase()], nm = p ? nameLabel(p.raw) : x.name;
-      const body = `<div class="td-av">${p ? avatarHTML(p, nm) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(nm))}</div>`}</div><div><b>${esc(nm)}</b><small>${esc(x.role)}</small></div>`;
+      const body = `<div class="td-av">${p ? avatarHTML(p, nm) : `<div class="initials" style="background:linear-gradient(160deg,#24614a,#0b1d17)">${esc(initials(nm))}</div>`}</div><div><b>${esc(nm)}</b><small>${esc(x.role)}</small></div>`;
       return p ? `<a class="rel" href="#w-${esc(p.raw)}">${body}</a>` : `<div class="rel">${body}</div>`; }).join('')}</div>`;
 }
 
@@ -4840,7 +4840,7 @@ function openCompare(a, b) {
   const A = WRESTLERS[a], B = WRESTLERS[b];
   const side = k => {
     const w = WRESTLERS[k];
-    if (!w) return `<div class="cmp-side empty"><div class="avatar"><div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">?</div></div><div class="cmp-nm">Не вибрано</div></div>`;
+    if (!w) return `<div class="cmp-side empty"><div class="avatar"><div class="initials" style="background:linear-gradient(160deg,#24614a,#0b1d17)">?</div></div><div class="cmp-nm">Не вибрано</div></div>`;
     return `<a class="cmp-side" href="#w-${esc(k)}"><div class="avatar">${avatarHTML(PEOPLE[k.toLowerCase()], w.name)}</div><div class="cmp-nm">${esc(w.name)}</div>${w.brand ? `<div class="br">${esc(w.brand)}</div>` : ''}</a>`;
   };
   let body = '', score = '<div class="vs">VS</div>';
@@ -5960,7 +5960,7 @@ function lgEpisode(r) {
 /* випуску в каталозі нема — замість обкладинки фото двох учасників (з різних сторін, за абеткою, щоб не видавати переможця) */
 function lgPic(r, S) {
   const pic = ([, k]) => k && PEOPLE[aliasLow(k.toLowerCase())], two = S.map(s => s.find(pic) || s[0]).sort((a, b) => !pic(a) - !pic(b)).slice(0, 2).sort((a, b) => a[0].localeCompare(b[0]));   // без профілю — ініціали
-  return `<span class="ap-p lg-av" aria-hidden="true">${two.map(([n, k]) => `<i>${pic([n, k]) ? avatarHTML(pic([n, k]), n, photoAt(k, r[1])) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(n))}</div>`}</i>`).join('')}</span>`;
+  return `<span class="ap-p lg-av" aria-hidden="true">${two.map(([n, k]) => `<i>${pic([n, k]) ? avatarHTML(pic([n, k]), n, photoAt(k, r[1])) : `<div class="initials" style="background:linear-gradient(160deg,#24614a,#0b1d17)">${esc(initials(n))}</div>`}</i>`).join('')}</span>`;
 }
 function longestHTML(q) {
   const hay = r => normQ(lgSides(r).flat().map(([n, k]) => n + ' ' + (k ? personHay(aliasLow(k.toLowerCase())) : lat2cyr(n))).join(' ') + ' ' + r[2] + ' ' + r[3] + ' ' + r[4] + ' ' + r[5] + ' ' + r[1].slice(0, 4));
@@ -6038,7 +6038,7 @@ function renderRatings() {
       <ul class="k-list">${list.map(r => { const i = t.top.indexOf(r), k = r[1], p = k && PEOPLE[k.toLowerCase()], hl = k && k === kYHl;
         const nm = k && p ? `<a class="name" href="#w-${esc(k)}">${esc(r[0])}</a>` : esc(r[0]);
         return `<li class="${i < 3 ? 'top' + (i + 1) : ''}${hl ? ' k-hl' : ''}" ${hl ? 'id="kYoungHl"' : ''}><span class="k-pos">${medalOf(i + 1)}</span>
-          <div class="k-who"><div class="k-av">${p ? avatarHTML(p, r[0], photoAt(k, r[3])) : `<div class="initials" style="background:linear-gradient(160deg,#3a3d48,#1c1e25)">${esc(initials(r[0]))}</div>`}</div><div><div class="k-nm">${nm}</div><div class="k-sub">чемпіон${t.fem ? 'ка' : ''} з ${fmtDate(r[3])} · нар. ${fmtDate(r[2])}</div></div></div>
+          <div class="k-who"><div class="k-av">${p ? avatarHTML(p, r[0], photoAt(k, r[3])) : `<div class="initials" style="background:linear-gradient(160deg,#24614a,#0b1d17)">${esc(initials(r[0]))}</div>`}</div><div><div class="k-nm">${nm}</div><div class="k-sub">чемпіон${t.fem ? 'ка' : ''} з ${fmtDate(r[3])} · нар. ${fmtDate(r[2])}</div></div></div>
           <span class="k-cnt">${ydShort(r[4], r[5])}</span></li>`; }).join('') || '<li class="k-empty">Нікого не знайдено</li>'}</ul></section>`;
   } else if (kSec === 'long') {
     sub = ['Усі', 'WWE', 'NXT', 'AEW', 'TNA', 'WCW', 'ECW'].map(o => `<button class="chip ${o === kLOrg ? 'active' : ''}" data-klorg="${o}">${o}</button>`);
