@@ -526,6 +526,10 @@ const BELT_DESIGNS = {
     { from: '2024-01-13', name: 'Новий TNA', file: 'TNA_X_Division_Championship.webp' },
     { from: '2025-01-19', to: '2025-07-20', who: 'Moose', name: 'Помаранчевий ремінь (Moose)', file: 'TNA_X_Division_Championship_Moose.webp' },
   ],
+  'TNA King of the Mountain Championship': [
+    { from: '2008-10-23', name: 'Legends', file: 'TNA_King_of_the_Mountain_Championship_2008_2009.webp' },
+    { from: '2009-10-29', name: 'Global / TV / King of the Mountain', file: 'TNA_King_of_the_Mountain_Championship.webp' },
+  ],
 };
 /* Титули без історії чемпіонств на сайті: дизайни лише показуємо (сторінка титулу), від нового до старого. */
 const BELT_LOOKS = {
