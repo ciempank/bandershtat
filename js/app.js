@@ -2302,36 +2302,51 @@ const BRAND_STYLE = {
   'NXT':        { c: ['#d9b52b', '#2b2405'], tex: 'repeating-linear-gradient(45deg, rgba(0,0,0,.32) 0 9px, transparent 9px 18px), radial-gradient(circle at 70% 10%, rgba(255,255,255,.25), transparent 55%)' },
   'AEW':        { c: ['#3a3a3a', '#050505'], tex: 'repeating-linear-gradient(135deg, rgba(212,175,55,.38) 0 1px, transparent 1px 13px), radial-gradient(circle at 50% 0%, rgba(212,175,55,.3), transparent 60%)' },
   'Легенда':    { c: ['#f0b545', '#6e3f07'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,244,205,.6) 38%, rgba(255,244,205,.08) 47%, transparent 60%, rgba(255,232,170,.28) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(90,45,0,.1) 0 1px, transparent 1px 5px)' },   // метал; «Легенда» і «Зірка» — суцільні, без поділу фону
-  'Суперзірка': { c: ['#9fdcf7', '#164a66'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,255,255,.72) 38%, rgba(255,255,255,.1) 47%, transparent 60%, rgba(214,244,255,.4) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(0,40,64,.12) 0 1px, transparent 1px 5px)' },   // платина з холодним блакитним
-  'Зірка':      { c: ['#c3cbd6', '#4a525e'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,255,255,.62) 38%, rgba(255,255,255,.08) 47%, transparent 60%, rgba(255,255,255,.3) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(20,28,40,.12) 0 1px, transparent 1px 5px)' },
+  'Суперзірка': { c: ['#e0163f', '#3a0612'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,190,205,.5) 38%, rgba(255,190,205,.08) 47%, transparent 60%, rgba(255,150,175,.28) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(50,0,12,.14) 0 1px, transparent 1px 5px)' },   // червоний — під фон власника (02.01.2027), до того платина з блакитним
+  'Зірка':      { c: ['#35c3da', '#07404c'], tex: 'linear-gradient(112deg, transparent 22%, rgba(255,255,255,.62) 38%, rgba(255,255,255,.08) 47%, transparent 60%, rgba(255,255,255,.3) 78%, transparent 92%), repeating-linear-gradient(112deg, rgba(20,28,40,.12) 0 1px, transparent 1px 5px)' },
   'Зала слави': { c: ['#8a3be2', '#2c0f5a'], tex: 'radial-gradient(rgba(255,255,255,.22) 1px, transparent 1.6px) 0 0 / 12px 12px, radial-gradient(circle at 50% 0%, rgba(255,255,255,.3), transparent 60%)' },
 };
 const BRAND_COLORS = Object.fromEntries(Object.entries(BRAND_STYLE).map(([k, v]) => [k, v.c]));
 const OTHER_COLORS = ['#6b7080', '#262932'];
 const OTHER_TEX = 'repeating-linear-gradient(0deg, rgba(255,255,255,.045) 0 1px, transparent 1px 9px), radial-gradient(circle at 50% 0%, rgba(255,255,255,.18), transparent 60%)';
 const SHADE = 'linear-gradient(to top, rgba(0,0,0,.35), transparent 45%)';
-/* Ступінь: «Легенда» — золотий профіль, «Суперзірка» — платиновий (28.12.2026), «Зірка» — сріблястий; клас для сторінок */
+/* Ступінь: «Легенда» — золотий профіль, «Суперзірка» — червоний, «Зірка» — блакитний (02.01.2027, під фони власника); клас для сторінок */
 const TIER_OF = { 'Легенда': 'legend', 'Суперзірка': 'super', 'Зірка': 'star' }, tierTag = b => Object.keys(TIER_OF).find(t => b.includes(t));
 const tierName = p => { const b = ((WRESTLERS[WKEY[p.low]] || {}).brand || '').split(', '); return TIER_OF[tierTag(b)] || ''; };
 const tierCls = p => tierName(p) ? ' rk-' + tierName(p) : '';
-function brandBg(p) {
+/* Який статус дає фон (рішення власника, 02.01.2027). Список (картки, аватарки): чинний бренд (Raw, SmackDown, NXT, AEW) — завжди його фон, ступінь видно лише рамкою й кольором імені.
+   Відкритий профіль (page): Легенда → Зала слави (вищим за неї може бути лише фон легенди) → Суперзірка, Зірка → бренд */
+const ROSTERS = ['Raw', 'SmackDown', 'NXT', 'AEW'], HOF_TAG = 'Зала слави';
+function lookTag(bs, page) {
+  const own = bs.filter(b => b && !isState(b) && b !== 'Помер' && b !== 'Вільний агент');
+  return !page && ROSTERS.find(b => own.includes(b)) || ['Легенда', HOF_TAG].find(b => own.includes(b)) || tierTag(own) || own[0] || '';
+}
+/* Сторінка рестлера із Зали слави, хто не легенда, — у кольорах Зали слави: без рамки й імені кольору ступеня (позначка лишається) */
+const pageCls = p => lookTag(((WRESTLERS[WKEY[p.low]] || {}).brand || '').split(', '), true) === HOF_TAG ? '' : tierCls(p);
+function brandBg(p, page) {
   const w = WRESTLERS[WKEY[p.low]];
-  const bs = ((w && w.brand) || '').split(', '), st = [tierTag(bs)].filter(Boolean).concat(bs).slice(0, tierName(p) ? 1 : 9).map(b => BRAND_STYLE[b]).filter(Boolean);
+  const bs = ((w && w.brand) || '').split(', '), tag = lookTag(bs, page), two = ROSTERS.filter(b => bs.includes(b)), st = (!page && two.length > 1 ? two : [tag]).map(b => BRAND_STYLE[b]).filter(Boolean);
   if (!st.length) return `${SHADE}, ${OTHER_TEX}, linear-gradient(160deg,${OTHER_COLORS[0]},${OTHER_COLORS[1]})`;
   if (st.length === 1) return `${SHADE}, ${st[0].tex}, linear-gradient(160deg,${st[0].c[0]},${st[0].c[1]})`;
   const [a, b] = st;   // два бренди — діагональний спліт кольорів, спільна легка текстура
   return `${SHADE}, repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 2px, transparent 2px 14px), linear-gradient(135deg,${a.c[0]} 0%,${a.c[1]} 50%,${b.c[1]} 50%,${b.c[0]} 100%)`;
 }
-/* Картинки-фони під фото (від власника, 29.12.2026): posters/brands/bg-*.webp, 720×960. Ступінь важливіший за бренд, бренд — за «Залу слави»; без бренду й ступеня — retro.
-   AEW, інші компанії, команди та ініціали (без фото) — намальований фон brandBg. Кут 175° — щоб не чіплялись правила [style*="(160deg…"] у css */
-const BG_IMG = { 'Легенда': 'legend', 'Суперзірка': 'star', 'Зірка': 'star', 'Raw': 'raw', 'SmackDown': 'smackdown', 'NXT': 'nxt', 'Зала слави': 'hof' };
-function photoBg(p) {
-  const w = WRESTLERS[WKEY[p.low]]; if (!w) return brandBg(p);
-  const bs = (w.brand || '').split(', ').filter(b => b && !isState(b) && b !== 'Помер' && b !== 'Вільний агент'), main = bs.filter(b => b !== 'Зала слави');
-  const b = tierTag(bs) || main[0] || bs[0], img = b ? BG_IMG[b] : 'retro'; if (!img) return brandBg(p);
+/* Картинки-фони під фото (від власника, 29.12.2026): posters/brands/bg-*.webp, 720×960; super, star, retro, green (02.01.2027) — 1440×1920, для карток і списків — копії 720×960 у posters/brands/s. Котрий — lookTag вище; без бренду й ступеня — retro або green (oldSchool нижче).
+   AEW, інші компанії та ініціали (без фото) — намальований фон brandBg. Кут 175° — щоб не чіплялись правила [style*="(160deg…"] у css */
+const BG_IMG = { 'Легенда': 'legend', 'Суперзірка': 'super', 'Зірка': 'star', 'Raw': 'raw', 'SmackDown': 'smackdown', 'NXT': 'nxt', 'Зала слави': 'hof' };
+/* Без категорії (ні бренду, ні ступеня, ні «Зали слави»; рішення власника, 02.01.2027): хто виступав до 1995 року — retro, решта — green.
+   Саме видно за дебютом у WWE до 1995 або народженням до 1960; решта — за роком дебюту (Вікіпедія), списком */
+const OLD_SCHOOL = new Set(`8Ball BerthaFaye JimCornette JesusCastillo PirataMorgan Skull Sniper TracySmothers VelvetMcIntyre AhmedJohnson JerryLynn SteveBlackman BrianKnobbs JerrySags RockinRobin ElPantera HenryOGodwinn LeilaniKai Samu 2ColdScorpio MikeAwesome TheSinisterMinister BillDeMott Chainz KensukeSasaki MensTeioh MiguelPerez TomBrandi ChrisBenoit GaryWolfe JTSmith Mo Funaki Mideon SimonDiamond JimmyCicero Kurrgan PimpinelaEscarlata Thrasher Mosh Headbangers AxlRotten Psicosis TigerAliSingh BallsMahoney BrianChristopher ChrisCandido Nunzio SimonDean BlueMeanie JoseEstrada JustinCredible MasatoTanaka MikeyWhipwreck SteveCorino SuperCrazy TakaMichinoku JuventudGuerrera MaxMini MascaritaSagrada BigGuido EssaRios ChrisKanyon AbismoNegro Atlantis AjaKong Luther`.toLowerCase().split(' ')), NOT_OLD = new Set(['lindamcmahon', 'stevemcmichael', 'yamaguchisan']);
+const oldSchool = (p, w) => !NOT_OLD.has(p.low) && (OLD_SCHOOL.has(p.low) || !!w && (!!w.debut && w.debut < '1995' || !!w.born && w.born < '1960'));
+function photoBg(p, page) {
+  const w = WRESTLERS[WKEY[p.low]] || TEAM_INFO[p.low] || {};
+  const bs = (w.brand || '').split(', ').filter(b => b && !isState(b) && b !== 'Помер' && b !== 'Вільний агент');
+  const b = lookTag(bs, page), img = b ? BG_IMG[b] : oldSchool(p, w) ? 'retro' : 'green'; if (!img) return brandBg(p, page);
   const c = b ? BRAND_STYLE[b].c : OTHER_COLORS;
   return `${SHADE}, url(posters/brands/bg-${img}.webp) var(--bp, 50% 0 / cover) no-repeat, linear-gradient(175deg,${c[0]},${c[1]})`;
 }
+/* Без категорії, але з фото: 'retro' чи 'green' — за ним leak.js фарбує і сторінку профілю */
+const plainLook = p => ((WRESTLERS[WKEY[p.low]] || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low]) && (/bg-(retro|green)\./.exec(photoBg(p)) || [])[1] || '';
 /* Українські слова для титулів (пошук, фільтри, сторінка титулу) — тут, бо потрібні вже під час відкриття за прямим посиланням */
 const SG_TITLE_UA = [[/championship/i, 'чемпіонство титул пояс'], [/\bUFC\b/, 'юфс юфсі'], [/intercontinental/i, 'інтерконтинентальний'], [/united states/i, 'сша юес сполучених штатів америки'], [/tag team/i, 'командний командні'],
   [/women/i, 'жіночий женский'], [/divas/i, 'діва дівас дів'], [/royal rumble/i, 'королівська битва'], [/money in the bank/i, 'гроші банк кейс'], [/elimination chamber/i, 'камера знищення клітка ліквідація'], [/king of the ring/i, 'король рингу'], [/triple crown/i, 'потрійна корона'], [/grand slam/i, 'гранд слем великий шолом'], [/world/i, 'світу світовий мировой'], [/heavyweight/i, 'важка вага'], [/north american/i, 'північноамериканський'], [/universal/i, 'універсальний'], [/european/i, 'європейський'], [/hardcore/i, 'хардкорний'], [/international/i, 'міжнародний'], [/million dollar/i, 'мільйон доларів'], [/\bNXT\b/, 'нхт нікст некст'], [/\bAEW\b/, 'аев'], [/cruiserweight/i, 'крузервейт'], [/speed/i, 'спід швидкість']];
@@ -2429,17 +2444,29 @@ async function stageBack(s, v) {
   const g = x.createLinearGradient(0, H, 0, H * .55); g.addColorStop(0, 'rgba(0,0,0,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);   // SHADE
   return c;
 }
+/* Внутрішня тінь на рестлері (зелений фон) — те саме, що svg-фільтр #gIn. Тіло за краєм екрана теж рахується (поле M), тож біля країв тіні нема */
+function greenIn(cut, body, W, H, k) {
+  const M = 64, q = k / 2, w = W + 2 * M, h = H + 2 * M, [a, x] = canvasOf(w * q, h * q), c = cut.getContext('2d'); x.scale(q, q); x.translate(M, M); body(x, M);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = 'source-atop';
+  for (const [blur, y, color, power] of GREEN_IN) {
+    const [b, z] = canvasOf(a.width, a.height), far = a.width * 2; z.fillStyle = color; z.fillRect(0, 0, b.width, b.height); z.globalCompositeOperation = 'destination-out';
+    z.shadowColor = '#000'; z.shadowBlur = blur * q * 2; z.shadowOffsetX = far; z.shadowOffsetY = y * q; z.drawImage(a, -far, 0);
+    c.globalAlpha = power; c.drawImage(b, -M * k, -M * k, w * k, h * k);
+  }
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+}
 /* Готовий кадр: back — фон зі світінням, cut — рестлер. Рахується, поки на екрані нічого не рухається */
 async function stageFrame(s, src) {
   const im = await stageImg(src), v = stageSpot(s.host, photoHTML(s.box, src), im), { W, H, k } = s, [cut, x] = canvasOf(W * k, H * k);
-  const nw = im.naturalWidth, nh = im.naturalHeight, z = Math.max(v.w / nw, v.h / nh), sw = v.w / z, sh = v.h / z, put = () => x.drawImage(im, (nw - sw) / 2, 0, sw, sh, v.x, v.y, v.w, v.h);   // object-fit: cover, top center
-  x.scale(k, k); put();
-  if (v.fit && v.y + v.h < H) { x.translate(0, 2 * (v.y + v.h) - 1); x.scale(1, -1); x.beginPath(); x.rect(0, v.y, W, v.h - 1); x.clip(); put(); }   // як -webkit-box-reflect: тіло продовжується до низу кадру
+  const nw = im.naturalWidth, nh = im.naturalHeight, z = Math.max(v.w / nw, v.h / nh), sw = v.w / z, sh = v.h / z, put = x => x.drawImage(im, (nw - sw) / 2, 0, sw, sh, v.x, v.y, v.w, v.h);   // object-fit: cover, top center
+  const body = (x, m = 0) => { put(x); if (v.fit && v.y + v.h < H) { x.translate(0, 2 * (v.y + v.h) - 1); x.scale(1, -1); x.beginPath(); x.rect(-m, v.y, W + 2 * m, v.h - 1); x.clip(); put(x); } };
+  x.scale(k, k); body(x);   // як -webkit-box-reflect: тіло продовжується до низу кадру
   const bg = s.bg = s.bg || await stageBack(s, v); if (!v.glow) return { src, cut, back: bg };
-  await frames(1); const q = k / 4, [lit, l] = canvasOf(W * q, H * q), far = lit.width * 2;   // саме лише розмиття, тому вчетверо менша картинка: швидко, а на око те саме
-  if (v.glow !== 'retro') l.fillRect(0, 0, lit.width, lit.height);
-  l.shadowBlur = v.gw * q * 2; l.shadowOffsetX = far; l.shadowColor = v.glow === 'retro' ? '#ff66dd' : v.gc; l.drawImage(cut, -far, 0, lit.width, lit.height); l.shadowColor = 'transparent';   // drop-shadow міряє розмиття в сигмах, canvas — удвічі більшим числом
-  if (v.glow !== 'retro') { const f = l.createLinearGradient(0, lit.height, 0, lit.height * .7); f.addColorStop(0, '#000'); f.addColorStop(.45, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); l.fillStyle = f; l.fillRect(0, 0, lit.width, lit.height); }
+  await frames(1); if (v.glow === 'green') { greenIn(cut, body, W, H, k); return { src, cut, back: bg }; }
+  const q = k / 4, [lit, l] = canvasOf(W * q, H * q), far = lit.width * 2;   // саме лише розмиття, тому вчетверо менша картинка: швидко, а на око те саме
+  if (!SOFT[v.glow]) l.fillRect(0, 0, lit.width, lit.height);
+  l.shadowBlur = v.gw * q * 2; l.shadowOffsetX = far; l.shadowColor = v.gc; l.drawImage(cut, -far, 0, lit.width, lit.height); l.shadowColor = 'transparent';   // drop-shadow міряє розмиття в сигмах, canvas — удвічі більшим числом
+  if (!SOFT[v.glow]) { const f = l.createLinearGradient(0, lit.height, 0, lit.height * .7); f.addColorStop(0, '#000'); f.addColorStop(.45, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)'); l.fillStyle = f; l.fillRect(0, 0, lit.width, lit.height); }
   const [back, y] = canvasOf(W * k, H * k); y.drawImage(bg, 0, 0); y.globalCompositeOperation = { hof: 'color-dodge', legend: 'lighter' }[v.glow] || 'source-over'; y.drawImage(lit, 0, 0, back.width, back.height);
   return { src, cut, back };
 }
@@ -2570,17 +2597,22 @@ function fitVars(src, card) {
   if (card) return box;
   return `${box};--dy:${(low * .45 - up * .75).toFixed(3)};--mt:${t < 1.2 ? 0 : 999}px;--cx:${c / 100};--ey:${e / 100};--hd:${((e - t) / 100).toFixed(3)};--fz:${zoom.toFixed(3)};--mn:${R ? 0 : -9};--mx:${L ? 0 : 9}`;
 }
-function avatarHTML(p, name, src, big) {
+/* retro: світіння — звичайна тінь кольору --gc; hof, legend — розпалюють фон.
+   green: позаду нічого, лише на самому рестлері — темна внутрішня тінь по контуру, щоб він не здавався наклеєним; світіння на ньому власник пробував і прибрав (02.01.2027). GREEN_IN: [розмиття, зсув униз, колір, сила до 1];
+   картинка (ПК і перша мить на телефоні) — svg-фільтр #gIn, сцена на телефоні — greenIn на полотні: ті самі числа */
+const SOFT = { retro: 1, green: 1 }, GREEN_IN = [[30, 8, '#030d08', 1], [10, 3, '#030d08', .85]];
+document.body.insertAdjacentHTML('beforeend', `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gIn" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="o"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>${GREEN_IN.map(([b, y, c, a], i) => `<feGaussianBlur in="o" stdDeviation="${b}"/><feOffset dy="${y}"/><feComponentTransfer result="b${i}"><feFuncA type="linear" slope="${a}"/></feComponentTransfer><feFlood flood-color="${c}"/><feComposite in2="b${i}" operator="in"/><feComposite in2="SourceAlpha" operator="in"/><feBlend in2="${i ? 'r' + (i - 1) : 'SourceGraphic'}" result="r${i}"/>`).join('')}</filter></svg>`);
+function avatarHTML(p, name, src, big, page = big === true) {
   const w = WRESTLERS[WKEY[p.low]];
-  const bg = brandBg(p);
+  const bg = brandBg(p, page);
   const ini = `<div class="initials" style="background:${bg}">${esc(initials(name))}</div>`;
   const full = src || (w || TEAM_INFO[p.low] || {}).photo || EXTRA_LOW[p.low], photo = full && big !== true ? thumb(full) : full;
   const z = photo && topZoom(photo);
   if (!photo) return ini;
-  const bg2 = photoBg(p), card = big === 'card', own = /^posters\/wrestlers\//.test(photo) ? ' own' : '', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
+  const bg2 = page ? photoBg(p, true) : photoBg(p).replace(/brands\/(bg-(?:super|star|retro)\.)/, 'brands/s/$1'), card = big === 'card', own = /^posters\/wrestlers\//.test(photo) ? ' own' : '', fv = big ? fitVars(photo, card) : '', glow = fv && (/bg-(retro|green|hof|legend)\./.exec(bg2) || [])[1] || '', st = fv || (z ? `--z:${z}` : ''), lit = glow && !card;   // у списку карток світіння нема: сотні розмиттів гальмували б телефон
   const im = `<img src="${esc(photo)}" alt="${esc(name)}" ${fv && !card ? '' : 'loading="lazy"'} referrerpolicy="no-referrer" onerror="const b=this.closest('.photo-bg');b.outerHTML=b.dataset.fb"${st ? ` style="${st}"` : ''}${fv ? ` class="fit${own}"` : ''}>`;
-  // світіння за рестлером (css .wp-glow): ретро — рожеве; Зала слави — блакитне («жорстке змішення» в макеті), легенди — жовте («лінійне світло»): вони розпалюють сам фон, тому окремим шаром під фото. Фільтр рахується один раз, а не щокадру
-  return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${lit && glow !== 'retro' ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit${own}" style="${st}"></span>${im}` : lit ? `<span class="wp-glow">${im}</span>` : im}</div>`;
+  // світіння за рестлером (css .wp-glow): ретро — салатове (#9affa1), зелений фон — без світіння; Зала слави — блакитне («жорстке змішення» в макеті), легенди — жовте («лінійне світло»): вони розпалюють сам фон, тому окремим шаром під фото. Фільтр рахується один раз, а не щокадру
+  return `<div class="photo-bg${glow ? ' g-' + glow : ''}" data-fb="${esc(ini)}" style="background:${bg2}">${lit && !SOFT[glow] ? `<span class="wp-glow" aria-hidden="true"><img src="${esc(photo)}" alt="" referrerpolicy="no-referrer" class="fit${own}" style="${st}"></span>${im}` : lit ? `<span class="wp-glow">${im}</span>` : im}</div>`;
 }
 function countApps(p) {
   const A = appsOf(p), eps = new Set(A.map(a => a.v));
@@ -3217,9 +3249,9 @@ function openPath(p, f, nw) {
           <span class="pt-gt"><small>${done || st ? 'Далі за порядком' : 'Почни з цього'} · ${L.indexOf(nx) + 1} із ${L.length}</small><b>${esc(nx.title)}</b><small>${vDate(nx)}</small></span>
           <span class="pt-gb"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>${done || st ? 'Продовжити' : 'Почати'}</span></a>`;
   // шапка — та сама, що в профілі (.wp): фото з ім'ям поверх, лого бренду на фоні; на телефоні прогрес і «Продовжити» теж поверх фото
-  detail.innerHTML = `<div class="panel wpanel pt${tierCls(p)}${detail.classList.contains('open') && detail.querySelector('.pt') ? ' still' : ''}">
+  detail.innerHTML = `<div class="panel wpanel pt${pageCls(p)}${detail.classList.contains('open') && detail.querySelector('.pt') ? ' still' : ''}">
       <div class="wp">
-        <a class="wp-photo" href="#w-${esc(p.raw)}" tabindex="-1" aria-hidden="true">${avatarHTML(p, name)}</a>
+        <a class="wp-photo" href="#w-${esc(p.raw)}" tabindex="-1" aria-hidden="true">${avatarHTML(p, name, '', false, true)}</a>
         <div class="wp-over"><h1 class="w-name${name.trim().split(/\s+/).length > 2 ? ' long' : ''}" style="--n:${Math.max(...name.split(/\s+/).map(x => x.length))}">${esc(name)}</h1><span class="pt-sub">${L.length} ${pEp(L.length)}${ys.length ? ` · ${ys[0] === ys[1] ? ys[0] : ys.join('–')}` : ''}</span><a class="pt-prof" href="#w-${esc(p.raw)}">Відкрити профіль ›</a></div>
         ${brandParts(p).html}
         <div class="wp-mid">
@@ -3857,7 +3889,7 @@ function openWrestler(p) {
   const mNums = w ? [['Зріст', w.height && `${w.height} см`], ['Вага', w.weight && `${w.weight} кг`]].filter(x => x[1]).map(([l, v]) => `<div><small>${l}</small><b>${v}</b></div>`).join('') : '';
   const mRow = `<div class="wp-row${hasT ? ' has-t' : ''}">${mNums ? `<div class="wr-n">${mNums}</div>` : ''}${who.replace('class="wp-age', 'class="wr-a')}${plc ? `<div class="wr-p">${plc}</div>` : ''}</div>`;
   detail.innerHTML = `
-    <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}${tierCls(p)}">
+    <div class="panel wpanel${saved.noTitles ? ' no-t' : ''}${pageCls(p)}">
       <div class="wp${rel ? relN <= 2 ? ' has-rel' : ' many-rel' : ''}">
         <div class="wp-photo" data-low="${esc(p.low)}">${avatarHTML(p, name, w ? profilePhoto(WKEY[p.low]) : '', true)}</div>
         ${photoYearsHTML(WKEY[p.low])}

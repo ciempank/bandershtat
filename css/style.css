@@ -1552,8 +1552,10 @@ html[data-look="leak"][data-light="Спецвипуски"] { --b1: #80260a; --b
 html[data-look="leak"][data-light="Lucha Underground"] { --b1: #7d0e30; --b2: #b41548; --b3: #cd1e57; --hot: #ff8a7a; --accent: #cd1e57; --acd: #b41548; --ac2: #7d0e30; --ar: 205,30,87; --al: #ff93b4; --logo: hue-rotate(-22deg) saturate(1.1); }
 html[data-look="leak"][data-light="hof"] { --b1: #3f1490; --b2: #672ac8; --b3: #7c3ce2; --hot: #e48cff; --accent: #7c3ce2; --acd: #672ac8; --ac2: #3f1490; --ar: 124,60,226; --al: #c4a2ff; --logo: hue-rotate(276deg) saturate(1.4) brightness(1.3); }
 html[data-look="leak"][data-light="legend"] { --b1: #6a3c04; --b2: #8d560a; --b3: #a3670f; --hot: #fff0b8; --accent: #a3670f; --acd: #8d560a; --ac2: #6a3c04; --ar: 163,103,15; --al: #ffd98a; --logo: hue-rotate(50deg) saturate(1.5) brightness(1.7); }
-html[data-look="leak"][data-light="super"] { --b1: #0d4259; --b2: #155f7f; --b3: #1b7296; --hot: #dcf7ff; --accent: #1b7296; --acd: #155f7f; --ac2: #0d4259; --ar: 27,114,150; --al: #a3e4fb; --logo: hue-rotate(192deg) saturate(.8) brightness(1.5); }
-html[data-look="leak"][data-light="star"] { --b1: #3a4454; --b2: #536075; --b3: #63728a; --hot: #f2f7ff; --accent: #63728a; --acd: #536075; --ac2: #3a4454; --ar: 99,114,138; --al: #cbd6e8; --logo: saturate(0) brightness(1.3); }
+html[data-look="leak"][data-light="super"] { --b1: #6d0a22; --b2: #a80f35; --b3: #c41440; --hot: #ffb3c4; --accent: #c41440; --acd: #a80f35; --ac2: #6d0a22; --ar: 196,20,64; --al: #ff9db3; --logo: hue-rotate(-14deg) saturate(1.2) brightness(1.1); }
+html[data-look="leak"][data-light="retro"] { --b1: #0c2480; --b2: #1a3fc0; --b3: #2450dc; --hot: #9affa1; --accent: #2450dc; --acd: #1a3fc0; --ac2: #0c2480; --ar: 36,80,220; --al: #9fc4ff; --logo: hue-rotate(222deg) saturate(1.5) brightness(1.3); }
+html[data-look="leak"][data-light="green"] { --b1: #10362a; --b2: #1a5542; --b3: #226a52; --hot: #b4f2d2; --accent: #226a52; --acd: #1a5542; --ac2: #10362a; --ar: 34,106,82; --al: #9fe0c2; --logo: hue-rotate(150deg) saturate(.7) brightness(1.1); }
+html[data-look="leak"][data-light="star"] { --b1: #07424e; --b2: #0c6172; --b3: #107488; --hot: #c9f6ff; --accent: #107488; --acd: #0c6172; --ac2: #07424e; --ar: 16,116,136; --al: #8fe6f5; --logo: hue-rotate(184deg) saturate(1) brightness(1.4); }
 [data-look="leak"] :is(.tb-logo img, footer img) { filter: var(--logo) drop-shadow(0 4px 14px rgba(0,0,0,.6)); transition: filter .9s ease, height .3s ease; } html[data-look="leak"]:not([data-light]) .tb-logo img, html[data-look="leak"]:is([data-light="home"], [data-light="Raw"], [data-light="roster"], [data-light="ratings"]) :is(.tb-logo img, footer img) { filter: hue-rotate(0deg) drop-shadow(0 4px 14px rgba(0,0,0,.6)); }
 html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #cf1f1f !important; }
 
@@ -1566,8 +1568,8 @@ html[data-look="leak"] :is(.badge-new, .item .new:not(.draftb)) { background: #c
 /* зерно поверх світла: ховає сходинки на плавних переходах */
 [data-look="leak"] .lk-fx::after { content: ''; position: absolute; inset: 0; background: url(../posters/site/leak/grain.webp); } @media (min-resolution: 2dppx) { [data-look="leak"] .lk-fx::after { background-size: 96px; } }
 
-/* фото рестлерів: чорне трохи підняте, світле лишається як було */
-[data-look="leak"] .photo-bg:not(.pt *) { position: relative; } [data-look="leak"] .photo-bg:not(.pt *)::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: rgba(255,232,222,.095); }
+/* фото рестлерів: без плівки поверх (прибрано на прохання власника, 02.01.2027) */
+[data-look="leak"] .photo-bg:not(.pt *) { position: relative; }
 [data-look="leak"] .photo-bg[style*="(160deg,#3a3a3a"] { background-image: linear-gradient(to top, rgba(0,0,0,.2), transparent 45%), repeating-linear-gradient(135deg, rgba(212,175,55,.3) 0 1px, transparent 1px 13px), radial-gradient(circle at 50% 0%, rgba(212,175,55,.34), transparent 62%), linear-gradient(160deg, #57504a, #2a2320) !important; }
 [data-look="leak"] .photo-bg[style*="(160deg,#d9b52b"] { background-image: linear-gradient(to top, rgba(0,0,0,.2), transparent 45%), repeating-linear-gradient(45deg, rgba(0,0,0,.2) 0 9px, transparent 9px 18px), linear-gradient(160deg, #d9b52b, #57450f) !important; }
 
@@ -1709,13 +1711,13 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 .sugg .sg { display: flex; align-items: center; gap: 12px; margin: 0; padding: 9px 12px; } .sugg .sg > span:nth-child(2) { min-width: 0; } .sugg .sg .sg-k { flex: none; }
 .sugg .sg b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 
-/* Ступені (27.12.2026): «Легенда» — золотий профіль, «Суперзірка» — платиновий, «Зірка» — сріблястий. Усе нерухоме: телефону нічого перемальовувати */
-.rk-legend { --rk: 240,184,72; --rk1: #fff3c4; --rk2: #f2bd4a; --rk3: #b87512; } .rk-super { --rk: 120,208,246; --rk1: #ffffff; --rk2: #a6e2fb; --rk3: #4b9cc4; } .rk-star { --rk: 200,210,224; --rk1: #ffffff; --rk2: #cfd7e2; --rk3: #8a95a5; }
+/* Ступені (27.12.2026): «Легенда» — золотий профіль, «Суперзірка» — червоний, «Зірка» — блакитний (02.01.2027). Усе нерухоме: телефону нічого перемальовувати */
+.rk-legend { --rk: 240,184,72; --rk1: #fff3c4; --rk2: #f2bd4a; --rk3: #b87512; } .rk-super { --rk: 255,52,98; --rk1: #ffffff; --rk2: #ffa9bc; --rk3: #f03a66; } .rk-star { --rk: 74,206,228; --rk1: #ffffff; --rk2: #a4ecf8; --rk3: #3fb0c6; }
 .wpanel:is(.rk-legend, .rk-super, .rk-star) .w-name { background: linear-gradient(176deg, var(--rk1) 18%, var(--rk2) 52%, var(--rk3) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 1px 3px rgba(0,0,0,.85)); padding-bottom: .14em; margin-bottom: -.14em; }
 .wpanel:is(.rk-legend, .rk-super, .rk-star):not(.pt) .wp-photo { box-shadow: 0 0 0 2px rgba(var(--rk),.95), 0 0 34px rgba(var(--rk),.28), 0 10px 28px rgba(0,0,0,.4); }
 .wp-tags .tag.t-state { background: rgba(12,14,18,.74); color: #dde1e8; border: none; font-weight: 600; box-shadow: none; text-shadow: none; }
-.tag:is(.t-legend, .t-super, .t-star) { border: none; font-weight: 800; color: #221500; background: linear-gradient(112deg, #c98a1e, #ffeaa6 45%, #e0a332 70%, #b87512); text-shadow: none; } .tag.t-super { color: #062231; background: linear-gradient(112deg, #58afd8, #f2fcff 45%, #97dcf8 70%, #4a9fc8); } .tag.t-star { color: #14181f; background: linear-gradient(112deg, #929dad, #fff 45%, #c3ccd8 70%, #8a95a5); }
-.wcard:is(.rk-legend, .rk-super, .rk-star) .avatar { box-shadow: 0 0 0 1.5px rgba(var(--rk),.85); } .wcard.rk-legend .title { color: #f6d07a; } .wcard.rk-super .title { color: #a9e2fa; } .wcard.rk-star .title { color: #dfe5ee; }
+.tag:is(.t-legend, .t-super, .t-star) { border: none; font-weight: 800; color: #221500; background: linear-gradient(112deg, #c98a1e, #ffeaa6 45%, #e0a332 70%, #b87512); text-shadow: none; } .tag.t-super { color: #fff; background: linear-gradient(112deg, #a80f35, #ee2b5b 45%, #c91643 70%, #8f0c2c); } .tag.t-star { color: #04222a; background: linear-gradient(112deg, #2fa9c0, #d9fbff 45%, #74dcee 70%, #2696ac); }
+.wcard:is(.rk-legend, .rk-super, .rk-star) .avatar { box-shadow: 0 0 16px rgba(var(--rk),.5); } .wcard.rk-legend .title { color: #f6d07a; } .wcard.rk-super .title { color: #ff9db3; } .wcard.rk-star .title { color: #9fe9f6; }
 @media (max-width: 600px) { .wpanel:is(.rk-legend, .rk-super, .rk-star):not(.pt) .wp-photo { box-shadow: inset 0 0 0 2px rgba(var(--rk),.95); } .wpanel:is(.rk-legend, .rk-super, .rk-star):not(.pt) { box-shadow: inset 0 2px 0 rgba(var(--rk),.95); } }
 /* «Супер жорсткий тіпочок» — помітніший за звичайні корони */
 .ach.hard { padding: 10px 14px; border: 1px solid rgba(255,120,40,.6); border-radius: 14px; background: radial-gradient(circle at 30% 0%, rgba(255,130,30,.26), rgba(120,14,6,.22) 70%); } .ach.hard img { height: 104px; max-width: 200px; } .ach-n small { max-width: 92px; }
@@ -1831,12 +1833,12 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
 /* Рестлер і фон по центру — і в профілі на ПК, і на картках «Рестлери» (30.12.2026): --s, --l, --t рахує fitVars у відсотках кадру 3:4 */
 .wcard .photo-bg { position: relative; overflow: hidden; }
 .wcard .photo-bg img.fit, .wp-photo .photo-bg img.fit { position: absolute; width: var(--s); height: var(--s); max-width: none; left: var(--l); top: var(--t); object-fit: cover; object-position: top center; }
-.g-retro { --bp: 93% 19% / auto 126%; --gw: 44px; } .g-legend { --bp: 37% 100% / auto 120%; --gc: #dcc23c; --gw: 32px; } .g-hof { --gc: #96ffff; --gw: 32px; }
-.wp-glow { position: absolute; inset: 0; } .g-retro .wp-glow { filter: drop-shadow(0 0 var(--gw) #ff66dd); } :is(.g-hof, .g-legend):has(.wp-glow) { isolation: isolate; }
+.g-retro { --bp: 93% 19% / auto 126%; --gc: #9affa1; --gw: 44px; } .g-legend { --bp: 37% 100% / auto 120%; --gc: #dcc23c; --gw: 32px; } .g-hof { --gc: #96ffff; --gw: 32px; }
+.wp-glow { position: absolute; inset: 0; } .g-retro .wp-glow { filter: drop-shadow(0 0 var(--gw) var(--gc)); } .g-green .wp-glow { filter: url(#gIn); } :is(.g-hof, .g-legend):has(.wp-glow) { isolation: isolate; }
 :is(.g-hof, .g-legend) .wp-glow { overflow: hidden; background: #000; } .g-hof .wp-glow { mix-blend-mode: color-dodge; } .g-legend .wp-glow { mix-blend-mode: screen; mix-blend-mode: plus-lighter; }
 .wpanel:not(.pt) :is(.g-hof, .g-legend) .wp-glow img.fit { -webkit-mask-image: none; mask-image: none; filter: brightness(0) drop-shadow(0 0 var(--gw) var(--gc)); }
 :is(.g-hof, .g-legend) .wp-glow::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, #000 45%, transparent); }
-.wp-photo :is(.g-retro, .g-hof, .g-legend) img { animation: none !important; }
+.wp-photo :is(.g-retro, .g-green, .g-hof, .g-legend) img { animation: none !important; }
 @media (max-width: 600px) { .wp-photo .g-retro { --gw: 60px; } .wp-photo :is(.g-hof, .g-legend) { --gw: 42px; } }
 @media (max-width: 600px) {
   .wpanel:not(.pt) { --wh: calc(100vh - var(--nbh)); --wh: calc(100svh - var(--nbh)); --ph: clamp(136vw, var(--wh) * .87, 168vw); }
@@ -1848,7 +1850,7 @@ a, img { -webkit-touch-callout: none; } a.nl { cursor: pointer; }   /* nl — hr
   [data-look="leak"] .wpanel:not(.pt) .wp-photo { -webkit-mask-image: linear-gradient(to top, transparent, #000 34px); mask-image: linear-gradient(to top, transparent, #000 34px); }
   .wpanel:not(.pt) .wp-photo::after, [data-look="leak"] .wpanel:not(.pt) .wp:not(.pt .wp) .wp-photo::after { background: linear-gradient(to top, rgba(var(--sc),1.00) 0%, rgba(var(--sc),0.99) 4%, rgba(var(--sc),0.96) 6%, rgba(var(--sc),0.92) 8%, rgba(var(--sc),0.85) 10%, rgba(var(--sc),0.76) 12%, rgba(var(--sc),0.64) 14%, rgba(var(--sc),0.51) 16%, rgba(var(--sc),0.38) 18%, rgba(var(--sc),0.25) 20%, rgba(var(--sc),0.15) 22%, rgba(var(--sc),0.08) 24%, rgba(var(--sc),0.04) 26%, rgba(var(--sc),0.01) 28%, rgba(var(--sc),0.00) 31%); }   /* тінь: відстань, розмір і прозорість — точно за макетом власника (30.12.2026), більше не затемнювати; колір — темний відтінок фону профілю (--sc нижче) */
   .wpanel:not(.pt) .wp-photo { --sc: 19,21,27; }
-  .wpanel:not(.pt) .wp-photo:has([style*="#3a3a3a"]) { --sc: 20,16,8; } .wpanel:not(.pt) .wp-photo:has([style*="#e23b3b"]) { --sc: 52,9,14; } .wpanel:not(.pt) .wp-photo:has([style*="#2f6be2"]) { --sc: 9,21,66; } .wpanel:not(.pt) .wp-photo:has([style*="#d9b52b"]) { --sc: 50,24,4; } .wpanel:not(.pt) .wp-photo:has([style*="#8a3be2"]) { --sc: 24,14,66; } .wpanel:not(.pt) .wp-photo:has([style*="#f0b545"]) { --sc: 42,27,5; } .wpanel:not(.pt) .wp-photo:has([style*="bg-star"]) { --sc: 4,34,52; } .wpanel:not(.pt) .wp-photo:has([style*="bg-retro"]) { --sc: 24,20,62; }
+  .wpanel:not(.pt) .wp-photo:has([style*="#3a3a3a"]) { --sc: 20,16,8; } .wpanel:not(.pt) .wp-photo:has([style*="#e23b3b"]) { --sc: 52,9,14; } .wpanel:not(.pt) .wp-photo:has([style*="#2f6be2"]) { --sc: 9,21,66; } .wpanel:not(.pt) .wp-photo:has([style*="#d9b52b"]) { --sc: 50,24,4; } .wpanel:not(.pt) .wp-photo:has([style*="#8a3be2"]) { --sc: 24,14,66; } .wpanel:not(.pt) .wp-photo:has([style*="#f0b545"]) { --sc: 42,27,5; } .wpanel:not(.pt) .wp-photo:has([style*="bg-star"]) { --sc: 3,26,32; } .wpanel:not(.pt) .wp-photo:has([style*="bg-super"]) { --sc: 32,4,12; } .wpanel:not(.pt) .wp-photo:has([style*="bg-retro"]) { --sc: 7,18,74; } .wpanel:not(.pt) .wp-photo:has([style*="bg-green"]) { --sc: 8,22,16; }
   .wpanel:is(.rk-legend, .rk-super, .rk-star):not(.pt) .wp-photo { box-shadow: none; }
   .wpanel:not(.pt) .wp-photo img.fit { --H: calc(var(--ph) * var(--fz)); --W: calc(var(--H) * .75); position: absolute; width: var(--W); height: var(--H); max-width: none; object-fit: cover; object-position: top center;
     left: min(var(--mx) * 100vw, max(100vw - var(--W) + var(--mn) * 100vw, 50vw - var(--W) * var(--cx)));
