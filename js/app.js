@@ -4128,12 +4128,28 @@ function wikiRows(html) {                    // таблиці сторінки 
   });
   return out;
 }
-// зняте наперед: до дня після ефіру зміну титулу з Вікіпедії не показуємо (титул|дата матчу → з якого дня можна)
-const AIRS = { "United States Women's Championship|2026-12-28": '2027-01-02' };
+/* Коли результат уже можна показувати — лише після показу в каналі (правило власника, 02.01.2027). Звідси ж час беруть скрипти (notes, tools/aired.py).
+   Щотижневі: шоу → [день етеру в США (0 — нд), час показу наступного дня за Києвом]; зняте наперед чекає на свій етер.
+   Великі шоу — одразу після закінчення: початок із розкладу (SHOWS) або 20:00 за Нью-Йорком, плюс SHOW_LIVE. */
+const SHOWN = {"Raw": [1, "21:30"], "SmackDown": [5, "13:30"], "Dynamite": [3, "23:30"]};
+const AIRS = { "United States Women's Championship|2026-12-28": ['2027-01-02', '13:30'] };   // винятки: титул|дата матчу → коли можна, за Києвом
+function shownAt(t, d, ev = '') {
+  const x = AIRS[t + '|' + d]; if (x) return zonedMs(...x, 'kyiv');
+  const org = Object.keys(CHAMP_ORGS).find(o => CHAMP_ORGS[o].includes(t)), wd = wdOf(d), aew = org === 'AEW';
+  const big = SHOWS.filter(s => (s.cat === 'AEW') === aew && tzParts(showStart(s), 'ny').date === d).map(showStart);
+  let k = Object.keys(SHOWN).find(k => new RegExp('^' + k + '\\b', 'i').test(ev)), air = k && SHOWN[k][0];
+  if (!k && /^NXT\b/.test(ev) && wd > 0 && wd < 6) air = 2; else if (!k && /^Collision\b/.test(ev)) air = 6;
+  else if (!k && !big.length && org !== 'NXT') { k = Object.keys(SHOWN).find(k => SHOWN[k][0] === wd && (k === 'Dynamite') === aew); air = k && wd; }   // шоу не назване або спецвипуск щотижневого
+  const day = air == null ? d : addDays(d, (air - wd + 7) % 7);
+  if (k) return zonedMs(addDays(day, 1), SHOWN[k][1], 'kyiv');
+  return (air == null && big.length ? Math.max(...big) : zonedMs(day, '20:00', 'ny')) + SHOW_LIVE;
+}
+let champsT = 0;                             // таймер до найближчого показу: сторінка оновиться сама
 function applyChamps(rows) {
-  let n = 0; const now = isoDay(today);
+  let n = 0, next = Infinity; const now = Date.now();
   for (const [t, d, who, ev] of rows) {
-    const h = TITLE_HISTORY[t], last = h && h[h.length - 1]; if (!last || last[1] === 1 || last[1] === 2 || !/^\d{4}-\d\d-\d\d$/.test(d) || d <= last[0] || d > now || now < AIRS[t + '|' + d]) continue;
+    const h = TITLE_HISTORY[t], last = h && h[h.length - 1]; if (!last || last[1] === 1 || last[1] === 2 || !/^\d{4}-\d\d-\d\d$/.test(d) || d <= last[0]) continue;
+    const at = shownAt(t, d, ev); if (now < at) { next = Math.min(next, at); continue; }
     if (!who) { if (last[1]) { h.push([d, 0]); n++; } continue; }
     if (who.some(k => !WRESTLERS[k])) continue;
     const had = Array.isArray(last[1]) ? last[1].map(x => (TITLE_PEOPLE[x] || [x])[0]).sort().join() : '';
@@ -4142,6 +4158,7 @@ function applyChamps(rows) {
     if (!isAdmin()) who.forEach(k => { const T = WRESTLERS[k].titles ||= {}; T[t] = (T[t] || 0) + 1; });   // адміну — без цього, щоб число не потрапило в правку
   }
   if (n) { REC_BY = null; calcCrowns(); }
+  clearTimeout(champsT); if (next - now < 864e5) champsT = setTimeout(() => champsShow(rows), next - now + 1000);
   return n;
 }
 async function loadChamps() {
@@ -4152,7 +4169,10 @@ async function loadChamps() {
     if (rows.length > 10) { c = { at: Date.now(), rows }; try { localStorage.setItem(WIKI_LS, JSON.stringify(c)); } catch (e) {} }
   } catch (e) {}                             // нема мережі чи сторінка змінилась — лишаються наші дані
   if (!c || !Array.isArray(c.rows)) return;
-  champsAt = c.at; const n = applyChamps(c.rows);
+  champsAt = c.at; champsShow(c.rows);
+}
+function champsShow(rows) {
+  const n = applyChamps(rows);
   if (tab === 'ratings' && (kSec === 'champs' || kSec === 'stats')) renderRatings();
   if (n) drawHomeChamps();
   if (n && /^#[wt]-/.test(location.hash) && detail.classList.contains('open')) { const y = detail.scrollTop; route(); detail.scrollTop = y; }
@@ -4638,7 +4658,7 @@ function fillRivals(k) {
 /* ---------- Історія суперництва в карді випуску ----------
    Під матчем сам на сам — скільки разів вони вже билися ДО цього випуску й хто веде; не билися — чи були в одній команді; нічого не було — порожньо.
    js/pairs-data.js (генерує tools/h2h/build.py): PAIRS['A~B'] = 'бої|команда'; бій — РРРРММДД + a / b (хто виграв), n — без переможця, u — не вписано; команда — дати до першого бою. */
-const PAIRS_V = 'e06b3250';
+const PAIRS_V = 'ca8cc3e2';
 let pairWait = null;
 const loadPairs = () => pairWait ||= new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = 'js/pairs-data.js?v=' + PAIRS_V; s.onload = ok; s.onerror = no; document.head.append(s);
