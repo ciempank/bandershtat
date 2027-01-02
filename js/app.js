@@ -103,7 +103,7 @@ const CAT = (() => {
   let d = window.CAT_DATA || null;
   try { const loc = JSON.parse(localStorage.getItem(CAT_LS) || 'null'); if (loc && (!d || (loc.updatedAt || 0) > (d.updatedAt || 0))) d = loc; } catch (e) {}
   d = d || {};
-  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [], schedule: d.schedule, shows: d.shows || {}, arenas: d.arenas || {}, cities: d.cities || {} };
+  return { updatedAt: d.updatedAt || 0, wrestlers: d.wrestlers || {}, videos: d.videos || {}, videosDeleted: d.videosDeleted || [], schedule: d.schedule, shows: d.shows || {}, arenas: d.arenas || {}, cities: d.cities || {}, stories: d.stories || {}, best: d.best || {} };   // новий розділ data.js — дописати й сюди, інакше правки з адмінки зберігаються, але не видно
 })();
 /* Випуски з videos.js: вбудовані вище мають пріоритет (там постери й оцінки), з імпорту до них дописуємо лише 480p і тривалість */
 const tgPost = l => ((String(l || '').match(/\/(\d+)\/?$/) || [])[1] || '');
