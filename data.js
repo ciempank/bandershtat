@@ -1,6 +1,6 @@
 /* Правки каталогу з режиму адміна (✏️ у застосунку). Файл перезаписується автоматично. */
 window.CAT_DATA = {
- "updatedAt": 1798871024389,
+ "updatedAt": 1798871305487,
  "wrestlers": {
   "AJStyles": {
    "photo": "posters/wrestlers/AJStyles.webp",
@@ -6413,6 +6413,9 @@ window.CAT_DATA = {
   },
   "punkdrew": {
    "img": "posters/stories/punkdrew-mye1cztc.webp"
+  },
+  "punkseth": {
+   "img": "posters/stories/punkseth-mye1j0q7.webp"
   }
  }
 };
